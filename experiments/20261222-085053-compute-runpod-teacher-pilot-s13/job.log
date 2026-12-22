@@ -1,0 +1,20 @@
+bootstrap start 2026-12-22T09:01:09Z
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+host CUDA 13.2 -> torch 2.16.0+cu132
+torch 2.16.0+cu132 NVIDIA GeForce RTX 3090
+cpu checks start 2026-12-22T09:03:48Z
+.................                                                        [100%]
+17 passed in 8.04s
+training start 2026-12-22T09:03:58Z
+64005 train pairs from 3218 queries on cuda; 0 challenge pairs excluded
+[transformers] Could not extract SentencePiece model from models/deberta-v3-base-pretrained/spm.model using sentencepiece library due to 
+SentencePieceExtractor requires the protobuf library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/protocolbuffers/protobuf/tree/master/python#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+. Falling back to TikToken extractor.
+failed: ValueError('`tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.')
+error: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.
