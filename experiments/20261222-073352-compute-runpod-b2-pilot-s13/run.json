@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-073352-compute-runpod-b2-pilot-s13",
+  "capability": "compute",
+  "command": [
+    "<repo>/src/substituterank/compute/runpod.py",
+    "launch",
+    "--job",
+    "configs/jobs/b2-pilot.yaml"
+  ],
+  "git_commit": "ee6dac6c35631bba8aa6c349254df287da6912de",
+  "git_dirty": false,
+  "config_file": "configs/jobs/b2-pilot.yaml",
+  "config_sha256": "3676995589e22abaab15e9b1f32e437c67628a3eb42ab26d2cecedfac522a36b",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": null,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T07:33:52Z",
+  "ended_at": "2026-12-22T07:35:21Z",
+  "wall_seconds": 89.729,
+  "seconds_per_step": 3.530403,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "failed",
+  "uploads": [
+    {
+      "name": "code.tar.gz",
+      "sha256": "9772928cec39b22b47d207191a91c2f32c37fa5c219d62b67e1635de7b32becf"
+    },
+    {
+      "name": "data/processed/data_quality.json",
+      "sha256": "4abc5880492017f0fc78f978a09de6736d30bad8b5de9fe12a56cf3e321b6bcb"
+    },
+    {
+      "name": "data/processed/products_serialized_v1.parquet",
+      "sha256": "8939d1e9e3414d9774c6b676bb7c622c644fa880da9deee00da44e451bda541a"
+    },
+    {
+      "name": "data/processed/examples.parquet",
+      "sha256": "8e9a13598443abe20032df4c1120c25ac603c65c877d816fff1e325e550b7aac"
+    },
+    {
+      "name": "data/processed/splits/MANIFEST.json",
+      "sha256": "13f20fc8343ec5bcafbafe831e653e0194a318d9de1425751c040f7d4577f357"
+    },
+    {
+      "name": "data/processed/splits/test_official.txt",
+      "sha256": "af5d031a004d4e0233d45b976a345197d491a01f1253eb992b74f098fada8d45"
+    },
+    {
+      "name": "data/processed/splits/test_unseen_product.txt",
+      "sha256": "714d9069f8cd9e78e053b11971821f76e493dd8046fb7695dc2219caa653dd9a"
+    },
+    {
+      "name": "data/processed/splits/train.txt",
+      "sha256": "aa472caccb26fc90b2b8946078c65f416e89c2ed78cf91cf404068de15c9b3f8"
+    },
+    {
+      "name": "data/processed/splits/unseen_product_ids.txt",
+      "sha256": "aaecd3fc04d0cc948162cd8b70bc1319aecc4a9e7932541f14bba183b5e299d2"
+    },
+    {
+      "name": "data/processed/splits/validation.txt",
+      "sha256": "676cac70f6a304bde053c8b9c3e2c8d286ba87c5835f4d63dcfcfdd0ab4cc994"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/1_Pooling/config.json",
+      "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/MANIFEST.json",
+      "sha256": "fc9c96d3bb98383c60dee1360233227bc42199a82a20e8ec79ddfd7b4a4226b0"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/config.json",
+      "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/config_sentence_transformers.json",
+      "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/model.safetensors",
+      "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/modules.json",
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/sentence_bert_config.json",
+      "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/special_tokens_map.json",
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer_config.json",
+      "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  ],
+  "pulled_files": [],
+  "job_returncode": 1,
+  "failure": "RuntimeError: job command exited with 1",
+  "pilot_run": "experiments/20261222-072002-retrieval-b2-train-smoke-s13",
+  "timeout_hours": 2.3006,
+  "self_destruct_seconds": 15482,
+  "compute": {
+    "provider": "runpod",
+    "pod_id": "2x6sccq90lajqr",
+    "gpu_type": "NVIDIA RTX A5000",
+    "pod_hours": 0.0241,
+    "hourly_price_usd": 0.27,
+    "cost_usd": 0.0065,
+    "pre_estimate_usd": 0.66,
+    "pod_terminated": true,
+    "volume_deleted": true,
+    "network_volume": null,
+    "note": "container disk only; no network volume is created, so volume_deleted is true by construction"
+  }
+}

@@ -7,6 +7,7 @@ seed: 13
 timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
 command: >-
   set -euo pipefail; mkdir -p experiments;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
   date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
   bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
   . .venv-pod/bin/activate;

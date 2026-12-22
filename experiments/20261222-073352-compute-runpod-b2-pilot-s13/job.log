@@ -1,0 +1,456 @@
+bootstrap start 2026-12-22T07:34:40Z
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+host CUDA 13.2 -> torch 2.16.0+cu132
+torch 2.16.0+cu132 NVIDIA RTX A5000
+gpu tests start 2026-12-22T07:35:01Z
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_mixed_precision_step_finite_loss _____________________
+
+repo_id = 'kernels-community/activation', local_files_only = False
+trust_remote_code = False
+
+    def _check_trust_remote_code(repo_id: str, local_files_only: bool, trust_remote_code: bool | list[str]) -> None:
+        """Check whether a kernel repository is trusted.
+    
+        When ``trust_remote_code`` is ``False`` (the default), only repositories
+        whose publisher organization has ``trustedKernelPublisher`` enabled on the
+        Hub are allowed. Repositories from untrusted publishers will raise a
+        ``ValueError``.
+    
+        When ``trust_remote_code`` is ``True``, all repositories are allowed.
+    
+        When ``trust_remote_code`` is a list of strings, it is treated as an
+        allowlist of repository IDs. Only repositories in the list and repositories
+        from trusted publishers are allowed.
+    
+        HTTP 401 errors are re-raised with authentication guidance.
+        """
+        if trust_remote_code is True:
+            return
+    
+        if isinstance(trust_remote_code, list) and repo_id in trust_remote_code:
+            return
+    
+        if local_files_only:
+            # Publisher trust cannot be verified offline. The user opted into
+            # offline mode and the kernel must already be in the local cache,
+            # so trust was established when it was originally downloaded.
+            logger.warning(
+                f"Skipping publisher trust check for '{repo_id}' because Hugging Face Hub is in offline mode.",
+                stacklevel=3,
+            )
+            return
+    
+        publisher = repo_id.split("/", 1)[0]
+    
+        try:
+>           info = _get_hf_api().get_organization_overview(publisher)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/hf_hub.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-pod/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/huggingface_hub/hf_api.py:12212: in get_organization_overview
+    r = get_session().get(
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:1113: in get
+    return self.request(
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:977: in send
+    response = self._send_handling_auth(
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:1005: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:1040: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:1073: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpx2/_transports/default.py:246: in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py:251: in handle_request
+    raise exc from None
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py:233: in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection.py:96: in handle_request
+    raise exc
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection.py:76: in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection.py:119: in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpcore2/_backends/sync.py:205: in connect_tcp
+    sock = socket.create_connection(
+/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py:841: in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_args = ('huggingface.co', 443, 0, <SocketKind.SOCK_STREAM: 1>), _kwargs = {}
+
+    def _guarded_getaddrinfo(*_args: Any, **_kwargs: Any) -> Any:
+>       raise SocketBlockedError("A test tried to use socket.getaddrinfo.")
+E       pytest_socket.SocketBlockedError: A test tried to use socket.getaddrinfo.
+
+.venv-pod/lib/python3.12/site-packages/pytest_socket/__init__.py:115: SocketBlockedError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_mixed_precision_step_fini0')
+
+    def test_mixed_precision_step_finite_loss(tmp_path: Path):
+>       res = _train(tiny_bert(tmp_path / "m"), tmp_path / "run")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/training/test_retriever_gpu.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/training/test_retriever_gpu.py:22: in _train
+    return tb.train(base, train_data(12), train_cfg(batch_size=2, checkpoint_every=2, **CUDA), out, seed=13,
+src/substituterank/retrieval/train_biencoder.py:241: in train
+    model = AutoModel.from_pretrained(str(done[-1].path if done else base_dir)).to(device).train()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/transformers/modeling_utils.py:5100: in train
+    self.kernels_mode = Mode.INFERENCE if not mode else Mode.TRAINING
+    ^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/torch/nn/modules/module.py:2084: in __setattr__
+    super().__setattr__(name, value)
+.venv-pod/lib/python3.12/site-packages/transformers/modeling_utils.py:4855: in kernels_mode
+    self.set_use_kernels(value is not None, mode=value)
+.venv-pod/lib/python3.12/site-packages/transformers/modeling_utils.py:3922: in set_use_kernels
+    kernelize(self, device_map=device_map)
+.venv-pod/lib/python3.12/site-packages/transformers/utils/generic.py:341: in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/transformers/integrations/hub_kernels.py:569: in kernelize
+    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/layer/kernelize.py:291: in kernelize
+    kernelize_layer(
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:690: in kernelize_layer
+    layer = _get_layer_memoize(repo, module_class)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:822: in _get_layer_memoize
+    layer = repo.load()
+            ^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:148: in load
+    kernel = get_kernel(
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/load.py:194: in get_kernel
+    return get_kernel_with_resolver(
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/load.py:114: in get_kernel_with_resolver
+    tree = resolve_kernel_tree(
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/deps.py:115: in resolve_kernel_tree
+    location = resolver.resolve(api=api, backend=backend, kernel=kernel) if resolver else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/resolver.py:293: in resolve
+    location = resolver.resolve(api=api, backend=backend, kernel=kernel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/resolver.py:310: in resolve
+    _check_trust_remote_code(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo_id = 'kernels-community/activation', local_files_only = False
+trust_remote_code = False
+
+    def _check_trust_remote_code(repo_id: str, local_files_only: bool, trust_remote_code: bool | list[str]) -> None:
+        """Check whether a kernel repository is trusted.
+    
+        When ``trust_remote_code`` is ``False`` (the default), only repositories
+        whose publisher organization has ``trustedKernelPublisher`` enabled on the
+        Hub are allowed. Repositories from untrusted publishers will raise a
+        ``ValueError``.
+    
+        When ``trust_remote_code`` is ``True``, all repositories are allowed.
+    
+        When ``trust_remote_code`` is a list of strings, it is treated as an
+        allowlist of repository IDs. Only repositories in the list and repositories
+        from trusted publishers are allowed.
+    
+        HTTP 401 errors are re-raised with authentication guidance.
+        """
+        if trust_remote_code is True:
+            return
+    
+        if isinstance(trust_remote_code, list) and repo_id in trust_remote_code:
+            return
+    
+        if local_files_only:
+            # Publisher trust cannot be verified offline. The user opted into
+            # offline mode and the kernel must already be in the local cache,
+            # so trust was established when it was originally downloaded.
+            logger.warning(
+                f"Skipping publisher trust check for '{repo_id}' because Hugging Face Hub is in offline mode.",
+                stacklevel=3,
+            )
+            return
+    
+        publisher = repo_id.split("/", 1)[0]
+    
+        try:
+            info = _get_hf_api().get_organization_overview(publisher)
+        except Exception as e:
+            if isinstance(e, HfHubHTTPError) and e.response is not None and e.response.status_code == 401:
+                e.append_to_message(
+                    f"\nHugging Face Hub authentication failed while checking the publisher of kernel repository '{repo_id}'. "
+                    "Your token may be invalid or expired. Run `hf auth login` to log in again. "
+                    "If `HF_TOKEN` is set, update or unset it."
+                )
+                raise
+            if isinstance(e, HfHubHTTPError) and e.response is not None and e.response.status_code >= 500:
+                e.append_to_message(
+                    f"\nHugging Face Hub is temporarily unavailable while checking the publisher of kernel repository '{repo_id}'. "
+                    "Try again later."
+                )
+                raise
+>           raise ValueError(
+                f"Kernel repository '{repo_id}' could not verify publisher trust status. "
+                "Set trust_remote_code=True or add the repository ID to the trust_remote_code allowlist "
+                "to allow loading kernels from untrusted sources."
+            ) from e
+E           ValueError: Kernel repository 'kernels-community/activation' could not verify publisher trust status. Set trust_remote_code=True or add the repository ID to the trust_remote_code allowlist to allow loading kernels from untrusted sources.
+
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/hf_hub.py:147: ValueError
+----------------------------- Captured stderr call -----------------------------
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 536.29it/s]
+
+Loading weights:   0%|          | 0/39 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 39/39 [00:00<00:00, 11190.93it/s]
+_______________________ test_cuda_resume_after_interrupt _______________________
+
+repo_id = 'kernels-community/activation', local_files_only = False
+trust_remote_code = False
+
+    def _check_trust_remote_code(repo_id: str, local_files_only: bool, trust_remote_code: bool | list[str]) -> None:
+        """Check whether a kernel repository is trusted.
+    
+        When ``trust_remote_code`` is ``False`` (the default), only repositories
+        whose publisher organization has ``trustedKernelPublisher`` enabled on the
+        Hub are allowed. Repositories from untrusted publishers will raise a
+        ``ValueError``.
+    
+        When ``trust_remote_code`` is ``True``, all repositories are allowed.
+    
+        When ``trust_remote_code`` is a list of strings, it is treated as an
+        allowlist of repository IDs. Only repositories in the list and repositories
+        from trusted publishers are allowed.
+    
+        HTTP 401 errors are re-raised with authentication guidance.
+        """
+        if trust_remote_code is True:
+            return
+    
+        if isinstance(trust_remote_code, list) and repo_id in trust_remote_code:
+            return
+    
+        if local_files_only:
+            # Publisher trust cannot be verified offline. The user opted into
+            # offline mode and the kernel must already be in the local cache,
+            # so trust was established when it was originally downloaded.
+            logger.warning(
+                f"Skipping publisher trust check for '{repo_id}' because Hugging Face Hub is in offline mode.",
+                stacklevel=3,
+            )
+            return
+    
+        publisher = repo_id.split("/", 1)[0]
+    
+        try:
+>           info = _get_hf_api().get_organization_overview(publisher)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/hf_hub.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-pod/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/huggingface_hub/hf_api.py:12212: in get_organization_overview
+    r = get_session().get(
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:1113: in get
+    return self.request(
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:977: in send
+    response = self._send_handling_auth(
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:1005: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:1040: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpx2/_client.py:1073: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpx2/_transports/default.py:246: in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py:251: in handle_request
+    raise exc from None
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py:233: in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection.py:96: in handle_request
+    raise exc
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection.py:76: in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpcore2/_sync/connection.py:119: in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/httpcore2/_backends/sync.py:205: in connect_tcp
+    sock = socket.create_connection(
+/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py:841: in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_args = ('huggingface.co', 443, 0, <SocketKind.SOCK_STREAM: 1>), _kwargs = {}
+
+    def _guarded_getaddrinfo(*_args: Any, **_kwargs: Any) -> Any:
+>       raise SocketBlockedError("A test tried to use socket.getaddrinfo.")
+E       pytest_socket.SocketBlockedError: A test tried to use socket.getaddrinfo.
+
+.venv-pod/lib/python3.12/site-packages/pytest_socket/__init__.py:115: SocketBlockedError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_cuda_resume_after_interru0')
+
+    def test_cuda_resume_after_interrupt(tmp_path: Path):
+        base = tiny_bert(tmp_path / "m")
+>       _train(base, tmp_path / "a")
+
+tests/training/test_retriever_gpu.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/training/test_retriever_gpu.py:22: in _train
+    return tb.train(base, train_data(12), train_cfg(batch_size=2, checkpoint_every=2, **CUDA), out, seed=13,
+src/substituterank/retrieval/train_biencoder.py:241: in train
+    model = AutoModel.from_pretrained(str(done[-1].path if done else base_dir)).to(device).train()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/transformers/modeling_utils.py:5100: in train
+    self.kernels_mode = Mode.INFERENCE if not mode else Mode.TRAINING
+    ^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/torch/nn/modules/module.py:2084: in __setattr__
+    super().__setattr__(name, value)
+.venv-pod/lib/python3.12/site-packages/transformers/modeling_utils.py:4855: in kernels_mode
+    self.set_use_kernels(value is not None, mode=value)
+.venv-pod/lib/python3.12/site-packages/transformers/modeling_utils.py:3922: in set_use_kernels
+    kernelize(self, device_map=device_map)
+.venv-pod/lib/python3.12/site-packages/transformers/utils/generic.py:341: in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/transformers/integrations/hub_kernels.py:569: in kernelize
+    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/layer/kernelize.py:291: in kernelize
+    kernelize_layer(
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:690: in kernelize_layer
+    layer = _get_layer_memoize(repo, module_class)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:822: in _get_layer_memoize
+    layer = repo.load()
+            ^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:148: in load
+    kernel = get_kernel(
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/load.py:194: in get_kernel
+    return get_kernel_with_resolver(
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/load.py:114: in get_kernel_with_resolver
+    tree = resolve_kernel_tree(
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/deps.py:115: in resolve_kernel_tree
+    location = resolver.resolve(api=api, backend=backend, kernel=kernel) if resolver else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/resolver.py:293: in resolve
+    location = resolver.resolve(api=api, backend=backend, kernel=kernel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/resolver.py:310: in resolve
+    _check_trust_remote_code(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo_id = 'kernels-community/activation', local_files_only = False
+trust_remote_code = False
+
+    def _check_trust_remote_code(repo_id: str, local_files_only: bool, trust_remote_code: bool | list[str]) -> None:
+        """Check whether a kernel repository is trusted.
+    
+        When ``trust_remote_code`` is ``False`` (the default), only repositories
+        whose publisher organization has ``trustedKernelPublisher`` enabled on the
+        Hub are allowed. Repositories from untrusted publishers will raise a
+        ``ValueError``.
+    
+        When ``trust_remote_code`` is ``True``, all repositories are allowed.
+    
+        When ``trust_remote_code`` is a list of strings, it is treated as an
+        allowlist of repository IDs. Only repositories in the list and repositories
+        from trusted publishers are allowed.
+    
+        HTTP 401 errors are re-raised with authentication guidance.
+        """
+        if trust_remote_code is True:
+            return
+    
+        if isinstance(trust_remote_code, list) and repo_id in trust_remote_code:
+            return
+    
+        if local_files_only:
+            # Publisher trust cannot be verified offline. The user opted into
+            # offline mode and the kernel must already be in the local cache,
+            # so trust was established when it was originally downloaded.
+            logger.warning(
+                f"Skipping publisher trust check for '{repo_id}' because Hugging Face Hub is in offline mode.",
+                stacklevel=3,
+            )
+            return
+    
+        publisher = repo_id.split("/", 1)[0]
+    
+        try:
+            info = _get_hf_api().get_organization_overview(publisher)
+        except Exception as e:
+            if isinstance(e, HfHubHTTPError) and e.response is not None and e.response.status_code == 401:
+                e.append_to_message(
+                    f"\nHugging Face Hub authentication failed while checking the publisher of kernel repository '{repo_id}'. "
+                    "Your token may be invalid or expired. Run `hf auth login` to log in again. "
+                    "If `HF_TOKEN` is set, update or unset it."
+                )
+                raise
+            if isinstance(e, HfHubHTTPError) and e.response is not None and e.response.status_code >= 500:
+                e.append_to_message(
+                    f"\nHugging Face Hub is temporarily unavailable while checking the publisher of kernel repository '{repo_id}'. "
+                    "Try again later."
+                )
+                raise
+>           raise ValueError(
+                f"Kernel repository '{repo_id}' could not verify publisher trust status. "
+                "Set trust_remote_code=True or add the repository ID to the trust_remote_code allowlist "
+                "to allow loading kernels from untrusted sources."
+            ) from e
+E           ValueError: Kernel repository 'kernels-community/activation' could not verify publisher trust status. Set trust_remote_code=True or add the repository ID to the trust_remote_code allowlist to allow loading kernels from untrusted sources.
+
+.venv-pod/lib/python3.12/site-packages/kernels/_internals/hf_hub.py:147: ValueError
+----------------------------- Captured stderr call -----------------------------
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 926.10it/s]
+
+Loading weights:   0%|          | 0/39 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 39/39 [00:00<00:00, 10929.23it/s]
+=============================== warnings summary ===============================
+tests/training/test_retriever_gpu.py::test_mixed_precision_step_finite_loss
+tests/training/test_retriever_gpu.py::test_cuda_resume_after_interrupt
+  /workspace/sr/.venv-pod/lib/python3.12/site-packages/pytest_socket/__init__.py:115: UserWarning: A test tried to use socket.getaddrinfo.
+    raise SocketBlockedError("A test tried to use socket.getaddrinfo.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/training/test_retriever_gpu.py::test_mixed_precision_step_finite_loss
+FAILED tests/training/test_retriever_gpu.py::test_cuda_resume_after_interrupt
+2 failed, 22 deselected, 2 warnings in 10.56s
