@@ -1,0 +1,2 @@
+2026-12-22T08:04:01Z 34245 train queries, 50000 positive rows
+2026-12-22T08:05:43Z max validation youden_j of the false-negative margin rule over margins [0.5, 1.0, 2.0, 4.0]: margin 2.0 = 0.083003

@@ -1,0 +1,35 @@
+{
+  "negative_set": {
+    "anchor": "lowest-scoring sampled positive of the query",
+    "catalog_sha256": "1431e3c88a35bc9965254117005036f866ade09d9716b169dc9e0b9270f5fd71",
+    "challenge_check": "no challenge set frozen yet (CT-16); nothing to exclude",
+    "config_sha256": "9f9271ac0aa65ed46de27deae0c26bcbc8a36ba5154652126940c86aeccd4c77",
+    "drop_counts": {
+      "false_negative_margin": 2591983,
+      "per_query_cap": 464701,
+      "suitable_judged": 293694
+    },
+    "false_negative_margin": 2.0,
+    "file": "negatives.jsonl",
+    "index_id": "b0-bm25",
+    "index_id_map_sha256": "6f3e2b9eefc49dcb8ed1a94f0d16b792ffce5c17732e99a541956d1590ba2a79",
+    "n_negatives": 74122,
+    "n_queries": 34245,
+    "n_queries_with_negatives": 12053,
+    "per_query": 8,
+    "round": 1,
+    "run_id": "20261222-080357-retrieval-expb-mine-bm25-r1-s13",
+    "selection_reason": "max validation youden_j of the false-negative margin rule over margins [0.5, 1.0, 2.0, 4.0]: margin 2.0 = 0.083003",
+    "sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+    "source": "bm25",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "top_k": 100,
+    "unjudged_below_margin": "keep"
+  },
+  "youden_j": {
+    "0.5": 0.069204189068506,
+    "1.0": 0.08093235087709072,
+    "2.0": 0.08300273263827052,
+    "4.0": 0.05380688298771552
+  }
+}
