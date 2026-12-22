@@ -11,7 +11,7 @@
 # Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/student-ce.yaml
 # The trainer recomputes the cache SHA-256 on the pod and refuses a mismatch before step 1 (E06-REQ-23).
 name: student-ce
-pilot_run: null                     # the CPU smoke run folder (measured seconds/step)
+pilot_run: experiments/20261222-170233-distill-student-ce-smoke-s13   # CPU smoke, 8.46 s/step (S1 encoding ran beside it)
 steps: 9400                         # 6 candidates (kd x alpha {0.3, 0.7} x T {1, 2}, mse, margin_mse) x 50,000 / 32
 seed: 13
 timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap

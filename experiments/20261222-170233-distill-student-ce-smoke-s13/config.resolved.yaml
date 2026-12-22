@@ -1,0 +1,94 @@
+cache:
+  challenge_freeze_manifest: null
+  dir: data/processed/teacher_cache/ct17-teacher-b4-smoke
+  max_pairs: 320
+  sha256: e1c51733710dfbf5e363a1cf2cd4d64db6d6c2246365bedf9aa5fda0de21cc74
+checkpoint:
+  every_steps: 1000
+  prune: true
+compute:
+  approved_by: null
+  device: cpu
+  hourly_price_usd: null
+  num_threads: 6
+  platform: local
+  pre_estimate_usd: null
+  precision: bf16
+data_config: configs/data.yaml
+distill:
+  alpha:
+  - 0.3
+  - 0.7
+  objectives:
+  - kd
+  - mse
+  - margin_mse
+  temperature:
+  - 1.0
+  - 2.0
+downloads:
+  approved_by: null
+evaluation_config: configs/evaluation.yaml
+gain_weights:
+- 1.0
+- 0.1
+- 0.01
+- 0.0
+heads:
+- esci
+loss:
+  focal_gamma: 2.0
+  imbalance: ce
+  lambda_1: 0.0
+  lambda_2: 1.0
+model:
+  artifact_id: student_ce-b7-minilm-l12-esci-smoke
+  base_artifact_id: ce-ms-marco-minilm-l12-v2-pretrained
+  download_patterns:
+  - config.json
+  - tokenizer_config.json
+  - tokenizer.json
+  - special_tokens_map.json
+  - vocab.txt
+  - model.safetensors
+  max_seq_len: 256
+  model_dir: null
+  model_id: cross-encoder/ms-marco-MiniLM-L-12-v2
+  revision: 7b0235231ca2674cb8ca8f022859a6eba2b1c968
+models_dir: models
+okr9:
+  bootstrap_seed: 0
+  n_resamples: 1000
+  retention_threshold: 0.95
+  speedup_threshold: 5.0
+parent_run_id: null
+seed: 13
+selection:
+  enabled: false
+  metric: ndcg@10
+serialization:
+  fields:
+  - title
+  - brand
+  - color
+  - features
+  - description
+teacher:
+  artifact_dir: models/teacher-b4-deberta-v3-base-esci
+  artifact_id: teacher-b4-deberta-v3-base-esci
+  batch_size: 64
+  per_query_validation: null
+tracker: none
+train:
+  batch_size: 32
+  challenge_freeze_manifest: null
+  epochs: 2
+  eval_batch_size: 256
+  lr: 2.0e-05
+  max_grad_norm: 1.0
+  max_pairs: null
+  max_steps: 20
+  rung: smoke
+  version_column: small_version
+  warmup_ratio: 0.1
+  weight_decay: 0.01
