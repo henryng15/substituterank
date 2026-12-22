@@ -78,6 +78,21 @@ def test_writer_handles_repo_without_commits(tmp_path: Path):
     assert dirty is True
 
 
+def test_untracked_run_folders_do_not_dirty_the_tree(tmp_path: Path):
+    def git(*args: str) -> None:
+        subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True)
+
+    git("init", "-q")
+    (tmp_path / "code.py").write_text("x = 1\n")
+    git("add", "code.py")
+    git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "init")
+    (tmp_path / "experiments" / "run-1").mkdir(parents=True)
+    (tmp_path / "experiments" / "run-1" / "run.json").write_text("{}")
+    assert git_state(tmp_path)[1] is False  # a concurrent run's output folder
+    (tmp_path / "code.py").write_text("x = 2\n")
+    assert git_state(tmp_path)[1] is True   # a code change still counts
+
+
 def test_secret_never_written(tmp_path: Path, monkeypatch):
     secret = "rp_test_SECRET123"
     monkeypatch.setenv("RUNPOD_API_KEY", secret)
