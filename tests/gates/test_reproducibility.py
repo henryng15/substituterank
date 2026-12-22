@@ -67,7 +67,16 @@ def test_missing_tolerance_key_fails(s1_workspace: Path, tmp_path: Path, capsys)
 
     with pytest.raises(rb.GateError, match=r"reproducibility\.b1_tolerance"):
         rb.b1_tolerance({"n_resamples": 10})
-    rc = rb.main(["gate", "--config", str(s1_workspace), "--workdir", str(tmp_path / "gate"),
+    import yaml
+
+    cfg = yaml.safe_load(s1_workspace.read_text())
+    ev = yaml.safe_load(Path(cfg["evaluation_config"]).read_text())
+    ev.pop("reproducibility", None)  # the key is set in the repo config (D-024); this case needs it absent
+    (tmp_path / "evaluation.yaml").write_text(yaml.safe_dump(ev))
+    cfg["evaluation_config"] = str(tmp_path / "evaluation.yaml")
+    config = tmp_path / "retrieval.yaml"
+    config.write_text(yaml.safe_dump(cfg))
+    rc = rb.main(["gate", "--config", str(config), "--workdir", str(tmp_path / "gate"),
                   "--experiments", str(tmp_path / "exp"), "--tracker", "none"])
     assert rc != 0 and "reproducibility.b1_tolerance" in capsys.readouterr().err
 

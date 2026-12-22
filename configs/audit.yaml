@@ -1,0 +1,11 @@
+# Pooled audit of unjudged P-B results (E02 story 3, E02-REQ-95 … REQ-102). Hashed into its run records.
+seed: 13
+retrieval_config: configs/retrieval.yaml   # data, evaluation and catalog paths of the audited systems
+tracker: mlflow
+audit:
+  n_queries: 50                            # validation queries sampled with the seed above
+  top_k: 10                                # the unjudged products inside each system's top 10 are pooled
+  systems: [B0, B1]                        # open question (owner): later systems, an S6 rerun
+  benchmark_run: null                      # null: the latest eval-s1-benchmark-validation run under --experiments
+  per_query_files: {}                      # system -> CT-12 P-B file, for systems outside that benchmark run
+  sheet: data/audit/pooled-audit-validation.csv   # blind label sheet; storage is an open question (owner)

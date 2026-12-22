@@ -18,7 +18,6 @@ import re
 import shutil
 import sys
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +30,8 @@ from substituterank.common.run_record import RunContext
 from substituterank.common.seeding import seed_everything
 from substituterank.data_processing import reproduce
 from substituterank.data_processing.split import read_split_manifest
-from substituterank.evaluation.guard import load_split_ids
+from substituterank.evaluation.eval_data import LABEL_LOADABLE, EvalData, load_eval_data  # noqa: F401
+from substituterank.evaluation.eval_data import data_dirs as _data_dirs
 from substituterank.evaluation.protocols import judged_lists, per_query_path, run_pa, run_pb, write_per_query
 from substituterank.evaluation.ranking import evaluate_ranking
 from substituterank.evaluation.report import build_comparison, build_report, render_comparisons
@@ -45,50 +45,16 @@ PROTOCOLS = ["P-A", "P-B"]
 JUDGED_VERSION = {"P-A": "small_version", "P-B": "large_version"}
 COMPARED = {"P-A": ["ndcg@10", "ndcg@20", "map"],
             "P-B": ["ndcg@10", "ndcg@20", "map", "recall@10", "recall@50", "recall@100", "mrr"]}
-LABEL_LOADABLE = {"train", "validation"}  # both live in official-train rows
 
 
 class GateError(RuntimeError):
     """The S1 reproducibility gate cannot run or did not reproduce."""
 
 
-@dataclass
-class EvalData:
-    split: str
-    query_ids: list[str]
-    queries: dict[str, str]
-    judgments: pd.DataFrame
-    split_manifest_sha256: str
-    splits_read: list[str] = field(default_factory=list)
-
-
 def _log(ctx: RunContext | None, message: str) -> None:
     print(message, file=sys.stderr, flush=True)
     if ctx is not None:
         ctx.log(message)
-
-
-def _data_dirs(cfg: dict[str, Any]) -> tuple[Path, Path]:
-    data_cfg = load_config(cfg["data_config"])
-    processed = Path(data_cfg.get("processed_dir", "data/processed"))
-    return processed, Path(data_cfg.get("splits_dir", processed / "splits")) / "MANIFEST.json"
-
-
-def load_eval_data(cfg: dict[str, Any], split: str, ledger: Path) -> EvalData:
-    """Split IDs through the guard; labels from official-train rows only, so no test label is read."""
-    if split not in LABEL_LOADABLE:
-        raise ValueError(f"S1 evaluates train/validation only, not {split} (INV-3)")
-    processed, manifest_path = _data_dirs(cfg)
-    qids = load_split_ids(manifest_path, split, caller="evaluator", ledger=ledger)
-    rows = pd.read_parquet(processed / "examples.parquet",
-                           columns=["query_id", "query", "product_id", "product_locale", "esci_label",
-                                    "small_version", "large_version", "split"],
-                           filters=[("split", "==", "train")])
-    rows["query_id"] = rows["query_id"].astype(str)
-    rows = rows[rows["query_id"].isin(set(qids))].reset_index(drop=True)
-    queries = rows.drop_duplicates("query_id").set_index("query_id")["query"].to_dict()
-    return EvalData(split, qids, queries, rows, read_split_manifest(manifest_path)["split_manifest_sha256"],
-                    [split])
 
 
 def load_catalog(cfg: dict[str, Any]) -> tuple[list[tuple[str, str]], list[str], dict[str, str]]:
@@ -185,7 +151,7 @@ def build_b1(cfg_path: Path, experiments: Path, tracker: str | None = None, argv
     keys, texts, info = load_catalog(cfg)
     split_hash = read_split_manifest(_data_dirs(cfg)[1])["split_manifest_sha256"]
     encoder = Encoder(mdir, max_seq_length=dcfg["max_seq_length"], query_prefix=dcfg["query_prefix"] or "",
-                      pooling=dcfg["pooling"])
+                      pooling=dcfg["pooling"], num_threads=dcfg.get("num_threads"))
     model_m = encoder.model_manifest(dcfg, serialization_version=info["serialization_version"],
                                      run_id=ctx.record["run_id"], split_manifest_sha256=split_hash,
                                      approved_by=approved_by)

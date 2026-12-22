@@ -87,6 +87,14 @@ def build_report(header: dict[str, Any], metrics: dict[str, Any], *, comparisons
     return report
 
 
+def attach_pooled_audit(report: dict[str, Any], estimates: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """E02-REQ-102: a P-B report gains `pooled_audit` for its audited systems; any other report is unchanged."""
+    audit = {s: estimates[s] for s in report["systems"] if s in estimates}
+    if report["protocol"] != "P-B" or not audit:
+        return report
+    return {**report, "pooled_audit": audit}
+
+
 def check_row(row: dict[str, Any], experiments_root: Path) -> None:
     """INV-22: a reported row needs its CT-11 run record and its CT-12 per-query file."""
     run_json = Path(experiments_root) / row["run_ids"][0] / "run.json"

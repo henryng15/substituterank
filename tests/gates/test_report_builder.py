@@ -147,3 +147,16 @@ def test_win_loss_examples(tmp_path: Path):
     second = _compare(tmp_path, "reversed", "ties", n_examples=1)["error_examples"]
     assert [x["query_id"] for x in second["losses"]] == ["q2"] and second["wins"] == []
     assert second["losses"][0]["delta"] == pytest.approx(-0.5, abs=5e-7)
+
+
+def test_pooled_audit_attached():
+    """E02-REQ-102: P-B reports gain `pooled_audit` per audited system; a P-A report is unchanged."""
+    est = {"B0": {"share": 0.25, "ci95": [0.1, 0.4], "n_queries": 50, "sheet_sha256": "a" * 64},
+           "B1": {"share": 0.33, "ci95": [0.2, 0.5], "n_queries": 50, "sheet_sha256": "a" * 64}}
+    b0 = rb.attach_pooled_audit(rb.build_report(_header("P-B"), _metrics()), est)
+    assert b0["pooled_audit"] == {"B0": est["B0"]}
+    assert set(b0["pooled_audit"]["B0"]) >= {"share", "ci95", "n_queries", "sheet_sha256"}
+    b1 = rb.attach_pooled_audit(rb.build_report(_header("P-B", systems=["B1"]), _metrics()), est)
+    assert b1["pooled_audit"] == {"B1": est["B1"]}
+    pa_report = rb.build_report(_header("P-A"), _metrics())
+    assert rb.attach_pooled_audit(pa_report, est) == pa_report and "pooled_audit" not in pa_report

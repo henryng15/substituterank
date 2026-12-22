@@ -1,0 +1,38 @@
+# B-A0 config for E02 story 3: the Amazon ESCI Task 1 baseline, read on validation under P-A.
+# Recipe from amazon-science/esci-data ranking/train.py (US branch): one logit, MSE on the official gains,
+# lr 7e-6, batch 32, 1 epoch, 5000 warmup steps, an evaluation every 5000 steps, max length 512.
+# Differences: the checkpoint is chosen on our validation split by P-A nDCG@10 (INV-2), not on a 200-query
+# dev cut, and the product side is the CT-05 title-only variant ("[TITLE] <title>").
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+models_dir: models                       # git-ignored; the selected checkpoint goes to models/<artifact_id>/
+tracker: mlflow
+downloads:
+  approved_by: null                      # INV-24: owner name approves the MiniLM download (or --approved-by)
+compute:
+  approved_by: null                      # owner name approves the compute plan below (or --compute-approved-by)
+  platform: local                        # local | kaggle | runpod (D-023: Kaggle first, then RunPod)
+  device: auto                           # auto | cpu | cuda (or --device)
+  hourly_price_usd: null                 # RunPod only (D-022), for cost_usd in the run record
+  pre_estimate_usd: null                 # RunPod only: the estimate approved before renting
+model:
+  artifact_id: b_a0-ms-marco-minilm-l12-esci-title
+  base_artifact_id: ce-ms-marco-minilm-l12-v2-pretrained
+  model_id: cross-encoder/ms-marco-MiniLM-L-12-v2      # the Hub now redirects to cross-encoder/ms-marco-MiniLM-L12-v2
+  revision: 7b0235231ca2674cb8ca8f022859a6eba2b1c968   # main on 2025-08-29, read from the Hub API on 2026-12-22
+  model_dir: null                        # null: models/<base_artifact_id>/ (downloaded once with approval)
+  max_seq_len: 512
+serialization:
+  fields: [title]                        # CT-05 title-only variant (E01-REQ-50); version recorded as v1-title
+train:
+  batch_size: 32
+  epochs: 1
+  lr: 7.0e-6
+  weight_decay: 0.01                     # sentence-transformers CrossEncoder.fit defaults
+  max_grad_norm: 1.0
+  warmup_steps: 5000
+  eval_every_steps: 5000                 # plus the last step; each evaluation is one checkpoint candidate
+  eval_batch_size: 256
+  max_steps: null                        # null: the whole schedule; a number caps it (pilot runs)
+  selection_metric: ndcg@10              # INV-2: validation P-A only

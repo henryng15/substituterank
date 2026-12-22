@@ -1,0 +1,4 @@
+query_id,product_id,product_locale,esci_label,small_version,large_version
+v00,J01,us,E,1,1
+v00,J02,us,I,1,1
+v00,J03,us,S,0,1
