@@ -14,5 +14,5 @@ n_examples: 5                        # wins and losses per comparison
 frozen_ledger: experiments/frozen-openings.jsonl
 # Reproducibility gate (story 2.2, E02-REQ-83/84). Open question: the owner sets the B1 tolerance;
 # the B1 gate fails naming reproducibility.b1_tolerance until it is set. Proposed: 1.0e-6.
-# reproducibility:
-#   b1_tolerance: 1.0e-6
+reproducibility:
+  b1_tolerance: 1.0e-6               # working value, D-024 (owner confirms)

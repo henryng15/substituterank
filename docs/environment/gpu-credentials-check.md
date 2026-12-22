@@ -126,3 +126,21 @@ uvx kaggle datasets files notsalmankhan/amazon-esci-shopping-queries
 - **Kaggle phone verification:** confirm it at kaggle.com → Settings → Phone Verification.
   GPU, and internet if used, need it.
 - Kaggle Secrets (for example `HF_TOKEN`) can be added only in the web UI, if ever needed.
+
+## Kaggle GPU probe (2026-12-22, MEASURED)
+
+I pushed a private script kernel `sr-env-probe` twice: first with `machine_shape: NvidiaTeslaT4` in its metadata, then with `kaggle kernels push --accelerator NvidiaTeslaT4`. Both versions ran on a **CPU image**:
+
+| Check | Result |
+|---|---|
+| `nvidia-smi` | not found |
+| `torch.cuda.is_available()` | False |
+| Internet | name resolution failed |
+| CPUs, RAM | 4 CPUs, 31 GB |
+
+Libraries in the image:
+- Python 3.13.18, torch 2.11.0+cpu, transformers 5.20.2, sentence-transformers 5.7.0
+- pydantic 2.14.1, pyarrow 23.0.1, pandas 2.3.3, numpy 2.1.3
+- missing: faiss, bm25s, mlflow
+
+A missing GPU together with no internet points to phone verification not done (see above). **Owner action:** verify the phone at kaggle.com → Settings, then re-run the probe. Until then GPU work falls back to RunPod (D-024). A later Kaggle job also needs either internet access or wheels for faiss and bm25s shipped in a dataset, and code that runs on Python 3.13.
