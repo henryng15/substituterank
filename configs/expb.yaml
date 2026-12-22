@@ -1,0 +1,64 @@
+# Experiment B (E03 story 3.3): configs/b2.yaml (experiment A) plus BM25 hard negatives. Every other key must stay
+# equal to b2.yaml except the output names dense.index_id / dense.artifact_id; the trainer checks it (E03-REQ-49).
+# Mine first: python -m substituterank.retrieval.mine_negatives --config configs/expb.yaml
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+indexes_dir: indexes                       # git-ignored; the selected checkpoint's CT-10 index goes here
+models_dir: models                         # git-ignored; the selected checkpoint's CT-09 artifact goes here
+tracker: mlflow
+downloads:
+  approved_by: null                        # INV-24: only needed if the base BGE is not downloaded yet
+bm25:
+  index_id: b0-bm25                        # SearchPipeline also loads B0 when it is built
+dense:                                     # the fine-tuned B2 artifact SearchPipeline loads
+  index_id: b2-expb-bge-small-ft-flatip      # output name: differs from A so B never overwrites it
+  artifact_id: bi_encoder-b2-expb-bge-small-ft
+  model_id: BAAI/bge-small-en-v1.5         # base checkpoint
+  revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  model_dir: null                          # null: models/<artifact_id>/
+  max_seq_length: 256
+  query_prefix: "Represent this sentence for searching relevant passages: "   # same as B1, so B2 - B1 is fine-tuning only
+  pooling: cls
+  batch_size: 64                           # catalog encoding batch
+  num_threads: 6                           # CPU threads for training and encoding; 2026-12-22 on this hybrid P/E-core CPU: 6 -> 49 items/s, 8 -> 22, 16 -> 16
+train:
+  base_artifact_id: bi_encoder-bge-small-en-v1.5-pretrained   # B1's downloaded base folder under models_dir
+  base_model_dir: null                     # null: models/<base_artifact_id>/
+  shared_encoder: true                     # one module for queries and products (E03-REQ-01)
+  rung: pilot                              # smoke | pilot | full (TRAINING_PLAN §8.1); --rung overrides
+  max_pairs: 50000                         # pilot range 50,000-100,000; null = every train pair
+  positive_policy: e_plus_weighted_s       # O-04 open: e_only | e_plus_s | e_plus_weighted_s
+  w_s: 0.5                                 # S-row weight under e_plus_weighted_s; chosen on validation (AD-8)
+  multi_positive_form: one_row_per_positive
+  temperature: 0.05                        # loss.temperature, tau
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  batch_size: 64                           # in-batch negatives = batch_size - 1
+  epochs: 2
+  checkpoint_every: 200                    # N steps (AD-21); also at each epoch end
+  device: cpu                              # cpu | cuda | auto; --device overrides
+  amp: true                                # fp16 autocast, used on cuda only
+  challenge_freeze_manifest: null          # null: the CT-04 challenge pointer; INV-10 check
+selection:
+  split: validation                        # INV-2: only validation selects
+  protocol: P-B
+  metric: recall@100
+  relevant_labels: [E, S]
+  checkpoints: epoch_end                   # all | epoch_end; each candidate encodes the full catalog
+  top_k: 100                               # P-B retrieves the top 100 from the full catalog
+compare:
+  b1_run: null                             # null: latest eval-b1-<split>-s<seed> run under --experiments
+  label_sets: {es: [E, S], e: [E]}
+negatives:                                 # experiment B (E03 story 3.3); the only section A does not have
+  source: bm25                             # A: in-batch only; B: BM25 hard negatives; C (story 3.4): dense + violations
+  index_id: b0-bm25                        # E02's B0 index; its CT-10 manifest must say index_kind: bm25 (E03-REQ-48)
+  round: 1                                 # BM25 candidates do not change between rounds: one pass (epic Notes)
+  top_k: 100                               # BM25 candidates per train query
+  per_query: 8                             # kept negatives per query, BM25 rank order; one is drawn per row per step
+  margin_grid: [0.5, 1.0, 2.0, 4.0]        # raw BM25 units (B0 top-1 median 13.5, rank-100 median 8.0); chosen on validation
+  unjudged_below_margin: keep              # open question (story Notes): keep | drop; agent default keep, owner review pending
+  dir: data/processed/negatives/expb-bm25-r1   # git-ignored; negatives.jsonl + NEGATIVES.json (SHA-256, drop counts)
+  parity_with: configs/b2.yaml             # E03-REQ-49: training refuses any other difference from experiment A

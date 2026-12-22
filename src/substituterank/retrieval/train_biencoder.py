@@ -6,6 +6,8 @@ Usage:
 
 Pairs come only from the CT-04 `train` split (INV-1, AD-7); checkpoints are chosen on validation P-B (INV-2).
 The chosen checkpoint becomes a CT-09 artifact under `models_dir` and a CT-10 flat index under `indexes_dir`.
+Experiment B (story 3.3): a `negatives` config section adds one mined hard negative per row as an extra column,
+from the set `mine_negatives` wrote; `negatives.parity_with` refuses a config that differs from experiment A.
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ import shutil
 import sys
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +43,8 @@ from substituterank.evaluation.ranking import evaluate_ranking
 from substituterank.evaluation.run_baselines import JUDGED_VERSION, load_catalog, run_protocol
 from substituterank.inference.pipeline import SearchPipeline, catalog_info
 from substituterank.retrieval.dense import DenseIndex, DownloadNotApproved, Encoder, ensure_model, model_dir, pool
-from substituterank.retrieval.manifests import write_manifest
+from substituterank.retrieval.ablation import ParityError, check_parity
+from substituterank.retrieval.manifests import sha256_file, write_manifest
 
 RUNGS = ("smoke", "pilot", "full")
 POLICIES = ("e_only", "e_plus_s", "e_plus_weighted_s")
@@ -51,6 +54,8 @@ CALLER = "retriever_trainer"
 CHECKPOINTS_DIR = "checkpoints"
 STATE_FILE = "trainer_state.pt"
 META_FILE = "checkpoint.json"
+NEGATIVES_FILE = "negatives.jsonl"       # one line per query: {query_id, negatives: [{product_id, label, score}]}
+NEGATIVES_META = "NEGATIVES.json"        # its SHA-256, round, source, index_id, margin and drop counts
 
 
 class TrainConfigError(ValueError):
@@ -67,6 +72,10 @@ class ChallengeLeakError(ValueError):
 
 class IndexBuildError(RuntimeError):
     """The encoded vectors do not cover the CT-03 catalog; nothing is written."""
+
+
+class NegativeSetError(ValueError):
+    """The mined negative set is missing or differs from its NEGATIVES.json; raised before step 1."""
 
 
 def validate_train_config(t: dict[str, Any]) -> None:
@@ -98,11 +107,13 @@ class TrainData:
     queries: dict[str, str]
     products: dict[str, str]             # product_id -> CT-05 text
     judged: dict[str, dict[str, str]]    # query_id -> {product_id: ESCI label}, for masking
+    negatives: dict[str, list[str]] = field(default_factory=dict)  # query_id -> mined hard negatives (experiment B)
 
 
 def build_train_data(rows: pd.DataFrame, product_texts: Callable[[set[str]], dict[str, str]], t: dict[str, Any],
-                     seed: int) -> TrainData:
-    """`rows`: judged US train-split pairs; `product_texts` returns CT-05 texts for the sampled products (AD-14)."""
+                     seed: int, negatives: dict[str, list[str]] | None = None) -> TrainData:
+    """`rows`: judged US train-split pairs; `product_texts` returns CT-05 texts for the sampled products (AD-14)
+    and, when `negatives` is given, for the sampled queries' mined negatives."""
     weights = label_weights(t)
     pairs = sorted((q, p, weights[label]) for q, p, label in
                    rows[["query_id", "product_id", "esci_label"]].itertuples(index=False)
@@ -117,8 +128,42 @@ def build_train_data(rows: pd.DataFrame, product_texts: Callable[[set[str]], dic
     used_q, used_p = {q for q, _, _ in pairs}, {p for _, p, _ in pairs}
     queries = {q: text for q, text in rows[["query_id", "query"]].drop_duplicates("query_id").itertuples(index=False)
                if q in used_q}
-    products = product_texts(used_p)
-    return TrainData(pairs, queries, products, {q: judged[q] for q in used_q})
+    negs = {q: list(negatives[q]) for q in sorted(used_q) if negatives and negatives.get(q)}
+    products = product_texts(used_p | {p for ps in negs.values() for p in ps})
+    return TrainData(pairs, queries, products, {q: judged[q] for q in used_q}, negs)
+
+
+def load_train_rows(cfg: dict[str, Any], manifest_path: Path, ledger: Path, *, caller: str = "retriever_trainer"
+                    ) -> pd.DataFrame:
+    """Judged US rows of the CT-04 `train` split only, read through the split guard (INV-1, AD-7)."""
+    processed, _ = data_dirs(cfg)
+    train_ids = set(load_split_ids(manifest_path, "train", caller=caller, ledger=ledger))
+    rows = pd.read_parquet(processed / "examples.parquet",
+                           columns=["query_id", "query", "product_id", "product_locale", "esci_label"],
+                           filters=[("split", "==", "train")])
+    rows["query_id"] = rows["query_id"].astype(str)
+    return rows[rows["query_id"].isin(train_ids) & (rows["product_locale"] == "us")]
+
+
+def load_negative_set(directory: Path, *, source: str, split_manifest_sha256: str
+                      ) -> tuple[dict[str, list[str]], dict[str, Any]]:
+    """Query -> mined negatives, refused when the file's SHA-256, source or split differ from NEGATIVES.json."""
+    meta_path = Path(directory) / NEGATIVES_META
+    if not meta_path.is_file():
+        raise NegativeSetError(f"no negative set at {directory}; run the miner first (mine_negatives)")
+    meta = json.loads(meta_path.read_text())
+    path = Path(directory) / meta["file"]
+    if sha256_file(path) != meta["sha256"]:
+        raise NegativeSetError(f"{path}: SHA-256 differs from {NEGATIVES_META}")
+    if meta["source"] != source:
+        raise NegativeSetError(f"negative set source {meta['source']!r} is not the config's {source!r}")
+    if meta["split_manifest_sha256"] != split_manifest_sha256:
+        raise NegativeSetError("negative set was mined under another split manifest; mine again")
+    negatives = {}
+    for line in path.read_text().splitlines():
+        entry = json.loads(line)
+        negatives[entry["query_id"]] = [n["product_id"] for n in entry["negatives"]]
+    return negatives, meta
 
 
 def load_product_texts(cfg: dict[str, Any], ids: set[str]) -> dict[str, str]:
@@ -170,6 +215,11 @@ def positive_mask(query_ids: list[str], product_ids: list[str], judged: dict[str
         for j, p in enumerate(product_ids):
             mask[i, j] = j != i and labels.get(p) in MASKED_LABELS
     return mask
+
+
+def hard_negative_ids(query_ids: list[str], negatives: dict[str, list[str]], rng: np.random.Generator) -> list[str]:
+    """One mined negative for each row whose query has any; they become extra columns after the B positives."""
+    return [ps[int(rng.integers(len(ps)))] for ps in (negatives.get(q) for q in query_ids) if ps]
 
 
 def masked_infonce(scores: torch.Tensor, mask: torch.Tensor, temperature: float) -> torch.Tensor:
@@ -269,6 +319,7 @@ def train(base_dir: Path, data: TrainData, t: dict[str, Any], out_dir: Path, *, 
                 rows = [data.pairs[i] for i in order[b * bs:(b + 1) * bs]]
                 t0 = time.perf_counter()
                 qids, pids = [r[0] for r in rows], [r[1] for r in rows]
+                pids += hard_negative_ids(qids, data.negatives, np.random.default_rng([seed, ep, b]))
                 weight = torch.tensor([r[2] for r in rows], device=device)
                 with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
                     zq = embed(model, tokenizer, [query_prefix + data.queries[q] for q in qids],
@@ -395,25 +446,30 @@ def _train_and_select(ctx: RunContext, cfg: dict[str, Any], t: dict[str, Any], b
     eval_cfg = load_config(cfg["evaluation_config"])
     ledger = Path(eval_cfg["frozen_ledger"])
     seed = int(cfg["seed"])
-    processed, manifest_path = data_dirs(cfg)
+    _, manifest_path = data_dirs(cfg)
     split_m = read_split_manifest(manifest_path)
     split_hash = split_m["split_manifest_sha256"]
     ctx.record["split_manifest_sha256"] = split_hash
-    train_ids = set(load_split_ids(manifest_path, "train", caller=CALLER, ledger=ledger))
     check_access(split_m, sel["split"], caller=CALLER, ledger=ledger)  # frozen selection split raises (INV-3)
     if sel["split"] != "validation":
         raise ValueError(f"selection.split must be validation, not {sel['split']} (INV-2)")
-    rows = pd.read_parquet(processed / "examples.parquet",
-                           columns=["query_id", "query", "product_id", "product_locale", "esci_label"],
-                           filters=[("split", "==", "train")])
-    rows["query_id"] = rows["query_id"].astype(str)
-    rows = rows[rows["query_id"].isin(train_ids) & (rows["product_locale"] == "us")]
-    data = build_train_data(rows, lambda ids: load_product_texts(cfg, ids), t, seed)
+    rows = load_train_rows(cfg, manifest_path, ledger, caller=CALLER)
+    negatives, neg_fields = None, {}
+    if cfg.get("negatives"):  # experiment B: the mined set, hash-checked before step 1 (E03-REQ-47)
+        negatives, meta = load_negative_set(Path(cfg["negatives"]["dir"]), source=cfg["negatives"]["source"],
+                                            split_manifest_sha256=split_hash)
+        neg_fields = {"negative_source": meta["source"], "negative_set_sha256": meta["sha256"],
+                      "negative_set_dir": str(cfg["negatives"]["dir"]), "negative_round": meta["round"]}
+        ctx.record.update(neg_fields)
+    data = build_train_data(rows, lambda ids: load_product_texts(cfg, ids), t, seed, negatives)
     del rows  # only the sampled products' texts are read; the full catalog is loaded for selection only
     check_train_only(sorted(data.queries), manifest_path)
     freeze = t.get("challenge_freeze_manifest") or split_m["splits"]["challenge"].get("freeze_manifest")
     ctx.record["challenge_check"] = check_challenge(data.queries, Path(freeze) if freeze else None)
     ctx.record.update(n_train_pairs=len(data.pairs), n_train_queries=len(data.queries))
+    if negatives is not None:
+        ctx.record["n_pairs_with_negatives"] = sum(1 for q, _, _ in data.pairs if q in data.negatives)
+        _log(ctx, f"{ctx.record['n_pairs_with_negatives']} of {len(data.pairs)} pairs have mined negatives")
     _log(ctx, f"{len(data.pairs)} pairs from {len(data.queries)} train queries; {ctx.record['challenge_check']}")
 
     upload_manifest = os.environ.get("SR_UPLOAD_MANIFEST")
@@ -455,7 +511,7 @@ def _train_and_select(ctx: RunContext, cfg: dict[str, Any], t: dict[str, Any], b
         split_manifest_sha256=split_hash, approved_by=None)
     model_m.update(fine_tuned=True, selected_step=chosen.step, selection_reason=chosen.reason,
                    positive_policy=t["positive_policy"], w_s=t.get("w_s"),
-                   multi_positive_form=t["multi_positive_form"])
+                   multi_positive_form=t["multi_positive_form"], **neg_fields)
     write_manifest(art, model_m)
     index_m = build_index(vectors, keys, index_id=dcfg["index_id"], model=model_m,
                           catalog_sha256=info["catalog_sha256"],
@@ -474,6 +530,9 @@ def run(cfg_path: Path, experiments: Path, *, rung: str | None = None, device: s
         argv: list[str] | None = None, on_step: Callable[[int], None] | None = None) -> Path:
     """One training run end to end; a CT-11 record is written whatever the outcome (E03-REQ-19)."""
     cfg = load_config(cfg_path)
+    parity_with = (cfg.get("negatives") or {}).get("parity_with")
+    if parity_with:  # E03-REQ-49: experiment B starts only if it differs from A in the negative source alone
+        check_parity(load_config(parity_with), cfg)
     t = {**cfg["train"], **({"rung": rung} if rung else {}), **({"device": device} if device else {})}
     cfg = {**cfg, "train": t}  # the resolved config is hashed into the record
     validate_train_config(t)
@@ -486,7 +545,8 @@ def run(cfg_path: Path, experiments: Path, *, rung: str | None = None, device: s
     seed_everything(seed)
     if dcfg.get("num_threads"):
         torch.set_num_threads(int(dcfg["num_threads"]))  # training and encoding share the CPU thread count
-    ctx = RunContext.start(experiments_root=experiments, capability="retrieval", name=f"b2-train-{t['rung']}",
+    ctx = RunContext.start(experiments_root=experiments, capability="retrieval",
+                           name=f"{'expb' if cfg.get('negatives') else 'b2'}-train-{t['rung']}",
                            seed=seed, config=cfg, config_file=str(cfg_path), tracker=tracker or "none",
                            hardware=probe(), command=[sys.executable, "-m", __name__, *(argv or [])])
     if resume:
@@ -521,7 +581,7 @@ def main(argv: list[str] | None = None) -> int:
         run_dir = run(args.config, args.experiments, rung=args.rung, device=args.device,
                       approved_by=args.approved_by, resume=args.resume, tracker=tracker, argv=argv)
     except (TrainConfigError, SplitAccessError, ChallengeLeakError, FrozenSplitError, IndexBuildError,
-            DownloadNotApproved) as exc:
+            DownloadNotApproved, NegativeSetError, ParityError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(f"run record: {run_dir}")

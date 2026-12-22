@@ -55,12 +55,13 @@ def check_b2_report(report: dict[str, Any]) -> None:
                           "and source bucket (E03-REQ-27)")
 
 
-def error_analysis(res_a: dict[str, Any], res_b: dict[str, Any]) -> dict[str, Any]:
-    """B2 and B1 means and B2 - B1 deltas per rule category and per ESCI source bucket."""
+def error_analysis(res_a: dict[str, Any], res_b: dict[str, Any], names: tuple[str, str] = ("B2", "B1")
+                   ) -> dict[str, Any]:
+    """Means of both systems and a - b deltas per rule category and per ESCI source bucket."""
     out = {}
     for name, key in (("by_category", "category"), ("by_source_bucket", "source")):
         a, b = res_a["metrics"]["breakdowns"][key], res_b["metrics"]["breakdowns"][key]
-        out[name] = {bucket: {"n": a[bucket]["n"], **{m: {"B2": a[bucket][m], "B1": b[bucket][m],
+        out[name] = {bucket: {"n": a[bucket]["n"], **{m: {names[0]: a[bucket][m], names[1]: b[bucket][m],
                                                           "delta": None if None in (a[bucket][m], b[bucket][m])
                                                           else a[bucket][m] - b[bucket][m]} for m in ANALYSED}}
                      for bucket in a}
@@ -69,54 +70,67 @@ def error_analysis(res_a: dict[str, Any], res_b: dict[str, Any]) -> dict[str, An
 
 def compare_lines(b2: dict[str, Any], b1: dict[str, Any], judged: dict[str, dict[str, str]], *,
                   context: dict[str, Any], eval_cfg: dict[str, Any], label_sets: dict[str, list[str]],
-                  experiments_root: Path, sources: dict[str, str], categories: dict[str, Any]) -> dict[str, Any]:
-    """One CT-13 P-B report per label set; rows are {system_id, run_id, per_query_path, lines}."""
+                  experiments_root: Path, sources: dict[str, str], categories: dict[str, Any],
+                  names: tuple[str, str] = ("B2", "B1"), question: str | None = None,
+                  limitations: list[str] | None = None) -> dict[str, Any]:
+    """One CT-13 P-B report per label set, system `names[0]` vs `names[1]` (default B2 vs B1);
+    rows are {system_id, run_id, per_query_path, lines}."""
+    sa, sb = names
+    limitations = list(LIMITATIONS if limitations is None else limitations)
     rows = {r["system_id"]: r for r in (b2, b1)}
     lines = {s: [{**ln, "category": categories.get(ln["query_id"])} for ln in r["lines"]] for s, r in rows.items()}
     prov = {s: {"protocol": PROTOCOL, "system_id": s, "run_ids": [r["run_id"]], "per_query_path": r["per_query_path"]}
             for s, r in rows.items()}
-    question = f"Does fine-tuned B2 beat pretrained B1 on {context['split']} {PROTOCOL}?"
+    question = question or f"Does fine-tuned B2 beat pretrained B1 on {context['split']} {PROTOCOL}?"
     reports = {}
     for name, labels in label_sets.items():
         cfg = {**eval_cfg, "relevant_labels": list(labels)}
-        res = {s: evaluate_ranking(lines[s], judged, cfg, sources) for s in ("B2", "B1")}
-        names = [n for n in res["B2"]["metrics"] if n not in ("relevant_labels", "breakdowns")]
-        metrics: dict[str, Any] = {n: {s: res[s]["metrics"][n] for s in res} for n in names}
+        res = {s: evaluate_ranking(lines[s], judged, cfg, sources) for s in names}
+        metric_names = [n for n in res[sa]["metrics"] if n not in ("relevant_labels", "breakdowns")]
+        metrics: dict[str, Any] = {n: {s: res[s]["metrics"][n] for s in res} for n in metric_names}
         metrics["relevant_labels"] = list(labels)
         comparisons = []
         for metric in COMPARED[PROTOCOL]:
-            a, b = res["B2"]["per_query"], res["B1"]["per_query"]
+            a, b = res[sa]["per_query"], res[sb]["per_query"]
             qids = [q for q in a if q in b and a[q][metric] is not None and b[q][metric] is not None]
             if not qids:
                 continue
             fields = {"question": question, "split_manifest_sha256": context["split_manifest_sha256"],
                       "revisions": context["revisions"], "command_and_config": context["command_and_config"],
                       "seeds": context["seeds"], "hardware": context["hardware"],
-                      "metrics": {metric: metrics[metric]}, "decision": "pending", "limitations": LIMITATIONS}
-            entry = build_comparison(prov["B2"], prov["B1"], {q: a[q][metric] for q in qids},
+                      "metrics": {metric: metrics[metric]}, "decision": "pending", "limitations": limitations}
+            entry = build_comparison(prov[sa], prov[sb], {q: a[q][metric] for q in qids},
                                      {q: b[q][metric] for q in qids}, fields, experiments_root=experiments_root,
                                      metric=metric, n_resamples=int(eval_cfg["n_resamples"]),
                                      seed=int(eval_cfg["bootstrap_seed"]), n_examples=int(eval_cfg["n_examples"]))
             ci = entry["paired_ci"]
-            entry.update(system_a="B2", system_b="B1", label_set=name, delta=ci["delta"], ci95_low=ci["ci95_low"],
+            entry.update(system_a=sa, system_b=sb, label_set=name, delta=ci["delta"], ci95_low=ci["ci95_low"],
                          ci95_high=ci["ci95_high"], n_resamples=ci["n_resamples"], paired=True,
                          decision="keep" if ci["ci95_low"] > 0 else "drop")
             comparisons.append(entry)
-        header = {"protocol": PROTOCOL, "question": question, "systems": ["B2", "B1"], "split": context["split"],
+        header = {"protocol": PROTOCOL, "question": question, "systems": [sa, sb], "split": context["split"],
                   "split_manifest_sha256": context["split_manifest_sha256"],
                   "run_ids": [b2["run_id"], b1["run_id"]], "seeds": context["seeds"], "hardware": context["hardware"],
-                  "n_queries": len(lines["B2"]), "evidence_label": "MEASURED",
+                  "n_queries": len(lines[sa]), "evidence_label": "MEASURED",
                   "judgment_version": JUDGED_VERSION[PROTOCOL],
                   "per_query_paths": {s: r["per_query_path"] for s, r in rows.items()},
                   "positive_policy": context["positive_policy"], "w_s": context.get("w_s"),
-                  "multi_positive_form": context.get("multi_positive_form"), "limitations": list(LIMITATIONS),
+                  "multi_positive_form": context.get("multi_positive_form"), "limitations": list(limitations),
                   **{k: context[k] for k in ("index_ids", "model_artifact_ids") if k in context}}
         report = build_report(header, metrics, comparisons=comparisons)
         if _includes_zero(_gate(report)):
-            report["error_analysis"] = error_analysis(res["B2"], res["B1"])
+            report["error_analysis"] = error_analysis(res[sa], res[sb], names)
         check_b2_report(report)
         reports[f"{PROTOCOL}/{name}"] = report
     return reports
+
+
+def breakdown_inputs(cfg: dict[str, Any], data) -> tuple[dict[str, str], dict[str, Any]]:
+    """(ESCI source bucket, rule category) per query, for the error analysis."""
+    processed, _ = data_dirs(cfg)
+    src = pd.read_parquet(processed / "examples.parquet", columns=["query_id", "source"]).drop_duplicates("query_id")
+    sources = dict(zip(src["query_id"].astype(str), src["source"]))
+    return sources, {q: extract_query_rules(normalize_query(data.queries[q]))["category"] for q in data.query_ids}
 
 
 def compare(cfg_path: Path, experiments: Path, tracker: str | None = None, argv: list[str] | None = None) -> Path:
@@ -141,10 +155,7 @@ def compare(cfg_path: Path, experiments: Path, tracker: str | None = None, argv:
     lines = run_protocol(pipeline, "B1", PROTOCOL, data, sel["top_k"], [pid for _, pid in pipeline.dense.keys])
     b2_path = write_per_query(per_query_path(ctx.run_dir, PROTOCOL, split), [{**ln, "system_id": "B2"} for ln in lines])
     b1_path = per_query_path(b1_dir, PROTOCOL, split)
-    processed, _ = data_dirs(cfg)
-    src = pd.read_parquet(processed / "examples.parquet", columns=["query_id", "source"]).drop_duplicates("query_id")
-    sources = dict(zip(src["query_id"].astype(str), src["source"]))
-    categories = {q: extract_query_rules(normalize_query(data.queries[q]))["category"] for q in data.query_ids}
+    sources, categories = breakdown_inputs(cfg, data)
     context = {"split": split, "split_manifest_sha256": data.split_manifest_sha256, "seeds": [seed],
                "hardware": hardware, "positive_policy": t["positive_policy"], "w_s": t.get("w_s"),
                "multi_positive_form": t["multi_positive_form"],

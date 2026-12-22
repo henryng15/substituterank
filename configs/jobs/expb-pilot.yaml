@@ -1,0 +1,48 @@
+# Pod job: experiment B pilot rung (E03 story 3.3), same rung, steps and seed as b2-pilot.yaml (experiment A).
+# Mine first on the local CPU (writes the two negative-set files uploaded below):
+#   OMP_NUM_THREADS=4 uv run python -m substituterank.retrieval.mine_negatives --config configs/expb.yaml
+# Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/expb-pilot.yaml
+name: expb-pilot
+pilot_run: experiments/20261222-072002-retrieval-b2-train-smoke-s13   # A's measured CPU smoke, 3.53 s/step at batch 16, no hard negatives
+steps: 3128                         # cost bound, not optimizer steps: 1564 steps (as A) x 2, since a step also encodes up to 64 negatives (<= 2x A's step)
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/gpu tests start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider -m gpu tests/training/ 2>&1 | tee experiments/gpu-tests.log;
+  date -u +%FT%TZ | sed 's/^/training start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.retrieval.train_biencoder --config configs/expb.yaml
+  --rung pilot --device cuda --tracker none;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:
+  - experiments
+  - models/bi_encoder-b2-expb-bge-small-ft
+  - indexes/b2-expb-bge-small-ft-flatip
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products_serialized_v1.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - data/processed/negatives/expb-bm25-r1/negatives.jsonl
+  - data/processed/negatives/expb-bm25-r1/NEGATIVES.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/1_Pooling/config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/MANIFEST.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/config_sentence_transformers.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/model.safetensors
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/modules.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/sentence_bert_config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/special_tokens_map.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer_config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/vocab.txt

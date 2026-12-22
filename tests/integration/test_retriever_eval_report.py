@@ -1,4 +1,7 @@
-"""E03-REQ-25 … REQ-28: B2 vs B1 on validation P-B with paired-bootstrap CIs, lower bound and policy labelled."""
+"""E03-REQ-25 … REQ-28: B2 vs B1 on validation P-B with paired-bootstrap CIs, lower bound and policy labelled.
+
+E03-REQ-70, REQ-71: RRF k chosen on validation and the fused pool beside each branch with paired CIs.
+"""
 
 from __future__ import annotations
 
@@ -13,6 +16,7 @@ from substituterank.evaluation.report import ReportError
 from substituterank.retrieval import b2_report as b2r
 from tests.b2_fixture import b2_trained  # noqa: F401
 from tests.conftest import REPO_ROOT
+from tests.s1_fixture import variant
 
 pytestmark = [pytest.mark.integration, pytest.mark.fixture]
 
@@ -111,3 +115,42 @@ def test_compare_command_on_workspace(b2_trained):
     assert rep["positive_policy"] == "e_plus_weighted_s" and rep["n_queries"] == 2
     assert {c["metric"] for c in rep["comparisons"]} == set(RECALL + RANKING)
     assert all(Path(p).is_file() for p in rep["per_query_paths"].values())
+
+
+def test_fused_vs_branch_recall(s1_workspace: Path, tmp_path: Path):
+    cfg = variant(s1_workspace, tmp_path)
+    exp = tmp_path / "experiments"
+    assert rb.main(["rrf", "--config", str(cfg), "--experiments", str(exp), "--tracker", "none"]) == 0
+    select = json.loads((next(exp.glob("*-eval-rrf-k-validation-s13")) / "run.json").read_text())
+    grid = yaml.safe_load(cfg.read_text())["fusion"]["grid"]
+    assert select["rrf_k"] in grid and select["dense_index_id"] == "b1-bge-small-flatip"
+    assert "recall@100" in select["selection_reason"] and select["splits_read"] == ["validation"]
+    rrf_run = json.loads((next(exp.glob("*-eval-rrf-validation-s13")) / "run.json").read_text())
+    assert rrf_run["rrf_k"] == select["rrf_k"] and rrf_run["dense_index_id"] == "b1-bge-small-flatip"
+    reports = json.loads((next(exp.glob("*-eval-rrf-benchmark-validation-s13")) / "metrics.json").read_text())
+    for labels in ("es", "e"):
+        rep = reports[f"P-B/{labels}"]
+        assert (rep["systems"], rep["split"], rep["recall_is_lower_bound"]) == (["B0", "B1", "RRF"], "validation", True)
+        assert set(rep["metrics"]["recall@100"]) == {"B0", "B1", "RRF"}
+        assert rep["index_ids"] == ["b0-bm25", "b1-bge-small-flatip"]
+        rows = {tuple(c["systems"]): c for c in rep["comparisons"] if c["metric"] == "recall@100"}
+        assert set(rows) == {("B1", "B0"), ("RRF", "B0"), ("RRF", "B1")}
+        for row in rows.values():
+            assert row["paired"] is True and row["ci95_low"] <= row["delta"] <= row["ci95_high"]
+
+
+def test_experiment_b_vs_a_paired_ci(tmp_path: Path):
+    a = {q: [f"d{q}1", f"i{q}", f"d{q}2"] for q in QIDS}   # experiment A misses every E product
+    b = {q: [f"e{q}", f"i{q}", f"d{q}1"] for q in QIDS}
+    context = {**CONTEXT, "revisions": {"exp-B": {"negatives": "bm25"}, "exp-A": {"negatives": "in_batch"}}}
+    reports = b2r.compare_lines(_row(tmp_path, "exp-B", b), _row(tmp_path, "exp-A", a), JUDGED, context=context,
+                                eval_cfg=EVAL_CFG, label_sets={"es": ["E", "S"]}, experiments_root=tmp_path,
+                                sources=SOURCES, categories=CATEGORIES, names=("exp-B", "exp-A"))
+    report = reports["P-B/es"]
+    assert report["systems"] == ["exp-B", "exp-A"] and report["recall_is_lower_bound"] is True
+    rows = _by_metric(report)
+    assert set(rows) == set(RECALL + RANKING)
+    for row in rows.values():
+        assert (row["system_a"], row["system_b"], row["paired"]) == ("exp-B", "exp-A", True)
+        assert row["n_resamples"] >= 1000 and row["ci95_low"] <= row["delta"] <= row["ci95_high"]
+    assert rows["recall@100"]["delta"] == 1.0
