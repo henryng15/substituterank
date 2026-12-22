@@ -102,7 +102,8 @@ def load_teacher_manifest(cfg: dict[str, Any]) -> tuple[Path, dict[str, Any]]:
 
 def b4_lines(rrf_lines: list[dict[str, Any]], score_of: dict[tuple[str, str], float],
              probs_of: dict[tuple[str, str], list[float]], k: int) -> list[dict[str, Any]]:
-    """B4 CT-12 lines from fused lines: top `k` in teacher order, the rest in fused order (SearchPipeline B4)."""
+    """B4 CT-12 lines from fused lines: top `k` in teacher order, the rest in fused order (SearchPipeline B4).
+    Metrics are read in that served order, never re-sorted across the teacher / fused score scales."""
     out = []
     for ln in rrf_lines:
         q, items = ln["query_id"], ln.get("ranked") or []
@@ -114,7 +115,10 @@ def b4_lines(rrf_lines: list[dict[str, Any]], score_of: dict[tuple[str, str], fl
             line["degraded"] = sorted({*ln.get("degraded", []), "no_rerank"})
         else:
             ordered = rerank(keys[:k], {key: score_of[(q, key[1])] for key in keys[:k]}) + tail
-        line["ranked"] = [{"product_id": p, "product_locale": loc, "score": float(s), "rank": i + 1,
+        # The head holds teacher scores and the tail fused scores (different scales); the metric library orders by
+        # `score`, so `score` is the served order (1 / rank) and the stage's own score is kept as `rerank_score`.
+        line["ranked"] = [{"product_id": p, "product_locale": loc, "score": 1.0 / (i + 1), "rerank_score": float(s),
+                           "rank": i + 1,
                            **({"esci_probs": probs_of[(q, p)]} if (q, p) in probs_of else {})}
                           for i, ((loc, p), s) in enumerate(ordered)]
         out.append(line)
