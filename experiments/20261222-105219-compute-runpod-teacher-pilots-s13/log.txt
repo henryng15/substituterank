@@ -1,0 +1,14 @@
+2026-12-22T10:52:20Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T10:52:20Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T10:52:20Z deploy NVIDIA RTX 4000 Ada Generation refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T10:52:21Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T10:52:21Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T10:52:21Z deploy NVIDIA GeForce RTX 4090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T10:52:22Z pod 2481fwleipehi7 on NVIDIA RTX PRO 4000 Blackwell at $0.57/h; pre-estimate $2.5838
+2026-12-22T10:52:35Z ssh reachable
+2026-12-22T10:52:35Z self-destruct armed: container stops itself after 23684 s
+2026-12-22T10:54:59Z uploads verified
+2026-12-22T13:10:39Z job finished: returncode 0
+2026-12-22T13:11:52Z pulled back 77 files, hashes verified
+2026-12-22T13:11:53Z terminated pod 2481fwleipehi7
+2026-12-22T13:11:58Z teardown: no pod left for this run

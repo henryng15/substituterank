@@ -1,0 +1,55 @@
+{
+  "artifact_id": "teacher-b4-pilot-esci-title",
+  "backend": "pytorch",
+  "base_checkpoint": {
+    "model_id": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+  },
+  "download_approved_by": null,
+  "files": [
+    {
+      "name": "config.json",
+      "sha256": "39d4e1e6bbf464acd0264572f2d27b29b2e57e43d59573f8d513382c32d74ce9"
+    },
+    {
+      "name": "model.safetensors",
+      "sha256": "668e3236074a7837cb588b6664a730a890bdd604b6c9f1a6d4068c3cdd9bc6ce"
+    },
+    {
+      "name": "tokenizer.json",
+      "sha256": "a560d65b61341f82d15ad7ad99896cd23a2b1db0be502952ceb3ca972f1437e1"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "sha256": "1121ad33ecd98a97b2db184ce896546feb7555bebddf33a2dfe1b1a1077dc847"
+    }
+  ],
+  "gain_weights": [
+    1.0,
+    0.1,
+    0.01,
+    0.0
+  ],
+  "heads": [
+    "esci"
+  ],
+  "imbalance": "ce",
+  "label_order": [
+    "E",
+    "S",
+    "C",
+    "I"
+  ],
+  "max_seq_len": 256,
+  "precision": "fp32",
+  "role": "teacher",
+  "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+  "schema_version": 1,
+  "selected_step": 1500,
+  "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-001500, 0.772077)",
+  "serialization_fields": [
+    "title"
+  ],
+  "serialization_version": "v1-title",
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0"
+}

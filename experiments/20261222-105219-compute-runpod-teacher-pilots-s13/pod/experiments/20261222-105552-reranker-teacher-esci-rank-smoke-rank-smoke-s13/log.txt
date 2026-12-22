@@ -1,0 +1,6 @@
+2026-12-22T10:55:54Z 655 train pairs from 32 queries on cuda; 0 challenge pairs excluded
+2026-12-22T10:55:58Z step 1/20 loss 2.0945 0.998 s/step
+2026-12-22T10:55:58Z step 2/20 loss 2.4757 0.625 s/step
+2026-12-22T10:55:58Z step 3/20 loss 2.6728 0.502 s/step
+2026-12-22T10:55:58Z step 4/20 loss 2.5406 0.441 s/step
+2026-12-22T10:55:59Z step 5/20 loss 2.1699 0.402 s/step

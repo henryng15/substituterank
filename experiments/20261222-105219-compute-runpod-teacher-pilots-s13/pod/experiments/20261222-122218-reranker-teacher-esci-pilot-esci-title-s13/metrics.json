@@ -1,0 +1,153 @@
+{
+  "model_manifest": {
+    "artifact_id": "teacher-b4-pilot-esci-title",
+    "backend": "pytorch",
+    "base_checkpoint": {
+      "model_id": "microsoft/deberta-v3-base",
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+    },
+    "download_approved_by": null,
+    "files": [
+      {
+        "name": "config.json",
+        "sha256": "39d4e1e6bbf464acd0264572f2d27b29b2e57e43d59573f8d513382c32d74ce9"
+      },
+      {
+        "name": "model.safetensors",
+        "sha256": "668e3236074a7837cb588b6664a730a890bdd604b6c9f1a6d4068c3cdd9bc6ce"
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "a560d65b61341f82d15ad7ad99896cd23a2b1db0be502952ceb3ca972f1437e1"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "1121ad33ecd98a97b2db184ce896546feb7555bebddf33a2dfe1b1a1077dc847"
+      }
+    ],
+    "gain_weights": [
+      1.0,
+      0.1,
+      0.01,
+      0.0
+    ],
+    "heads": [
+      "esci"
+    ],
+    "imbalance": "ce",
+    "label_order": [
+      "E",
+      "S",
+      "C",
+      "I"
+    ],
+    "max_seq_len": 256,
+    "precision": "fp32",
+    "role": "teacher",
+    "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+    "schema_version": 1,
+    "selected_step": 1500,
+    "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-001500, 0.772077)",
+    "serialization_fields": [
+      "title"
+    ],
+    "serialization_version": "v1-title",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0"
+  },
+  "validation_pa": {
+    "macro_f1": 0.4902370864201743,
+    "ndcg@10": 0.7720772352155861
+  },
+  "validation_pc": {
+    "confusion_matrix": [
+      [
+        81377,
+        10535,
+        788,
+        4332
+      ],
+      [
+        10560,
+        13238,
+        157,
+        3547
+      ],
+      [
+        1373,
+        299,
+        598,
+        725
+      ],
+      [
+        2845,
+        2785,
+        157,
+        6358
+      ]
+    ],
+    "labels": [
+      "E",
+      "S",
+      "C",
+      "I"
+    ],
+    "macro_f1": 0.5133424906459302,
+    "micro_f1": 0.727200481120323,
+    "n_pairs": 139674,
+    "per_class": {
+      "C": {
+        "f1": 0.25473908413205537,
+        "precision": 0.3517647058823529,
+        "recall": 0.1996661101836394
+      },
+      "E": {
+        "f1": 0.8424686961337978,
+        "precision": 0.8463106442722688,
+        "recall": 0.8386614725039162
+      },
+      "I": {
+        "f1": 0.4691039214962925,
+        "precision": 0.42494318941318004,
+        "recall": 0.5235076163030054
+      },
+      "S": {
+        "f1": 0.48705826082157505,
+        "precision": 0.49290687716424025,
+        "recall": 0.4813468111410079
+      }
+    },
+    "task3": {
+      "confusion_matrix": [
+        [
+          13238,
+          14264
+        ],
+        [
+          13619,
+          98553
+        ]
+      ],
+      "labels": [
+        "S",
+        "not_S"
+      ],
+      "macro_f1": 0.6815638787762632,
+      "micro_f1": 0.8003708635823418,
+      "n_pairs": 139674,
+      "per_class": {
+        "S": {
+          "f1": 0.48705826082157505,
+          "precision": 0.49290687716424025,
+          "recall": 0.4813468111410079
+        },
+        "not_S": {
+          "f1": 0.8760694967309514,
+          "precision": 0.8735651541877554,
+          "recall": 0.8785882394893556
+        }
+      }
+    },
+    "task3_macro_f1": 0.6815638787762632,
+    "task3_micro_f1": 0.8003708635823418
+  }
+}

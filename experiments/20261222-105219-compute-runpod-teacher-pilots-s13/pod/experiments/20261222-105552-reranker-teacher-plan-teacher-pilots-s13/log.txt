@@ -1,0 +1,8 @@
+2026-12-22T10:56:07Z rank-smoke seed 13: success (20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13)
+2026-12-22T11:17:39Z esci-ce seed 13: improved (20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13)
+2026-12-22T11:39:15Z esci-inverse_frequency seed 13: improved (20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13)
+2026-12-22T12:00:46Z esci-sqrt_inverse_frequency seed 13: improved (20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13)
+2026-12-22T12:22:18Z esci-balanced_sampling seed 13: improved (20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13)
+2026-12-22T12:27:36Z esci-title seed 13: improved (20261222-122218-reranker-teacher-esci-pilot-esci-title-s13)
+2026-12-22T12:49:07Z rank-l0.3 seed 13: improved (20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13)
+2026-12-22T13:10:38Z rank-l1.0 seed 13: improved (20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13)

@@ -1,0 +1,531 @@
+bootstrap start 2026-12-22T10:54:59Z
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+host CUDA 13.2 -> torch 2.16.0+cu132
+torch 2.16.0+cu132 NVIDIA RTX PRO 4000 Blackwell
+pod checks start 2026-12-22T10:55:35Z
+......................                                                   [100%]
+22 passed in 11.65s
+plan start 2026-12-22T10:55:49Z
+655 train pairs from 32 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 4402.09it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/20 loss 2.0945 0.998 s/step
+step 2/20 loss 2.4757 0.625 s/step
+step 3/20 loss 2.6728 0.502 s/step
+step 4/20 loss 2.5406 0.441 s/step
+step 5/20 loss 2.1699 0.402 s/step
+64005 train pairs from 3218 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights:  72%|███████▏  | 143/198 [00:00<00:00, 1421.39it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1841.46it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/2000 loss 1.6017 0.242 s/step
+step 2/2000 loss 1.7715 0.246 s/step
+step 3/2000 loss 1.5748 0.250 s/step
+step 4/2000 loss 1.4634 0.251 s/step
+step 5/2000 loss 1.9853 0.252 s/step
+step 50/2000 loss 1.3654 0.257 s/step
+step 100/2000 loss 1.0956 0.259 s/step
+step 150/2000 loss 1.0732 0.260 s/step
+step 200/2000 loss 0.9703 0.260 s/step
+step 250/2000 loss 1.0450 0.260 s/step
+step 300/2000 loss 1.3894 0.260 s/step
+step 350/2000 loss 1.2016 0.260 s/step
+step 400/2000 loss 0.8014 0.260 s/step
+step 450/2000 loss 2.1824 0.260 s/step
+step 500/2000 loss 1.0572 0.260 s/step
+step 500 validation {'step': 500, 'ndcg@10': 0.7493788432174384, 'macro_f1': 0.3575331874909079}
+step 550/2000 loss 0.7849 0.260 s/step
+step 600/2000 loss 1.6886 0.261 s/step
+step 650/2000 loss 2.0144 0.261 s/step
+step 700/2000 loss 0.6696 0.261 s/step
+step 750/2000 loss 0.6725 0.261 s/step
+step 800/2000 loss 1.4074 0.262 s/step
+step 850/2000 loss 1.5335 0.262 s/step
+step 900/2000 loss 0.9688 0.262 s/step
+step 950/2000 loss 0.5800 0.262 s/step
+step 1000/2000 loss 1.1487 0.262 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7780307395891387, 'macro_f1': 0.41202528045088804}
+step 1050/2000 loss 1.1512 0.262 s/step
+step 1100/2000 loss 0.8097 0.262 s/step
+step 1150/2000 loss 1.0500 0.262 s/step
+step 1200/2000 loss 1.1949 0.262 s/step
+step 1250/2000 loss 1.1666 0.262 s/step
+step 1300/2000 loss 0.7239 0.262 s/step
+step 1350/2000 loss 0.7400 0.262 s/step
+step 1400/2000 loss 1.2063 0.262 s/step
+step 1450/2000 loss 1.0471 0.262 s/step
+step 1500/2000 loss 0.9387 0.262 s/step
+step 1500 validation {'step': 1500, 'ndcg@10': 0.786891151558654, 'macro_f1': 0.5320425350409337}
+step 1550/2000 loss 0.9345 0.262 s/step
+step 1600/2000 loss 0.6234 0.262 s/step
+step 1650/2000 loss 1.1750 0.262 s/step
+step 1700/2000 loss 1.2948 0.262 s/step
+step 1750/2000 loss 1.0385 0.262 s/step
+step 1800/2000 loss 0.9144 0.261 s/step
+step 1850/2000 loss 1.2621 0.261 s/step
+step 1900/2000 loss 0.8602 0.261 s/step
+step 1950/2000 loss 1.1460 0.261 s/step
+step 2000/2000 loss 0.9037 0.261 s/step
+step 2000 validation {'step': 2000, 'ndcg@10': 0.787246651485778, 'macro_f1': 0.5394309159785543}
+64005 train pairs from 3218 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 6024.94it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/2000 loss 1.3053 0.235 s/step
+step 2/2000 loss 1.5991 0.246 s/step
+step 3/2000 loss 1.4773 0.252 s/step
+step 4/2000 loss 1.1967 0.254 s/step
+step 5/2000 loss 1.9743 0.255 s/step
+step 50/2000 loss 1.6298 0.258 s/step
+step 100/2000 loss 1.4581 0.259 s/step
+step 150/2000 loss 1.4219 0.260 s/step
+step 200/2000 loss 1.1485 0.260 s/step
+step 250/2000 loss 1.2432 0.260 s/step
+step 300/2000 loss 1.7809 0.261 s/step
+step 350/2000 loss 1.4092 0.261 s/step
+step 400/2000 loss 1.1393 0.261 s/step
+step 450/2000 loss 1.4788 0.261 s/step
+step 500/2000 loss 1.3208 0.261 s/step
+step 500 validation {'step': 500, 'ndcg@10': 0.7348253248674498, 'macro_f1': 0.2428601749375349}
+step 550/2000 loss 1.2783 0.261 s/step
+step 600/2000 loss 1.4822 0.261 s/step
+step 650/2000 loss 1.2753 0.261 s/step
+step 700/2000 loss 1.0816 0.261 s/step
+step 750/2000 loss 0.7876 0.261 s/step
+step 800/2000 loss 1.6508 0.261 s/step
+step 850/2000 loss 1.1205 0.261 s/step
+step 900/2000 loss 1.3525 0.261 s/step
+step 950/2000 loss 0.7123 0.261 s/step
+step 1000/2000 loss 1.1959 0.261 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7524953506023743, 'macro_f1': 0.4538380163439891}
+step 1050/2000 loss 1.5473 0.261 s/step
+step 1100/2000 loss 0.8891 0.261 s/step
+step 1150/2000 loss 1.3655 0.261 s/step
+step 1200/2000 loss 1.0479 0.261 s/step
+step 1250/2000 loss 1.5728 0.261 s/step
+step 1300/2000 loss 1.2508 0.261 s/step
+step 1350/2000 loss 0.9984 0.261 s/step
+step 1400/2000 loss 0.9648 0.261 s/step
+step 1450/2000 loss 1.1170 0.261 s/step
+step 1500/2000 loss 1.0838 0.261 s/step
+step 1500 validation {'step': 1500, 'ndcg@10': 0.7722781787395367, 'macro_f1': 0.4978194720173821}
+step 1550/2000 loss 0.7090 0.261 s/step
+step 1600/2000 loss 0.7015 0.261 s/step
+step 1650/2000 loss 1.8304 0.261 s/step
+step 1700/2000 loss 1.1524 0.261 s/step
+step 1750/2000 loss 1.1683 0.261 s/step
+step 1800/2000 loss 1.1259 0.261 s/step
+step 1850/2000 loss 1.0401 0.261 s/step
+step 1900/2000 loss 0.9417 0.261 s/step
+step 1950/2000 loss 1.3379 0.261 s/step
+step 2000/2000 loss 1.0307 0.261 s/step
+step 2000 validation {'step': 2000, 'ndcg@10': 0.7809482447654305, 'macro_f1': 0.5278900608378452}
+64005 train pairs from 3218 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 3413.32it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/2000 loss 1.4576 0.235 s/step
+step 2/2000 loss 1.6943 0.247 s/step
+step 3/2000 loss 1.5078 0.252 s/step
+step 4/2000 loss 1.3328 0.254 s/step
+step 5/2000 loss 1.9781 0.255 s/step
+step 50/2000 loss 1.4707 0.258 s/step
+step 100/2000 loss 1.1943 0.259 s/step
+step 150/2000 loss 1.2335 0.259 s/step
+step 200/2000 loss 1.0470 0.260 s/step
+step 250/2000 loss 1.1363 0.260 s/step
+step 300/2000 loss 1.6900 0.261 s/step
+step 350/2000 loss 1.2951 0.261 s/step
+step 400/2000 loss 0.7690 0.261 s/step
+step 450/2000 loss 2.0264 0.261 s/step
+step 500/2000 loss 1.1499 0.260 s/step
+step 500 validation {'step': 500, 'ndcg@10': 0.759312935805473, 'macro_f1': 0.36489521432398775}
+step 550/2000 loss 0.9383 0.260 s/step
+step 600/2000 loss 1.4800 0.260 s/step
+step 650/2000 loss 1.5764 0.260 s/step
+step 700/2000 loss 0.7677 0.260 s/step
+step 750/2000 loss 0.7212 0.260 s/step
+step 800/2000 loss 1.5125 0.260 s/step
+step 850/2000 loss 1.5787 0.260 s/step
+step 900/2000 loss 0.9982 0.260 s/step
+step 950/2000 loss 0.6322 0.260 s/step
+step 1000/2000 loss 1.1101 0.260 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7696568987659229, 'macro_f1': 0.5079790395644659}
+step 1050/2000 loss 1.3751 0.260 s/step
+step 1100/2000 loss 0.8523 0.260 s/step
+step 1150/2000 loss 1.4038 0.261 s/step
+step 1200/2000 loss 1.1152 0.261 s/step
+step 1250/2000 loss 1.3708 0.261 s/step
+step 1300/2000 loss 0.9568 0.261 s/step
+step 1350/2000 loss 0.8481 0.261 s/step
+step 1400/2000 loss 1.0843 0.261 s/step
+step 1450/2000 loss 1.0614 0.261 s/step
+step 1500/2000 loss 0.9867 0.261 s/step
+step 1500 validation {'step': 1500, 'ndcg@10': 0.7856891396225378, 'macro_f1': 0.5282635375554493}
+step 1550/2000 loss 0.9053 0.261 s/step
+step 1600/2000 loss 0.6696 0.261 s/step
+step 1650/2000 loss 1.4036 0.261 s/step
+step 1700/2000 loss 1.2500 0.261 s/step
+step 1750/2000 loss 1.1324 0.261 s/step
+step 1800/2000 loss 1.0489 0.261 s/step
+step 1850/2000 loss 1.1539 0.261 s/step
+step 1900/2000 loss 0.8734 0.261 s/step
+step 1950/2000 loss 1.2731 0.261 s/step
+step 2000/2000 loss 0.9569 0.261 s/step
+step 2000 validation {'step': 2000, 'ndcg@10': 0.7873922278777716, 'macro_f1': 0.5440210022644386}
+64005 train pairs from 3218 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 4328.37it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/2000 loss 1.5701 0.258 s/step
+step 2/2000 loss 1.5560 0.256 s/step
+step 3/2000 loss 1.5826 0.258 s/step
+step 4/2000 loss 1.5702 0.260 s/step
+step 5/2000 loss 1.5556 0.260 s/step
+step 50/2000 loss 1.3856 0.260 s/step
+step 100/2000 loss 1.4425 0.260 s/step
+step 150/2000 loss 1.2817 0.260 s/step
+step 200/2000 loss 1.1234 0.261 s/step
+step 250/2000 loss 1.0787 0.262 s/step
+step 300/2000 loss 0.9746 0.262 s/step
+step 350/2000 loss 1.1480 0.262 s/step
+step 400/2000 loss 0.7510 0.262 s/step
+step 450/2000 loss 1.0255 0.262 s/step
+step 500/2000 loss 0.8493 0.262 s/step
+step 500 validation {'step': 500, 'ndcg@10': 0.7700436554318092, 'macro_f1': 0.49061726776314374}
+step 550/2000 loss 0.8610 0.262 s/step
+step 600/2000 loss 0.8645 0.262 s/step
+step 650/2000 loss 0.7873 0.261 s/step
+step 700/2000 loss 0.7823 0.261 s/step
+step 750/2000 loss 0.8395 0.261 s/step
+step 800/2000 loss 0.8857 0.261 s/step
+step 850/2000 loss 0.4894 0.261 s/step
+step 900/2000 loss 1.3250 0.261 s/step
+step 950/2000 loss 1.1641 0.261 s/step
+step 1000/2000 loss 0.9115 0.261 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7797766593531215, 'macro_f1': 0.5223109500179117}
+step 1050/2000 loss 0.9277 0.261 s/step
+step 1100/2000 loss 1.0085 0.261 s/step
+step 1150/2000 loss 0.8047 0.261 s/step
+step 1200/2000 loss 0.8064 0.261 s/step
+step 1250/2000 loss 0.7207 0.261 s/step
+step 1300/2000 loss 0.9280 0.261 s/step
+step 1350/2000 loss 0.8697 0.261 s/step
+step 1400/2000 loss 0.6217 0.261 s/step
+step 1450/2000 loss 1.0430 0.261 s/step
+step 1500/2000 loss 0.6034 0.261 s/step
+step 1500 validation {'step': 1500, 'ndcg@10': 0.7846587318579271, 'macro_f1': 0.5244397911443917}
+step 1550/2000 loss 0.7317 0.261 s/step
+step 1600/2000 loss 0.7619 0.261 s/step
+step 1650/2000 loss 0.6264 0.261 s/step
+step 1700/2000 loss 0.8009 0.261 s/step
+step 1750/2000 loss 0.6370 0.261 s/step
+step 1800/2000 loss 0.4562 0.261 s/step
+step 1850/2000 loss 0.7828 0.261 s/step
+step 1900/2000 loss 0.7902 0.261 s/step
+step 1950/2000 loss 0.8331 0.261 s/step
+step 2000/2000 loss 0.6664 0.261 s/step
+step 2000 validation {'step': 2000, 'ndcg@10': 0.7865939590208209, 'macro_f1': 0.5351864663198477}
+64005 train pairs from 3218 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 2164.32it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/2000 loss 1.5942 0.122 s/step
+step 2/2000 loss 1.7734 0.108 s/step
+step 3/2000 loss 1.6499 0.100 s/step
+step 4/2000 loss 1.4170 0.097 s/step
+step 5/2000 loss 1.9234 0.095 s/step
+step 50/2000 loss 1.3868 0.086 s/step
+step 100/2000 loss 1.0846 0.086 s/step
+step 150/2000 loss 1.0710 0.085 s/step
+step 200/2000 loss 0.9501 0.085 s/step
+step 250/2000 loss 1.0741 0.085 s/step
+step 300/2000 loss 1.4334 0.085 s/step
+step 350/2000 loss 1.1234 0.085 s/step
+step 400/2000 loss 0.7933 0.084 s/step
+step 450/2000 loss 1.9147 0.084 s/step
+step 500/2000 loss 1.0616 0.084 s/step
+step 500 validation {'step': 500, 'ndcg@10': 0.7464416939178427, 'macro_f1': 0.3921938007480324}
+step 550/2000 loss 0.8034 0.084 s/step
+step 600/2000 loss 1.6372 0.084 s/step
+step 650/2000 loss 1.7303 0.084 s/step
+step 700/2000 loss 0.8049 0.083 s/step
+step 750/2000 loss 0.7284 0.083 s/step
+step 800/2000 loss 1.4928 0.083 s/step
+step 850/2000 loss 1.6104 0.083 s/step
+step 900/2000 loss 0.9609 0.083 s/step
+step 950/2000 loss 0.7028 0.083 s/step
+step 1000/2000 loss 1.2305 0.083 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7601009699268468, 'macro_f1': 0.40893393842757375}
+step 1050/2000 loss 1.0981 0.083 s/step
+step 1100/2000 loss 1.0645 0.083 s/step
+step 1150/2000 loss 1.0911 0.083 s/step
+step 1200/2000 loss 1.2127 0.083 s/step
+step 1250/2000 loss 1.1489 0.083 s/step
+step 1300/2000 loss 0.8304 0.083 s/step
+step 1350/2000 loss 0.6943 0.083 s/step
+step 1400/2000 loss 1.1806 0.083 s/step
+step 1450/2000 loss 1.0675 0.083 s/step
+step 1500/2000 loss 1.0882 0.082 s/step
+step 1500 validation {'step': 1500, 'ndcg@10': 0.7720772352155861, 'macro_f1': 0.4902370864201743}
+step 1550/2000 loss 1.0141 0.082 s/step
+step 1600/2000 loss 0.6424 0.082 s/step
+step 1650/2000 loss 1.1663 0.082 s/step
+step 1700/2000 loss 1.2497 0.082 s/step
+step 1750/2000 loss 1.1554 0.082 s/step
+step 1800/2000 loss 0.9587 0.082 s/step
+step 1850/2000 loss 1.1933 0.082 s/step
+step 1900/2000 loss 0.8333 0.082 s/step
+step 1950/2000 loss 1.2073 0.082 s/step
+step 2000/2000 loss 0.9357 0.082 s/step
+step 2000 validation {'step': 2000, 'ndcg@10': 0.7720293295697356, 'macro_f1': 0.5199094915694676}
+64005 train pairs from 3218 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 6593.56it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/2000 loss 1.8214 0.242 s/step
+step 2/2000 loss 1.9756 0.248 s/step
+step 3/2000 loss 1.7828 0.251 s/step
+step 4/2000 loss 1.6730 0.253 s/step
+step 5/2000 loss 2.1983 0.254 s/step
+step 50/2000 loss 1.5871 0.259 s/step
+step 100/2000 loss 1.3241 0.260 s/step
+step 150/2000 loss 1.2927 0.261 s/step
+step 200/2000 loss 1.1614 0.261 s/step
+step 250/2000 loss 1.2731 0.261 s/step
+step 300/2000 loss 1.5528 0.261 s/step
+step 350/2000 loss 1.3676 0.261 s/step
+step 400/2000 loss 1.0883 0.262 s/step
+step 450/2000 loss 2.4830 0.261 s/step
+step 500/2000 loss 1.2028 0.261 s/step
+step 500 validation {'step': 500, 'ndcg@10': 0.762594467708999, 'macro_f1': 0.3693177209073041}
+step 550/2000 loss 0.9570 0.261 s/step
+step 600/2000 loss 1.7804 0.261 s/step
+step 650/2000 loss 2.2882 0.262 s/step
+step 700/2000 loss 0.8238 0.262 s/step
+step 750/2000 loss 0.7986 0.262 s/step
+step 800/2000 loss 1.7727 0.262 s/step
+step 850/2000 loss 1.9294 0.262 s/step
+step 900/2000 loss 1.3525 0.262 s/step
+step 950/2000 loss 0.6821 0.262 s/step
+step 1000/2000 loss 1.3599 0.262 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.784163815874219, 'macro_f1': 0.43099053812373483}
+step 1050/2000 loss 1.5684 0.262 s/step
+step 1100/2000 loss 1.0925 0.262 s/step
+step 1150/2000 loss 1.2381 0.262 s/step
+step 1200/2000 loss 1.2626 0.262 s/step
+step 1250/2000 loss 1.3485 0.262 s/step
+step 1300/2000 loss 0.8274 0.262 s/step
+step 1350/2000 loss 1.0452 0.262 s/step
+step 1400/2000 loss 1.3984 0.262 s/step
+step 1450/2000 loss 1.2522 0.262 s/step
+step 1500/2000 loss 1.0849 0.261 s/step
+step 1500 validation {'step': 1500, 'ndcg@10': 0.7924450626237517, 'macro_f1': 0.5383482423647078}
+step 1550/2000 loss 1.0100 0.262 s/step
+step 1600/2000 loss 0.7579 0.262 s/step
+step 1650/2000 loss 1.3088 0.262 s/step
+step 1700/2000 loss 1.4791 0.262 s/step
+step 1750/2000 loss 1.2639 0.262 s/step
+step 1800/2000 loss 1.1291 0.262 s/step
+step 1850/2000 loss 1.4627 0.262 s/step
+step 1900/2000 loss 1.0409 0.262 s/step
+step 1950/2000 loss 1.3559 0.262 s/step
+step 2000/2000 loss 1.0842 0.262 s/step
+step 2000 validation {'step': 2000, 'ndcg@10': 0.7925734495955923, 'macro_f1': 0.5460379020008823}
+64005 train pairs from 3218 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 3335.43it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/2000 loss 2.3339 0.233 s/step
+step 2/2000 loss 2.4517 0.243 s/step
+step 3/2000 loss 2.2675 0.248 s/step
+step 4/2000 loss 2.1639 0.250 s/step
+step 5/2000 loss 2.6956 0.252 s/step
+step 50/2000 loss 2.1217 0.258 s/step
+step 100/2000 loss 1.8218 0.260 s/step
+step 150/2000 loss 1.7422 0.260 s/step
+step 200/2000 loss 1.5396 0.261 s/step
+step 250/2000 loss 1.7083 0.261 s/step
+step 300/2000 loss 1.9512 0.261 s/step
+step 350/2000 loss 1.6548 0.261 s/step
+step 400/2000 loss 1.5264 0.261 s/step
+step 450/2000 loss 3.6363 0.261 s/step
+step 500/2000 loss 1.2951 0.261 s/step
+step 500 validation {'step': 500, 'ndcg@10': 0.7757295562246148, 'macro_f1': 0.349633685388712}
+step 550/2000 loss 1.4435 0.261 s/step
+step 600/2000 loss 2.1768 0.261 s/step
+step 650/2000 loss 2.3612 0.261 s/step
+step 700/2000 loss 1.2793 0.261 s/step
+step 750/2000 loss 1.0770 0.261 s/step
+step 800/2000 loss 2.1738 0.261 s/step
+step 850/2000 loss 2.6984 0.261 s/step
+step 900/2000 loss 1.9683 0.261 s/step
+step 950/2000 loss 1.0427 0.261 s/step
+step 1000/2000 loss 1.6691 0.261 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7853329434212384, 'macro_f1': 0.500892841849202}
+step 1050/2000 loss 1.5591 0.261 s/step
+step 1100/2000 loss 1.1828 0.261 s/step
+step 1150/2000 loss 1.8591 0.261 s/step
+step 1200/2000 loss 1.7243 0.261 s/step
+step 1250/2000 loss 1.4728 0.261 s/step
+step 1300/2000 loss 0.9925 0.261 s/step
+step 1350/2000 loss 1.5416 0.261 s/step
+step 1400/2000 loss 1.6647 0.261 s/step
+step 1450/2000 loss 1.5814 0.261 s/step
+step 1500/2000 loss 1.3525 0.261 s/step
+step 1500 validation {'step': 1500, 'ndcg@10': 0.7929275634983077, 'macro_f1': 0.5395736908605353}
+step 1550/2000 loss 1.2551 0.261 s/step
+step 1600/2000 loss 1.1151 0.261 s/step
+step 1650/2000 loss 1.6989 0.261 s/step
+step 1700/2000 loss 2.2295 0.261 s/step
+step 1750/2000 loss 1.9505 0.261 s/step
+step 1800/2000 loss 1.5528 0.261 s/step
+step 1850/2000 loss 2.0695 0.261 s/step
+step 1900/2000 loss 1.4069 0.261 s/step
+step 1950/2000 loss 1.8531 0.261 s/step
+step 2000/2000 loss 1.3966 0.261 s/step
+step 2000 validation {'step': 2000, 'ndcg@10': 0.7948737590835563, 'macro_f1': 0.5436758036251926}
+plan record: experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/run.json
+job end 2026-12-22T13:10:39Z

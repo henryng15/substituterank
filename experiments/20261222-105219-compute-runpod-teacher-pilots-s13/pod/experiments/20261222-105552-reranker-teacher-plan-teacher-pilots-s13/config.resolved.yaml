@@ -1,0 +1,66 @@
+base_config: configs/reranker.yaml
+drop_checkpoints: true
+name: teacher-pilots
+runs:
+- name: rank-smoke
+  set:
+    heads:
+    - esci
+    - rank
+    model:
+      artifact_id: teacher-b4-rank-smoke
+    selection:
+      enabled: false
+    train:
+      max_pairs: 640
+      max_steps: 20
+      rung: smoke
+- name: esci-ce
+  set:
+    model:
+      artifact_id: teacher-b4-pilot-esci-ce
+- name: esci-inverse_frequency
+  set:
+    loss:
+      imbalance: inverse_frequency
+    model:
+      artifact_id: teacher-b4-pilot-esci-inv
+- name: esci-sqrt_inverse_frequency
+  set:
+    loss:
+      imbalance: sqrt_inverse_frequency
+    model:
+      artifact_id: teacher-b4-pilot-esci-sqrt
+- name: esci-balanced_sampling
+  set:
+    loss:
+      imbalance: balanced_sampling
+    model:
+      artifact_id: teacher-b4-pilot-esci-bal
+- name: esci-title
+  set:
+    model:
+      artifact_id: teacher-b4-pilot-esci-title
+    serialization:
+      fields:
+      - title
+- name: rank-l0.3
+  set:
+    heads:
+    - esci
+    - rank
+    loss:
+      lambda_2: 0.3
+    model:
+      artifact_id: teacher-b4-pilot-rank-l03
+- name: rank-l1.0
+  set:
+    heads:
+    - esci
+    - rank
+    loss:
+      lambda_2: 1.0
+    model:
+      artifact_id: teacher-b4-pilot-rank-l10
+seeds:
+- 13

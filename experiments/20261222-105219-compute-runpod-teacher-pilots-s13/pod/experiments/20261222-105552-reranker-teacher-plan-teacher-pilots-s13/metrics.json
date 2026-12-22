@@ -1,0 +1,229 @@
+{
+  "runs": [
+    {
+      "error": null,
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "name": "rank-smoke",
+      "outcome": "success",
+      "run_id": "20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13",
+      "rung": "smoke",
+      "seed": 13,
+      "selection_reason": "selection.enabled: false (smoke rung, TRAINING_PLAN \u00a78.1)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": null
+    },
+    {
+      "error": null,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "name": "esci-ce",
+      "outcome": "improved",
+      "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+      "rung": "pilot",
+      "seed": 13,
+      "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-002000, 0.787247)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5507077061392295,
+        "micro_f1": 0.7239500551283703,
+        "n_pairs": 139674,
+        "task3_macro_f1": 0.6942685355222409,
+        "task3_micro_f1": 0.7898606755731202
+      }
+    },
+    {
+      "error": null,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "inverse_frequency",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "name": "esci-inverse_frequency",
+      "outcome": "improved",
+      "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+      "rung": "pilot",
+      "seed": 13,
+      "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-002000, 0.780948)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5194215643798052,
+        "micro_f1": 0.6701032404026519,
+        "n_pairs": 139674,
+        "task3_macro_f1": 0.6700249412382426,
+        "task3_micro_f1": 0.767587382046766
+      }
+    },
+    {
+      "error": null,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "sqrt_inverse_frequency",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "name": "esci-sqrt_inverse_frequency",
+      "outcome": "improved",
+      "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+      "rung": "pilot",
+      "seed": 13,
+      "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-002000, 0.787392)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5407932991414001,
+        "micro_f1": 0.6991924051720435,
+        "n_pairs": 139674,
+        "task3_macro_f1": 0.6829793720237555,
+        "task3_micro_f1": 0.7794865186076149
+      }
+    },
+    {
+      "error": null,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "balanced_sampling",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "name": "esci-balanced_sampling",
+      "outcome": "improved",
+      "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+      "rung": "pilot",
+      "seed": 13,
+      "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-002000, 0.786594)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5272595325511433,
+        "micro_f1": 0.690472099316981,
+        "n_pairs": 139674,
+        "task3_macro_f1": 0.6902472524398595,
+        "task3_micro_f1": 0.7887079914658419
+      }
+    },
+    {
+      "error": null,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "name": "esci-title",
+      "outcome": "improved",
+      "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+      "rung": "pilot",
+      "seed": 13,
+      "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-001500, 0.772077)",
+      "serialization_fields": [
+        "title"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5133424906459302,
+        "micro_f1": 0.727200481120323,
+        "n_pairs": 139674,
+        "task3_macro_f1": 0.6815638787762632,
+        "task3_micro_f1": 0.8003708635823418
+      }
+    },
+    {
+      "error": null,
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 0.3,
+      "name": "rank-l0.3",
+      "outcome": "improved",
+      "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+      "rung": "pilot",
+      "seed": 13,
+      "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-002000, 0.792573)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5510402957522418,
+        "micro_f1": 0.7212580723685152,
+        "n_pairs": 139674,
+        "task3_macro_f1": 0.6967210612771836,
+        "task3_micro_f1": 0.7900468233171528
+      }
+    },
+    {
+      "error": null,
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "name": "rank-l1.0",
+      "outcome": "improved",
+      "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+      "rung": "pilot",
+      "seed": 13,
+      "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-002000, 0.794874)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5514147353247547,
+        "micro_f1": 0.714656986983977,
+        "n_pairs": 139674,
+        "task3_macro_f1": 0.6900873664728211,
+        "task3_micro_f1": 0.7785629394160688
+      }
+    }
+  ]
+}

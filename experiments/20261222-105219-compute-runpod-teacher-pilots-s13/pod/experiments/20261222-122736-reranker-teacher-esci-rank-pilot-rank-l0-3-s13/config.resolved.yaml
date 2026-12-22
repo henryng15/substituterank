@@ -1,0 +1,82 @@
+checkpoint:
+  every_steps: 500
+  prune: true
+compute:
+  approved_by: owner-overnight-authorization (D-024)
+  device: cuda
+  hourly_price_usd: null
+  num_threads: null
+  platform: runpod
+  pre_estimate_usd: null
+  precision: bf16
+constraint_labels:
+  producer_run: null
+  schema_version: 1
+  sha256: null
+  split_manifest_sha256: null
+data_config: configs/data.yaml
+downloads:
+  approved_by: null
+evaluation_config: configs/evaluation.yaml
+gain_weights:
+- 1.0
+- 0.1
+- 0.01
+- 0.0
+heads:
+- esci
+- rank
+loss:
+  focal_after: null
+  focal_gamma: 2.0
+  imbalance: ce
+  lambda_1: 0.0
+  lambda_2: 0.3
+model:
+  artifact_id: teacher-b4-pilot-rank-l03
+  base_artifact_id: deberta-v3-base-pretrained
+  download_patterns:
+  - config.json
+  - tokenizer_config.json
+  - spm.model
+  - pytorch_model.bin
+  max_seq_len: 256
+  model_dir: null
+  model_id: microsoft/deberta-v3-base
+  revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+models_dir: models
+parent_run_id: null
+plan:
+  choices: null
+  name: teacher-pilots
+  run: rank-l0.3
+  seeds:
+  - 13
+run_tag: rank-l0.3
+seed: 13
+selection:
+  enabled: true
+  metric: ndcg@10
+  patience: null
+serialization:
+  fields:
+  - title
+  - brand
+  - color
+  - features
+  - description
+tracker: none
+train:
+  batch_size: 32
+  challenge_freeze_manifest: null
+  epochs: 1
+  eval_batch_size: 128
+  lr: 2.0e-05
+  max_grad_norm: 1.0
+  max_pairs: 64000
+  max_steps: null
+  pilot_run_id: null
+  rung: pilot
+  version_column: small_version
+  warmup_ratio: 0.1
+  weight_decay: 0.01

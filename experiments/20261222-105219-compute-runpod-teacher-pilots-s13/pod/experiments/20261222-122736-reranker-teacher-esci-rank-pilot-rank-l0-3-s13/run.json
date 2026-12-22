@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+  "capability": "reranker",
+  "command": [
+    "/workspace/sr/.venv-pod/bin/python",
+    "-m",
+    "substituterank.training.train_reranker",
+    "--config",
+    "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/rank-l0.3-s13.yaml",
+    "--device",
+    "cuda"
+  ],
+  "git_commit": null,
+  "git_dirty": true,
+  "config_file": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/rank-l0.3-s13.yaml",
+  "config_sha256": "a85fef8d96b8ff4b4eff1e580abc99def8d784680de5841c1207b06e60a626af",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "hardware": {
+    "cpu_model": "AMD EPYC 7443 24-Core Processor",
+    "logical_cpus": 48,
+    "ram_gb": 125.6,
+    "free_disk_gb": 23.2,
+    "os": "Linux",
+    "kernel": "6.8.0-151-generic",
+    "python_version": "3.12.16",
+    "wsl": false,
+    "gpu": {
+      "name": "NVIDIA RTX PRO 4000 Blackwell",
+      "vram_mib": 24467
+    },
+    "gpu_passthrough": "visible"
+  },
+  "library_versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cu132",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": null
+  },
+  "started_at": "2026-12-22T12:27:36Z",
+  "ended_at": "2026-12-22T12:49:07Z",
+  "wall_seconds": 1290.825,
+  "seconds_per_step": 0.261713,
+  "curves_file": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/curves.jsonl",
+  "selected_checkpoint": "teacher-b4-pilot-rank-l03@step-002000",
+  "selection_reason": "max validation P-A ndcg@10 over 4 checkpoints (step-002000, 0.792573)",
+  "validation_metrics": {
+    "step-000500": {
+      "step": 500,
+      "ndcg@10": 0.762594467708999,
+      "macro_f1": 0.3693177209073041
+    },
+    "step-001000": {
+      "step": 1000,
+      "ndcg@10": 0.784163815874219,
+      "macro_f1": 0.43099053812373483
+    },
+    "step-001500": {
+      "step": 1500,
+      "ndcg@10": 0.7924450626237517,
+      "macro_f1": 0.5383482423647078
+    },
+    "step-002000": {
+      "step": 2000,
+      "ndcg@10": 0.7925734495955923,
+      "macro_f1": 0.5460379020008823
+    }
+  },
+  "per_query_outputs": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+  "evidence_label": "MEASURED",
+  "outcome": "improved",
+  "rung": "pilot",
+  "heads": [
+    "esci",
+    "rank"
+  ],
+  "imbalance": "ce",
+  "lambda_1": 0.0,
+  "lambda_2": 0.3,
+  "gain_weights": [
+    1.0,
+    0.1,
+    0.01,
+    0.0
+  ],
+  "parent_run_id": null,
+  "splits_read": [
+    "train",
+    "validation"
+  ],
+  "device": "cuda",
+  "serialization_fields": [
+    "title",
+    "brand",
+    "color",
+    "features",
+    "description"
+  ],
+  "plan": {
+    "name": "teacher-pilots",
+    "run": "rank-l0.3",
+    "seeds": [
+      13
+    ],
+    "choices": null
+  },
+  "n_train_pairs": 64005,
+  "n_train_queries": 3218,
+  "challenge_excluded_pairs": 0,
+  "challenge_freeze_manifest": null,
+  "class_counts": {
+    "E": 27464,
+    "S": 22557,
+    "I": 11060,
+    "C": 2924
+  },
+  "upload_manifest_checked": "/workspace/sr/upload_manifest.json",
+  "n_validation_pairs": 42452,
+  "n_validation_queries": 7464,
+  "n_steps": 2000,
+  "resumed_from_step": null,
+  "first_loss": 1.8214073181152344,
+  "final_loss": 1.0841975212097168,
+  "early_stopped_at_step": null,
+  "per_query_pc": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-C-validation.jsonl",
+  "model_dir": "models/teacher-b4-pilot-rank-l03",
+  "model_artifact_id": "teacher-b4-pilot-rank-l03",
+  "validation_pc": {
+    "macro_f1": 0.5510402957522418,
+    "micro_f1": 0.7212580723685152,
+    "task3_macro_f1": 0.6967210612771836,
+    "task3_micro_f1": 0.7900468233171528,
+    "n_pairs": 139674
+  },
+  "compute": {
+    "provider": "runpod",
+    "device": "cuda",
+    "gpu_type": "NVIDIA RTX PRO 4000 Blackwell",
+    "gpu_hours": 0.3586,
+    "approved_by": "owner-overnight-authorization (D-024)",
+    "pod_hours": 0.3586,
+    "hourly_price_usd": null,
+    "cost_usd": null,
+    "pre_estimate_usd": null,
+    "pod_terminated": null,
+    "volume_deleted": null
+  }
+}

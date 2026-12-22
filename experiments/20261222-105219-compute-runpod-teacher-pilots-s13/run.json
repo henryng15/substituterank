@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-105219-compute-runpod-teacher-pilots-s13",
+  "capability": "compute",
+  "command": [
+    "<repo>/src/substituterank/compute/runpod.py",
+    "launch",
+    "--job",
+    "configs/jobs/teacher-pilots.yaml"
+  ],
+  "git_commit": "2b019de25772b340978d95fdabfcbd0c67508dcc",
+  "git_dirty": false,
+  "config_file": "configs/jobs/teacher-pilots.yaml",
+  "config_sha256": "bce69e57235364f2ae8488c2443ede5d70e8ebe1805d816af0c16641860df9a7",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": null,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T10:52:19Z",
+  "ended_at": "2026-12-22T13:11:58Z",
+  "wall_seconds": 8379.419,
+  "seconds_per_step": 0.426,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "uploads": [
+    {
+      "name": "code.tar.gz",
+      "sha256": "06650161bd4d77fb60d114ba0cd97be629d6235839bca64b4f60b43b1f617db7"
+    },
+    {
+      "name": "data/processed/data_quality.json",
+      "sha256": "4abc5880492017f0fc78f978a09de6736d30bad8b5de9fe12a56cf3e321b6bcb"
+    },
+    {
+      "name": "data/processed/products.parquet",
+      "sha256": "00719fe6fc2501164766bab5042174a9c245ee0dc4b94fae26328719402593f0"
+    },
+    {
+      "name": "data/processed/examples.parquet",
+      "sha256": "8e9a13598443abe20032df4c1120c25ac603c65c877d816fff1e325e550b7aac"
+    },
+    {
+      "name": "data/processed/splits/MANIFEST.json",
+      "sha256": "13f20fc8343ec5bcafbafe831e653e0194a318d9de1425751c040f7d4577f357"
+    },
+    {
+      "name": "data/processed/splits/test_official.txt",
+      "sha256": "af5d031a004d4e0233d45b976a345197d491a01f1253eb992b74f098fada8d45"
+    },
+    {
+      "name": "data/processed/splits/test_unseen_product.txt",
+      "sha256": "714d9069f8cd9e78e053b11971821f76e493dd8046fb7695dc2219caa653dd9a"
+    },
+    {
+      "name": "data/processed/splits/train.txt",
+      "sha256": "aa472caccb26fc90b2b8946078c65f416e89c2ed78cf91cf404068de15c9b3f8"
+    },
+    {
+      "name": "data/processed/splits/unseen_product_ids.txt",
+      "sha256": "aaecd3fc04d0cc948162cd8b70bc1319aecc4a9e7932541f14bba183b5e299d2"
+    },
+    {
+      "name": "data/processed/splits/validation.txt",
+      "sha256": "676cac70f6a304bde053c8b9c3e2c8d286ba87c5835f4d63dcfcfdd0ab4cc994"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/config.json",
+      "sha256": "649f6a1ec33c6bdd9a6486d5c66019d461139e54957073eafe9bbc2d34c75b0b"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/tokenizer_config.json",
+      "sha256": "3f3978e0c036f2c2588cac34a6047cbb0af0b0dc1814254e291028529805496d"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/spm.model",
+      "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/pytorch_model.bin",
+      "sha256": "691d48a2800b926a19e3051def466fc2cca4f59a15e42ce4a0cf7f1b380b5e33"
+    }
+  ],
+  "pulled_files": [
+    {
+      "name": "experiments/pod-timeline.log",
+      "sha256": "4b80d9f30a3b4173531db6fb85f4c2b83808f3f5a7ab33da83794d83852acf09"
+    },
+    {
+      "name": "experiments/pod-bootstrap.log",
+      "sha256": "8e03c135af924531098a458a15b451490e45010ed71fcea877ce3485a597650f"
+    },
+    {
+      "name": "experiments/teacher-checks.log",
+      "sha256": "223fe65398bb19224d211ffd36e6d4a9f35353e72c60b3517633bc58afc5349d"
+    },
+    {
+      "name": "experiments/train-stdout.log",
+      "sha256": "d31d1293a8e80fa9f280205d1e347d082650ea8a3dcde00378706d0c88bce78f"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/rank-smoke-s13.yaml",
+      "sha256": "a4746996ae03f7e784135f8a532b5952ead9e3dcc8b5030e5fe2ce55b6d8bca8"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/esci-ce-s13.yaml",
+      "sha256": "360c1e446d9b10fe8c4852389f8a633c7bd1cecab97cd83256824f17ed3fe50c"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/esci-inverse_frequency-s13.yaml",
+      "sha256": "9722383d658d1636e98a742ea9cf1270f9d30727a7b4f454d85a8f68c914b56a"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/esci-sqrt_inverse_frequency-s13.yaml",
+      "sha256": "2218abcfe7c8d13d1c938a70cf8023a6c9fbc103d2a1e6aa3cf65a9fce07d800"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/esci-balanced_sampling-s13.yaml",
+      "sha256": "40e90dd038655f239b5bd67fc4c9006078b8c0c92aa45219c0c53b588a43b147"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/esci-title-s13.yaml",
+      "sha256": "78b3e283bfdcb3de2089afe3ba31abb8926a5d7032e23daf27c1edce94eda027"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/rank-l0.3-s13.yaml",
+      "sha256": "490eadffee7010b8fb2bd2994dc6ec40ca4d1ed9b09e92ba1e55a139f6dc8412"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/rank-l1.0-s13.yaml",
+      "sha256": "8c33963f52a63d202ee773e50c9be2fd631ff53a316cc9f0edf8061b52a48727"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/config.resolved.yaml",
+      "sha256": "aa48596a49d30a1014d8c9a77088801066cb2f03ceed919c02c6b4503e2f8ea6"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/log.txt",
+      "sha256": "b3dda1dc2457afc183d82d019a5297e175eab2c734a7d46f33b5ad2174f24027"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/metrics.json",
+      "sha256": "2227a582558c1c45a87b0798b36d91934c9616e39e2129f2d0249751b891c203"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13/run.json",
+      "sha256": "db2107fe1f0e6b22b64da54a2847be9c55d05531bf9b798c33b2f749aa411019"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13/curves.jsonl",
+      "sha256": "fbbd5911213228579a773cee05ac9c7736abfca41bc5907a491c798904772f1f"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13/config.resolved.yaml",
+      "sha256": "c89eb69c77c5eea877b851453316604bf74d8f9ed4fb03bfd037965912b2d20c"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13/log.txt",
+      "sha256": "c685a00e9ec7c7e4552fd11b0a6caf887e2b7ed11d823fd83e9d9630909683f7"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13/metrics.json",
+      "sha256": "98bbcce2bc8fe3510080e5fe00f15c9f9a562b52ddf5b3d867e47a64b8f063d2"
+    },
+    {
+      "name": "experiments/20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13/run.json",
+      "sha256": "c6742e7020ddab69bacbcd90798f5bf941da1c8629d2adac86e40ef700a31b82"
+    },
+    {
+      "name": "experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/curves.jsonl",
+      "sha256": "2490bc7f45dd4b56b6e2c8d07f27a14c59edbea9486e6c86fafe591b14a27061"
+    },
+    {
+      "name": "experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl",
+      "sha256": "add9fe14b3a5c05356ea1c2aae738e9986fa51d608a3e1ef613a018933a192e3"
+    },
+    {
+      "name": "experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-C-validation.jsonl",
+      "sha256": "f08820c0010c26e9aad4b4657964b61148015da419f3e09e8e4e9e33f9557462"
+    },
+    {
+      "name": "experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/MANIFEST.json",
+      "sha256": "a4c528d0689814fc5e0323e69f1db22d75129e703086361fd3167bf9b6facfaf"
+    },
+    {
+      "name": "experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/config.resolved.yaml",
+      "sha256": "0b93547b15113e1e3a6703db85701dfd1d2faa5ec8537c686df9bfa405b8e174"
+    },
+    {
+      "name": "experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/log.txt",
+      "sha256": "9f8763906ba74999284a619a9d64be43cf60ba78c3d86eca38901af6a51b691e"
+    },
+    {
+      "name": "experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/metrics.json",
+      "sha256": "15c2af54877017c465fea8ae9118fe3cc46ed5762a60582af0c67004ab8557af"
+    },
+    {
+      "name": "experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/run.json",
+      "sha256": "5125de29ef6ee8d092a08e4abbc0bc76b14426a1157b6ccd7559a213f43b0510"
+    },
+    {
+      "name": "experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/curves.jsonl",
+      "sha256": "4d6138424c56703e8b72504bdf0b3815fa60bcd0ebc693e7c8cb5385f769b20e"
+    },
+    {
+      "name": "experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "sha256": "bcb099c05adc699083bd485406680af8a57665a4db7e2a6871d07f1df7c3d311"
+    },
+    {
+      "name": "experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-C-validation.jsonl",
+      "sha256": "0134676642e033160fe28c1507bb180424767ec1ae10da97e79ef49fb913a163"
+    },
+    {
+      "name": "experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/MANIFEST.json",
+      "sha256": "871cd1b96016736e89ac1d79a2c97dbb55dd7be8bc980934e83086f02d3cce42"
+    },
+    {
+      "name": "experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/config.resolved.yaml",
+      "sha256": "e79b753886504d3788ddc6cc184a396ba7efc7bb1512ebd898a55941699cf0aa"
+    },
+    {
+      "name": "experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/log.txt",
+      "sha256": "179e482d867e1d1e53fbe4d68e9f3c9c7e8e6cee3160e9b96abf2eb168c68036"
+    },
+    {
+      "name": "experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/metrics.json",
+      "sha256": "ce314eaca1d264837129975416322fff6a7e604e395786cfb359ba1fd9b8d3e8"
+    },
+    {
+      "name": "experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/run.json",
+      "sha256": "e49caf21ed8a312ac427d17aab7fc6f6a54db20b72111328ebf4adaa07532d34"
+    },
+    {
+      "name": "experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/curves.jsonl",
+      "sha256": "0d0eae8f6be8918fd3a696035ab768c104978a58ad38d5e178e98ea653b9abdd"
+    },
+    {
+      "name": "experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "sha256": "ec13efba4daad151fe45291fd507e5873146b356de83d9a63b4331c116d3a87b"
+    },
+    {
+      "name": "experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-C-validation.jsonl",
+      "sha256": "fb1edebf5c77f8e1e0baa7b1adfb415ddc5c4c735747440d19230697a05bac2d"
+    },
+    {
+      "name": "experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/MANIFEST.json",
+      "sha256": "5d665480b12a797aa800f453c92393b2b614b2a639379e5f7fcdec22cd7a4ede"
+    },
+    {
+      "name": "experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/config.resolved.yaml",
+      "sha256": "007968833e384a1569bd2e9daac8b880b7def4c01301c4c1c2fd77ea69a2d740"
+    },
+    {
+      "name": "experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/log.txt",
+      "sha256": "b9f627e8cae49d6c294cf1033effde053673977ae9bc578938e4b1c1d310d3fb"
+    },
+    {
+      "name": "experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/metrics.json",
+      "sha256": "dce70566a0fb65158d92653178ef7a2e663af7a5fdde9f89e0221cb1df78b433"
+    },
+    {
+      "name": "experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/run.json",
+      "sha256": "fd171dc3f37618a5b85ff41a3eca4a45a60752b875856c77e00671309b584b0f"
+    },
+    {
+      "name": "experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/curves.jsonl",
+      "sha256": "5533a9127b07a7619e870c240976ef3d593eebdddfe08792595a2e37a2ccdf4a"
+    },
+    {
+      "name": "experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-A-validation.jsonl",
+      "sha256": "3f5d7404dfd9a6de55c5ed8c1008a4f16831d5311fff3338ffe2e3cac71760d0"
+    },
+    {
+      "name": "experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-C-validation.jsonl",
+      "sha256": "9d7629f82f93a92b72469762a449eb498ace3d64782d3d2c4ea871b5a6555984"
+    },
+    {
+      "name": "experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/MANIFEST.json",
+      "sha256": "2cd6cbb5152feb91a09c335d84b56dc9358cba3c2f4513d7fa410897d594d921"
+    },
+    {
+      "name": "experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/config.resolved.yaml",
+      "sha256": "c7949d5e719428c1af92755cb3d0763c0381714265d77d28ed2d828918a78153"
+    },
+    {
+      "name": "experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/log.txt",
+      "sha256": "3e8e7a2e0a71d3992a6f07b1ed5eb5dd727d422a5e388bf9a0e8883520c24100"
+    },
+    {
+      "name": "experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/metrics.json",
+      "sha256": "9cb5da4f7ff15da19a1dec6a4becad2c3328e2ee1d0967eaf81ba88177d267c5"
+    },
+    {
+      "name": "experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/run.json",
+      "sha256": "4e2cc0c29cedfb5360bdb315cf16486482af2fb0d3358db51a1bae0431835d90"
+    },
+    {
+      "name": "experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/curves.jsonl",
+      "sha256": "4efc00245a8ef295ad0649f027927ff01036daf1864d8392ed6d8dc9394fb865"
+    },
+    {
+      "name": "experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-A-validation.jsonl",
+      "sha256": "9bf350bebe1fc97e959743da3932d946f00fc6440e6ccbd3ec0ab724df60ab97"
+    },
+    {
+      "name": "experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-C-validation.jsonl",
+      "sha256": "6fbf649dbecb7120099c478a13b6d3432e07b14e60d6d9aa5698ea36ebe183ac"
+    },
+    {
+      "name": "experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/MANIFEST.json",
+      "sha256": "fea739b97fcdef4619295d9f4095943c934bab1e682c3c36651ea8217266ad67"
+    },
+    {
+      "name": "experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/config.resolved.yaml",
+      "sha256": "6bcf0cad30819a700ca1b8b4f0c11c0594f1f1a30bd15b5cdd649123fb34e303"
+    },
+    {
+      "name": "experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/log.txt",
+      "sha256": "b942541e85fdf2235982da24ba0ac6f9f66d4495eff829ae071aa94dbaf5408b"
+    },
+    {
+      "name": "experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/metrics.json",
+      "sha256": "c1259bd16c614b8480478c51978eb5c05caa49e9fbae7d793c3f0c06e1d9e118"
+    },
+    {
+      "name": "experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/run.json",
+      "sha256": "dc7637b90d31674595ad1e930e785dc1a9424786af0ad36222bb02e013894e82"
+    },
+    {
+      "name": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/curves.jsonl",
+      "sha256": "a77d82ca588c62231fa73674ecd6b0f7b15318918e34f13de6c95ccddead29f1"
+    },
+    {
+      "name": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+      "sha256": "879fe016198106bb4df2ac9330aa27eda7f476291eb2823f761581748f56fa40"
+    },
+    {
+      "name": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-C-validation.jsonl",
+      "sha256": "0339938bbdcb2c1df2757b758b8d875256bf06cc32bed247b77667e2db1ac3f4"
+    },
+    {
+      "name": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/MANIFEST.json",
+      "sha256": "234d504b0bde3e88421ce0cb10ecc1b20f820f9452e435a3e1a95beb0e8d732a"
+    },
+    {
+      "name": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/config.resolved.yaml",
+      "sha256": "5ecabc329f8d795905b0207d6b2f830d2267837e42fad66d65858e74cd77d091"
+    },
+    {
+      "name": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/log.txt",
+      "sha256": "ce36000772a12c3bc328233c3eb7d445b2ca5595e16c02d40eb37dbad4f24548"
+    },
+    {
+      "name": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/metrics.json",
+      "sha256": "f22be5ba53dab8bac9e14f179b459cedb08b8ac12352d95b8e1e63fa7c409a73"
+    },
+    {
+      "name": "experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/run.json",
+      "sha256": "40450c8a5e4b3b2e3c677cad9b2cfcc1cca79fbf7825ccbd0156b155b835ed80"
+    },
+    {
+      "name": "experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/curves.jsonl",
+      "sha256": "e34808a26b6513698380ffb8bcf06c0ebed800123b6e6b1e0b36b89c9ce48445"
+    },
+    {
+      "name": "experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+      "sha256": "0f2d6bd1ff0cbd62eaf1fad441a6bf11fa419982867b13dddb86d41249d0e27b"
+    },
+    {
+      "name": "experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-C-validation.jsonl",
+      "sha256": "e1b88113e8cf49386b5630809954d250b31eba8a395657179362bd14cdb3db13"
+    },
+    {
+      "name": "experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/MANIFEST.json",
+      "sha256": "fa51e812302dc3ee25a91b9066a0c70d3093ad52a47860e1fea17797c868c9c0"
+    },
+    {
+      "name": "experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/config.resolved.yaml",
+      "sha256": "caffe62437ba4bdf77b7775a8eba4453283cf6a995fce1d5f3a0cfb79eab9d92"
+    },
+    {
+      "name": "experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/log.txt",
+      "sha256": "fe33d504a6e0edb28f8eb354bc7068787942b5b993d1f2814e5b2c945dc53cd9"
+    },
+    {
+      "name": "experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/metrics.json",
+      "sha256": "fd4024afbb15077ed4eed445ab1d5c9d6a59044d67e8c8ddb430bdf9c2f1815a"
+    },
+    {
+      "name": "experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/run.json",
+      "sha256": "704f794f7538980e181a7a1303f61fcbec976d5711274cb422f2b4017135779e"
+    }
+  ],
+  "job_returncode": 0,
+  "failure": null,
+  "pilot_run": "experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13",
+  "timeout_hours": 6.1415,
+  "self_destruct_seconds": 23684,
+  "compute": {
+    "provider": "runpod",
+    "pod_id": "2481fwleipehi7",
+    "gpu_type": "NVIDIA RTX PRO 4000 Blackwell",
+    "pod_hours": 2.3267,
+    "hourly_price_usd": 0.57,
+    "cost_usd": 1.3262,
+    "pre_estimate_usd": 2.58,
+    "pod_terminated": true,
+    "volume_deleted": true,
+    "network_volume": null,
+    "note": "container disk only; no network volume is created, so volume_deleted is true by construction"
+  }
+}
