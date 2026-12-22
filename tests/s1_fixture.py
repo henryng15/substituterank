@@ -15,7 +15,7 @@ from tests.conftest import REPO_ROOT, write_tiny_raw
 
 TINY_ENCODER = REPO_ROOT / "tests" / "fixtures" / "tiny_encoder"
 TINY_REVISION = "tiny-random-init-s13"
-ABSENT = ["extract", "fuse", "rerank_student", "rerank_teacher", "verify", "rank_and_explain"]
+ABSENT = ["extract", "rerank_student", "rerank_teacher", "verify", "rank_and_explain"]
 
 
 def tiny_encoder(target: Path) -> Path:

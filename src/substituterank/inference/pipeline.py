@@ -104,6 +104,7 @@ class SearchPipeline:
         self.fallback_counts = {NO_RERANK: 0}
         built = {"retrieve_bm25": bm25 is not None, "retrieve_dense": dense is not None and encoder is not None,
                  "rerank_teacher": teacher is not None, "verify": verify is not None}
+        built["fuse"] = built["retrieve_bm25"] and built["retrieve_dense"]  # RRF needs both branches
         degraded = degraded_modes([s for s in BRANCHES if built[s]])
         if "rerank_teacher" in self.refused:  # FP-2 at startup: a configured teacher did not load (E04-REQ-25)
             degraded.append(NO_RERANK)
