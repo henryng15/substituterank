@@ -4,7 +4,8 @@ One shared encoder ([CLS] pooled) feeds any non-empty subset of Head 1 (ESCI, 4 
 Head 2 (constraint state, 3 classes in `CONSTRAINT_ORDER`, story 3) and Head 3 (one scalar rank score). The score
 is Head 3 when it exists, else Σₖ wₖ·pₖ (KDD Cup Task 1 winner). Head 2 only fills `neural_constraint_probs`
 (`with_head2`); it never sets a CT-08 `state` (AD-3). `TeacherScorer` is what `SearchPipeline` calls in
-`rerank_teacher`, and, for an E06 `student_ce` artifact (the same model on a smaller backbone), in `rerank_student`.
+`rerank_teacher`, and, for an E06 `student_ce` artifact (the same model on a smaller backbone), in `rerank_student`
+(B7) and, through `esci_logits`, in the B8 cascade.
 """
 
 from __future__ import annotations
@@ -234,7 +235,8 @@ class TeacherScorer:
         self.model, self.tokenizer, self.texts, self.manifest = model.to(device).eval(), tokenizer, texts, manifest
         self.artifact_id = manifest["artifact_id"]
         self.batch_size, self.device = batch_size, device
-        self.weights = torch.tensor(manifest["gain_weights"], dtype=torch.float32, device=device)
+        self.gain_weights = list(manifest["gain_weights"])
+        self.weights = torch.tensor(self.gain_weights, dtype=torch.float32, device=device)
 
     @classmethod
     def load(cls, directory: Path, *, catalog_version: str, processed: Path, batch_size: int,
@@ -266,6 +268,12 @@ class TeacherScorer:
         if not keys:
             return {}
         return dict(zip(keys, self._batched(self._score, query, keys).tolist()))
+
+    def esci_logits(self, query: str, keys: list[Key]) -> dict[Key, list[float]]:
+        """Raw ESCI-head logits in `label_order` per key: the B8 cascade applies the calibrator's temperature."""
+        if not keys:
+            return {}
+        return dict(zip(keys, self._batched(lambda inputs: self.model(**inputs)["esci_logits"], query, keys).tolist()))
 
     def constraint_probs(self, query: str, keys: list[Key]) -> dict[str, list[float]] | None:
         """Head 2 probabilities per product_id in `CONSTRAINT_ORDER`; None when the artifact has no Head 2."""

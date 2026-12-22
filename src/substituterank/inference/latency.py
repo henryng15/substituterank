@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from substituterank.common.config import load_config
+from substituterank.common.config import config_sha256, load_config
 from substituterank.common.hardware import probe
 from substituterank.common.run_record import RunContext
 from substituterank.data_processing.split import read_split_manifest
@@ -184,6 +184,7 @@ def summarize(rows: list[dict[str, Any]], warmup_requests: int, warm_wall_s: flo
     return {"n_requests": len(rows), "n_warm": len(warm), "warmup_requests": warmup_requests,
             "cold_start_ms": round(cold[0]["stage_ms"]["total"], 4) if cold else None,
             "total_ms": total, "p95_ms": total["p95"],
+            "mean_ms": round(float(np.mean([r["stage_ms"]["total"] for r in warm])), 4) if warm else None,
             "stage_ms": {s: percentiles([r["stage_ms"][s] for r in warm if s in r["stage_ms"]])
                          for s in STAGES if s in present},
             **throughput(len(warm), warm_wall_s, 1),
@@ -297,10 +298,30 @@ def merge(base: dict[str, Any], over: dict[str, Any] | None) -> dict[str, Any]:
     return out
 
 
+def frozen_sha256(doc: dict[str, Any]) -> str:
+    """SHA-256 of a frozen cascade config (E06-REQ-69): canonical JSON of every key but `config_sha256`."""
+    return config_sha256({k: v for k, v in doc.items() if k != "config_sha256"})
+
+
+def frozen_variant(cfg: dict[str, Any], exp: dict[str, Any]) -> dict[str, Any]:
+    """E06-REQ-70: the frozen S6 configuration replayed as it is; its SHA-256 is checked and stamps every CT-18 row."""
+    doc = load_config(exp["frozen"])
+    if frozen_sha256(doc) != doc.get("config_sha256"):
+        raise PFRefused("config", f"{exp['frozen']} does not hash to its config_sha256 (edited after the freeze)")
+    f = doc["frozen"]
+    v = {"pipeline": doc, "replay": merge(cfg["replay"], {"system": f["system"], "rerank_k": f["rerank_k"]}),
+         "quality": exp.get("quality") or f.get("quality"), "reference": False, "frozen_sha256": doc["config_sha256"]}
+    check_replay(v["replay"])
+    return v
+
+
 def variants(cfg: dict[str, Any], experiment: str) -> dict[str, dict[str, Any]]:
-    """{label: {pipeline, replay, quality, reference}}; `rerank_k: [...]` expands to one variant per K (REQ-13).
-    Every variant config is validated before any pipeline is built (REQ-14)."""
+    """{label: {pipeline, replay, quality, reference}}; `rerank_k: [...]` expands to one variant per K (REQ-13);
+    `frozen: <file>` is the one frozen configuration. Every variant config is validated before any pipeline is built
+    (REQ-14)."""
     exp = cfg["experiments"][experiment]
+    if exp.get("frozen"):
+        return {"final": frozen_variant(cfg, exp)}
     base_pipeline = merge(load_config(cfg["pipeline_config"]), cfg.get("pipeline"))
     raw = dict(exp.get("variants") or {})
     for k in exp.get("rerank_k") or []:
@@ -341,12 +362,13 @@ def run_variant(cfg: dict[str, Any], cfg_path: Path, experiment: str, label: str
     trace_dir = Path(traces_root) / ctx.record["run_id"]
     trace_dir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(trace_file, trace_dir / "queries.jsonl")
-    out = replay(pipeline, trace, v["replay"], trace_dir / "trace.jsonl", config_sha256=ctx.record["config_sha256"],
+    served_sha = v.get("frozen_sha256") or ctx.record["config_sha256"]  # the frozen config's hash on its replay
+    out = replay(pipeline, trace, v["replay"], trace_dir / "trace.jsonl", config_sha256=served_sha,
                  hardware=hardware_ref, validation_ids=validation_ids, clock=clock)
     summary = summarize(out["rows"], int(v["replay"].get("warmup_requests", 0)), out["warm_wall_s"])
     row = {"label": label, "run_id": ctx.record["run_id"], "raw_trace_path": str(trace_dir / "trace.jsonl"),
            "system": v["replay"]["system"], "rerank_k": out["rows"][0]["rerank_k"] if out["rows"] else None,
-           "config_sha256": ctx.record["config_sha256"], "reference": v["reference"], "hardware": hardware_ref,
+           "config_sha256": served_sha, "reference": v["reference"], "hardware": hardware_ref,
            "embedding_dim": (pipeline.dense.manifest.get("embedding_dim") if pipeline.dense is not None else None),
            "startup_s": startup_s, "health": pipeline.health["degraded"], **summary,
            **resources(pipeline, model_paths(v["pipeline"], pipeline.health["loaded_stages"])),
@@ -354,7 +376,8 @@ def run_variant(cfg: dict[str, Any], cfg_path: Path, experiment: str, label: str
     ctx.record.update(split_manifest_sha256=meta["split_manifest_sha256"], per_query_outputs=row["raw_trace_path"],
                       protocol="P-F", trace_sha256=meta["sha256"], hardware_ref=hardware_ref,
                       pipeline_health=pipeline.health, experiment=experiment, variant=label,
-                      num_threads=v["replay"].get("num_threads"), load_1m_after=os.getloadavg()[0])
+                      num_threads=v["replay"].get("num_threads"), load_1m_after=os.getloadavg()[0],
+                      frozen_config_sha256=v.get("frozen_sha256"))
     ctx.finish(outcome="success", metrics=row)
     return row
 

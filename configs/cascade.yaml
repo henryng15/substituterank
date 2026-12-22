@@ -1,0 +1,44 @@
+# E06 story 3: calibration, the B8 threshold cascade, its validation sweep, the Pareto choice and the freeze.
+# Every choice reads validation only (INV-2); latency is measured only on the quiet local serving machine (AD-22).
+# Order of use, once B7 (E06 story 2) and the frozen B4 exist:
+#   1. python -m substituterank.training.calibrate --config configs/cascade.yaml
+#   2. python -m substituterank.evaluation.cascade_report sweep --config configs/cascade.yaml          # CPU, student
+#   3. python -m benchmarks.pf run --config experiments/<sweep run>/pf_cascade.yaml --experiment cascade
+#   4. python -m substituterank.evaluation.cascade_report select --config configs/cascade.yaml \
+#        --pf-report experiments/<P-F report run of step 3>
+#   5. python -m substituterank.evaluation.cascade_report freeze --config configs/cascade.yaml \
+#        --select-run experiments/<select run> --approved-by <owner>
+#   6. S6: python -m benchmarks.pf run --config configs/pf.yaml --experiment final
+# A served B8 pipeline config carries `rerank.cascade: {router, signal, threshold, calibrator_dir,
+# teacher_deadline_ms}` next to `rerank.student_dir` and `rerank.teacher_dir`; step 2 writes them per variant.
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml   # calibration_bins (10, equal width) and the frozen ledger
+models_dir: models                           # calibrators go to models/calibrator-<artifact_id>/MANIFEST.json
+pf_config: configs/pf.yaml                   # base of the generated pf_cascade.yaml (trace, replay, S0 record)
+calibration:                                 # step 1: one temperature per model, fit by NLL on validation P-A
+  student:
+    artifact_id: student_ce-b7-minilm-l12-esci
+    per_query_validation: null               # <distill run>/per_query/P-A-validation.jsonl (B7 not trained yet)
+  teacher:
+    artifact_id: teacher-b4-deberta-v3-base-esci
+    per_query_validation: null               # <final B4 run>/per_query/P-A-validation.jsonl (training on a pod)
+cascade:
+  student_dir: models/student_ce-b7-minilm-l12-esci
+  teacher_dir: models/teacher-b4-deberta-v3-base-esci
+  calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+  teacher_deadline_ms: null                  # FP-1 deadline of the routed teacher; null: no deadline (measure it)
+  latency_budget_ms: null                    # L for p95 (OQ-3 open; working value 200, TARGET_ONLY); select stops
+  batch_size: 32                             # student scoring batch in the sweep
+  device: cpu
+sweep:                                       # step 2
+  rrf_run: null                              # eval-RRF-validation run whose P-B top 100 B4 reranked
+  b4_run: null                               # b4-pool-validation run of the frozen teacher (its rerank_k is used)
+  signals: [entropy, margin, disagreement]   # ranking/router.py; entropy and disagreement route above, margin below
+  routed_fractions: [0.1, 0.2, 0.3, 0.5]     # threshold = the validation quantile routing about this fraction
+okr9:                                        # S5 verdict retention threshold (OQ-2, TARGET_ONLY; = configs/distill.yaml)
+  retention_threshold: 0.95                  # absent -> the retention criterion reads threshold_unset
+  n_resamples: 1000
+  bootstrap_seed: 0
+freeze:
+  output: configs/cascade.frozen.yaml        # written once by step 5 (refuses to overwrite)

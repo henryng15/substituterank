@@ -55,3 +55,5 @@ experiments:
              pipeline: {rerank: {teacher_dir: null}, dense: {index_id: b2-bge-small-ft-flatip-d256, embedding_dim: 256}}}
       d128: {replay: {system: B1}, quality: null,
              pipeline: {rerank: {teacher_dir: null}, dense: {index_id: b2-bge-small-ft-flatip-d128, embedding_dim: 128}}}
+  final:                                        # E06-REQ-70 (S6): the frozen cascade config, replayed unchanged; its
+    frozen: configs/cascade.frozen.yaml         # SHA-256 stamps every CT-18 row; quality comes from its `frozen` block
