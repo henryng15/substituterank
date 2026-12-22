@@ -1,0 +1,133 @@
+{
+  "discrepancies": {
+    "all_locale_large_judgments": {
+      "measured": 2621288,
+      "published_readme_table_sum": 2621288,
+      "published_readme_text": 2621738
+    },
+    "public_test_split_present": false,
+    "split_values": [
+      "test",
+      "train"
+    ]
+  },
+  "embedding_storage": {
+    "bytes": 1867551744,
+    "unique_us_products": 1215854
+  },
+  "us_counts": {
+    "large": {
+      "all": {
+        "judgments": {
+          "difference": 0,
+          "measured": 1818825,
+          "published": 1818825
+        },
+        "queries": {
+          "difference": 0,
+          "measured": 97345,
+          "published": 97345
+        }
+      },
+      "test": {
+        "judgments": {
+          "difference": null,
+          "measured": 425762,
+          "published": null
+        },
+        "queries": {
+          "difference": 0,
+          "measured": 22458,
+          "published": 22458
+        }
+      },
+      "train": {
+        "judgments": {
+          "difference": null,
+          "measured": 1393063,
+          "published": null
+        },
+        "queries": {
+          "difference": 0,
+          "measured": 74888,
+          "published": 74888
+        }
+      }
+    },
+    "reduced": {
+      "all": {
+        "judgments": {
+          "difference": 0,
+          "measured": 601354,
+          "published": 601354
+        },
+        "queries": {
+          "difference": 0,
+          "measured": 29844,
+          "published": 29844
+        }
+      },
+      "test": {
+        "judgments": {
+          "difference": null,
+          "measured": 181701,
+          "published": null
+        },
+        "queries": {
+          "difference": 0,
+          "measured": 8956,
+          "published": 8956
+        }
+      },
+      "train": {
+        "judgments": {
+          "difference": null,
+          "measured": 419653,
+          "published": null
+        },
+        "queries": {
+          "difference": 0,
+          "measured": 20888,
+          "published": 20888
+        }
+      }
+    }
+  },
+  "us_labels": {
+    "large": {
+      "test": {
+        "C": 10922,
+        "E": 277348,
+        "I": 42438,
+        "S": 95054
+      },
+      "train": {
+        "C": 29127,
+        "E": 970210,
+        "I": 119467,
+        "S": 274259
+      }
+    },
+    "reduced": {
+      "test": {
+        "C": 8099,
+        "E": 79708,
+        "I": 30331,
+        "S": 63563
+      },
+      "train": {
+        "C": 19090,
+        "E": 181819,
+        "I": 71116,
+        "S": 147628
+      }
+    }
+  },
+  "us_sources": {
+    "behavioral": 1253,
+    "negations": 2899,
+    "nlqec": 169,
+    "other": 88774,
+    "parse_pattern": 4250
+  }
+}

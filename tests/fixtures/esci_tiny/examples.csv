@@ -1,0 +1,18 @@
+example_id,query,query_id,product_id,product_locale,esci_label,small_version,large_version,split
+1,usb-c cable 100w 2m braided,1,P001,us,E,1,1,train
+2,usb-c cable 100w 2m braided,1,P002,us,S,1,1,train
+3,usb-c cable 100w 2m braided,1,P003,us,C,1,1,train
+4,"USB-C Cable 100W 2m Braided ",2,P001,us,E,1,1,train
+5,"USB-C Cable 100W 2m Braided ",2,P002,us,I,1,1,train
+6,phone case without ring,3,P004,us,E,1,1,train
+6,phone case without ring,3,P004,us,E,1,1,train
+7,phone case without ring,3,P005,us,I,1,1,train
+9,65w usb-c cable,4,P002,us,E,0,1,train
+10,65w usb-c cable,4,P002,us,I,0,1,train
+17,65w usb-c cable,4,P002,us,E,0,1,train
+11,65w usb-c cable,4,P001,us,S,0,1,train
+12,ipad air cable 6.6 ft,5,P006,us,E,1,1,test
+13,ipad air cable 6.6 ft,5,P007,us,I,1,1,test
+14,100w usb-c charger,6,P003,us,E,1,1,test
+15,100w usb-c charger,6,P001,us,C,1,1,test
+16,cable usb-c 100w,7,P001,es,E,1,1,train

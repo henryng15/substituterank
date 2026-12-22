@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-035307-data-wheel-check-s13",
+  "capability": "data",
+  "command": [
+    "uv",
+    "pip",
+    "compile",
+    "(see log)"
+  ],
+  "git_commit": "6580b23eb6197eaaacf29c6134ae699400427a69",
+  "git_dirty": true,
+  "config_file": null,
+  "config_sha256": "0e43db6d81c56331ca7bf3812e66100caa45a2c287899c8f4a5f6a56e1afef44",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": null,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": null,
+    "transformers": null,
+    "faiss-cpu": null,
+    "mlflow": null
+  },
+  "started_at": "2026-12-22T03:53:07Z",
+  "ended_at": "2026-12-22T03:53:07Z",
+  "wall_seconds": 0.0,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success"
+}

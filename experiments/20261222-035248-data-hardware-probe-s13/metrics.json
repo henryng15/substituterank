@@ -1,0 +1,14 @@
+{
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "free_disk_gb": 828.0,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "logical_cpus": 16,
+    "os": "Linux",
+    "python_version": "3.12.3",
+    "ram_gb": 19.5,
+    "wsl": true
+  }
+}

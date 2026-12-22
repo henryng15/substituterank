@@ -1,0 +1,7 @@
+{
+  "resolved": {
+    "faiss_cpu": "faiss-cpu==1.16.1",
+    "torch_local_cpu": "torch==2.16.0+cpu",
+    "torch_runpod_cuda": "torch==2.11.0+cu128"
+  }
+}

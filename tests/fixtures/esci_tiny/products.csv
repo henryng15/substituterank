@@ -1,0 +1,9 @@
+product_id,product_locale,product_title,product_description,product_bullet_point,product_brand,product_color
+P001,us,100W Braided USB-C Cable,<p>Supports charging up to 100W.</p>,"2 meters, USB-C to USB-C",Example Brand,Black
+P001,es,Cable USB-C 100W trenzado,<p>Carga hasta 100W.</p>,2 metros,Example Brand,Negro
+P002,us,65W USB-C Cable 2m,<p>Charges at 65W.</p><p>Not braided.</p>,2m cable,,White
+P003,us,100W USB-C Wall Charger,<ul><li>100W charging</li></ul>,"Charger only, no cable included",Example Brand,White
+P004,us,Slim Phone Case without Ring,<div>No&nbsp;ring holder</div>,Fits model A2337,CaseCo,Clear
+P005,us,Phone Case with Ring Holder,,360 ring stand,CaseCo,null
+P006,us,"USB-C Cable for iPad Air A2337, 6.6 ft",Cord length 6.6&nbsp;ft,6.6 ft braided,Example Brand,Gray
+P007,us,Lightning Cable 3 ft,,,OtherCo,White

@@ -1,0 +1,8 @@
+query_id,source
+1,behavioral
+2,behavioral
+3,negations
+4,parse_pattern
+5,other
+6,price_pattern
+7,behavioral
