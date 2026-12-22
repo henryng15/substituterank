@@ -3,6 +3,9 @@
 Story 1 proves this path on fixtures; story 2 runs it as a RunPod pod job (configs/jobs/teacher-pilot.yaml).
 Labels come only from `train` (INV-3) through the split guard; checkpoints are chosen on validation only (INV-2).
 
+Story 2 adds early stopping (`selection.patience`), the full-rung ladder gate (`train.pilot_run_id`), the focal-loss
+gate (`loss.focal_after`) and a validation P-C pass (large version) on the selected checkpoint.
+
 Usage (device-agnostic; on a pod: --device cuda):
   python -m substituterank.training.train_reranker --config configs/reranker.yaml [--device cpu|cuda]
       [--experiments experiments] [--resume experiments/<run_id>] [--approved-by <owner>] [--tracker none]
@@ -31,11 +34,17 @@ from substituterank.common.config import load_config
 from substituterank.common.hardware import probe
 from substituterank.common.run_record import RunContext
 from substituterank.common.seeding import seed_everything
-from substituterank.compute.guard import check_manifest_hashes
+from substituterank.compute.guard import check_ladder, check_manifest_hashes
 from substituterank.data_processing.split import normalize_query, read_split_manifest
 from substituterank.evaluation.classification import classification_metrics
 from substituterank.evaluation.eval_data import EvalData, data_dirs
-from substituterank.evaluation.protocols import load_challenge_gold, per_query_path, write_per_query
+from substituterank.evaluation.protocols import (
+    load_challenge_gold,
+    per_query_path,
+    run_pc,
+    run_ranking,
+    write_per_query,
+)
 from substituterank.evaluation.ranking import evaluate_ranking
 from substituterank.models.cross_encoder import (
     base_model,
@@ -69,6 +78,7 @@ from substituterank.retrieval.train_biencoder import (
     list_checkpoints,
     save_checkpoint,
 )
+from substituterank.training.teacher_selection import check_focal_plan
 
 CALLER = "teacher_trainer"
 SYSTEM_ID = "B4"
@@ -118,6 +128,9 @@ def check_config(cfg: dict[str, Any]) -> dict[str, Any]:
     for key, (value, allowed) in checks.items():
         if value not in allowed:
             raise TeacherConfigError(f"{key} {value!r} is not one of {', '.join(allowed)}")
+    patience = cfg["selection"].get("patience")
+    if patience is not None and (not isinstance(patience, int) or patience < 1):
+        raise TeacherConfigError(f"selection.patience {patience!r}: a positive number of validation passes or null")
     return cfg
 
 
@@ -180,6 +193,12 @@ def best_eval(evals: list[dict[str, Any]], metric: str) -> dict[str, Any] | None
     return best
 
 
+def should_stop(evals: list[dict[str, Any]], metric: str, patience: int | None) -> bool:
+    """Early stop (E04-REQ-39): `patience` validation passes in a row without a new best `metric`."""
+    best = best_eval(evals, metric)
+    return bool(patience) and best is not None and len(evals) - 1 - evals.index(best) >= int(patience)
+
+
 StepFn = Callable[[MultiTaskRanker, dict, np.ndarray, Any, Any, bool], float]
 
 
@@ -193,6 +212,7 @@ class FitResult:
     resumed_from_step: int | None
     model: MultiTaskRanker
     tokenizer: Any
+    early_stopped_at: int | None = None
 
 
 def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, device: torch.device,
@@ -236,13 +256,14 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
         if log:
             log(f"resumed_from_step: {resumed}")
     every, times, metric = int(ck["every_steps"]), [], cfg["selection"]["metric"]
+    patience, stopped = cfg["selection"].get("patience"), None
     if step_fn is None:
         def step_fn(model, inputs, idx, optimizer, scheduler, autocast):  # noqa: ANN001 - the teacher step
             return train_step(model, inputs, [qids[i] for i in idx], [labels[i] for i in idx], cfg, optimizer,
                               scheduler, class_w=class_w, autocast=autocast)
     try:
         for ep in range(epoch, int(t["epochs"])):
-            if step >= total:
+            if step >= total or stopped:
                 break
             rng = np.random.default_rng([seed, ep])  # data position = (epoch, batch), so resume replays it
             batches = (balanced_batches(labels, bs, rng, per_epoch) if cfg["loss"]["imbalance"] == "balanced_sampling"
@@ -263,6 +284,8 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
                         evals.append({"step": step, **validate(model)})
                         if log:
                             log(f"step {step} validation {evals[-1]}")
+                        if should_stop(evals, metric, patience):
+                            stopped = step
                     state = {"step": step, "epoch": ep + 1 if end else ep, "batch": 0 if end else b + 1,
                              "losses": losses, "evals": evals, "optimizer": optimizer.state_dict(),
                              "scheduler": scheduler.state_dict(), "rng": torch.get_rng_state()}
@@ -276,33 +299,64 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
                         for c in list_checkpoints(root):
                             if c.step not in keep:
                                 shutil.rmtree(c.path)
-                if last:
+                if last or stopped:
+                    if stopped and log:
+                        log(f"early stop at step {step}: {patience} validation passes without a better {metric}")
                     break
     finally:
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         curves = [{"step": i + 1, "loss": v} for i, v in enumerate(losses)]
         (Path(out_dir) / "curves.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [*curves, *evals]))
     return FitResult(step, losses, round(float(np.mean(times)), 6) if times else None, list_checkpoints(root), evals,
-                     resumed, model, tokenizer)
+                     resumed, model, tokenizer, stopped)
+
+
+def teacher_outputs(model: MultiTaskRanker, tokenizer: Any, queries: list[str], texts: list[str], max_len: int,
+                    batch_size: int, device: torch.device, amp: bool) -> tuple[np.ndarray, np.ndarray | None]:
+    """(ESCI probabilities (n, 4), rank-head score (n,) or None) in input order."""
+    def outputs(inputs: dict) -> torch.Tensor:
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+            probs, rank = model.predict(inputs)
+        return probs if rank is None else torch.cat([probs, rank[:, None]], 1)
+
+    out = batched(outputs, model, tokenizer, queries, texts, max_len, batch_size, device)
+    return out[:, :4], (out[:, 4] if model.rank is not None else None)
+
+
+def _amp(cfg: dict[str, Any], device: torch.device) -> bool:
+    return device.type == "cuda" and cfg["compute"]["precision"] == "bf16"
+
+
+def _probs_of(rows: pd.DataFrame, probs: np.ndarray) -> dict[tuple[str, str], list[float]]:
+    return {(q, p): [round(float(x), 6) for x in pr] for q, p, pr in zip(rows["query_id"], rows["product_id"], probs)}
+
+
+def evaluate_pc(model: MultiTaskRanker, tokenizer: Any, rows: pd.DataFrame, cfg: dict[str, Any],
+                device: torch.device, system_id: str = SYSTEM_ID) -> tuple[dict, list[dict]]:
+    """Validation P-C (large version, US): E/S/C/I and S-vs-not-S metrics, and CT-12 lines with `esci_probs`."""
+    probs, rank = teacher_outputs(model, tokenizer, rows["query"].tolist(), rows["text"].tolist(),
+                                  int(cfg["model"]["max_seq_len"]), int(cfg["train"]["eval_batch_size"]), device,
+                                  _amp(cfg, device))
+    pred = [LABEL_ORDER[i] for i in probs.argmax(1)]
+    metrics = run_pc(rows, lambda _: pred)
+    score_of = dict(zip(zip(rows["query_id"], rows["product_id"]), teacher_scores(probs, rank, cfg["gain_weights"])))
+    probs_of = _probs_of(rows, probs)
+    cands = rows.groupby("query_id", sort=True)["product_id"].apply(list).to_dict()
+    lines = run_ranking("P-C", system_id, cands, lambda q, ps: sorted(
+        ({"product_id": p, "product_locale": "us", "score": float(score_of[(q, p)]), "esci_probs": probs_of[(q, p)]}
+         for p in ps), key=lambda it: (-it["score"], it["product_id"])))
+    return metrics, lines
 
 
 def evaluate_teacher(model: MultiTaskRanker, tokenizer: Any, rows: pd.DataFrame, data: EvalData,
                      cfg: dict[str, Any], eval_cfg: dict[str, Any], device: torch.device,
                      system_id: str = SYSTEM_ID) -> tuple[dict, list[dict]]:
     """Validation P-A nDCG@10 and Macro-F1 over the same judged rows; CT-12 lines carry `esci_probs`."""
-    amp = device.type == "cuda" and cfg["compute"]["precision"] == "bf16"
-
-    def outputs(inputs: dict) -> torch.Tensor:
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
-            probs, rank = model.predict(inputs)
-        return probs if rank is None else torch.cat([probs, rank[:, None]], 1)
-
-    out = batched(outputs, model, tokenizer, rows["query"].tolist(), rows["text"].tolist(),
-                  int(cfg["model"]["max_seq_len"]), int(cfg["train"]["eval_batch_size"]), device)
-    probs, rank = out[:, :4], (out[:, 4] if model.rank is not None else None)
+    probs, rank = teacher_outputs(model, tokenizer, rows["query"].tolist(), rows["text"].tolist(),
+                                  int(cfg["model"]["max_seq_len"]), int(cfg["train"]["eval_batch_size"]), device,
+                                  _amp(cfg, device))
     lines, judged = pa_lines(rows, teacher_scores(probs, rank, cfg["gain_weights"]), data, system_id)
-    probs_of = {(q, p): [round(float(x), 6) for x in pr]
-                for q, p, pr in zip(rows["query_id"], rows["product_id"], probs)}
+    probs_of = _probs_of(rows, probs)
     for line in lines:
         for item in line["ranked"]:
             item["esci_probs"] = probs_of[(line["query_id"], item["product_id"])]
@@ -327,6 +381,10 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
             cfg["compute"][key] = value  # the resolved config is hashed into the record
     check_config(cfg)
     t, m, sel = cfg["train"], cfg["model"], cfg["selection"]
+    check_ladder(t, experiments)  # E04-REQ-28: a full rung needs a pilot that improved or was explained
+    if cfg["loss"]["imbalance"] == "focal":  # E04-REQ-36: weighting and sampling results come first
+        earlier = [json.loads((Path(r) / "run.json").read_text()) for r in cfg["loss"].get("focal_after") or []]
+        check_focal_plan(["focal"], {r["imbalance"]: r.get("validation_pc") for r in earlier})
     models_dir = Path(cfg["models_dir"])
     base = base_model(cfg, models_dir, approved_by)
     seed = int(cfg["seed"])
@@ -337,7 +395,8 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
     eval_cfg = load_config(cfg["evaluation_config"])
     ledger = Path(eval_cfg["frozen_ledger"])
     ctx = RunContext.start(experiments_root=experiments, capability="reranker",
-                           name=f"teacher-{'-'.join(cfg['heads'])}-{t['rung']}", seed=seed, config=cfg,
+                           name="-".join(["teacher", *cfg["heads"], t["rung"], *filter(None, [cfg.get("run_tag")])]),
+                           seed=seed, config=cfg,
                            config_file=str(cfg_path), tracker=tracker or cfg.get("tracker", "none"), hardware=probe(),
                            command=[sys.executable, "-m", __name__, *(argv or [])])
     if resume:
@@ -346,7 +405,8 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
     ctx.record.update(rung=t["rung"], heads=cfg["heads"], imbalance=cfg["loss"]["imbalance"],
                       lambda_1=cfg["loss"]["lambda_1"], lambda_2=cfg["loss"]["lambda_2"],
                       gain_weights=cfg["gain_weights"], base_checkpoint_revision=m["revision"],
-                      parent_run_id=cfg["parent_run_id"], splits_read=["train"], device=str(dev))
+                      parent_run_id=cfg["parent_run_id"], splits_read=["train"], device=str(dev),
+                      serialization_fields=list(cfg["serialization"]["fields"]), plan=cfg.get("plan"))
     t0 = time.monotonic()
     try:
         freeze = (t["challenge_freeze_manifest"]
@@ -388,7 +448,8 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
                      log=lambda msg: _log(ctx, msg))
         ctx.record.update(seconds_per_step=result.seconds_per_step, n_steps=result.steps,
                           resumed_from_step=result.resumed_from_step, curves_file=str(ctx.run_dir / "curves.jsonl"),
-                          first_loss=result.losses[0], final_loss=result.losses[-1])
+                          first_loss=result.losses[0], final_loss=result.losses[-1],
+                          early_stopped_at_step=result.early_stopped_at)
         if not sel["enabled"]:
             ctx.record.update(selected_checkpoint=None,
                               selection_reason="selection.enabled: false (smoke rung, TRAINING_PLAN §8.1)")
@@ -409,12 +470,20 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
         art_manifest = write_teacher_manifest(art, model, {**manifest, "selected_step": best["step"],
                                                            "selection_reason": reason})
         pq = write_per_query(per_query_path(ctx.run_dir, "P-A", "validation"), lines)
+        shutil.copy2(art / "MANIFEST.json", ctx.run_dir / "MANIFEST.json")  # pulled back even when weights stay
+        pc_rows, _ = load_pairs(cfg, "validation", ledger, caller=CALLER, version_column="large_version")
+        pc, pc_lines = evaluate_pc(model, tokenizer, pc_rows, cfg, dev)
+        pc_path = write_per_query(per_query_path(ctx.run_dir, "P-C", "validation"), pc_lines)
         first = result.evals[0][sel["metric"]] or 0.0
         ctx.record.update(selected_checkpoint=f"{m['artifact_id']}@step-{best['step']:06d}", selection_reason=reason,
                           validation_metrics={f"step-{e['step']:06d}": e for e in result.evals},
-                          per_query_outputs=str(pq), model_dir=str(art), model_artifact_id=m["artifact_id"])
+                          per_query_outputs=str(pq), per_query_pc=str(pc_path), model_dir=str(art),
+                          model_artifact_id=m["artifact_id"],
+                          validation_pc={k: pc[k] for k in ("macro_f1", "micro_f1", "task3_macro_f1",
+                                                            "task3_micro_f1", "n_pairs")})
         outcome = "improved" if (best[sel["metric"]] or 0.0) > first else "flat"
-        return _finish(ctx, cfg, dev, t0, outcome, {"validation_pa": metrics, "model_manifest": art_manifest})
+        return _finish(ctx, cfg, dev, t0, outcome, {"validation_pa": metrics, "validation_pc": pc,
+                                                    "model_manifest": art_manifest})
     except BaseException as exc:  # a killed run still leaves a record
         _log(ctx, f"failed: {exc!r}")
         _finish(ctx, cfg, dev, t0, "failed")

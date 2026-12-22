@@ -1,0 +1,46 @@
+# Pod job: E04 story 2 pilot comparisons in ONE pod (configs/teacher_pilots.yaml): a rank-head smoke rung, then
+# seven pilot-scale teacher runs in sequence (ce baseline, two class weightings, balanced sampling, title-only,
+# ranking head at λ₂ 0.3 and 1.0), each one change from the measured pilot, on one seed set and one GPU.
+# Run through the E03 story 3.2 guardrails (D-022, D-024). NOT launched by the story 2 agent.
+# Pre-estimate source: the measured pod pilot, 0.426 s/step on an RTX 4000 Ada (E04-REQ-29).
+# Launch, after the owner sets approved_by below (E04-REQ-27):
+#   uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-pilots.yaml --dry-run
+#   uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-pilots.yaml
+name: teacher-pilots
+approved_by: null                   # the owner, after reviewing the dry-run pre-estimate
+pilot_run: experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13
+steps: 34600                        # step-equivalents at 0.426 s: 7 runs x 4,900 (2,000 steps + 5 P-A validation
+                                    # passes of 42,452 pairs at ~303 pairs/s + 1 P-C pass of 139,674 pairs, from the
+                                    # measured pilot's 1,608 s wall) + ~270 for the rank smoke and the pod tests
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/pod checks start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider tests/training/test_teacher_smoke.py tests/unit/test_teacher_losses.py
+  tests/training/test_teacher_gpu.py 2>&1 | tee experiments/teacher-checks.log;
+  date -u +%FT%TZ | sed 's/^/plan start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.training.teacher_runs --plan configs/teacher_pilots.yaml
+  --device cuda --platform runpod --tracker none 2>&1 | tee experiments/train-stdout.log;
+  rm -rf experiments/*-reranker-teacher-*/checkpoints;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:                            # run records, per-query files and each artifact's MANIFEST.json copy; weights stay
+  - experiments
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/deberta-v3-base-pretrained/config.json
+  - models/deberta-v3-base-pretrained/tokenizer_config.json
+  - models/deberta-v3-base-pretrained/spm.model
+  - models/deberta-v3-base-pretrained/pytorch_model.bin

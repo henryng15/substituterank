@@ -58,3 +58,14 @@ def test_missing_tunable_fails(cfg: dict, tmp_path: Path):
     del cfg["model"]["max_seq_len"]
     with pytest.raises(TeacherConfigError, match=r"model\.max_seq_len"):
         check_config(cfg)
+
+
+def test_unknown_early_stop_metric_rejected(cfg: dict):
+    """E04-REQ-39: the early-stop metric is the selection metric, Macro-F1 or nDCG@10."""
+    cfg["selection"]["metric"] = "accuracy"
+    with pytest.raises(TeacherConfigError) as err:
+        check_config(cfg)
+    assert "macro_f1" in str(err.value) and "ndcg@10" in str(err.value)
+    cfg["selection"].update(metric="macro_f1", patience=0)
+    with pytest.raises(TeacherConfigError, match="patience"):
+        check_config(cfg)

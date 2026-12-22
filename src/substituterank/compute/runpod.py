@@ -13,6 +13,8 @@ record with the cost fields. The key is sent only in the API header and never pr
 Job config (YAML):
   name: b2-full                       # run name
   pilot_run: experiments/<pilot-run-id>   # measured seconds_per_step (E03-REQ-30)
+  approved_by: null                   # optional; a job that declares it launches only once the owner fills it
+                                      # in after reviewing the --dry-run estimate (E04-REQ-27, INV-24)
   steps: 3125                         # planned optimizer steps
   seed: 13
   timeout_hours: null                 # null: 1.5 × the compute estimate; always clamped to the per-run cap
@@ -262,6 +264,9 @@ def launch(job_path: Path, config_path: Path, *, api: RunPodApi, connect: Callab
            clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep) -> Path:
     """Run one job on one pod. Returns the run folder. Raises after teardown if any step failed."""
     config, job = load_runpod_config(config_path), load_job(job_path)
+    if "approved_by" in job and not job["approved_by"]:
+        raise GuardError(f"owner approval missing: {job_path} declares approved_by but it is empty; the owner fills "
+                         "it in after reviewing the --dry-run pre-estimate (E04-REQ-27, INV-24)")
     rp, caps = config["runpod"], config["caps"]
     ledger = ledger_path(config)
     candidates = plan(config, job, ledger)
@@ -425,8 +430,11 @@ def main(argv: list[str] | None = None, api: RunPodApi | None = None) -> int:
     config = load_runpod_config(args.config)
 
     if args.cmd == "launch" and args.dry_run:
-        for gpu, estimate in plan(config, load_job(args.job), ledger_path(config)):
+        job = load_job(args.job)
+        for gpu, estimate in plan(config, job, ledger_path(config)):
             print(f"allowed: {gpu['id']} at ${gpu['hourly_usd']}/h, pre-estimate ${estimate:.4f}")
+        if "approved_by" in job and not job["approved_by"]:
+            print("approval: missing; launch is refused until the owner sets approved_by in the job")
         return 0
     key = load_runpod_key()
     api = api or RunPodApi(GraphQL(key, config["runpod"].get("endpoint", "https://api.runpod.io/graphql")))

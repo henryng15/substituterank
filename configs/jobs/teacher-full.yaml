@@ -1,0 +1,54 @@
+# Pod job: E04 story 2 full B4 run (configs/teacher_full.yaml), then the B4 pool scoring and rerank_k sweep on the
+# fused validation pool (configs/b4_eval.yaml `pool`), in ONE pod. Run through the E03 story 3.2 guardrails.
+# NOT ready and NOT launched by the story 2 agent. Before launch:
+#   1. pilot job done and reported; configs/teacher_full.yaml filled in and passing `teacher_runs --check`;
+#   2. the local eval-RRF-validation run exists; replace RRF_RUN below and set pool.rrf_run in configs/b4_eval.yaml;
+#   3. replace PILOT_RUN below with the chosen pilot's folder (train.pilot_run_id, the ladder gate);
+#   4. dry-run, compare with the measured pilot cost, then the owner sets approved_by (E04-REQ-27).
+#   uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-full.yaml --dry-run
+name: teacher-full
+approved_by: null                   # the owner, after reviewing the dry-run pre-estimate
+pilot_run: experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13
+steps: 36000                        # step-equivalents at 0.426 s: 23,496 steps (2 epochs x 11,748 at batch 32) +
+                                    # ~5,060 for 13 validation passes and checkpoint saves + ~1,580 for the P-A
+                                    # re-check, P-C pass and data load + ~5,920 for the pool (746,400 pairs at
+                                    # ~303 pairs/s) + ~150 pod tests; early stopping can end training sooner
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments models/teacher-b4-deberta-v3-base-full;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/pod checks start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider tests/training/test_teacher_smoke.py tests/unit/test_teacher_losses.py
+  tests/training/test_teacher_gpu.py 2>&1 | tee experiments/teacher-checks.log;
+  date -u +%FT%TZ | sed 's/^/training start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.training.teacher_runs --plan configs/teacher_full.yaml
+  --device cuda --platform runpod --tracker none 2>&1 | tee experiments/train-stdout.log;
+  rm -rf experiments/*-reranker-teacher-*/checkpoints;
+  date -u +%FT%TZ | sed 's/^/pool start /' | tee -a experiments/pod-timeline.log;
+  python -m substituterank.evaluation.teacher_report pool --config configs/b4_eval.yaml --device cuda
+  --platform runpod 2>&1 | tee experiments/pool-stdout.log;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:
+  - experiments
+  - models/teacher-b4-deberta-v3-base-full
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/deberta-v3-base-pretrained/config.json
+  - models/deberta-v3-base-pretrained/tokenizer_config.json
+  - models/deberta-v3-base-pretrained/spm.model
+  - models/deberta-v3-base-pretrained/pytorch_model.bin
+  - experiments/PILOT_RUN/run.json                      # the chosen pilot's run.json at train.pilot_run_id
+  - experiments/RRF_RUN/run.json                        # the eval-RRF-validation run (pool.rrf_run)
+  - experiments/RRF_RUN/per_query/P-B-validation.jsonl

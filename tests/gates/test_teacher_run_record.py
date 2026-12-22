@@ -55,3 +55,36 @@ def test_config_hash_in_record_is_resolved_config(record):
     cfg = tr.check_config(yaml.safe_load(path.read_text()))
     cfg["compute"]["device"] = "cpu"
     assert rec["config_sha256"] == config_sha256(cfg)
+
+
+POD_COMPUTE = {"provider": "runpod", "gpu_type": "NVIDIA RTX 4000 Ada Generation", "pod_hours": 0.5,
+               "hourly_price_usd": 0.20, "cost_usd": 0.10, "pre_estimate_usd": 0.45, "pod_terminated": True,
+               "volume_deleted": True}
+
+
+def test_runpod_record_cost_fields():
+    """E04-REQ-30: a teacher pod record carries every cost field (fixture values)."""
+    from substituterank.compute.guard import GuardError, check_runpod_record
+
+    with pytest.raises(GuardError, match="gpu_type"):
+        check_runpod_record({"compute": {k: v for k, v in POD_COMPUTE.items() if k != "gpu_type"}})
+    check_runpod_record({"compute": POD_COMPUTE})
+
+
+def test_pod_record_requires_shutdown_flags():
+    """E04-REQ-31: the pod is terminated and every network volume deleted."""
+    from substituterank.compute.guard import GuardError, check_runpod_record
+
+    for flag in ("pod_terminated", "volume_deleted"):
+        with pytest.raises(GuardError, match=flag):
+            check_runpod_record({"compute": {**POD_COMPUTE, flag: False}})
+
+
+def test_selection_reason_names_validation_metric():
+    """E04-REQ-38: the reason names the validation metric and value; empty or test-split reasons are rejected."""
+    from substituterank.training.teacher_selection import SelectionError, check_selection_reason
+
+    check_selection_reason("validation macro_f1 at step 3000")
+    for bad in ("", "test_official macro_f1 at step 3000"):
+        with pytest.raises(SelectionError, match="E04-REQ-38"):
+            check_selection_reason(bad)

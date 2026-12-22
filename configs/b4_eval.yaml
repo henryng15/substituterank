@@ -1,0 +1,27 @@
+# E04 story 2: B4 on validation against retrieval-only (configs for evaluation/teacher_report.py; AD-17).
+#   pool   (pod, after the full run): score the RRF validation P-B top 100 once, sweep rerank_k (E04-REQ-40)
+#   report (local CPU, no model):     P-A / P-B / P-C reports with paired CIs; unset runs stay `pending`
+#   freeze (owner):                   the B4 hand-off record for E05 and E06 (E04-REQ-49)
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+tracker: none
+compute:
+  approved_by: owner-overnight-authorization (D-024)
+  platform: local                        # pool on a pod: --platform runpod
+  device: auto
+  precision: bf16                        # bf16 autocast on CUDA only
+  eval_batch_size: 128
+teacher:
+  artifact_dir: models/teacher-b4-deberta-v3-base-full   # the B4 candidate the pool scores and freeze hands off
+pool:
+  rrf_run: null                          # eval-RRF-validation run (E03 3.5 benchmark); its P-B file holds the top 100
+  rerank_k_grid: [10, 20, 50, 100]       # CT-15 sweep; chosen by validation P-B nDCG@10, ties keep the smaller K
+label_sets: {es: [E, S], e: [E]}         # as configs/retrieval.yaml benchmark.label_sets (O-04)
+runs:                                    # run folders (CT-11); null: that report section stays pending
+  pilot_plan: null                       # the teacher_runs plan run of configs/teacher_pilots.yaml
+  B4: null                               # the full teacher run (P-A and P-C files)
+  B4_pool: null                          # the `pool` run (P-B file, rerank_k)
+  B0: null                               # eval-B0-validation run (P-A and P-B files)
+  B1: null                               # eval-B1-validation run
+  RRF: null                              # eval-RRF-validation run (the same as pool.rrf_run)

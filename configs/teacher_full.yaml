@@ -1,0 +1,36 @@
+# E04 story 2 full B4 run (TRAINING_PLAN §8.1 rung 3), one pod job (configs/jobs/teacher-full.yaml):
+#   python -m substituterank.training.teacher_runs --plan configs/teacher_full.yaml --device cuda --platform runpod
+# NOT ready to launch: after the pilot job, `teacher_report report` prints `selections`; copy each chosen value and
+# its validation reason into `set` and `choices` below, set train.pilot_run_id to the pilot run of the chosen
+# configuration, then check locally (no data, no model):
+#   uv run python -m substituterank.training.teacher_runs --plan configs/teacher_full.yaml --check
+# The runner refuses the full rung until every choice names its value and a validation reason (E04-REQ-37) and the
+# pilot improved or was explained (E04-REQ-28). Values below are the pilot defaults, not chosen values.
+name: teacher-full
+base_config: configs/reranker.yaml
+seeds: [13]
+drop_checkpoints: true
+runs:
+  - name: full
+    set:
+      model: {artifact_id: teacher-b4-deberta-v3-base-full}   # new id: the pilot artifact E06 may read stays as is
+      heads: [esci]                      # from selections.heads
+      loss: {imbalance: ce, lambda_2: 1.0}   # from selections.imbalance and selections.lambda_2
+      serialization: {fields: [title, brand, color, features, description]}   # from the input ablation
+      train:
+        rung: full
+        max_pairs: null                  # every small_version US train pair (375,938 before the challenge exclusion)
+        epochs: 2                        # TRAINING_PLAN §8: 2-3 trial epochs; early stopping ends it sooner
+        pilot_run_id: null               # <runner run>/pod/experiments/<pilot run> of the chosen config (uploaded)
+      checkpoint: {every_steps: 2000}    # ~64,000 pairs between validation passes, the pilot size
+      selection: {metric: ndcg@10, patience: 3}   # E04-REQ-39
+    choices:                             # E04-REQ-37: value = the config value above, reason cites validation
+      lr: {value: 2.0e-5, reason: null}
+      max_seq_len: {value: 256, reason: null}
+      batch_size: {value: 32, reason: null}
+      epochs: {value: 2, reason: null}
+      imbalance: {value: ce, reason: null}
+      lambda_1: {value: 0.0, reason: null}
+      lambda_2: {value: 1.0, reason: null}
+      heads: {value: [esci], reason: null}
+      serialization_fields: {value: [title, brand, color, features, description], reason: null}

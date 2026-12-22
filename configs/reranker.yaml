@@ -32,6 +32,7 @@ gain_weights: [1.0, 0.1, 0.01, 0.0]      # Σ wₖ·pₖ score when the ranking 
 loss:
   imbalance: ce                          # ce | inverse_frequency | sqrt_inverse_frequency | balanced_sampling | focal
   focal_gamma: 2.0                       # used by focal only
+  focal_after: null                      # focal only: run folders of the class-weighting and balanced-sampling runs (E04-REQ-36)
   lambda_1: 0.0                          # L_constraint weight (story 3)
   lambda_2: 1.0                          # L_rank weight, used when the rank head is on
 train:
@@ -47,9 +48,11 @@ train:
   max_grad_norm: 1.0
   eval_batch_size: 128
   challenge_freeze_manifest: null        # null: the CT-04 challenge pointer; INV-10 exclusion
+  pilot_run_id: null                     # full rung only: the pilot run (improved or explained), E04-REQ-28
 checkpoint:
   every_steps: 500                       # N (AD-21); also at each epoch end and the last step
   prune: true                            # keep only the best and the last checkpoint (~2.2 GB each)
 selection:
   enabled: true                          # false: smoke rung, no validation pass (measures seconds/step)
   metric: ndcg@10                        # ndcg@10 (validation P-A) | macro_f1 (same rows)
+  patience: null                         # early stop after N validation passes without a new best; null: off

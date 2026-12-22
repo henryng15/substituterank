@@ -1,0 +1,29 @@
+# E04 story 2 pilot comparisons (TRAINING_PLAN §1.3, §5.4, §8.1), one pod job (configs/jobs/teacher-pilots.yaml):
+#   python -m substituterank.training.teacher_runs --plan configs/teacher_pilots.yaml --device cuda --platform runpod
+# Every run is configs/reranker.yaml (the measured pilot: ESCI head, ce, full text, 64,000 pairs, 2,000 steps at
+# batch 32, validation every 500 steps) with ONE setting changed, on one seed set (E04-REQ-41). esci-ce repeats
+# the measured pilot so every compared run comes from one job, code version and GPU. Focal loss is not in this
+# plan: it runs only after the class-weighting and balanced-sampling results (E04-REQ-36) and only if S and C
+# still score low. Results are compared by `teacher_report report` (configs/b4_eval.yaml runs.pilot_plan).
+name: teacher-pilots
+base_config: configs/reranker.yaml
+seeds: [13]
+drop_checkpoints: true                   # pod disk: ~4.4 GB of raw checkpoints per run; artifacts stay in models/
+runs:
+  - name: rank-smoke                     # smoke rung of the ESCI + ranking stage on CUDA (ladder, E04-REQ-28)
+    set: {heads: [esci, rank], model: {artifact_id: teacher-b4-rank-smoke},
+          train: {rung: smoke, max_pairs: 640, max_steps: 20}, selection: {enabled: false}}
+  - name: esci-ce                        # B4-esci: ESCI head, Σwₖpₖ score, plain CE (stage, imbalance, input baseline)
+    set: {model: {artifact_id: teacher-b4-pilot-esci-ce}}
+  - name: esci-inverse_frequency         # class weighting ∝ 1/frequency
+    set: {model: {artifact_id: teacher-b4-pilot-esci-inv}, loss: {imbalance: inverse_frequency}}
+  - name: esci-sqrt_inverse_frequency    # class weighting ∝ 1/sqrt(frequency)
+    set: {model: {artifact_id: teacher-b4-pilot-esci-sqrt}, loss: {imbalance: sqrt_inverse_frequency}}
+  - name: esci-balanced_sampling         # per-batch E/S/C/I stratification
+    set: {model: {artifact_id: teacher-b4-pilot-esci-bal}, loss: {imbalance: balanced_sampling}}
+  - name: esci-title                     # input ablation: title only (serialization_version v1-title), E04-REQ-47
+    set: {model: {artifact_id: teacher-b4-pilot-esci-title}, serialization: {fields: [title]}}
+  - name: rank-l0.3                      # ESCI + ranking objective, λ₂ = 0.3 (E04-REQ-33, λ sensitivity)
+    set: {model: {artifact_id: teacher-b4-pilot-rank-l03}, heads: [esci, rank], loss: {lambda_2: 0.3}}
+  - name: rank-l1.0                      # ESCI + ranking objective, λ₂ = 1.0
+    set: {model: {artifact_id: teacher-b4-pilot-rank-l10}, heads: [esci, rank], loss: {lambda_2: 1.0}}
