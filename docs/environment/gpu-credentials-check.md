@@ -11,6 +11,7 @@ money was spent. Related: [gpu-options.md](gpu-options.md), D-022 (USD 10 RunPod
 | Check | Result |
 |---|---|
 | RunPod GraphQL auth (`myself`) | **FAIL**: HTTP 401, body `{"error":{}}`, with `Authorization: Bearer`, with a bare `Authorization` header, and with `?api_key=` |
+| RunPod GraphQL auth, re-check 2026-12-22 after the owner replaced the key | **OK**: HTTP 200; `clientBalance` USD 10.09, `currentSpendPerHr` 0, no pods |
 | RunPod key shape | Matches `rpa_[A-Za-z0-9]+`, with no CR, quote or space, so the 401 is not a `.env` parsing problem |
 | RunPod balance, spend/h, pods | Unknown, because auth failed |
 | RunPod REST (`rest.runpod.io/v1`) | Not tested: the host did not resolve from this machine |
@@ -121,9 +122,7 @@ uvx kaggle datasets files notsalmankhan/amazon-esci-shopping-queries
 
 ## Owner actions needed
 
-- **RunPod key returns 401.** Create a new API key in RunPod Settings → API Keys with
-  read/write (not restricted) permission, and replace `RUNPOD_API_KEY` in `.env`. Then re-run
-  the `myself` query to confirm the balance and that no pods are running.
+- ~~RunPod key returns 401.~~ Resolved 2026-12-22: the owner replaced the key, and the re-check returned HTTP 200 with a balance of USD 10.09 and no pods.
 - **Kaggle phone verification:** confirm it at kaggle.com → Settings → Phone Verification.
   GPU, and internet if used, need it.
 - Kaggle Secrets (for example `HF_TOKEN`) can be added only in the web UI, if ever needed.
