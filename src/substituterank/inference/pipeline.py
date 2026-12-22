@@ -1,6 +1,7 @@
-"""CT-14 SearchPipeline, retrieval-only skeleton (E02-REQ-70 … REQ-77).
+"""CT-14 SearchPipeline: retrieval skeleton (E02-REQ-70 … REQ-77) and the fused RRF pool (E03-REQ-65 … REQ-79).
 
-Usage: `SearchPipeline.from_config("configs/retrieval.yaml").search(SearchRequest(query=..., system="B0"))`.
+Usage: `SearchPipeline.from_config("configs/retrieval.yaml").search(SearchRequest(query=..., system="RRF"))`.
+Systems: B0 runs only BM25, B1 only the configured dense index (B1, B2 …), RRF runs both and fuses them.
 """
 
 from __future__ import annotations
@@ -16,16 +17,18 @@ from pydantic import BaseModel, Field
 from substituterank.common.config import load_config
 from substituterank.retrieval.bm25 import BM25Index
 from substituterank.retrieval.dense import DenseIndex, Encoder, model_dir
-from substituterank.retrieval.manifests import MANIFEST_FILE, compat_mismatch, read_manifest
+from substituterank.retrieval.fusion import RetrievalUnavailable, rrf_fuse
+from substituterank.retrieval.manifests import MANIFEST_FILE, ManifestError, compat_mismatch, read_manifest
 
 STAGES = ["extract", "retrieve_bm25", "retrieve_dense", "fuse", "rerank_student", "rerank_teacher", "verify",
           "rank_and_explain"]
 SYSTEM_STAGE = {"B0": "retrieve_bm25", "B1": "retrieve_dense"}
+BRANCHES = ("retrieve_bm25", "retrieve_dense")
 
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1)
-    system: Literal["B0", "B1"] = "B0"
+    system: Literal["B0", "B1", "RRF"] = "B0"
     top_k: int = Field(10, ge=1)
     # Evaluation only (P-A): score just these product IDs instead of the whole catalog.
     candidate_ids: list[str] | None = None
@@ -56,22 +59,35 @@ class IndexRefused(RuntimeError):
                                                       "or catalog (AD-9)" if field else "index not built"))
 
 
+def degraded_modes(served: list[str]) -> list[str]:
+    """FP-5 / FP-6 mode for the retrieval branches that serve; FP-7 when none does."""
+    if len(served) == len(BRANCHES):
+        return []
+    if not served:
+        return [RetrievalUnavailable.code]
+    return ["lexical_only"] if served == ["retrieve_bm25"] else ["dense_only"]
+
+
 def catalog_info(processed_dir: Path) -> dict[str, str]:
     report = json.loads((Path(processed_dir) / "data_quality.json").read_text())
     return {"catalog_sha256": report["catalog_sha256"], "serialization_version": report["serialization_version"]}
 
 
 class SearchPipeline:
-    """One object for every caller (AD-2); each system runs only its own retrieval branch."""
+    """One object for every caller (AD-2); B0 and B1 run one branch, RRF runs both and fuses them."""
 
     def __init__(self, *, bm25: BM25Index | None = None, dense: DenseIndex | None = None,
                  encoder: Encoder | None = None, manifests: list[dict[str, Any]] | None = None,
-                 refused: dict[str, str] | None = None):
+                 refused: dict[str, str] | None = None, rrf_k: int = 60, branch_depth: int = 100):
         self.bm25, self.dense, self.encoder = bm25, dense, encoder
         self.refused = dict(refused or {})
+        self.rrf_k, self.branch_depth = rrf_k, branch_depth
         built = {"retrieve_bm25": bm25 is not None, "retrieve_dense": dense is not None and encoder is not None}
+        degraded = degraded_modes([s for s in BRANCHES if built[s]])
         self.health: dict[str, Any] = {
-            "status": "degraded" if self.refused else "healthy",
+            "status": "degraded" if degraded else "healthy",
+            "degraded": degraded,
+            "index_ids": [self._index(s).manifest["index_id"] for s in BRANCHES if built[s]],
             "manifests": list(manifests or []),
             "refused": self.refused,
             "loaded_stages": [s for s in STAGES if built.get(s)],
@@ -101,20 +117,30 @@ class SearchPipeline:
             manifests += [_entry("model", model_m["artifact_id"], model_m),
                           _entry("index", index_m["index_id"], index_m)]
             field = compat_mismatch(model_m, index_m, catalog["catalog_sha256"])
+            if not field:
+                try:
+                    dense = DenseIndex.load(dense_dir, index_m)
+                except ManifestError:  # the id map file does not hash to the manifest (AD-9)
+                    field = "id_map_sha256"
             if field:
                 refused["retrieve_dense"] = field
             else:
                 encoder = Encoder(mdir, max_seq_length=model_m["max_seq_len"], query_prefix=model_m["query_prefix"],
                                   pooling=model_m["pooling"])
-                dense = DenseIndex.load(dense_dir, index_m)
-        return cls(bm25=bm25, dense=dense, encoder=encoder, manifests=manifests, refused=refused)
+        fusion = cfg.get("fusion") or {}
+        return cls(bm25=bm25, dense=dense, encoder=encoder, manifests=manifests, refused=refused,
+                   rrf_k=int(fusion.get("k", 60)), branch_depth=int(fusion.get("branch_depth", 100)))
 
     def available(self, system: str) -> None:
-        stage = SYSTEM_STAGE[system]
-        if stage in self.refused:
-            raise IndexRefused(system, self.refused[stage])
-        if stage not in self.health["loaded_stages"]:
-            raise IndexRefused(system, None)
+        """Evaluation guard: the system's branches (both for RRF) must be loaded, never degraded."""
+        for stage in BRANCHES if system == "RRF" else [SYSTEM_STAGE[system]]:
+            if stage in self.refused:
+                raise IndexRefused(system, self.refused[stage])
+            if stage not in self.health["loaded_stages"]:
+                raise IndexRefused(system, None)
+
+    def _index(self, stage: str) -> Any:
+        return self.bm25 if stage == "retrieve_bm25" else self.dense
 
     def retrieve_bm25(self, request: SearchRequest) -> list[tuple[int, float]]:
         assert self.bm25 is not None
@@ -131,7 +157,43 @@ class SearchPipeline:
             return list(zip(rows, self.dense.score_rows(qvec, rows)))
         return self.dense.search(qvec, request.top_k)
 
+    def fused(self, request: SearchRequest) -> SearchResponse:
+        """Both branches at `branch_depth`, RRF, top `min(top_k, branch_depth)`; a failed branch degrades (FP-5 … 7)."""
+        t0 = time.perf_counter_ns()
+        depth = len(request.candidate_ids) if request.candidate_ids is not None else self.branch_depth
+        branch_request = request.model_copy(update={"top_k": depth})
+        timings: dict[str, float] = {}
+        ranked, served = [], []
+        for stage in BRANCHES:
+            if stage not in self.health["loaded_stages"]:
+                continue
+            start = time.perf_counter_ns()
+            try:
+                hits = getattr(self, stage)(branch_request)
+            except Exception:  # noqa: BLE001 - FP-6 (or a dense failure): this branch drops out of the request
+                hits = None
+            timings[stage] = (time.perf_counter_ns() - start) / 1e6
+            if hits is not None:
+                keys = self._index(stage).keys
+                ranked.append([keys[r] for r, _ in sorted(hits, key=lambda h: (-h[1], h[0]))[:depth]])
+                served.append(stage)
+        if not served:
+            raise RetrievalUnavailable("no retrieval branch returned results (FP-7)")
+        start = time.perf_counter_ns()
+        pool = rrf_fuse(ranked, self.rrf_k)[:min(request.top_k, depth)]
+        timings["fuse"] = (time.perf_counter_ns() - start) / 1e6
+        results = [SearchResult(rank=i + 1, product_locale=key[0], product_id=key[1], score=score)
+                   for i, (key, score) in enumerate(pool)]
+        artifacts = {"index_ids": [self._index(s).manifest["index_id"] for s in served],
+                     "model_artifact_ids": [self.dense.manifest["model_artifact_id"]]  # type: ignore[union-attr]
+                     if "retrieve_dense" in served else []}
+        timings["total"] = (time.perf_counter_ns() - t0) / 1e6
+        return SearchResponse(request_id=uuid.uuid4().hex, system_id="RRF", results=results,
+                              degraded=degraded_modes(served), artifacts=artifacts, timings_ms=timings)
+
     def search(self, request: SearchRequest) -> SearchResponse:
+        if request.system == "RRF":
+            return self.fused(request)
         self.available(request.system)
         stage = SYSTEM_STAGE[request.system]
         t0 = time.perf_counter_ns()

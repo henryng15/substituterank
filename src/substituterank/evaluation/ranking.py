@@ -123,6 +123,7 @@ def evaluate_ranking(lines: list[dict[str, Any]], judgments: dict[str, dict[str,
     per_query = {ln["query_id"]: query_metrics(ln["ranked"], judgments.get(ln["query_id"], {}), cfg)
                  for ln in lines}
     metrics = aggregate(per_query)
+    metrics["n_failed"] = sum(bool(ln.get("failed")) for ln in lines)  # FP-7: kept in n_queries, scored 0
     metrics["relevant_labels"] = list(cfg["relevant_labels"])
     breakdowns: dict[str, Any] = {}
     if sources:

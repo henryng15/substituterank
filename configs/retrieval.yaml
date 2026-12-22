@@ -28,3 +28,9 @@ benchmark:
   split: validation
   top_k: 100                               # P-B retrieves the top 100 from the full catalog
   label_sets: {es: [E, S], e: [E]}         # O-04 open: Recall@K and MRR under E+S and E-only side by side
+fusion:                                    # E03 story 3.5: system RRF fuses retrieve_bm25 and the dense index above
+  k: 60                                    # serving k; set it to the k that `run_baselines rrf` chose on validation (INV-2)
+  branch_depth: 100                        # candidates per branch and size of the fused pool (E03-REQ-66)
+  grid: [10, 30, 60, 100]                  # validation P-B grid for k; ties keep the earlier value
+  selection_metric: recall@100
+  selection_label_set: es                  # a key of benchmark.label_sets

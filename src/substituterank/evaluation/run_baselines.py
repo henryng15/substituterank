@@ -1,10 +1,11 @@
-"""S1 baselines B0 (BM25) and B1 (pretrained BGE, exact) on validation (E02 story 2.2).
+"""S1 baselines B0 (BM25) and B1 (pretrained BGE, exact) on validation (E02 story 2.2), and RRF (E03 story 3.5).
 
 Usage:
   python -m substituterank.evaluation.run_baselines build-b0 --config configs/retrieval.yaml
   python -m substituterank.evaluation.run_baselines build-b1 --config configs/retrieval.yaml --approved-by <owner>
   python -m substituterank.evaluation.run_baselines benchmark --config configs/retrieval.yaml
   python -m substituterank.evaluation.run_baselines gate --config configs/retrieval.yaml --workdir /tmp/sr-s1-gate
+  python -m substituterank.evaluation.run_baselines rrf --config configs/retrieval.yaml
 
 Every ranked list comes from `SearchPipeline.search` (AD-2). Labels are read only from official-train rows,
 which hold `train` and `validation` (INV-3).
@@ -45,6 +46,7 @@ PROTOCOLS = ["P-A", "P-B"]
 JUDGED_VERSION = {"P-A": "small_version", "P-B": "large_version"}
 COMPARED = {"P-A": ["ndcg@10", "ndcg@20", "map"],
             "P-B": ["ndcg@10", "ndcg@20", "map", "recall@10", "recall@50", "recall@100", "mrr"]}
+PAIRS = [("B1", "B0"), ("RRF", "B0"), ("RRF", "B1")]  # (system_a, system_b): delta = a - b
 
 
 class GateError(RuntimeError):
@@ -175,22 +177,32 @@ def build_b1(cfg_path: Path, experiments: Path, tracker: str | None = None, argv
 
 def _report_fields(cfg: dict[str, Any], data: EvalData, revisions: dict[str, Any], hardware: dict,
                    argv: list[str] | None) -> dict[str, Any]:
-    return {"question": f"How do B0 (BM25) and B1 (pretrained BGE, exact) compare on {data.split}?",
+    return {"question": f"How do {', '.join(revisions)} compare on {data.split}?",
             "split_manifest_sha256": data.split_manifest_sha256, "revisions": revisions,
             "command_and_config": {"command": [sys.executable, "-m", __name__, *(argv or [])],
                                    "config_sha256": config_sha256(cfg)},
             "seeds": [int(cfg["seed"])], "hardware": hardware, "decision": "pending",
-            "limitations": ["single run: B0 and B1 are deterministic, no seed variance"]}
+            "limitations": ["single run: retrieval is deterministic for fixed artifacts, no seed variance"]}
+
+
+def _revision(pipeline: SearchPipeline, system: str) -> dict[str, Any]:
+    m = (pipeline.bm25 if system == "B0" else pipeline.dense).manifest  # type: ignore[union-attr]
+    if system == "B0":
+        return {"index_type": m["index_type"], "k1": m["k1"], "b": m["b"]}
+    if system == "B1":
+        return {"model_revision": m["model_revision"], "index_type": m["index_type"]}
+    return {"rrf_k": pipeline.rrf_k, "branch_depth": pipeline.branch_depth, "dense_index_id": m["index_id"],
+            "model_revision": m["model_revision"]}
 
 
 def benchmark(cfg_path: Path, experiments: Path, tracker: str | None = None, argv: list[str] | None = None,
-              systems: list[str] | None = None) -> Path | None:
-    """Validation P-A and P-B for each system, then CT-13 reports with B1 - B0 paired CIs (E02-REQ-79 … 81)."""
+              systems: list[str] | None = None, pipeline: SearchPipeline | None = None) -> Path | None:
+    """Validation P-A and P-B for each system, then CT-13 reports with paired CIs for each of PAIRS run."""
     cfg = load_config(cfg_path)
     eval_cfg = load_config(cfg["evaluation_config"])
     bench = cfg["benchmark"]
     systems = systems or list(bench["systems"])
-    pipeline = SearchPipeline.from_config(cfg_path)
+    pipeline = pipeline or SearchPipeline.from_config(cfg_path)
     for system in systems:
         pipeline.available(system)  # E02-REQ-72: stop before any CT-12 file
     data = load_eval_data(cfg, bench["split"], Path(eval_cfg["frozen_ledger"]))
@@ -199,15 +211,15 @@ def benchmark(cfg_path: Path, experiments: Path, tracker: str | None = None, arg
     rows: dict[str, dict[str, Any]] = {}
     revisions: dict[str, Any] = {}
     for system in systems:
-        index = pipeline.bm25 if system == "B0" else pipeline.dense
+        index = pipeline.dense if system == "B1" else pipeline.bm25  # RRF: both share the catalog key order
         assert index is not None
-        m = index.manifest
-        revisions[system] = ({"index_type": m["index_type"], "k1": m["k1"], "b": m["b"]} if system == "B0"
-                             else {"model_revision": m["model_revision"], "index_type": m["index_type"]})
+        m = (pipeline.bm25 if system == "B0" else pipeline.dense).manifest  # type: ignore[union-attr]
+        revisions[system] = _revision(pipeline, system)
         ctx = _start(cfg_path, cfg, experiments, "eval", f"{system}-{data.split}", tracker, argv, hardware)
         ids = [pid for _, pid in index.keys]
+        index_ids = pipeline.health["index_ids"] if system == "RRF" else [m["index_id"]]
         out: dict[str, Any] = {"run_id": ctx.record["run_id"], "paths": {}, "per_query": {}, "metrics": {},
-                               "index_id": m["index_id"], "model_artifact_id": m.get("model_artifact_id")}
+                               "index_ids": index_ids, "model_artifact_id": m.get("model_artifact_id")}
         for protocol in PROTOCOLS:
             lines = run_protocol(pipeline, system, protocol, data, bench["top_k"], ids)
             out["paths"][protocol] = str(write_per_query(per_query_path(ctx.run_dir, protocol, data.split), lines))
@@ -220,12 +232,14 @@ def benchmark(cfg_path: Path, experiments: Path, tracker: str | None = None, arg
                           per_query_outputs=str(ctx.run_dir / "per_query"), validation_metrics=out["metrics"],
                           base_checkpoint_revision=m.get("model_revision"), splits_read=data.splits_read,
                           pipeline_health=pipeline.health, absent_stages=pipeline.health["absent_stages"],
-                          index_ids=[m["index_id"]])
+                          index_ids=index_ids,
+                          **({"rrf_k": pipeline.rrf_k, "dense_index_id": m["index_id"]} if system == "RRF" else {}))
         ctx.finish(outcome="success", metrics=out["metrics"])
         rows[system] = out
         _log(ctx, f"{system}: {json.dumps({k: v.get('ndcg@10') for k, v in out['metrics'].items()})}")
 
-    bctx = _start(cfg_path, cfg, experiments, "eval", f"s1-benchmark-{data.split}", tracker, argv, hardware)
+    name = "rrf-benchmark" if "RRF" in systems else "s1-benchmark"
+    bctx = _start(cfg_path, cfg, experiments, "eval", f"{name}-{data.split}", tracker, argv, hardware)
     fields = _report_fields(cfg, data, revisions, hardware, argv)
     reports, comparisons_all = {}, []
     for protocol in PROTOCOLS:
@@ -235,16 +249,15 @@ def benchmark(cfg_path: Path, experiments: Path, tracker: str | None = None, arg
             metrics: dict[str, Any] = {n: {s: rows[s]["metrics"][key][n] for s in systems}
                                        for n in names if n != "relevant_labels"}
             metrics["relevant_labels"] = list(labels)
-            comparisons = []
-            if {"B0", "B1"} <= set(systems):
-                comparisons = _compare(rows, protocol, key, fields, metrics, experiments, eval_cfg)
+            comparisons = [c for a, b in PAIRS if {a, b} <= set(systems)
+                           for c in _compare(rows, protocol, key, fields, metrics, experiments, eval_cfg, a, b)]
             header = {"protocol": protocol, "question": fields["question"], "systems": systems, "split": data.split,
                       "split_manifest_sha256": data.split_manifest_sha256,
                       "run_ids": [rows[s]["run_id"] for s in systems], "seeds": fields["seeds"],
                       "hardware": hardware, "n_queries": len(data.query_ids), "evidence_label": "MEASURED",
-                      "index_ids": [rows[s]["index_id"] for s in systems],
-                      "model_artifact_ids": [rows[s]["model_artifact_id"] for s in systems
-                                             if rows[s]["model_artifact_id"]],
+                      "index_ids": list(dict.fromkeys(i for s in systems for i in rows[s]["index_ids"])),
+                      "model_artifact_ids": list(dict.fromkeys(rows[s]["model_artifact_id"] for s in systems
+                                                               if rows[s]["model_artifact_id"])),
                       "judgment_version": JUDGED_VERSION[protocol],
                       "per_query_paths": {s: rows[s]["paths"][protocol] for s in systems},
                       "limitations": list(fields["limitations"])}
@@ -260,26 +273,67 @@ def benchmark(cfg_path: Path, experiments: Path, tracker: str | None = None, arg
 
 
 def _compare(rows: dict[str, Any], protocol: str, key: str, fields: dict[str, Any], metrics: dict[str, Any],
-             experiments: Path, eval_cfg: dict[str, Any]) -> list[dict[str, Any]]:
+             experiments: Path, eval_cfg: dict[str, Any], sys_a: str, sys_b: str) -> list[dict[str, Any]]:
     out = []
     for metric in COMPARED[protocol]:
-        a, b = rows["B1"]["per_query"][key], rows["B0"]["per_query"][key]
+        a, b = rows[sys_a]["per_query"][key], rows[sys_b]["per_query"][key]
         qids = [q for q in a if a[q][metric] is not None and b[q][metric] is not None]
         if not qids:
             continue
         row = {s: {"protocol": protocol, "system_id": s, "run_ids": [rows[s]["run_id"]],
-                   "per_query_path": rows[s]["paths"][protocol]} for s in ("B1", "B0")}
-        entry = build_comparison(row["B1"], row["B0"], {q: a[q][metric] for q in qids},
+                   "per_query_path": rows[s]["paths"][protocol]} for s in (sys_a, sys_b)}
+        entry = build_comparison(row[sys_a], row[sys_b], {q: a[q][metric] for q in qids},
                                  {q: b[q][metric] for q in qids},
                                  {**fields, "metrics": {metric: metrics[metric]}}, experiments_root=experiments,
                                  metric=metric, n_resamples=int(eval_cfg["n_resamples"]),
                                  seed=int(eval_cfg["bootstrap_seed"]), n_examples=int(eval_cfg["n_examples"]))
         ci = entry["paired_ci"]
-        entry.update(system_a="B1", system_b="B0", label_set=key.split("/", 1)[1], delta=ci["delta"],
+        entry.update(system_a=sys_a, system_b=sys_b, label_set=key.split("/", 1)[1], delta=ci["delta"],
                      ci95_low=ci["ci95_low"], ci95_high=ci["ci95_high"], n_resamples=ci["n_resamples"],
                      paired=True, decision="keep" if ci["ci95_low"] > 0 else "drop")
         out.append(entry)
     return out
+
+
+# ---------------------------------------------------------------- RRF k on validation (E03-REQ-70, REQ-71)
+
+def choose_rrf_k(values: dict[int, float | None], *, metric: str, labels: list[str],
+                 dense_index_id: str) -> dict[str, Any]:
+    """CT-11 fields for the k with the best validation P-B value (INV-2); ties keep the earlier grid value."""
+    best = max(values, key=lambda k: values[k] or 0.0)
+    return {"rrf_k": best, "dense_index_id": dense_index_id, "selected_checkpoint": f"rrf_k={best}",
+            "selection_reason": f"max validation P-B {metric} ({'+'.join(labels)} relevant) over RRF k {list(values)}",
+            "validation_metrics": {f"k={k}": v for k, v in values.items()}}
+
+
+def tune_rrf(cfg_path: Path, experiments: Path, tracker: str | None = None, argv: list[str] | None = None) -> Path:
+    """Choose RRF k on validation P-B, then benchmark B0, the dense branch and RRF with paired CIs."""
+    cfg = load_config(cfg_path)
+    eval_cfg = load_config(cfg["evaluation_config"])
+    fcfg, bench = cfg["fusion"], cfg["benchmark"]
+    pipeline = SearchPipeline.from_config(cfg_path)
+    pipeline.available("RRF")  # both branches loaded, before any CT-12 file
+    assert pipeline.bm25 is not None and pipeline.dense is not None
+    data = load_eval_data(cfg, "validation", Path(eval_cfg["frozen_ledger"]))
+    ctx = _start(cfg_path, cfg, experiments, "eval", "rrf-k-validation", tracker, argv)
+    judged = judged_lists(data.judgments, data.query_ids, JUDGED_VERSION["P-B"])
+    labels, metric = list(bench["label_sets"][fcfg["selection_label_set"]]), fcfg["selection_metric"]
+    ids = [pid for _, pid in pipeline.bm25.keys]
+    values: dict[int, float | None] = {}
+    for k in fcfg["grid"]:
+        pipeline.rrf_k = int(k)
+        lines = run_protocol(pipeline, "RRF", "P-B", data, bench["top_k"], ids)
+        values[int(k)] = evaluate_ranking(lines, judged, {**eval_cfg, "relevant_labels": labels})["metrics"][metric]
+        _log(ctx, f"RRF k={k} validation P-B {metric}={values[int(k)]}")
+    fields = choose_rrf_k(values, metric=metric, labels=labels, dense_index_id=pipeline.dense.manifest["index_id"])
+    ctx.record.update(split_manifest_sha256=data.split_manifest_sha256, splits_read=data.splits_read,
+                      n_validation_queries=len(data.query_ids), index_ids=pipeline.health["index_ids"],
+                      pipeline_health=pipeline.health, **fields)
+    ctx.finish(outcome="success", metrics={"rrf_k": fields["rrf_k"], "grid": {f"k_{k}": v for k, v in values.items()}})
+    pipeline.rrf_k = fields["rrf_k"]
+    bench_dir = benchmark(cfg_path, experiments, tracker, argv, systems=["B0", "B1", "RRF"], pipeline=pipeline)
+    assert bench_dir is not None
+    return bench_dir
 
 
 # ---------------------------------------------------------------- reproducibility gate (E02-REQ-82 … 85)
@@ -390,12 +444,12 @@ def gate(cfg_path: Path, workdir: Path, experiments: Path, tracker: str | None =
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["build-b0", "build-b1", "benchmark", "gate"])
+    parser.add_argument("command", choices=["build-b0", "build-b1", "benchmark", "gate", "rrf"])
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--experiments", default=Path("experiments"), type=Path)
     parser.add_argument("--tracker", default=None)
     parser.add_argument("--approved-by", default=None, help="owner approval of the BGE download (INV-24)")
-    parser.add_argument("--systems", nargs="+", choices=["B0", "B1"], default=None)
+    parser.add_argument("--systems", nargs="+", choices=["B0", "B1", "RRF"], default=None)
     parser.add_argument("--workdir", type=Path, default=None)
     parser.add_argument("--only", nargs="+", choices=["b0", "b1"], default=None)
     args = parser.parse_args(argv)
@@ -407,6 +461,8 @@ def main(argv: list[str] | None = None) -> int:
             build_b1(args.config, args.experiments, tracker, argv, approved_by=args.approved_by)
         elif args.command == "benchmark":
             print(f"run record: {benchmark(args.config, args.experiments, tracker, argv, args.systems)}")
+        elif args.command == "rrf":
+            print(f"run record: {tune_rrf(args.config, args.experiments, tracker, argv)}")
         else:
             if args.workdir is None:
                 parser.error("gate needs --workdir")

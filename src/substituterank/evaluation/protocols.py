@@ -13,15 +13,10 @@ import pandas as pd
 from substituterank.common.config import canonical_json
 from substituterank.evaluation.classification import classification_metrics, task3_metrics
 from substituterank.evaluation.constraint_metrics import constraint_metrics, span_f1_by_side
+from substituterank.retrieval.fusion import RetrievalUnavailable  # FP-7, raised by SearchPipeline
 
 # rank_fn(query_id, candidate product IDs) -> [{"product_id", "score", ...}]
 RankFn = Callable[[str, list[str]], list[dict[str, Any]]]
-
-
-class RetrievalUnavailable(RuntimeError):
-    """FP-7: retrieval failed for one query; the query is kept, scored 0 and marked failed."""
-
-    code = "retrieval_unavailable"
 
 
 def judged_lists(judgments: pd.DataFrame, query_ids: Iterable[str], version: str = "small_version",
