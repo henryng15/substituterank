@@ -1,0 +1,44 @@
+{
+  "n_removed_cross_boundary_queries": 246,
+  "n_unseen_product_ids": 28650,
+  "test_official": {
+    "label_distribution": {
+      "C": 10922,
+      "E": 277348,
+      "I": 42438,
+      "S": 95054
+    },
+    "n_pairs": 425762,
+    "n_queries": 22458
+  },
+  "test_unseen_product": {
+    "label_distribution": {
+      "C": 525,
+      "E": 20318,
+      "I": 2412,
+      "S": 5497
+    },
+    "n_pairs": 28752,
+    "n_queries": 1778
+  },
+  "train": {
+    "label_distribution": {
+      "C": 26028,
+      "E": 869065,
+      "I": 107069,
+      "S": 246164
+    },
+    "n_pairs": 1248326,
+    "n_queries": 67177
+  },
+  "validation": {
+    "label_distribution": {
+      "C": 2995,
+      "E": 97032,
+      "I": 12145,
+      "S": 27502
+    },
+    "n_pairs": 139674,
+    "n_queries": 7464
+  }
+}

@@ -48,4 +48,3 @@ hitl = false
 risk = "high"
 refine = true
 plan_checkpoint = true
-unknown = "Is the unseen-product test a frozen subset of test_official (INV-1 vs CT-04), and which test queries does it hold: those whose every judged product is unseen, or every test query restricted to its unseen products?"

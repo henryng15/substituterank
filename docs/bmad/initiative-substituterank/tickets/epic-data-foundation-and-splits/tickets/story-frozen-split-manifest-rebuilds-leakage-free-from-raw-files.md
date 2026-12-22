@@ -88,7 +88,7 @@ Verify: Delete `data/processed/`, run `uv run python -m substituterank.data_proc
 
 ## Notes
 
-- Unknown: Is `test_unseen_product` a frozen subset of `test_official` (INV-1 vs CT-04, epic Source conflict SC-E01-1), and which official-test queries does it hold: those whose every judged product is unseen, or every test query restricted to its unseen products? The owner answers before this story starts; the fixture above gives the same result under every reading.
+- Resolved 2026-12-22 → D-020 (all-unseen official-test queries, a frozen view of test_official) and D-021 (token-sorted normalized text). Was: Is `test_unseen_product` a frozen subset of `test_official` (INV-1 vs CT-04, epic Source conflict SC-E01-1), and which official-test queries does it hold: those whose every judged product is unseen, or every test query restricted to its unseen products? The owner answers before this story starts; the fixture above gives the same result under every reading.
 - Decision: 2026-12-21 — Risk high (Sofia's proposal): a leaky split inflates every validation and test number in E02 … E07. Check beyond the criteria: the owner reads the real CT-04 counts and label distributions beside the S0 note before S1 exit. `plan_checkpoint` is set.
 - Decision: 2026-12-21 — `refined: false` until the owner answers the Unknown above and approves these Requirements and the Verification table.
 - Open question: Near-duplicate method and threshold (normalized text or embedding similarity) belong to the E01 `arch-epic` (epic Notes). The fixture cluster {1, 2} groups under either method, since identical normalized strings have cosine similarity 1.0.

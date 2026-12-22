@@ -12,3 +12,7 @@ processed_dir: data/processed
 conflict_rule: majority
 serialization:
   version: v1
+splits:
+  validation_fraction: 0.10
+  near_duplicate:
+    method: token_sorted_text   # D-021

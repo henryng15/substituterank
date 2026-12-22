@@ -44,3 +44,37 @@ The processed counts equal the raw S0 profile because nothing was dropped.
   `data/processed/owner_check_20_products.md` (local, git-ignored) and record the result here.
 - Nearly half the catalog has no description, so title, bullet points and brand carry most of the
   signal; the title-only ablation (CT-05) matters.
+
+## Story 1.3: frozen split manifest (CT-04)
+
+**MEASURED on 2026-12-22.** Split run `20261222-052054-data-split-s13` ([run record](../../experiments/20261222-052054-data-split-s13/run.json)),
+reproducibility gate `20261222-052103-data-reproducibility-gate-s13` ([run record](../../experiments/20261222-052103-data-reproducibility-gate-s13/run.json)), seed 13,
+`validation_fraction` 0.10, near-duplicates by token-sorted normalized text (D-021),
+`test_unseen_product` per D-020.
+
+```bash
+uv run python -m substituterank.data_processing.split --config configs/data.yaml
+uv run python -m substituterank.data_processing.reproduce --config configs/data.yaml --workdir /tmp/sr-rebuild
+```
+
+`split_manifest_sha256` = `5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0`. The gate rebuilt
+everything from `data/raw/` in 143 s and reproduced both this hash and `catalog_sha256`.
+
+| Split | Queries | Pairs | E | S | C | I | Frozen |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| train | 67,177 | 1,248,326 | 869,065 | 246,164 | 26,028 | 107,069 | no |
+| validation | 7,464 | 139,674 | 97,032 | 27,502 | 2,995 | 12,145 | no |
+| test_official | 22,458 | 425,762 | 277,348 | 95,054 | 10,922 | 42,438 | yes |
+| test_unseen_product (view of test_official) | 1,778 | 28,752 | 20,318 | 5,497 | 525 | 2,412 | yes |
+
+- `test_official` equals the official US test exactly (same queries, pairs and labels as the S0 profile).
+- 246 official-train queries whose near-duplicate cluster also holds a test query were removed from
+  train and validation (5,060 pairs).
+- **Source anomaly:** ESCI query 79706 ("piano") has 31 official-test rows and 3 official-train rows,
+  so the published train and test query counts sum to 97,346, one more than the total. It stays in
+  `test_official` with its 31 test rows; its 3 train rows are dropped from every split. A first split run
+  that counted those 3 rows into `test_official` (425,765 pairs) was deleted and rerun; a test now covers it.
+- 28,650 product IDs are unseen (judged only in `test_unseen_product` queries); the leakage guard checks them
+  against training pairs, and later against MLM corpora, MAVE rows and TREC qrels.
+- Leakage tests on the real splits: no query or cluster in two partition splits, no row carving, no
+  unseen product in train or validation pairs.

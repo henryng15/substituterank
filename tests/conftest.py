@@ -78,3 +78,24 @@ def tiny_variant(kind: str) -> dict[str, pd.DataFrame]:
     else:
         raise ValueError(kind)
     return frames
+
+
+def tiny_cross_boundary() -> dict[str, pd.DataFrame]:
+    """Story 1.3 variant: train query 8 is a near-duplicate of test query 6."""
+    frames = load_tiny_frames()
+    row = {"example_id": 18, "query": "100W USB-C Charger", "query_id": 8, "product_id": "P004",
+           "product_locale": "us", "esci_label": "S", "small_version": 1, "large_version": 1, "split": "train"}
+    frames["examples"] = pd.concat([frames["examples"], pd.DataFrame([row])], ignore_index=True)
+    frames["sources"] = pd.concat([frames["sources"], pd.DataFrame([{"query_id": 8, "source": "behavioral"}])],
+                                  ignore_index=True)
+    return frames
+
+
+def train40() -> pd.DataFrame:
+    """40 official-train queries 'query 00' … 'query 39', two judged products each."""
+    rows = []
+    for q in range(40):
+        for j, label in enumerate("ES"):
+            rows.append({"query_id": q, "query": f"query {q:02d}", "product_id": f"Q{q:02d}P{j}",
+                         "esci_label": label, "split": "train"})
+    return pd.DataFrame(rows)

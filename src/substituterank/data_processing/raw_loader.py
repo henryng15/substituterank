@@ -27,6 +27,8 @@ def manifest_sha256(raw_dir: Path) -> str:
 
 def verify_raw(raw_dir: Path) -> dict:
     manifest = json.loads((raw_dir / "MANIFEST.json").read_text())
+    if manifest.get("schema_version") != 1:
+        raise ValueError(f"{raw_dir / 'MANIFEST.json'}: unknown schema_version {manifest.get('schema_version')}")
     for entry in manifest["files"]:
         actual = sha256_file(raw_dir / entry["name"])
         if actual != entry["sha256"]:
