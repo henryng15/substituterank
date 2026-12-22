@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-094827-retrieval-expc-mine-dense-r1-s13",
+  "capability": "retrieval",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "__main__",
+    "--config",
+    "configs/expc.yaml"
+  ],
+  "git_commit": "c9031b851be52f5b790e32bbd93327077d87deaf",
+  "git_dirty": false,
+  "config_file": "configs/expc.yaml",
+  "config_sha256": "43f48d8a1b4bc3d8abc82379f9dc9030f638a2115c4a602c3561fa8db3f03a1a",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 809.0,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T09:48:27Z",
+  "ended_at": "2026-12-22T09:55:28Z",
+  "wall_seconds": 421.031,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": "max validation youden_j of the false-negative margin rule over margins [0.02, 0.05, 0.1, 0.2]: margin 0.05 = 0.147657",
+  "validation_metrics": {
+    "youden_j": {
+      "0.02": 0.13504968938362572,
+      "0.05": 0.1476570313095047,
+      "0.1": 0.11503756679041455,
+      "0.2": 0.037695353292300116
+    }
+  },
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "index_id": "b2-bge-small-ft-flatip",
+  "negative_source": "dense",
+  "unjudged_below_margin": "keep",
+  "previous_run": "experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+  "constraint_artifacts": {
+    "attribute_store": "data/processed/attributes/rules-v0.parquet",
+    "attribute_store_sha256": "a995240f5e629d1814e542f7e97c568e7ff141b7931e444c77cdaf65a62dfd0d",
+    "schema": "configs/attributes.yaml",
+    "schema_version": "v0",
+    "product_extractor_version": [
+      "rules-v0"
+    ],
+    "query_extractor_version": "rules-v0"
+  },
+  "false_negative_margin": 0.05,
+  "negative_set": "data/processed/negatives/expc-dense-r1",
+  "negative_set_sha256": "674cb7c52e7aa1db47b982719c2061152d31815ef4657d9cb28745d8bee3944e",
+  "drop_counts": {
+    "false_negative_margin": 2227084,
+    "per_query_cap": 603479,
+    "suitable_judged": 347487,
+    "unknown_state": 151638
+  },
+  "n_negatives": 94812,
+  "n_queries": 34245,
+  "n_queries_with_negatives": 13786,
+  "challenge_check": "no challenge set frozen yet (CT-16); nothing to exclude",
+  "splits_read": [
+    "train",
+    "validation"
+  ],
+  "kept_counts": {
+    "judged_unsuitable": 49,
+    "unjudged_below_margin": 832,
+    "verified_violation": 619
+  },
+  "label_evaluator_disagreements": {
+    "n": 439,
+    "examples": [
+      {
+        "query_id": "100685",
+        "product_id": "B07TJWFMSV",
+        "label": "E"
+      },
+      {
+        "query_id": "100685",
+        "product_id": "B07PQ6LFMX",
+        "label": "E"
+      },
+      {
+        "query_id": "100685",
+        "product_id": "B074FTBV8Q",
+        "label": "E"
+      },
+      {
+        "query_id": "104746",
+        "product_id": "B07BJ2VXLQ",
+        "label": "S"
+      },
+      {
+        "query_id": "104746",
+        "product_id": "B07GKNPK1H",
+        "label": "S"
+      },
+      {
+        "query_id": "105945",
+        "product_id": "B00NQOBUYM",
+        "label": "S"
+      },
+      {
+        "query_id": "105993",
+        "product_id": "B08GW982QS",
+        "label": "E"
+      },
+      {
+        "query_id": "105993",
+        "product_id": "B085M7NVGR",
+        "label": "E"
+      },
+      {
+        "query_id": "108195",
+        "product_id": "B07DMGGSPR",
+        "label": "E"
+      },
+      {
+        "query_id": "109011",
+        "product_id": "B07G3HNHJZ",
+        "label": "S"
+      },
+      {
+        "query_id": "109041",
+        "product_id": "B07T745LPZ",
+        "label": "E"
+      },
+      {
+        "query_id": "109042",
+        "product_id": "B07T745LPZ",
+        "label": "S"
+      },
+      {
+        "query_id": "109042",
+        "product_id": "B07Y7PDQ4N",
+        "label": "S"
+      },
+      {
+        "query_id": "109042",
+        "product_id": "B07D55BHT4",
+        "label": "S"
+      },
+      {
+        "query_id": "109063",
+        "product_id": "B07GZWMGZ2",
+        "label": "S"
+      },
+      {
+        "query_id": "109314",
+        "product_id": "B07PKQSLZ4",
+        "label": "E"
+      },
+      {
+        "query_id": "1111",
+        "product_id": "B06XD9P7DD",
+        "label": "E"
+      },
+      {
+        "query_id": "112800",
+        "product_id": "B0757CP6BQ",
+        "label": "E"
+      },
+      {
+        "query_id": "112800",
+        "product_id": "B07T35D9MC",
+        "label": "S"
+      },
+      {
+        "query_id": "115576",
+        "product_id": "B00GM33B7S",
+        "label": "S"
+      }
+    ]
+  }
+}
