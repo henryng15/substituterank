@@ -1,0 +1,22 @@
+# E05 story 2: B6-rules (B4 + rules) against B4 (evaluation/b6_report.py, constraints/extraction_eval.py; AD-20).
+#   run --split validation (CPU, no model): replay the stored B4 P-B top 100 as B4 and B6-rules, per policy
+#   run --split challenge  (CPU or GPU):    refuses until the CT-04 challenge pointer names a frozen version
+#   report:                                 Suitable@10, filter vs demote, the S3 exit P-D table; unset runs `pending`
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+attribute_store: data/processed/attributes/rules-v0.parquet   # CT-07 store (constraints.attribute_store)
+violation_policy: filter       # AD-20 default while O-07 is open; the owner's dated decision sets it (E05-REQ-54)
+soft_weight: 0.05              # added per Satisfied preference, subtracted per Violated one; placeholder, untuned
+rows_chunk: 1000               # validation queries per attribute-store read (bounds memory)
+compute:
+  device: auto
+  eval_batch_size: 32
+teacher:
+  artifact_dir: models/teacher-b4-deberta-v3-base-full   # the frozen B4 (E04-REQ-49): scores the challenge candidates
+b4_pool_run: null              # the E04 `teacher_report pool` run: its P-B validation file is replayed
+extraction_annotations: data/audit/extraction/heldout.jsonl   # git-ignored; the owner annotates it (E05-REQ-50)
+runs:                          # run folders (CT-11) the report reads
+  validation: {filter: null, demote: null}
+  challenge: {filter: null, demote: null}
+  extraction: null             # constraints.extraction_eval run (span F1)

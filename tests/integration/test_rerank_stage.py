@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 import yaml
 
+from substituterank.constraints.stage import ConstraintStage
 from substituterank.inference.pipeline import SearchPipeline, SearchRequest
 from tests.s1_fixture import variant
 from tests.teacher_fixture import FUSED_Q1, teacher_artifact, tiny_teacher_base
@@ -130,14 +131,12 @@ def test_loaded_teacher_reranks_the_fused_pool(s1_workspace: Path, tmp_path: Pat
     assert ids(b4)[3:] == ids(fused)[3:]  # below rerank_k the fused order stays
 
 
-def _verify(_request: SearchRequest, results: list) -> list:
-    return [r.model_copy(update={"constraints": [{"attribute": "wattage", "state": "unknown"}]}) for r in results]
-
-
 def test_no_rerank_still_runs_verify_stage():
-    response = pipeline(teacher=None, verify=_verify).search(B4)
-    assert response.degraded == ["no_rerank"] and ids(response) == FUSED_Q1
-    assert all(r.constraints == [{"attribute": "wattage", "state": "unknown"}] for r in response.results)
+    """B6-rules (B4 + the E05 stages) verifies the fused order when the teacher is absent; no rows: all Unknown."""
+    b6 = B4.model_copy(update={"system": "B6-rules"})
+    response = pipeline(teacher=None, constraints=ConstraintStage({})).search(b6)
+    assert response.degraded == ["no_rerank"] and ids(response) == FUSED_Q1 and "verify" in response.timings_ms
+    assert all([c["state"] for c in r.constraints] == ["unknown"] and r.eligible for r in response.results)
 
 
 def test_no_rerank_without_verify_stage():

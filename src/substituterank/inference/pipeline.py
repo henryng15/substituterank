@@ -1,11 +1,13 @@
 """CT-14 SearchPipeline: retrieval skeleton (E02-REQ-70 … REQ-77), the fused RRF pool (E03-REQ-65 … REQ-79)
 the teacher rerank stage with its `no_rerank` fallback (E04-REQ-19 … REQ-26, FP-2) and the E06 student in the
-`rerank_student` slot with the same fallback (B7).
+`rerank_student` slot with the same fallback (B7), and the E05 constraint stages `extract`, `verify` and
+`rank_and_explain` for B6-rules (B4 + rules; E05-REQ-30 … REQ-37, FP-3, AD-20).
 
 Usage: `SearchPipeline.from_config("configs/retrieval.yaml").search(SearchRequest(query=..., system="RRF"))`.
 Systems: B0 runs only BM25, B1 only the configured dense index (B1, B2 …), RRF runs both and fuses them,
 B4 reranks the top `rerank_k` of the RRF pool with the teacher (`rerank_teacher`), B7 with the student
-(`rerank_student`).
+(`rerank_student`), B6-rules is B4 plus the constraint stages. `rank_pool` runs the stages after `fuse` on a given
+pool (evaluation only: a stored B4 list or a challenge item's candidates).
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 from substituterank.common.config import load_config
+from substituterank.constraints.stage import QUERY_UNPARSED, ConstraintStage
 from substituterank.models.cross_encoder import resolve_device
 from substituterank.models.multitask_ranker import ROLE, STUDENT_ROLE, TeacherRefused, TeacherScorer
 from substituterank.retrieval.bm25 import BM25Index
@@ -33,16 +36,18 @@ SYSTEM_STAGE = {"B0": "retrieve_bm25", "B1": "retrieve_dense"}
 BRANCHES = ("retrieve_bm25", "retrieve_dense")
 NO_RERANK = "no_rerank"
 Teacher = Callable[[str, list[Key]], dict[Key, float]]  # (query, pool keys) -> teacher (or student) score per key
-RERANK_STAGE = {"B4": "rerank_teacher", "B7": "rerank_student"}
+RERANK_STAGE = {"B4": "rerank_teacher", "B6-rules": "rerank_teacher", "B7": "rerank_student"}
+CONSTRAINED = {"B6-rules"}  # systems that run `extract`, `verify` and `rank_and_explain`
 
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1)
-    system: Literal["B0", "B1", "RRF", "B4", "B7"] = "B0"
+    system: Literal["B0", "B1", "RRF", "B4", "B6-rules", "B7"] = "B0"
     top_k: int = Field(10, ge=1)
     rerank_k: int | None = Field(None, ge=1)  # B4 / B7 only; None: the pipeline's configured rerank_k
     # Evaluation only (P-A): score just these product IDs instead of the whole catalog.
     candidate_ids: list[str] | None = None
+    violation_policy: Literal["filter", "demote"] | None = None  # CT-15 override; None: the stage's configured policy
 
 
 class SearchResult(BaseModel):
@@ -51,12 +56,16 @@ class SearchResult(BaseModel):
     product_locale: str
     score: float
     constraints: list[dict[str, Any]] | None = None  # CT-08 states from the `verify` stage (E05), when built
+    eligible: bool | None = None
+    soft_score_adjustment: float | None = None
 
 
 class SearchResponse(BaseModel):
     request_id: str
     system_id: str
     results: list[SearchResult]
+    parsed: dict[str, Any] | None = None  # CT-06 from the `extract` stage (B6-rules)
+    excluded: list[SearchResult] = []     # Violated candidates under `filter` (AD-20)
     degraded: list[str] = []
     artifacts: dict[str, list[str]]
     timings_ms: dict[str, float]
@@ -97,19 +106,18 @@ class SearchPipeline:
                  encoder: Encoder | None = None, manifests: list[dict[str, Any]] | None = None,
                  refused: dict[str, str] | None = None, rrf_k: int = 60, branch_depth: int = 100,
                  teacher: Teacher | None = None, student: Teacher | None = None, rerank_k: int = 20,
-                 rerank_deadline_ms: float | None = None,
-                 verify: Callable[[SearchRequest, list[SearchResult]], list[SearchResult]] | None = None,
+                 rerank_deadline_ms: float | None = None, constraints: ConstraintStage | None = None,
                  clock: Callable[[], float] = time.perf_counter):
         self.bm25, self.dense, self.encoder = bm25, dense, encoder
         self.refused = dict(refused or {})
         self.rrf_k, self.branch_depth = rrf_k, branch_depth
         self.teacher, self.student = teacher, student
         self.rerank_k, self.rerank_deadline_ms = rerank_k, rerank_deadline_ms
-        self.verify, self.clock = verify, clock
+        self.constraints, self.clock = constraints, clock
         self.fallback_counts = {NO_RERANK: 0}
         built = {"retrieve_bm25": bm25 is not None, "retrieve_dense": dense is not None and encoder is not None,
                  "rerank_teacher": teacher is not None, "rerank_student": student is not None,
-                 "verify": verify is not None}
+                 **{s: constraints is not None for s in ("extract", "verify", "rank_and_explain")}}
         built["fuse"] = built["retrieve_bm25"] and built["retrieve_dense"]  # RRF needs both branches
         degraded = degraded_modes([s for s in BRANCHES if built[s]])
         if {"rerank_teacher", "rerank_student"} & set(self.refused):  # FP-2 at startup: a configured reranker
@@ -233,14 +241,27 @@ class SearchPipeline:
             return None
         return reranked + pool[k:]
 
+    def _extract(self, request: SearchRequest, timings: dict[str, float]) -> dict[str, Any] | None:
+        """The CT-06 parse, first in CT-14 order; only constrained systems (B6-rules) run it."""
+        if request.system not in CONSTRAINED:
+            return None
+        if self.constraints is None:  # never served as plain B4 under the B6-rules name (CT-14: not faked)
+            raise RuntimeError(f"{request.system} needs the constraint stages (extract, verify, rank_and_explain)")
+        start = time.perf_counter_ns()
+        parsed = self.constraints.extract(request.query)
+        timings["extract"] = (time.perf_counter_ns() - start) / 1e6
+        return parsed
+
     def fused(self, request: SearchRequest) -> SearchResponse:
         """Both branches at `branch_depth`, RRF, top `min(top_k, branch_depth)`; a failed branch degrades (FP-5 … 7).
 
-        B4 / B7 keep `max(top_k, rerank_k)` fused candidates, rerank the top `rerank_k` and then cut to `top_k`."""
+        B4 / B6-rules / B7 keep `max(top_k, rerank_k)` fused candidates, rerank the top `rerank_k` and then cut to
+        `top_k`; B6-rules verifies and orders that whole pool before the cut."""
         t0 = time.perf_counter_ns()
+        timings: dict[str, float] = {}
+        parsed = self._extract(request, timings)
         depth = len(request.candidate_ids) if request.candidate_ids is not None else self.branch_depth
         branch_request = request.model_copy(update={"top_k": depth})
-        timings: dict[str, float] = {}
         ranked, served = [], []
         for stage in BRANCHES:
             if stage not in self.health["loaded_stages"]:
@@ -257,15 +278,31 @@ class SearchPipeline:
                 served.append(stage)
         if not served:
             raise RetrievalUnavailable("no retrieval branch returned results (FP-7)")
-        stage = RERANK_STAGE.get(request.system)
         k = request.rerank_k or self.rerank_k
         start = time.perf_counter_ns()
-        pool = rrf_fuse(ranked, self.rrf_k)[:min(max(request.top_k, k) if stage else request.top_k, depth)]
+        width = max(request.top_k, k) if request.system in RERANK_STAGE else request.top_k
+        pool = rrf_fuse(ranked, self.rrf_k)[:min(width, depth)]
         timings["fuse"] = (time.perf_counter_ns() - start) / 1e6
-        degraded = degraded_modes(served)
         artifacts = {"index_ids": [self._index(s).manifest["index_id"] for s in served],
                      "model_artifact_ids": [self.dense.manifest["model_artifact_id"]]  # type: ignore[union-attr]
                      if "retrieve_dense" in served else []}
+        return self._after_fuse(request, pool, parsed, timings, degraded_modes(served), artifacts, t0)
+
+    def rank_pool(self, request: SearchRequest, pool: list[tuple[Key, float]]) -> SearchResponse:
+        """Evaluation only: the stages after `fuse` on a given (key, score) pool in fused order, e.g. a stored B4
+        list or a challenge item's candidates (AD-2: the same rerank, verify and ranking code as `search`)."""
+        t0 = time.perf_counter_ns()
+        timings: dict[str, float] = {}
+        parsed = self._extract(request, timings)
+        return self._after_fuse(request, list(pool), parsed, timings, [], {"index_ids": [], "model_artifact_ids": []},
+                                t0)
+
+    def _after_fuse(self, request: SearchRequest, pool: list[tuple[Key, float]], parsed: dict[str, Any] | None,
+                    timings: dict[str, float], degraded: list[str], artifacts: dict[str, list[str]],
+                    t0: int) -> SearchResponse:
+        stage = RERANK_STAGE.get(request.system)
+        k = request.rerank_k or self.rerank_k
+        head = len(pool)  # the leading items that share one score scale
         if stage:
             scorer = self.teacher if stage == "rerank_teacher" else self.student
             start = self.clock()
@@ -276,17 +313,28 @@ class SearchPipeline:
                 degraded.append(NO_RERANK)
                 self.fallback_counts[NO_RERANK] += 1
             else:
-                pool = reranked
+                pool, head = reranked, k
                 artifacts["model_artifact_ids"].append(getattr(scorer, "artifact_id", stage.removeprefix("rerank_")))
-        results = [SearchResult(rank=i + 1, product_locale=key[0], product_id=key[1], score=score)
-                   for i, (key, score) in enumerate(pool[:request.top_k])]
-        if self.verify is not None:  # runs on the fused order too (E04-REQ-24)
+        excluded: list[SearchResult] = []
+        if parsed is None:
+            results = [SearchResult(rank=i + 1, product_locale=key[0], product_id=key[1], score=score)
+                       for i, (key, score) in enumerate(pool[:request.top_k])]
+        else:  # B6-rules; also on the fused order after `no_rerank` (E04-REQ-24)
+            assert self.constraints is not None
             start = time.perf_counter_ns()
-            results = self.verify(request, results)
+            items = self.constraints.verify(parsed, [{"product_locale": key[0], "product_id": key[1], "score": score}
+                                                     for key, score in pool])
             timings["verify"] = (time.perf_counter_ns() - start) / 1e6
+            start = time.perf_counter_ns()
+            kept, out = self.constraints.rank_and_explain(parsed, items, request.violation_policy, head)
+            timings["rank_and_explain"] = (time.perf_counter_ns() - start) / 1e6
+            if parsed["parse_status"] != "parsed":
+                degraded.append(QUERY_UNPARSED)  # FP-3
+            results = [SearchResult(rank=i + 1, **it) for i, it in enumerate(kept[:request.top_k])]
+            excluded = [SearchResult(rank=i + 1, **it) for i, it in enumerate(out)]
         timings["total"] = (time.perf_counter_ns() - t0) / 1e6
-        return SearchResponse(request_id=uuid.uuid4().hex, system_id=request.system, results=results,
-                              degraded=degraded, artifacts=artifacts, timings_ms=timings)
+        return SearchResponse(request_id=uuid.uuid4().hex, system_id=request.system, results=results, parsed=parsed,
+                              excluded=excluded, degraded=degraded, artifacts=artifacts, timings_ms=timings)
 
     def search(self, request: SearchRequest) -> SearchResponse:
         if request.system in ("RRF", *RERANK_STAGE):

@@ -95,14 +95,20 @@ def load_challenge_gold(freeze_manifest: Path) -> tuple[list[dict[str, Any]], di
 
 
 def pd_results(items: list[dict[str, Any]], system: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Join gold candidates with system output; rank is the candidate order."""
+    """Join gold candidates with system output; rank is the system's `rank`, else the candidate order.
+
+    A candidate the system does not show (filtered) is left out; `states` None means no state reported."""
     out = []
     for item in items:
         for rank, cand in enumerate(item["candidates"], start=1):
-            sys_out = system[item["item_id"]][cand["product_id"]]
-            out.append({"query_id": item["item_id"], "product_id": cand["product_id"], "rank": rank,
-                        "gold_states": [s["state"] for s in cand["gold_states"]],
-                        "system_states": list(sys_out["states"]), "eligible": bool(sys_out["eligible"]),
+            sys_out = system[item["item_id"]].get(cand["product_id"])
+            if sys_out is None:
+                continue
+            gold = [s["state"] for s in cand["gold_states"]]
+            out.append({"query_id": item["item_id"], "product_id": cand["product_id"],
+                        "rank": sys_out.get("rank", rank),
+                        "gold_states": gold, "system_states": list(sys_out.get("states") or [None] * len(gold)),
+                        "eligible": bool(sys_out["eligible"]),
                         "types": {s.get("constraint_type", item["constraint_type"]) for s in cand["gold_states"]}})
     return out
 

@@ -133,3 +133,19 @@ def test_s1_benchmark_reads_no_frozen_split(s1_bench: Path, s1_workspace: Path):
         record = json.loads((run / "run.json").read_text())
         assert set(record["splits_read"]) <= {"train", "validation"}, run.name
         assert "frozen_openings" not in record
+
+
+def test_s3_exit_reads_no_frozen_test(tmp_path: Path):
+    """INV-3 (E05 story 2): the S3 exit runs open no frozen test split; they read validation and the challenge
+    slice only, and the slice through its freeze manifest hash, not the opening ledger."""
+    from tests.b6_fixture import s3_exit
+
+    ws = s3_exit(tmp_path)
+    assert not ws["ledger"].exists()
+    runs = [Path(r) for d in ws["runs"].values() if isinstance(d, dict) for r in d.values()] + [ws["report"]]
+    for run in runs:
+        record = json.loads((run / "run.json").read_text())
+        assert set(record["splits_read"]) <= {"validation", "challenge"}, run.name
+        assert "frozen_openings" not in record
+    assert {json.loads((r / "run.json").read_text())["splits_read"][0] for r in runs[:-1]} == {"validation",
+                                                                                                "challenge"}

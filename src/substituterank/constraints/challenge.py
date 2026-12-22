@@ -431,7 +431,7 @@ def store_rows(store_path: Path, product_ids: list[str]) -> dict[str, list[dict]
     out: dict[str, list[dict]] = {}
     for r in frame.to_dict("records"):
         r["value"] = json.loads(r["value"])
-        r["evidence_span"] = None if r["evidence_span"] is None else list(r["evidence_span"])
+        r["evidence_span"] = None if r["evidence_span"] is None else [int(x) for x in r["evidence_span"]]
         out.setdefault(r["product_id"], []).append(r)
     return out
 

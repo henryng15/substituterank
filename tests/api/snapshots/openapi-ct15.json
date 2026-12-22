@@ -200,6 +200,26 @@
             "title": "Degraded",
             "type": "array"
           },
+          "excluded": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            },
+            "title": "Excluded",
+            "type": "array"
+          },
+          "parsed": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parsed"
+          },
           "request_id": {
             "title": "Request Id",
             "type": "string"
@@ -256,6 +276,17 @@
             ],
             "title": "Constraints"
           },
+          "eligible": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligible"
+          },
           "product_id": {
             "title": "Product Id",
             "type": "string"
@@ -271,6 +302,17 @@
           "score": {
             "title": "Score",
             "type": "number"
+          },
+          "soft_score_adjustment": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Soft Score Adjustment"
           }
         },
         "required": [
