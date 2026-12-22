@@ -1638,6 +1638,7 @@ source = { editable = "." }
 dependencies = [
     { name = "bm25s" },
     { name = "faiss-cpu" },
+    { name = "fastapi" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "pyarrow" },
@@ -1648,6 +1649,7 @@ dependencies = [
     { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
     { name = "transformers" },
+    { name = "uvicorn" },
 ]
 
 [package.optional-dependencies]
@@ -1657,6 +1659,7 @@ tracking = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "httpx2" },
     { name = "pytest" },
     { name = "pytest-socket" },
 ]
@@ -1665,6 +1668,7 @@ dev = [
 requires-dist = [
     { name = "bm25s", specifier = ">=0.2" },
     { name = "faiss-cpu", specifier = ">=1.8" },
+    { name = "fastapi", specifier = ">=0.168.4" },
     { name = "mlflow", marker = "extra == 'tracking'", specifier = ">=2.14" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pandas", specifier = ">=2.2" },
@@ -1675,11 +1679,13 @@ requires-dist = [
     { name = "sentencepiece", specifier = ">=0.2.3" },
     { name = "torch", specifier = ">=2.4", index = "https://download.pytorch.org/whl/cpu" },
     { name = "transformers", specifier = ">=4.44" },
+    { name = "uvicorn", specifier = ">=0.58.0" },
 ]
 provides-extras = ["tracking"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "httpx2", specifier = ">=2.18.1" },
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-socket", specifier = ">=0.7" },
 ]
