@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-144844-eval-b2-vs-b1-validation-s13",
+  "capability": "eval",
+  "command": [
+    "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+    "-m",
+    "__main__",
+    "--config",
+    "configs/b2.yaml",
+    "--experiments",
+    "<repo>/experiments"
+  ],
+  "git_commit": "b9cd640cf47f9827265369ae0cf72def04f2dda9",
+  "git_dirty": false,
+  "config_file": "configs/b2.yaml",
+  "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 795.8,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": null
+  },
+  "started_at": "2026-12-22T14:48:44Z",
+  "ended_at": "2026-12-22T14:54:59Z",
+  "wall_seconds": 375.153,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": {
+    "P-B/es": {
+      "recall@100": {
+        "B2": 0.5556063499003799,
+        "B1": 0.5187389473806546
+      },
+      "ndcg@10": {
+        "B2": 0.36926472498759655,
+        "B1": 0.34533039029234147
+      }
+    },
+    "P-B/e": {
+      "recall@100": {
+        "B2": 0.624026411694182,
+        "B1": 0.594610063653631
+      },
+      "ndcg@10": {
+        "B2": 0.36926472498759655,
+        "B1": 0.34533039029234147
+      }
+    }
+  },
+  "per_query_outputs": {
+    "B2": "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+    "B1": "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+  },
+  "evidence_label": "MEASURED",
+  "outcome": "improved",
+  "splits_read": [
+    "validation"
+  ],
+  "b2_train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13",
+  "b1_run_id": "20261222-142513-eval-b1-validation-s13",
+  "pipeline_health": {
+    "status": "healthy",
+    "degraded": [],
+    "index_ids": [
+      "b0-bm25",
+      "b2-bge-small-ft-flatip"
+    ],
+    "manifests": [
+      {
+        "kind": "index",
+        "id": "b0-bm25",
+        "schema_version": 1
+      },
+      {
+        "kind": "model",
+        "id": "bi_encoder-b2-bge-small-ft",
+        "schema_version": 1
+      },
+      {
+        "kind": "index",
+        "id": "b2-bge-small-ft-flatip",
+        "schema_version": 1
+      }
+    ],
+    "refused": {},
+    "loaded_stages": [
+      "retrieve_bm25",
+      "retrieve_dense",
+      "fuse"
+    ],
+    "absent_stages": [
+      "extract",
+      "rerank_student",
+      "rerank_teacher",
+      "verify",
+      "rank_and_explain"
+    ],
+    "fallback_counts": {
+      "no_rerank": 0
+    }
+  }
+}

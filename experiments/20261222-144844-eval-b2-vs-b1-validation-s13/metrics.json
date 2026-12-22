@@ -1,0 +1,2206 @@
+{
+  "P-B/e": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.028054205879801078,
+        "ci95_low": 0.020119417797118375,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.023934334695255015,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": -0.9702545571022433,
+              "query_id": "71645"
+            },
+            {
+              "delta": -0.9308759585145295,
+              "query_id": "90822"
+            },
+            {
+              "delta": -0.8603818544462509,
+              "query_id": "99417"
+            },
+            {
+              "delta": -0.8203678513210342,
+              "query_id": "110668"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "101888"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "6861"
+            },
+            {
+              "delta": 0.9362480823971555,
+              "query_id": "113839"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B1": 0.34533039029234147,
+            "B2": 0.36926472498759655
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.36153385320785336,
+            0.3770714653347625
+          ],
+          "ci95_b": [
+            0.33811779000242964,
+            0.35246506135557076
+          ],
+          "ci95_high": 0.028054205879801078,
+          "ci95_low": 0.020119417797118375,
+          "ci_excludes_zero": true,
+          "delta": 0.023934334695255015,
+          "mean_a": 0.36926472498759655,
+          "mean_b": 0.3453303902923415,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.027864558705378156,
+        "ci95_low": 0.021124339299565434,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.024346041387223592,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.9702545571022433,
+              "query_id": "71645"
+            },
+            {
+              "delta": -0.9308759585145295,
+              "query_id": "90822"
+            },
+            {
+              "delta": -0.7968172294354,
+              "query_id": "38342"
+            },
+            {
+              "delta": -0.7925027727508335,
+              "query_id": "110668"
+            },
+            {
+              "delta": -0.778196416464456,
+              "query_id": "34491"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "6861"
+            },
+            {
+              "delta": 0.8983975482184147,
+              "query_id": "50992"
+            },
+            {
+              "delta": 0.8193204507333571,
+              "query_id": "73692"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B1": 0.354707348729197,
+            "B2": 0.37905339011642064
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.37159781107280415,
+            0.38646945443648617
+          ],
+          "ci95_b": [
+            0.3475783601990536,
+            0.3615117200705123
+          ],
+          "ci95_high": 0.027864558705378156,
+          "ci95_low": 0.021124339299565434,
+          "ci_excludes_zero": true,
+          "delta": 0.024346041387223592,
+          "mean_a": 0.37905339011642064,
+          "mean_b": 0.35470734872919696,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.030259962850935622,
+        "ci95_low": 0.023577767776559677,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.026778142229627197,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "90822"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "11605"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "107652"
+            },
+            {
+              "delta": -0.9875,
+              "query_id": "71645"
+            },
+            {
+              "delta": -0.984375,
+              "query_id": "30977"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "110854"
+            },
+            {
+              "delta": 0.9945728291316527,
+              "query_id": "101767"
+            },
+            {
+              "delta": 0.9848484848484849,
+              "query_id": "50992"
+            },
+            {
+              "delta": 0.9839015151515151,
+              "query_id": "13682"
+            },
+            {
+              "delta": 0.9787234042553191,
+              "query_id": "46185"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B1": 0.28317512350327473,
+            "B2": 0.3099532657329019
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.30263021174438864,
+            0.3173510008903498
+          ],
+          "ci95_b": [
+            0.2762206662168599,
+            0.28968894804913975
+          ],
+          "ci95_high": 0.030259962850935622,
+          "ci95_low": 0.023577767776559677,
+          "ci_excludes_zero": true,
+          "delta": 0.026778142229627197,
+          "mean_a": 0.30995326573290194,
+          "mean_b": 0.28317512350327473,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.017081958317049666,
+        "ci95_low": 0.0100195428488104,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.013530695898295166,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "98991"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "96073"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "95705"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "92854"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "101888"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "105148"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "110854"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "113839"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "recall@10",
+        "metrics": {
+          "recall@10": {
+            "B1": 0.27374346023495105,
+            "B2": 0.2872741561332462
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.2806088964653341,
+            0.29414239438557244
+          ],
+          "ci95_b": [
+            0.26731503212983,
+            0.2811232984901057
+          ],
+          "ci95_high": 0.017081958317049666,
+          "ci95_low": 0.0100195428488104,
+          "ci_excludes_zero": true,
+          "delta": 0.013530695898295166,
+          "mean_a": 0.2872741561332462,
+          "mean_b": 0.273743460234951,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.02967176923553501,
+        "ci95_low": 0.022024316742068985,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.02574528816403976,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "90822"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "8635"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "78186"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "74801"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "65081"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "10774"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "109423"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "110854"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "111045"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "recall@50",
+        "metrics": {
+          "recall@50": {
+            "B1": 0.5035742869399207,
+            "B2": 0.5293195751039603
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5212004283331622,
+            0.5376300908773479
+          ],
+          "ci95_b": [
+            0.49599316420836764,
+            0.5118138731151636
+          ],
+          "ci95_high": 0.02967176923553501,
+          "ci95_low": 0.022024316742068985,
+          "ci_excludes_zero": true,
+          "delta": 0.02574528816403976,
+          "mean_a": 0.5293195751039603,
+          "mean_b": 0.5035742869399206,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.033250180678396316,
+        "ci95_low": 0.025644634035540823,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.02941634804055112,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "90822"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "90736"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "8637"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "85517"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "110854"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "111045"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "11787"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "1589"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "16537"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "recall@100",
+        "metrics": {
+          "recall@100": {
+            "B1": 0.594610063653631,
+            "B2": 0.624026411694182
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.6161529827495166,
+            0.6319229009169307
+          ],
+          "ci95_b": [
+            0.5869520967586783,
+            0.6029342943483991
+          ],
+          "ci95_high": 0.033250180678396316,
+          "ci95_low": 0.025644634035540823,
+          "ci_excludes_zero": true,
+          "delta": 0.02941634804055112,
+          "mean_a": 0.624026411694182,
+          "mean_b": 0.594610063653631,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.035454267786964686,
+        "ci95_low": 0.019437090361778857,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.02736627877303119,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "96617"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "95142"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "93878"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "93757"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101001"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "101888"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104916"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "106820"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "mrr",
+        "metrics": {
+          "mrr": {
+            "B1": 0.5069513027611902,
+            "B2": 0.5343175815342214
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5242877491855084,
+            0.5439616601486075
+          ],
+          "ci95_b": [
+            0.49734254713630727,
+            0.5161911208190851
+          ],
+          "ci95_high": 0.035454267786964686,
+          "ci95_low": 0.019437090361778857,
+          "ci_excludes_zero": true,
+          "delta": 0.02736627877303119,
+          "mean_a": 0.5343175815342214,
+          "mean_b": 0.5069513027611902,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T14:54:59+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 795.8,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [
+      "b2-bge-small-ft-flatip",
+      "b1-bge-small-flatip"
+    ],
+    "judgment_version": "large_version",
+    "limitations": [
+      "recall is a judged-recall lower bound: unjudged products count as misses",
+      "single seed; B1 is deterministic, B2 is one training run"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "B1": 0,
+        "B2": 0
+      },
+      "excluded_no_relevant": {
+        "B1": 0,
+        "B2": 0
+      },
+      "excluded_no_substitute": {
+        "B1": 3108,
+        "B2": 3108
+      },
+      "map": {
+        "B1": 0.28317512350327473,
+        "B2": 0.3099532657329019
+      },
+      "mrr": {
+        "B1": 0.5069513027611902,
+        "B2": 0.5343175815342214
+      },
+      "n_failed": {
+        "B1": 0,
+        "B2": 0
+      },
+      "n_queries": {
+        "B1": 7464,
+        "B2": 7464
+      },
+      "ndcg@10": {
+        "B1": 0.34533039029234147,
+        "B2": 0.36926472498759655
+      },
+      "ndcg@20": {
+        "B1": 0.354707348729197,
+        "B2": 0.37905339011642064
+      },
+      "recall@10": {
+        "B1": 0.27374346023495105,
+        "B2": 0.2872741561332462
+      },
+      "recall@100": {
+        "B1": 0.594610063653631,
+        "B2": 0.624026411694182
+      },
+      "recall@50": {
+        "B1": 0.5035742869399207,
+        "B2": 0.5293195751039603
+      },
+      "relevant_labels": [
+        "E"
+      ],
+      "substitute_precision@10": {
+        "B1": 0.02916666666666667,
+        "B2": 0.0332395498392283
+      },
+      "substitute_recall@10": {
+        "B1": 0.07296384660365723,
+        "B2": 0.08087375533144368
+      },
+      "suitable@10": {
+        "B1": null,
+        "B2": null
+      },
+      "suitable_null": {
+        "B1": 7464,
+        "B2": 7464
+      }
+    },
+    "model_artifact_ids": [
+      "bi_encoder-b2-bge-small-ft"
+    ],
+    "multi_positive_form": "one_row_per_positive",
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B1": "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+      "B2": "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl"
+    },
+    "positive_policy": "e_plus_weighted_s",
+    "protocol": "P-B",
+    "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+    "recall_is_lower_bound": true,
+    "relevant_labels": [
+      "E"
+    ],
+    "run_ids": [
+      "20261222-074101-retrieval-b2-train-pilot-s13",
+      "20261222-142513-eval-b1-validation-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B2",
+      "B1"
+    ],
+    "w_s": 0.5
+  },
+  "P-B/es": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.028054205879801078,
+        "ci95_low": 0.020119417797118375,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.023934334695255015,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": -0.9702545571022433,
+              "query_id": "71645"
+            },
+            {
+              "delta": -0.9308759585145295,
+              "query_id": "90822"
+            },
+            {
+              "delta": -0.8603818544462509,
+              "query_id": "99417"
+            },
+            {
+              "delta": -0.8203678513210342,
+              "query_id": "110668"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "101888"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "6861"
+            },
+            {
+              "delta": 0.9362480823971555,
+              "query_id": "113839"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B1": 0.34533039029234147,
+            "B2": 0.36926472498759655
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.36153385320785336,
+            0.3770714653347625
+          ],
+          "ci95_b": [
+            0.33811779000242964,
+            0.35246506135557076
+          ],
+          "ci95_high": 0.028054205879801078,
+          "ci95_low": 0.020119417797118375,
+          "ci_excludes_zero": true,
+          "delta": 0.023934334695255015,
+          "mean_a": 0.36926472498759655,
+          "mean_b": 0.3453303902923415,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.027864558705378156,
+        "ci95_low": 0.021124339299565434,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.024346041387223592,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.9702545571022433,
+              "query_id": "71645"
+            },
+            {
+              "delta": -0.9308759585145295,
+              "query_id": "90822"
+            },
+            {
+              "delta": -0.7968172294354,
+              "query_id": "38342"
+            },
+            {
+              "delta": -0.7925027727508335,
+              "query_id": "110668"
+            },
+            {
+              "delta": -0.778196416464456,
+              "query_id": "34491"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "6861"
+            },
+            {
+              "delta": 0.8983975482184147,
+              "query_id": "50992"
+            },
+            {
+              "delta": 0.8193204507333571,
+              "query_id": "73692"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B1": 0.354707348729197,
+            "B2": 0.37905339011642064
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.37159781107280415,
+            0.38646945443648617
+          ],
+          "ci95_b": [
+            0.3475783601990536,
+            0.3615117200705123
+          ],
+          "ci95_high": 0.027864558705378156,
+          "ci95_low": 0.021124339299565434,
+          "ci_excludes_zero": true,
+          "delta": 0.024346041387223592,
+          "mean_a": 0.37905339011642064,
+          "mean_b": 0.35470734872919696,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.03124440287045657,
+        "ci95_low": 0.026033134085916978,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.028498123001886273,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.9444444444444444,
+              "query_id": "96269"
+            },
+            {
+              "delta": -0.75,
+              "query_id": "102370"
+            },
+            {
+              "delta": -0.6583333333333333,
+              "query_id": "71645"
+            },
+            {
+              "delta": -0.61990476628273,
+              "query_id": "22333"
+            },
+            {
+              "delta": -0.5904552602728046,
+              "query_id": "38342"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.9945728291316527,
+              "query_id": "101767"
+            },
+            {
+              "delta": 0.9839015151515151,
+              "query_id": "13682"
+            },
+            {
+              "delta": 0.9285714285714286,
+              "query_id": "101888"
+            },
+            {
+              "delta": 0.8333333333333334,
+              "query_id": "54105"
+            },
+            {
+              "delta": 0.775,
+              "query_id": "37299"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B1": 0.24035326966870296,
+            "B2": 0.2688513926705893
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.26217951577347376,
+            0.27510576750321464
+          ],
+          "ci95_b": [
+            0.2342463239888842,
+            0.24614025095452313
+          ],
+          "ci95_high": 0.03124440287045657,
+          "ci95_low": 0.026033134085916978,
+          "ci_excludes_zero": true,
+          "delta": 0.028498123001886273,
+          "mean_a": 0.2688513926705893,
+          "mean_b": 0.24035326966870296,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.01710150883167488,
+        "ci95_low": 0.012324235749579636,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.014610185526008587,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "85389"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "61638"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "14742"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "114019"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "101888"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "42344"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "58971"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "recall@10",
+        "metrics": {
+          "recall@10": {
+            "B1": 0.20063929240267747,
+            "B2": 0.21524947792868607
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.21026256064691742,
+            0.220199355171668
+          ],
+          "ci95_b": [
+            0.19604003775265053,
+            0.2051289121807269
+          ],
+          "ci95_high": 0.01710150883167488,
+          "ci95_low": 0.012324235749579636,
+          "ci_excludes_zero": true,
+          "delta": 0.014610185526008587,
+          "mean_a": 0.21524947792868607,
+          "mean_b": 0.20063929240267747,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.03343753141192844,
+        "ci95_low": 0.027369552394849738,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.030343364250315783,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "8635"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "74801"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "65081"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "61638"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "60194"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "90202"
+            },
+            {
+              "delta": 0.7857142857142857,
+              "query_id": "30182"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "38077"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "recall@50",
+        "metrics": {
+          "recall@50": {
+            "B1": 0.4251510516185196,
+            "B2": 0.4554944158688354
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.44811407735152203,
+            0.4632681241078642
+          ],
+          "ci95_b": [
+            0.41793377315633473,
+            0.43231679958063424
+          ],
+          "ci95_high": 0.03343753141192844,
+          "ci95_low": 0.027369552394849738,
+          "ci_excludes_zero": true,
+          "delta": 0.030343364250315783,
+          "mean_a": 0.4554944158688354,
+          "mean_b": 0.4251510516185196,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.040350892607526744,
+        "ci95_low": 0.03361255456523079,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.03686740251972525,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "74801"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "65081"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "60194"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "37208"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "54035"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "56546"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "90202"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "101767"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "17048"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "recall@100",
+        "metrics": {
+          "recall@100": {
+            "B1": 0.5187389473806546,
+            "B2": 0.5556063499003799
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.548293566210779,
+            0.56328471636084
+          ],
+          "ci95_b": [
+            0.5112169396712652,
+            0.526517875960283
+          ],
+          "ci95_high": 0.040350892607526744,
+          "ci95_low": 0.03361255456523079,
+          "ci_excludes_zero": true,
+          "delta": 0.03686740251972525,
+          "mean_a": 0.5556063499003799,
+          "mean_b": 0.5187389473806546,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      },
+      {
+        "ci95_high": 0.0363693931931473,
+        "ci95_low": 0.020538930783102802,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/b2.yaml",
+            "--experiments",
+            "<repo>/experiments"
+          ],
+          "config_sha256": "e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284"
+        },
+        "decision": "keep",
+        "delta": 0.02846988295139421,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "99973"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "98105"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "96617"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "95142"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "101001"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "101767"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "101888"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104916"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "106820"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed; B1 is deterministic, B2 is one training run"
+        ],
+        "metric": "mrr",
+        "metrics": {
+          "mrr": {
+            "B1": 0.5310623266812977,
+            "B2": 0.559532209632692
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5499596675151839,
+            0.5688508278892122
+          ],
+          "ci95_b": [
+            0.5217812789750591,
+            0.5404520042766123
+          ],
+          "ci95_high": 0.0363693931931473,
+          "ci95_low": 0.020538930783102802,
+          "ci_excludes_zero": true,
+          "delta": 0.02846988295139421,
+          "mean_a": 0.5595322096326919,
+          "mean_b": 0.5310623266812977,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+        "revisions": {
+          "B1": {
+            "base_checkpoint_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "index_type": "flat_ip",
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B2": {
+            "index_type": "flat_ip",
+            "model_artifact_id": "bi_encoder-b2-bge-small-ft",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+            "selected_step": 1564
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B2",
+        "system_b": "B1",
+        "systems": [
+          "B2",
+          "B1"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T14:54:52+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 795.8,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [
+      "b2-bge-small-ft-flatip",
+      "b1-bge-small-flatip"
+    ],
+    "judgment_version": "large_version",
+    "limitations": [
+      "recall is a judged-recall lower bound: unjudged products count as misses",
+      "single seed; B1 is deterministic, B2 is one training run"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "B1": 0,
+        "B2": 0
+      },
+      "excluded_no_relevant": {
+        "B1": 0,
+        "B2": 0
+      },
+      "excluded_no_substitute": {
+        "B1": 3108,
+        "B2": 3108
+      },
+      "map": {
+        "B1": 0.24035326966870296,
+        "B2": 0.2688513926705893
+      },
+      "mrr": {
+        "B1": 0.5310623266812977,
+        "B2": 0.559532209632692
+      },
+      "n_failed": {
+        "B1": 0,
+        "B2": 0
+      },
+      "n_queries": {
+        "B1": 7464,
+        "B2": 7464
+      },
+      "ndcg@10": {
+        "B1": 0.34533039029234147,
+        "B2": 0.36926472498759655
+      },
+      "ndcg@20": {
+        "B1": 0.354707348729197,
+        "B2": 0.37905339011642064
+      },
+      "recall@10": {
+        "B1": 0.20063929240267747,
+        "B2": 0.21524947792868607
+      },
+      "recall@100": {
+        "B1": 0.5187389473806546,
+        "B2": 0.5556063499003799
+      },
+      "recall@50": {
+        "B1": 0.4251510516185196,
+        "B2": 0.4554944158688354
+      },
+      "relevant_labels": [
+        "E",
+        "S"
+      ],
+      "substitute_precision@10": {
+        "B1": 0.02916666666666667,
+        "B2": 0.0332395498392283
+      },
+      "substitute_recall@10": {
+        "B1": 0.07296384660365723,
+        "B2": 0.08087375533144368
+      },
+      "suitable@10": {
+        "B1": null,
+        "B2": null
+      },
+      "suitable_null": {
+        "B1": 7464,
+        "B2": 7464
+      }
+    },
+    "model_artifact_ids": [
+      "bi_encoder-b2-bge-small-ft"
+    ],
+    "multi_positive_form": "one_row_per_positive",
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B1": "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+      "B2": "<repo>/experiments/20261222-144844-eval-b2-vs-b1-validation-s13/per_query/P-B-validation.jsonl"
+    },
+    "positive_policy": "e_plus_weighted_s",
+    "protocol": "P-B",
+    "question": "Does fine-tuned B2 beat pretrained B1 on validation P-B?",
+    "recall_is_lower_bound": true,
+    "relevant_labels": [
+      "E",
+      "S"
+    ],
+    "run_ids": [
+      "20261222-074101-retrieval-b2-train-pilot-s13",
+      "20261222-142513-eval-b1-validation-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B2",
+      "B1"
+    ],
+    "w_s": 0.5
+  }
+}
