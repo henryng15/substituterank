@@ -62,3 +62,19 @@ def real_raw_dir() -> Path:
     if not (REAL_RAW_DIR / "MANIFEST.json").exists():
         pytest.skip("real ESCI files not downloaded (needs owner approval, D-015)")
     return REAL_RAW_DIR
+
+
+def tiny_variant(kind: str) -> dict[str, pd.DataFrame]:
+    """Broken variants of esci_tiny (story 1.2): `missing_product` and `bad_label`."""
+    frames = load_tiny_frames()
+    examples = frames["examples"]
+    if kind == "missing_product":
+        extra = {"example_id": 18, "query": "usb-c cable 100w 2m braided", "query_id": 1,
+                 "product_id": "P999", "product_locale": "us", "esci_label": "I",
+                 "small_version": 1, "large_version": 1, "split": "train"}
+        frames["examples"] = pd.concat([examples, pd.DataFrame([extra])], ignore_index=True)
+    elif kind == "bad_label":
+        examples.loc[examples["example_id"] == 13, "esci_label"] = "X"
+    else:
+        raise ValueError(kind)
+    return frames

@@ -1,0 +1,33 @@
+{
+  "catalog_sha256": "1431e3c88a35bc9965254117005036f866ade09d9716b169dc9e0b9270f5fd71",
+  "conflict_rule": "majority",
+  "conflicting_pairs": 0,
+  "duplicates_removed": 0,
+  "labels": {
+    "large": {
+      "C": 40049,
+      "E": 1247558,
+      "I": 161905,
+      "S": 369313
+    },
+    "reduced": {
+      "C": 27189,
+      "E": 261527,
+      "I": 101447,
+      "S": 211191
+    }
+  },
+  "missing_values": {
+    "brand": 72335,
+    "bullet_point": 178776,
+    "color": 406104,
+    "description": 569902,
+    "esci_label": 0,
+    "title": 0
+  },
+  "n_products": 1215854,
+  "n_queries": 97345,
+  "rows_processed": 1818825,
+  "rows_us_raw": 1818825,
+  "serialization_version": "v1"
+}

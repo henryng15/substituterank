@@ -1,0 +1,12 @@
+conflict_rule: majority
+esci:
+  license: Apache-2.0
+  source_revision: 7916cdf6ab75a462e77f20ab40428a10923998d5
+  source_url: https://github.com/amazon-science/esci-data
+locale: us
+processed_dir: data/processed
+raw_dir: data/raw
+seed: 13
+serialization:
+  version: v1
+tracker: mlflow

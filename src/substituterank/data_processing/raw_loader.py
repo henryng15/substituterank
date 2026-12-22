@@ -34,14 +34,16 @@ def verify_raw(raw_dir: Path) -> dict:
     return manifest
 
 
-def load_raw(raw_dir: Path, columns: dict[str, list[str]] | None = None) -> dict[str, pd.DataFrame]:
-    """Verify hashes, then read examples, products and sources."""
+def load_raw(raw_dir: Path, columns: dict[str, list[str]] | None = None,
+             locale: str | None = None) -> dict[str, pd.DataFrame]:
+    """Verify hashes, then read examples, products and sources (products of `locale` only, if given)."""
     verify_raw(raw_dir)
+    product_filter = [("product_locale", "==", locale)] if locale else None
     columns = columns or {}
     return {
         "examples": pd.read_parquet(raw_dir / "shopping_queries_dataset_examples.parquet",
                                     columns=columns.get("examples")),
         "products": pd.read_parquet(raw_dir / "shopping_queries_dataset_products.parquet",
-                                    columns=columns.get("products")),
+                                    columns=columns.get("products"), filters=product_filter),
         "sources": pd.read_csv(raw_dir / "shopping_queries_dataset_sources.csv", keep_default_na=False),
     }

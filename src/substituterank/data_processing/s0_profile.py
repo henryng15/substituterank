@@ -9,6 +9,7 @@ value; nothing asserts that they match.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,7 @@ import pandas as pd
 from substituterank.common.config import load_config
 from substituterank.common.run_record import RunContext
 from substituterank.common.seeding import seed_everything
+from substituterank.data_processing.download import DEFAULT_SOURCE_URL
 from substituterank.data_processing.raw_loader import load_raw, manifest_sha256
 
 LABELS = ["E", "S", "C", "I"]
@@ -138,6 +140,9 @@ def main(argv: list[str] | None = None) -> int:
         tracker=args.tracker or config.get("tracker", "none"),
         raw_manifest_sha256=manifest_sha256(raw_dir),
     )
+    manifest = json.loads((raw_dir / "MANIFEST.json").read_text())
+    if manifest.get("source_url") != DEFAULT_SOURCE_URL:
+        ctx.record["evidence_label"] = "IMPLEMENTED_UNVERIFIED"  # fixture input, not a measurement
     frames = load_raw(raw_dir, columns={"products": ["product_id", "product_locale"]})
     ctx.log(f"loaded examples={len(frames['examples'])} products={len(frames['products'])}")
     result = profile(frames["examples"], frames["products"], frames["sources"])
