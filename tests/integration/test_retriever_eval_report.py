@@ -154,3 +154,17 @@ def test_experiment_b_vs_a_paired_ci(tmp_path: Path):
         assert (row["system_a"], row["system_b"], row["paired"]) == ("exp-B", "exp-A", True)
         assert row["n_resamples"] >= 1000 and row["ci95_low"] <= row["delta"] <= row["ci95_high"]
     assert rows["recall@100"]["delta"] == 1.0
+
+
+def test_fused_runs_carry_the_dense_label(s1_workspace: Path, tmp_path: Path):
+    cfg = yaml.safe_load(s1_workspace.read_text())
+    path = variant(s1_workspace, tmp_path, benchmark={**cfg["benchmark"], "dense_label": "B3"})
+    exp = tmp_path / "experiments"
+    assert rb.main(["rrf", "--config", str(path), "--experiments", str(exp), "--tracker", "none"]) == 0
+    names = sorted(p.name.split("-", 2)[2] for p in exp.iterdir())
+    assert names == ["eval-b0-validation-s13", "eval-b3-validation-s13", "eval-rrf-b3-benchmark-validation-s13",
+                     "eval-rrf-b3-k-validation-s13", "eval-rrf-b3-validation-s13"]
+    reports = json.loads((next(exp.glob("*-eval-rrf-b3-benchmark-validation-s13")) / "metrics.json").read_text())
+    rep = reports["P-B/es"]
+    assert rep["systems"] == ["B0", "B3", "RRF-B3"] and set(rep["metrics"]["recall@100"]) == {"B0", "B3", "RRF-B3"}
+    assert {tuple(c["systems"]) for c in rep["comparisons"]} == {("B3", "B0"), ("RRF-B3", "B0"), ("RRF-B3", "B3")}
