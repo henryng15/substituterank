@@ -1,13 +1,15 @@
 """E04 teacher: the multi-task ranker, its losses and samplers, and the CT-09 teacher manifest.
 
-One shared encoder ([CLS] pooled) feeds Head 1 (ESCI, 4 classes in `LABEL_ORDER`) and, when enabled, Head 3
-(one scalar rank score). Without Head 3 the score is Σₖ wₖ·pₖ (KDD Cup Task 1 winner). Head 2 (constraint state)
-is E04 story 3 and is refused here. `TeacherScorer` is what `SearchPipeline` calls in `rerank_teacher`, and, for
-an E06 `student_ce` artifact (the same model on a smaller backbone), in `rerank_student`.
+One shared encoder ([CLS] pooled) feeds any non-empty subset of Head 1 (ESCI, 4 classes in `LABEL_ORDER`),
+Head 2 (constraint state, 3 classes in `CONSTRAINT_ORDER`, story 3) and Head 3 (one scalar rank score). The score
+is Head 3 when it exists, else Σₖ wₖ·pₖ (KDD Cup Task 1 winner). Head 2 only fills `neural_constraint_probs`
+(`with_head2`); it never sets a CT-08 `state` (AD-3). `TeacherScorer` is what `SearchPipeline` calls in
+`rerank_teacher`, and, for an E06 `student_ce` artifact (the same model on a smaller backbone), in `rerank_student`.
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +29,8 @@ ROLE = "teacher"
 STUDENT_ROLE = "student_ce"
 ROLES = (ROLE, STUDENT_ROLE)
 MODEL_FILE = "model.safetensors"
-BUILT_HEADS = ("esci", "rank")
+BUILT_HEADS = ("esci", "rank", "constraint")
+CONSTRAINT_ORDER = ["satisfied", "violated", "unknown"]   # CT-08 states, Head 2 output order
 Key = tuple[str, str]  # (product_locale, product_id)
 
 
@@ -42,14 +45,15 @@ class TeacherRefused(ValueError):
 class MultiTaskRanker(nn.Module):
     def __init__(self, backbone: nn.Module, heads: list[str]):
         super().__init__()
-        if "esci" not in heads or set(heads) - set(BUILT_HEADS):
-            raise NotImplementedError(f"heads {heads}: only {list(BUILT_HEADS)} with esci are built; the "
-                                      "constraint head arrives in E04 story 3")
+        if not heads or set(heads) - set(BUILT_HEADS):
+            raise ValueError(f"heads {heads}: a non-empty subset of {list(BUILT_HEADS)}")
         self.backbone, self.heads, self.label_order = backbone, list(heads), list(LABEL_ORDER)
         hidden = backbone.config.hidden_size
         self.dropout = nn.Dropout(getattr(backbone.config, "hidden_dropout_prob", 0.1))
-        self.esci = nn.Linear(hidden, len(LABEL_ORDER))
+        # created in this order so an esci (+ rank) model initialises exactly as before story 3
+        self.esci = nn.Linear(hidden, len(LABEL_ORDER)) if "esci" in heads else None
         self.rank = nn.Linear(hidden, 1) if "rank" in heads else None
+        self.constraint = nn.Linear(hidden, len(CONSTRAINT_ORDER)) if "constraint" in heads else None
 
     @classmethod
     def from_base(cls, path: Path, heads: list[str]) -> MultiTaskRanker:
@@ -68,14 +72,22 @@ class MultiTaskRanker(nn.Module):
 
     def forward(self, **inputs: torch.Tensor) -> dict[str, torch.Tensor | None]:
         pooled = self.dropout(self.backbone(**inputs).last_hidden_state[:, 0])
-        return {"esci_logits": self.esci(pooled),
-                "rank": self.rank(pooled).squeeze(-1) if self.rank is not None else None}
+        return {"esci_logits": self.esci(pooled) if self.esci is not None else None,
+                "rank": self.rank(pooled).squeeze(-1) if self.rank is not None else None,
+                "constraint_logits": self.constraint(pooled) if self.constraint is not None else None}
 
-    def predict(self, inputs: dict[str, torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor | None]:
-        """(ESCI probabilities in `label_order`, rank score or None)."""
+    def outputs(self, inputs: dict[str, torch.Tensor]) -> dict[str, torch.Tensor | None]:
+        """ESCI probabilities (`label_order`), rank score and Head 2 probabilities (`CONSTRAINT_ORDER`); None
+        for a head the model lacks."""
         out = self(**inputs)
-        rank = out["rank"]
-        return torch.softmax(out["esci_logits"].float(), -1), None if rank is None else rank.float()
+        soft = lambda x: None if x is None else torch.softmax(x.float(), -1)
+        return {"esci": soft(out["esci_logits"]), "rank": None if out["rank"] is None else out["rank"].float(),
+                "constraint": soft(out["constraint_logits"])}
+
+    def predict(self, inputs: dict[str, torch.Tensor]) -> tuple[torch.Tensor | None, torch.Tensor | None]:
+        """(ESCI probabilities in `label_order` or None, rank score or None)."""
+        out = self.outputs(inputs)
+        return out["esci"], out["rank"]
 
     def save_pretrained(self, path: Path | str) -> None:
         Path(path).mkdir(parents=True, exist_ok=True)
@@ -114,7 +126,16 @@ def rank_loss(scores: torch.Tensor, query_ids: list[str], labels: list[str]) -> 
     return pairwise_loss(scores[pos], scores[neg])
 
 
-def total_loss(heads: list[str], *, lambda_1: float, lambda_2: float, l_esci: torch.Tensor,
+def constraint_loss(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    """Cross-entropy over the rows with a constraint label (`target` ≥ 0, index in `CONSTRAINT_ORDER`); rows with
+    −1 get zero weight and zero gradient (E04-REQ-52). No labelled row: 0, still on the graph (REQ-53)."""
+    mask = target >= 0
+    if not bool(mask.any()):
+        return logits.sum() * 0.0
+    return nn.functional.cross_entropy(logits[mask].float(), target[mask])
+
+
+def total_loss(heads: list[str], *, lambda_1: float, lambda_2: float, l_esci: torch.Tensor | None,
                l_constraint: torch.Tensor | None = None, l_rank: torch.Tensor | None = None) -> torch.Tensor:
     """L_ESCI + λ₁·L_constraint + λ₂·L_rank over the enabled heads (E04-REQ-07)."""
     terms = [l_esci] if "esci" in heads else []
@@ -184,6 +205,7 @@ def write_teacher_manifest(directory: Path, model: MultiTaskRanker, fields: dict
     directory = Path(directory)
     files = sorted(p for p in directory.rglob("*") if p.is_file() and p.name != "MANIFEST.json")
     manifest = {**fields, "role": fields.get("role", ROLE), "label_order": model.label_order, "heads": model.heads,
+                **({"constraint_label_order": CONSTRAINT_ORDER} if model.constraint is not None else {}),
                 "precision": "fp32", "backend": "pytorch",
                 "files": [{"name": str(p.relative_to(directory)), "sha256": sha256_file(p)} for p in files]}
     write_manifest(directory, manifest)
@@ -233,12 +255,36 @@ class TeacherScorer:
         probs, rank = self.model.predict(inputs)
         return rank if rank is not None else probs @ self.weights
 
-    def __call__(self, query: str, keys: list[Key]) -> dict[Key, float]:
-        if not keys:
-            return {}
+    def _batched(self, fn: Callable[[dict], torch.Tensor], query: str, keys: list[Key]) -> np.ndarray:
         if any(locale != "us" for locale, _ in keys):
             raise KeyError("the teacher serves US products only")
         texts = [self.texts[pid] for _, pid in keys]
-        scores = batched(self._score, self.model, self.tokenizer, [query] * len(keys), texts,
-                         int(self.manifest["max_seq_len"]), self.batch_size, self.device)
-        return dict(zip(keys, scores.tolist()))
+        return batched(fn, self.model, self.tokenizer, [query] * len(keys), texts, int(self.manifest["max_seq_len"]),
+                       self.batch_size, self.device)
+
+    def __call__(self, query: str, keys: list[Key]) -> dict[Key, float]:
+        if not keys:
+            return {}
+        return dict(zip(keys, self._batched(self._score, query, keys).tolist()))
+
+    def constraint_probs(self, query: str, keys: list[Key]) -> dict[str, list[float]] | None:
+        """Head 2 probabilities per product_id in `CONSTRAINT_ORDER`; None when the artifact has no Head 2."""
+        if self.model.constraint is None:
+            return None
+        if not keys:
+            return {}
+        probs = self._batched(lambda inputs: self.model.outputs(inputs)["constraint"], query, keys)
+        return {pid: p for (_, pid), p in zip(keys, probs.tolist())}
+
+
+def with_head2(results: list[dict[str, Any]], head2: Callable[[], dict[str, list[float]] | None] | None
+               ) -> list[dict[str, Any]]:
+    """Copies of CT-08 candidate results with Head 2's `neural_constraint_probs` ({state: p}); `state`, `eligible`
+    and every other field stay as the evaluator wrote them (AD-3, INV-12, E04-REQ-50, REQ-51). Head 2 absent,
+    failing or silent on a product: that field is null and no degraded code is added (E04-REQ-57)."""
+    try:
+        probs = head2() if head2 is not None else None
+    except Exception:  # noqa: BLE001 - Head 2 is advisory; the evaluator result stands
+        probs = None
+    return [{**r, "neural_constraint_probs": dict(zip(CONSTRAINT_ORDER, map(float, probs[r["product_id"]])))
+             if probs and r.get("product_id") in probs else None} for r in results]

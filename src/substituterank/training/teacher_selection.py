@@ -3,10 +3,13 @@
 Validation-only inputs (E04-REQ-37), the imbalance choice (REQ-35), focal loss last (REQ-36), the `rerank_k`
 sweep (REQ-40), one seed set (REQ-41), the single-seed limitation (REQ-42), the selection reason (REQ-38),
 plan choices (REQ-37), the shortfall error analysis (REQ-44) and the kept result rows (REQ-48).
+Story 3 (B5): the constraint-head config rules (REQ-54), the (λ₁, λ₂) choice (REQ-58) and the single- vs
+multi-task ablation's shared candidate and seed set (REQ-60).
 """
 
 from __future__ import annotations
 
+import hashlib
 import re
 from typing import Any
 
@@ -147,5 +150,52 @@ def check_shortfall(report: dict[str, Any]) -> None:
 def result_rows(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """One row per teacher run, flat, negative and failed ones included, linked to its run record (REQ-48)."""
     keys = ("system_id", "run_id", "run_record", "per_query_path", "outcome", "seed", "heads", "imbalance",
-            "lambda_2", "serialization_fields")
+            "lambda_1", "lambda_2", "serialization_fields")
     return [{k: r.get(k) for k in keys} for r in runs]
+
+
+def check_head2_config(cfg: dict[str, Any]) -> None:
+    """A constraint-head run names the E05 hand-off (REQ-54, REQ-55), trains Head 2 (λ₁ > 0) and, alone, keeps
+    its last step: Head 2 has no validation gold, only the challenge set grades it (REQ-61)."""
+    if "constraint" not in cfg["heads"]:
+        return
+    spec = cfg.get("constraint_labels") or {}
+    missing = [k for k in ("producer_run", "schema_version", "sha256", "split_manifest_sha256") if not spec.get(k)]
+    if missing:
+        raise SelectionError(f"constraint head: constraint_labels.{', '.join(missing)} not set (the E05 hand-off "
+                             "run and its hashes, E04-REQ-54, REQ-55)")
+    if float(cfg["loss"]["lambda_1"]) <= 0:
+        raise SelectionError("constraint head with loss.lambda_1 <= 0: L_constraint would get no weight")
+    if cfg["heads"] == ["constraint"] and cfg["selection"]["enabled"]:
+        raise SelectionError("the constraint head alone has no validation ranking or ESCI metric: set "
+                             "selection.enabled false (last step kept; E04-REQ-61)")
+
+
+def choose_lambdas(values: dict[str, dict[tuple[float, float], float | None]], metric: str) -> dict[str, Any]:
+    """(λ₁, λ₂) with the best validation `metric`; ties keep the smaller pair. Records every searched point and
+    the metric name (REQ-58). `values`: {split: {(λ₁, λ₂): value}}."""
+    v = validation_only(values)
+    if not v:
+        raise SelectionError("no (lambda_1, lambda_2) point to choose from")
+    grid = sorted(v)
+    best = max(grid, key=lambda p: v[p] if v[p] is not None else float("-inf"))
+    return {"lambda_1": best[0], "lambda_2": best[1], "metric": metric,
+            "grid": [{"lambda_1": a, "lambda_2": b, metric: v[(a, b)]} for a, b in grid],
+            "selection_reason": f"max validation P-A {metric} over {len(grid)} (lambda_1, lambda_2) points "
+                                f"(lambda_1={best[0]}, lambda_2={best[1]}, {v[best] or 0.0:.6f})"}
+
+
+def candidate_sha256(lines: list[dict[str, Any]]) -> str:
+    """SHA-256 of the sorted (query_id, product_id) candidates of CT-12 lines."""
+    pairs = sorted(f"{ln['query_id']}\t{it['product_id']}" for ln in lines for it in ln["ranked"])
+    return hashlib.sha256("\n".join(pairs).encode()).hexdigest()
+
+
+def check_ablation(rows: list[dict[str, Any]]) -> list[int]:
+    """Single- vs multi-task rows share one candidate set and one seed set (REQ-60); returns the seed set."""
+    by_hash: dict[str, list[str]] = {}
+    for r in rows:
+        by_hash.setdefault(r["candidate_sha256"], []).append(r["system_id"])
+    if len(by_hash) > 1:
+        raise ReportError(f"ablation rows differ in candidate set: {sorted(by_hash.values())} (E04-REQ-60)")
+    return check_one_seed_set({r["system_id"]: r["seeds"] for r in rows})

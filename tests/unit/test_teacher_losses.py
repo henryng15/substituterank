@@ -1,4 +1,5 @@
-"""E04-REQ-04 … REQ-08: pairwise ranking loss, pair forming, total loss and the imbalance options."""
+"""E04-REQ-04 … REQ-08: pairwise ranking loss, pair forming, total loss and the imbalance options;
+E04-REQ-52, REQ-53 (story 3): the masked constraint loss."""
 
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import torch
 from substituterank.models.multitask_ranker import (
     balanced_batches,
     class_weights,
+    constraint_loss,
     esci_loss,
     pairwise_loss,
     rank_loss,
@@ -105,3 +107,27 @@ def test_focal_gamma_zero_equals_cross_entropy():
     target = torch.tensor([0, 1, 2, 3, 1, 0])
     assert float(esci_loss(logits, target, "focal", gamma=0.0)) == pytest.approx(
         float(esci_loss(logits, target, "ce")), abs=1e-6)
+
+
+def test_masked_constraint_loss_ignores_unlabelled_rows():
+    """Labels [null, null, violated, null]: only row 3 counts, ln 3 at zero logits; other rows get no gradient."""
+    target = torch.tensor([-1, -1, 1, -1])
+    logits = torch.zeros(4, 3, requires_grad=True)
+    loss = constraint_loss(logits, target)
+    loss.backward()
+    assert float(loss.detach()) == pytest.approx(math.log(3), abs=1e-4) == pytest.approx(1.0986, abs=1e-4)
+    assert torch.all(logits.grad[[0, 1, 3]] == 0) and torch.any(logits.grad[2] != 0)
+    other = torch.zeros(4, 3)
+    other[[0, 1, 3]] = torch.randn(3, 3, generator=torch.Generator().manual_seed(13)) * 5
+    assert float(constraint_loss(other, target)) == pytest.approx(float(loss.detach()), abs=1e-7)
+
+
+def test_all_unlabelled_batch_gives_zero_constraint_loss():
+    logits = torch.randn(4, 3, requires_grad=True)
+    l_con = constraint_loss(logits, torch.tensor([-1, -1, -1, -1]))
+    assert float(l_con.detach()) == 0.0 and math.isfinite(float(l_con.detach()))
+    total = total_loss(["esci", "rank", "constraint"], lambda_1=0.5, lambda_2=2.0, l_esci=torch.tensor(1.2),
+                       l_constraint=l_con, l_rank=torch.tensor(0.4))
+    assert float(total.detach()) == pytest.approx(2.0, abs=1e-6)
+    l_con.backward()   # still on the graph: a batch with no label trains nothing and does not crash
+    assert torch.all(logits.grad == 0)

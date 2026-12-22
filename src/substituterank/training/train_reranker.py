@@ -6,6 +6,11 @@ Labels come only from `train` (INV-3) through the split guard; checkpoints are c
 Story 2 adds early stopping (`selection.patience`), the full-rung ladder gate (`train.pilot_run_id`), the focal-loss
 gate (`loss.focal_after`) and a validation P-C pass (large version) on the selected checkpoint.
 
+Story 3 adds Head 2: with `constraint` in `heads` the weak labels come from E05's constraint set
+(`constraint_labels`, checked before step 1), L_constraint is masked on unlabelled rows, and the kept model scores
+the frozen challenge candidates into `per_query/P-D-challenge.jsonl` (`neural_constraint_probs`, the only Head 2
+gold; the weights may stay on the pod). Any head subset trains; without the ESCI head there is no P-C pass.
+
 Usage (device-agnostic; on a pod: --device cuda):
   python -m substituterank.training.train_reranker --config configs/reranker.yaml [--device cpu|cuda]
       [--experiments experiments] [--resume experiments/<run_id>] [--approved-by <owner>] [--tracker none]
@@ -55,15 +60,18 @@ from substituterank.models.cross_encoder import (
     load_pairs,
     optimizer_step,
     pa_lines,
+    product_texts,
     resolve_device,
     serialization_version,
 )
 from substituterank.models.multitask_ranker import (
+    CONSTRAINT_ORDER,
     LABEL_INDEX,
     LABEL_ORDER,
     MultiTaskRanker,
     balanced_batches,
     class_weights,
+    constraint_loss,
     esci_loss,
     query_batches,
     rank_loss,
@@ -78,7 +86,8 @@ from substituterank.retrieval.train_biencoder import (
     list_checkpoints,
     save_checkpoint,
 )
-from substituterank.training.teacher_selection import check_focal_plan
+from substituterank.training.constraint_labels import label_column, load_constraint_labels
+from substituterank.training.teacher_selection import check_focal_plan, check_head2_config
 
 CALLER = "teacher_trainer"
 SYSTEM_ID = "B4"
@@ -170,17 +179,26 @@ def subsample_queries(rows: pd.DataFrame, max_pairs: int | None, seed: int) -> p
 
 
 def train_step(model: MultiTaskRanker, inputs: dict, query_ids: list[str], labels: list[str], cfg: dict[str, Any],
-               optimizer: Any, scheduler: Any, *, class_w: torch.Tensor | None = None, autocast: bool = False) -> float:
-    """One optimizer step on L_total (E04-REQ-07); returns the loss."""
+               optimizer: Any, scheduler: Any, *, class_w: torch.Tensor | None = None, autocast: bool = False,
+               constraint_labels: list[int] | None = None) -> float:
+    """One optimizer step on L_total (E04-REQ-07); returns the loss. `constraint_labels`: index in
+    `CONSTRAINT_ORDER` per row, −1 masked (E04-REQ-52)."""
     loss_cfg = cfg["loss"]
     with torch.autocast("cuda", dtype=torch.bfloat16, enabled=autocast):
         out = model(**inputs)
-    logits = out["esci_logits"].float()
-    target = torch.tensor([LABEL_INDEX[label] for label in labels], device=logits.device)
-    l_esci = esci_loss(logits, target, loss_cfg["imbalance"], weight=class_w, gamma=float(loss_cfg["focal_gamma"]))
-    l_rank = rank_loss(out["rank"].float(), query_ids, labels) if out["rank"] is not None else None
+    l_esci = l_rank = l_con = None
+    if out["esci_logits"] is not None:
+        logits = out["esci_logits"].float()
+        target = torch.tensor([LABEL_INDEX[label] for label in labels], device=logits.device)
+        l_esci = esci_loss(logits, target, loss_cfg["imbalance"], weight=class_w, gamma=float(loss_cfg["focal_gamma"]))
+    if out["rank"] is not None:
+        l_rank = rank_loss(out["rank"].float(), query_ids, labels)
+    if out["constraint_logits"] is not None:
+        c = out["constraint_logits"].float()
+        l_con = constraint_loss(c, torch.tensor(constraint_labels if constraint_labels is not None
+                                                else [-1] * len(c), device=c.device))
     loss = total_loss(cfg["heads"], lambda_1=float(loss_cfg["lambda_1"]), lambda_2=float(loss_cfg["lambda_2"]),
-                      l_esci=l_esci, l_rank=l_rank)
+                      l_esci=l_esci, l_constraint=l_con, l_rank=l_rank)
     return optimizer_step(loss, model, optimizer, scheduler, float(cfg["train"]["max_grad_norm"]))
 
 
@@ -240,6 +258,7 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
     amp = device.type == "cuda" and cfg["compute"]["precision"] == "bf16"
     qids, labels = rows["query_id"].astype(str).tolist(), rows["esci_label"].tolist()
     queries, texts = rows["query"].tolist(), rows["text"].tolist()
+    clabels = rows["constraint_label"].tolist() if "constraint_label" in rows else None
     weights = class_weights(Counter(labels), cfg["loss"]["imbalance"])
     class_w = torch.tensor(weights, dtype=torch.float32, device=device) if weights else None
     step, epoch, start, losses, evals, resumed = 0, 0, 0, [], [], None
@@ -260,7 +279,8 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
     if step_fn is None:
         def step_fn(model, inputs, idx, optimizer, scheduler, autocast):  # noqa: ANN001 - the teacher step
             return train_step(model, inputs, [qids[i] for i in idx], [labels[i] for i in idx], cfg, optimizer,
-                              scheduler, class_w=class_w, autocast=autocast)
+                              scheduler, class_w=class_w, autocast=autocast,
+                              constraint_labels=None if clabels is None else [clabels[i] for i in idx])
     try:
         for ep in range(epoch, int(t["epochs"])):
             if step >= total or stopped:
@@ -311,16 +331,30 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
                      resumed, model, tokenizer, stopped)
 
 
-def teacher_outputs(model: MultiTaskRanker, tokenizer: Any, queries: list[str], texts: list[str], max_len: int,
-                    batch_size: int, device: torch.device, amp: bool) -> tuple[np.ndarray, np.ndarray | None]:
-    """(ESCI probabilities (n, 4), rank-head score (n,) or None) in input order."""
+def head_outputs(model: MultiTaskRanker, tokenizer: Any, queries: list[str], texts: list[str], max_len: int,
+                 batch_size: int, device: torch.device, amp: bool) -> dict[str, np.ndarray | None]:
+    """ESCI probabilities (n, 4), rank score (n,) and Head 2 probabilities (n, 3) in input order; None per
+    missing head."""
+    width = {"esci": len(LABEL_ORDER) if model.esci is not None else 0, "rank": int(model.rank is not None),
+             "constraint": len(CONSTRAINT_ORDER) if model.constraint is not None else 0}
+
     def outputs(inputs: dict) -> torch.Tensor:
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
-            probs, rank = model.predict(inputs)
-        return probs if rank is None else torch.cat([probs, rank[:, None]], 1)
+            out = model.outputs(inputs)
+        return torch.cat([out[k].reshape(len(out[k]), -1) for k in width if width[k]], 1)
 
-    out = batched(outputs, model, tokenizer, queries, texts, max_len, batch_size, device)
-    return out[:, :4], (out[:, 4] if model.rank is not None else None)
+    out, res, at = batched(outputs, model, tokenizer, queries, texts, max_len, batch_size, device), {}, 0
+    for k, w in width.items():
+        res[k] = (out[:, at] if k == "rank" else out[:, at:at + w]) if w and len(out) else None
+        at += w
+    return res
+
+
+def teacher_outputs(model: MultiTaskRanker, tokenizer: Any, queries: list[str], texts: list[str], max_len: int,
+                    batch_size: int, device: torch.device, amp: bool) -> tuple[np.ndarray | None, np.ndarray | None]:
+    """(ESCI probabilities (n, 4) or None, rank-head score (n,) or None) in input order."""
+    out = head_outputs(model, tokenizer, queries, texts, max_len, batch_size, device, amp)
+    return out["esci"], out["rank"]
 
 
 def _amp(cfg: dict[str, Any], device: torch.device) -> bool:
@@ -356,14 +390,54 @@ def evaluate_teacher(model: MultiTaskRanker, tokenizer: Any, rows: pd.DataFrame,
                                   int(cfg["model"]["max_seq_len"]), int(cfg["train"]["eval_batch_size"]), device,
                                   _amp(cfg, device))
     lines, judged = pa_lines(rows, teacher_scores(probs, rank, cfg["gain_weights"]), data, system_id)
-    probs_of = _probs_of(rows, probs)
-    for line in lines:
-        for item in line["ranked"]:
-            item["esci_probs"] = probs_of[(line["query_id"], item["product_id"])]
-    pred = [LABEL_ORDER[i] for i in probs.argmax(1)]
-    metrics = {"ndcg@10": evaluate_ranking(lines, judged, eval_cfg)["metrics"]["ndcg@10"],
-               "macro_f1": classification_metrics(rows["esci_label"].tolist(), pred)["macro_f1"]}
+    macro_f1 = None
+    if probs is not None:   # a rank-only model has no ESCI probabilities
+        probs_of = _probs_of(rows, probs)
+        for line in lines:
+            for item in line["ranked"]:
+                item["esci_probs"] = probs_of[(line["query_id"], item["product_id"])]
+        pred = [LABEL_ORDER[i] for i in probs.argmax(1)]
+        macro_f1 = classification_metrics(rows["esci_label"].tolist(), pred)["macro_f1"]
+    metrics = {"ndcg@10": evaluate_ranking(lines, judged, eval_cfg)["metrics"]["ndcg@10"], "macro_f1": macro_f1}
     return metrics, lines
+
+
+def challenge_inputs(freeze_manifest: Path, cfg: dict[str, Any]) -> tuple[list[dict], dict[str, str], dict]:
+    """CT-16 items (hash-checked), the CT-05 text of every candidate and the freeze header; read before step 1."""
+    items, header = load_challenge_gold(freeze_manifest)
+    pids = {c["product_id"] for it in items for c in it["candidates"]}
+    version = (load_config(cfg["data_config"]).get("serialization") or {}).get("version", "v1")
+    texts = product_texts(data_dirs(cfg)[0], version, list(cfg["serialization"]["fields"]), pids)
+    missing = sorted(pids - set(texts))
+    if missing:
+        raise ValueError(f"challenge candidates {missing[:5]} have no US catalog text; Head 2 cannot score them")
+    return items, texts, header
+
+
+def head2_lines(model: MultiTaskRanker, tokenizer: Any, challenge: tuple[list[dict], dict[str, str], dict],
+                cfg: dict[str, Any], device: torch.device, system_id: str = SYSTEM_ID) -> list[dict[str, Any]]:
+    """P-D CT-12 lines over the frozen challenge candidates with `neural_constraint_probs`; `score` is the candidate
+    order (1 / rank, as B4 P-B lines) and `rerank_score` the teacher score when the model ranks. Head 2 is graded
+    only on these (E04-REQ-61)."""
+    items, texts, header = challenge
+    pairs = [(it, c) for it in items for c in it["candidates"]]
+    out = head_outputs(model, tokenizer, [it["query"] for it, _ in pairs], [texts[c["product_id"]] for _, c in pairs],
+                       int(cfg["model"]["max_seq_len"]), int(cfg["train"]["eval_batch_size"]), device,
+                       _amp(cfg, device))
+    ranks = out["esci"] is not None or out["rank"] is not None
+    scores = teacher_scores(out["esci"], out["rank"], cfg["gain_weights"]) if ranks else None
+    at, lines = 0, []
+    for it in items:
+        ranked = []
+        for r, c in enumerate(it["candidates"], start=1):
+            ranked.append({"product_id": c["product_id"], "product_locale": "us", "rank": r, "score": 1.0 / r,
+                           "rerank_score": None if scores is None else float(scores[at]),   # served-order rule
+                           "neural_constraint_probs": dict(zip(CONSTRAINT_ORDER, (round(float(x), 6)
+                                                                                  for x in out["constraint"][at])))})
+            at += 1
+        lines.append({"query_id": it["item_id"], "system_id": system_id, "protocol": "P-D", "ranked": ranked,
+                      "degraded": [], **header})
+    return lines
 
 
 def _log(ctx: RunContext, message: str) -> None:
@@ -380,6 +454,7 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
         if value:
             cfg["compute"][key] = value  # the resolved config is hashed into the record
     check_config(cfg)
+    check_head2_config(cfg)
     t, m, sel = cfg["train"], cfg["model"], cfg["selection"]
     check_ladder(t, experiments)  # E04-REQ-28: a full rung needs a pilot that improved or was explained
     if cfg["loss"]["imbalance"] == "focal":  # E04-REQ-36: weighting and sampling results come first
@@ -419,6 +494,23 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
 
         rows, data = load_split(cfg, "train", ledger, select=select)
         excluded = counted["excluded"]
+        challenge = None
+        if "constraint" in cfg["heads"]:   # E04-REQ-54 … REQ-56, before step 1
+            if not freeze:
+                raise ValueError("the constraint head needs the frozen CT-16 challenge set (INV-10 exclusion and the "
+                                 "only Head 2 gold, E04-REQ-61); none is configured or published")
+            spec = cfg["constraint_labels"]
+            labels_rows = load_constraint_labels(spec, train_ids=set(map(str, data.query_ids)),
+                                                 banned_pairs=challenge_pairs(Path(freeze)),
+                                                 split_manifest_sha256=data.split_manifest_sha256)
+            rows["constraint_label"] = label_column(rows, labels_rows)
+            challenge = challenge_inputs(Path(freeze), cfg)
+            ctx.record["constraint_labels"] = {
+                "producer_run": str(spec["producer_run"]), "sha256": spec["sha256"],
+                "schema_version": spec["schema_version"], "n_label_rows": len(labels_rows),
+                "n_labelled_train_pairs": int((rows["constraint_label"] >= 0).sum()),
+                "label_counts": {CONSTRAINT_ORDER[k]: v for k, v in
+                                 sorted(Counter(x for x in rows["constraint_label"] if x >= 0).items())}}
         ctx.record.update(split_manifest_sha256=data.split_manifest_sha256, n_train_pairs=len(rows),
                           n_train_queries=int(rows["query_id"].nunique()), challenge_excluded_pairs=excluded,
                           challenge_freeze_manifest=str(freeze) if freeze else None,
@@ -453,6 +545,11 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
         if not sel["enabled"]:
             ctx.record.update(selected_checkpoint=None,
                               selection_reason="selection.enabled: false (smoke rung, TRAINING_PLAN §8.1)")
+            if cfg["heads"] == ["constraint"]:   # Head 2 alone keeps its last step: no validation gold
+                ctx.record["selection_reason"] = ("selection.enabled: false: last step kept (no validation gold for "
+                                                  "Head 2 alone; graded on the challenge set, E04-REQ-61)")
+            if challenge:
+                ctx.record["per_query_pd"] = str(_write_pd(ctx, result.model, tokenizer, challenge, cfg, dev))
             return _finish(ctx, cfg, dev, t0, "success", {"losses": result.losses})
         best = best_eval(result.evals, sel["metric"])
         assert best is not None
@@ -471,16 +568,20 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
                                                            "selection_reason": reason})
         pq = write_per_query(per_query_path(ctx.run_dir, "P-A", "validation"), lines)
         shutil.copy2(art / "MANIFEST.json", ctx.run_dir / "MANIFEST.json")  # pulled back even when weights stay
-        pc_rows, _ = load_pairs(cfg, "validation", ledger, caller=CALLER, version_column="large_version")
-        pc, pc_lines = evaluate_pc(model, tokenizer, pc_rows, cfg, dev)
-        pc_path = write_per_query(per_query_path(ctx.run_dir, "P-C", "validation"), pc_lines)
+        pc, pc_path = None, None
+        if model.esci is not None:
+            pc_rows, _ = load_pairs(cfg, "validation", ledger, caller=CALLER, version_column="large_version")
+            pc, pc_lines = evaluate_pc(model, tokenizer, pc_rows, cfg, dev)
+            pc_path = write_per_query(per_query_path(ctx.run_dir, "P-C", "validation"), pc_lines)
+        if challenge:
+            ctx.record["per_query_pd"] = str(_write_pd(ctx, model, tokenizer, challenge, cfg, dev))
         first = result.evals[0][sel["metric"]] or 0.0
         ctx.record.update(selected_checkpoint=f"{m['artifact_id']}@step-{best['step']:06d}", selection_reason=reason,
                           validation_metrics={f"step-{e['step']:06d}": e for e in result.evals},
-                          per_query_outputs=str(pq), per_query_pc=str(pc_path), model_dir=str(art),
-                          model_artifact_id=m["artifact_id"],
+                          per_query_outputs=str(pq), per_query_pc=str(pc_path) if pc_path else None,
+                          model_dir=str(art), model_artifact_id=m["artifact_id"],
                           validation_pc={k: pc[k] for k in ("macro_f1", "micro_f1", "task3_macro_f1",
-                                                            "task3_micro_f1", "n_pairs")})
+                                                            "task3_micro_f1", "n_pairs")} if pc else None)
         outcome = "improved" if (best[sel["metric"]] or 0.0) > first else "flat"
         return _finish(ctx, cfg, dev, t0, outcome, {"validation_pa": metrics, "validation_pc": pc,
                                                     "model_manifest": art_manifest})
@@ -488,6 +589,12 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
         _log(ctx, f"failed: {exc!r}")
         _finish(ctx, cfg, dev, t0, "failed")
         raise
+
+
+def _write_pd(ctx: RunContext, model: MultiTaskRanker, tokenizer: Any, challenge: tuple, cfg: dict[str, Any],
+              dev: torch.device) -> Path:
+    return write_per_query(per_query_path(ctx.run_dir, "P-D", "challenge"),
+                           head2_lines(model, tokenizer, challenge, cfg, dev))
 
 
 def _finish(ctx: RunContext, cfg: dict[str, Any], dev: torch.device, t0: float, outcome: str,

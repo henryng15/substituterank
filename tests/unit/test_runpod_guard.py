@@ -18,7 +18,8 @@ from tests.teacher_fixture import teacher_config
 
 pytestmark = pytest.mark.unit
 
-TEACHER_JOBS = [REPO_ROOT / "configs" / "jobs" / f"{n}.yaml" for n in ("teacher-pilots", "teacher-full")]
+TEACHER_JOBS = [REPO_ROOT / "configs" / "jobs" / f"{n}.yaml"
+                for n in ("teacher-pilots", "teacher-full", "teacher-b5")]
 
 
 def _teacher_job(tmp_path: Path, job_path: Path, **over) -> Path:

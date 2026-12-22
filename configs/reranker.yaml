@@ -56,3 +56,8 @@ selection:
   enabled: true                          # false: smoke rung, no validation pass (measures seconds/step)
   metric: ndcg@10                        # ndcg@10 (validation P-A) | macro_f1 (same rows)
   patience: null                         # early stop after N validation passes without a new best; null: off
+constraint_labels:                       # Head 2 weak labels (story 3, used when heads hold constraint; OQ-6 v1)
+  producer_run: null                     # E05 `constraints.training_set` run folder; its run.json names the JSONL
+  schema_version: 1                      # the producer's run.json handoff_schema_version
+  sha256: null                           # SHA-256 of that JSONL (= run.json output_sha256)
+  split_manifest_sha256: null            # CT-04 manifest the producer read; must equal the trainer's

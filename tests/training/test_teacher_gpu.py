@@ -1,5 +1,6 @@
-"""E04-REQ-28 smoke rung on the rented pod: the tiny teacher on CUDA with bf16 autocast, interrupted and resumed.
-Runs in the teacher pod jobs before any pilot or full step; skips without CUDA."""
+"""E04-REQ-28 smoke rung on the rented pod: the tiny teacher on CUDA with bf16 autocast, interrupted and resumed;
+E04-REQ-58 (story 3): one three-head step. Runs in the teacher pod jobs before any pilot or full step; skips
+without CUDA."""
 
 from __future__ import annotations
 
@@ -12,7 +13,8 @@ import yaml
 from transformers import AutoTokenizer
 
 from substituterank.models.cross_encoder import encode
-from substituterank.models.multitask_ranker import MultiTaskRanker
+from substituterank.models.multitask_ranker import MultiTaskRanker, write_teacher_manifest
+from substituterank.retrieval.manifests import read_manifest
 from substituterank.training import train_reranker as tr
 from tests.teacher_fixture import teacher_config, training_rows
 
@@ -59,3 +61,22 @@ def test_mixed_precision_step_and_resume_on_pod(cfg: dict, tmp_path: Path, monke
     resumed = tr.fit(base, training_rows(), cfg, tmp_path, device=cuda, manifest=MANIFEST)
     assert resumed.resumed_from_step == 4 and resumed.steps == 10
     assert next(resumed.model.parameters()).is_cuda
+
+
+def test_three_head_step_on_pod(cfg: dict, tmp_path: Path):
+    cuda, base = torch.device("cuda"), Path(cfg["model"]["model_dir"])
+    heads = ["esci", "rank", "constraint"]
+    cfg = {**cfg, "heads": heads, "loss": {**cfg["loss"], "lambda_1": 1.0}}
+    torch.manual_seed(13)
+    model = MultiTaskRanker.from_base(base, heads).to(cuda).train()
+    rows = training_rows()
+    tok = AutoTokenizer.from_pretrained(str(base))
+    inputs = encode(tok, rows["query"].tolist(), rows["text"].tolist(), 32, cuda)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-2)
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda s: 1.0)
+    loss = tr.train_step(model, inputs, rows["query_id"].tolist(), rows["esci_label"].tolist(), cfg, optimizer,
+                         scheduler, autocast=True, constraint_labels=[0, -1, 1, -1, 2, -1, -1, 0, -1, -1])
+    assert math.isfinite(loss)
+    model.save_pretrained(tmp_path / "ckpt")
+    write_teacher_manifest(tmp_path / "ckpt", model, MANIFEST)
+    assert read_manifest(tmp_path / "ckpt")["heads"] == heads

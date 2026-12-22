@@ -1,0 +1,58 @@
+# Pod job: E04 story 3 B5 runs in ONE pod (configs/teacher_b5.yaml): a three-head smoke rung, then four pilot-scale
+# runs in sequence (B5 at λ₁ 0.3 and 1.0, the ranking head alone, the constraint head alone) on the story 2 seed set
+# and scale. Each B5 / constraint run also scores the frozen challenge candidates (per_query/P-D-challenge.jsonl).
+# Run through the E03 story 3.2 guardrails (D-022, D-024). NOT ready and NOT launched by the story 3 agent.
+# Pre-estimate source: the measured pod pilot, 0.426 s/step on an RTX 4000 Ada (E04-REQ-29).
+# Before launch:
+#   1. story 2 pilot job reported; configs/teacher_b5.yaml filled in and passing `teacher_runs --check`;
+#   2. E05: S4 challenge set frozen and published, constraint training set rebuilt after it (OQ-6 v1 fields);
+#      replace CHALLENGE_VERSION, CHALLENGE_ITEMS and E05_RUN below (the file under data/processed/ is the
+#      run.json `output`; adjust its name if it differs);
+#   3. dry-run, compare with the measured pilot cost, then the owner sets approved_by (E04-REQ-27).
+#   uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-b5.yaml --dry-run
+#   uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-b5.yaml
+name: teacher-b5
+approved_by: null                   # the owner, after reviewing the dry-run pre-estimate
+pilot_run: experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13
+steps: 16700                        # step-equivalents at 0.426 s: 2 B5 runs x 4,980 (story 2's 4,900 per pilot run +
+                                    # ~80 for the challenge pass) + rank-alone 3,820 (no P-C pass) + constraint-alone
+                                    # 2,210 (no validation passes) + ~300 for the b5 smoke and the pod tests + ~400
+                                    # for pulling back the two B5 artifacts (~0.74 GB each)
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments models/teacher-b5-pilot-l1-03 models/teacher-b5-pilot-l1-10;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/pod checks start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider tests/training/test_teacher_smoke.py tests/unit/test_teacher_losses.py
+  tests/unit/test_constraint_head.py tests/training/test_teacher_gpu.py 2>&1 | tee experiments/teacher-checks.log;
+  date -u +%FT%TZ | sed 's/^/plan start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.training.teacher_runs --plan configs/teacher_b5.yaml
+  --device cuda --platform runpod --tracker none 2>&1 | tee experiments/train-stdout.log;
+  rm -rf experiments/*-reranker-teacher-*/checkpoints;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:                            # run records, per-query files (P-A, P-C, P-D) and the two B5 artifacts (freeze)
+  - experiments
+  - models/teacher-b5-pilot-l1-03
+  - models/teacher-b5-pilot-l1-10
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json            # holds the published challenge pointer
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/deberta-v3-base-pretrained/config.json
+  - models/deberta-v3-base-pretrained/tokenizer_config.json
+  - models/deberta-v3-base-pretrained/spm.model
+  - models/deberta-v3-base-pretrained/pytorch_model.bin
+  - data/challenge_sets/CHALLENGE_VERSION/FREEZE.json             # data/ is not in the code tarball
+  - data/challenge_sets/CHALLENGE_VERSION/CHALLENGE_ITEMS         # the FREEZE.json items_file
+  - experiments/E05_RUN/run.json                                  # constraint_labels.producer_run
+  - data/processed/constraint_training/rules-v0.jsonl             # that run.json `output`

@@ -12,11 +12,15 @@ from substituterank.evaluation.report import ReportError
 from substituterank.training import train_reranker as tr
 from substituterank.training.teacher_selection import (
     SelectionError,
+    candidate_sha256,
+    check_ablation,
     check_focal_plan,
     check_one_seed_set,
     check_rerank_grid,
+    check_selection_reason,
     check_shortfall,
     choose_imbalance,
+    choose_lambdas,
     choose_rerank_k,
     result_rows,
     seed_limitations,
@@ -119,3 +123,40 @@ def test_negative_result_kept_in_report():
     rows = result_rows(runs)
     assert [(r["system_id"], r["outcome"], r["run_record"]) for r in rows] == [
         ("B4-esci", "improved", "experiments/r1/run.json"), ("B4-rank-l1.0", "negative", "experiments/r2/run.json")]
+
+
+# --- E04 story 3 (B5): λ selection (REQ-58) and the single- vs multi-task ablation (REQ-60) ------------------
+
+GRID = {(l1, l2): 0.70 + 0.01 * i for i, (l1, l2) in enumerate((a, b) for a in (0.1, 0.5, 1.0) for b in (0.1, 0.5, 1.0))}
+GRID[(0.5, 0.1)] = 0.80   # the fixture maximum
+
+
+def test_lambda_pair_selected_on_validation():
+    out = choose_lambdas({"validation": GRID}, "ndcg@10")
+    assert (out["lambda_1"], out["lambda_2"]) == (0.5, 0.1) and out["metric"] == "ndcg@10"
+    assert len(out["grid"]) == 9 and {(g["lambda_1"], g["lambda_2"]) for g in out["grid"]} == set(GRID)
+    assert all("ndcg@10" in g for g in out["grid"])
+    check_selection_reason(out["selection_reason"])
+
+
+def test_lambda_selection_refuses_test_metrics():
+    with pytest.raises(SelectionError, match="test_official"):
+        choose_lambdas({"test_official": GRID}, "ndcg@10")
+
+
+def _line(q: str, pids: list[str]) -> dict:
+    return {"query_id": q, "ranked": [{"product_id": p} for p in pids]}
+
+
+def test_ablation_needs_one_candidate_set_and_seed_set():
+    same = [_line("q1", ["B001", "B002"]), _line("q2", ["B003"])]
+    rows = [{"system_id": s, "candidate_sha256": candidate_sha256(same), "seeds": [13]}
+            for s in ("B5", "B4-esci", "rank-alone")]
+    assert check_ablation(rows) == [13]
+    other = {"system_id": "B4-rank-l1.0", "candidate_sha256": candidate_sha256([*same, _line("q3", ["B004"])]),
+             "seeds": [13]}
+    with pytest.raises(ReportError) as err:
+        check_ablation([*rows, other])
+    assert "B4-rank-l1.0" in str(err.value) and "candidate set" in str(err.value)
+    with pytest.raises(SelectionError, match="seed set"):
+        check_ablation([*rows, {**rows[0], "system_id": "B5-s42", "seeds": [42]}])

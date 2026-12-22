@@ -29,7 +29,12 @@ from substituterank.common.hardware import probe
 from substituterank.common.run_record import RunContext
 from substituterank.compute.guard import GuardError, check_ladder
 from substituterank.training import train_reranker as tr
-from substituterank.training.teacher_selection import SelectionError, check_choices, check_focal_plan
+from substituterank.training.teacher_selection import (
+    SelectionError,
+    check_choices,
+    check_focal_plan,
+    check_head2_config,
+)
 
 
 def merge(base: dict[str, Any], over: dict[str, Any]) -> dict[str, Any]:
@@ -54,6 +59,7 @@ def plan_configs(plan: dict[str, Any]) -> list[tuple[str, int, dict[str, Any]]]:
             cfg.update(seed=seed, run_tag=run["name"],
                        plan={"name": plan["name"], "run": run["name"], "seeds": seeds, "choices": run.get("choices")})
             tr.check_config(cfg)
+            check_head2_config(cfg)   # story 3: the E05 hand-off is named before any run
             if cfg["train"]["rung"] == "full":
                 check_choices(cfg, run.get("choices"))
             out.append((run["name"], seed, cfg))
@@ -96,7 +102,8 @@ def run_plan(plan_path: Path, experiments: Path, *, device: str | None = None, p
             shutil.rmtree(made[-1] / tr.CHECKPOINTS_DIR, ignore_errors=True)
         rows.append({"name": name, "seed": seed, "run_id": made[-1].name if made else None,
                      "outcome": record.get("outcome", "failed"), "error": error, "imbalance": cfg["loss"]["imbalance"],
-                     "heads": cfg["heads"], "lambda_2": cfg["loss"]["lambda_2"], "rung": cfg["train"]["rung"],
+                     "heads": cfg["heads"], "lambda_1": cfg["loss"]["lambda_1"], "lambda_2": cfg["loss"]["lambda_2"],
+                     "rung": cfg["train"]["rung"],
                      "serialization_fields": cfg["serialization"]["fields"],
                      "validation_pc": record.get("validation_pc"), "selection_reason": record.get("selection_reason")})
         ctx.log(f"{name} seed {seed}: {rows[-1]['outcome']} ({rows[-1]['run_id']})")

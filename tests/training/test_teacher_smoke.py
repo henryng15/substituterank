@@ -1,4 +1,5 @@
-"""E04-REQ-13 … REQ-17: teacher checkpoints, CT-09 manifest, identical reload, resume and the CPU smoke."""
+"""E04-REQ-13 … REQ-17: teacher checkpoints, CT-09 manifest, identical reload, resume and the CPU smoke;
+E04-REQ-52 (story 3): the masked constraint loss in training."""
 
 from __future__ import annotations
 
@@ -12,7 +13,12 @@ from pytest_socket import SocketBlockedError
 from transformers import AutoTokenizer
 
 from substituterank.models.cross_encoder import encode
-from substituterank.models.multitask_ranker import LABEL_ORDER, MultiTaskRanker
+from substituterank.models.multitask_ranker import (
+    CONSTRAINT_ORDER,
+    LABEL_ORDER,
+    MultiTaskRanker,
+    constraint_loss,
+)
 from substituterank.retrieval.manifests import read_manifest, sha256_file
 from substituterank.retrieval.train_biencoder import list_checkpoints
 from substituterank.training import train_reranker as tr
@@ -121,3 +127,24 @@ def test_smoke_loss_decreases_on_cpu_without_network(setup, monkeypatch):
     losses = [tr.train_step(model, inputs, rows["query_id"].tolist(), rows["esci_label"].tolist(), cfg, optimizer,
                             scheduler) for _ in range(20)]
     assert losses[19] < losses[0]
+
+
+def test_masked_constraint_loss_smoke(setup):
+    """E04-REQ-52 (story 3): 4 rows, 3 without a constraint label; L_total falls and Head 2 learns from row 3 only."""
+    cfg, base = setup
+    cfg = {**cfg, "heads": ["esci", "rank", "constraint"], "loss": {**cfg["loss"], "lambda_1": 1.0}}
+    torch.manual_seed(13)
+    model = MultiTaskRanker.from_base(base, cfg["heads"]).train()
+    rows = training_rows().iloc[:4]
+    inputs = encode(AutoTokenizer.from_pretrained(str(base)), rows["query"].tolist(), rows["text"].tolist(), 32, CPU)
+    labels = [-1, -1, CONSTRAINT_ORDER.index("violated"), -1]
+    logits = model(**inputs)["constraint_logits"]
+    logits.retain_grad()
+    constraint_loss(logits, torch.tensor(labels)).backward()
+    assert torch.all(logits.grad[[0, 1, 3]] == 0) and torch.any(logits.grad[2] != 0)
+    model.zero_grad()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-2)
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda s: 1.0)
+    losses = [tr.train_step(model, inputs, rows["query_id"].tolist(), rows["esci_label"].tolist(), cfg, optimizer,
+                            scheduler, constraint_labels=labels) for _ in range(15)]
+    assert losses[-1] < losses[0]

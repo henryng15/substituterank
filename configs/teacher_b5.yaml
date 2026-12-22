@@ -1,0 +1,39 @@
+# E04 story 3 B5 plan (TRAINING_PLAN §5.2 … §5.4), one pod job (configs/jobs/teacher-b5.yaml):
+#   python -m substituterank.training.teacher_runs --plan configs/teacher_b5.yaml --device cuda --platform runpod
+# The fewest pilot-scale runs that show what each head adds, on the story 2 seed set and scale (configs/reranker.yaml:
+# ce, full text, 64,000 pairs, 2,000 steps, validation every 500): B5 (ESCI + ranking + constraint) at two λ₁ values
+# and the story 2 λ₂, the ranking head alone and the constraint head alone. ESCI alone (esci-ce) and B4 (rank-l<λ₂>)
+# come from the story 2 pilot job. Every B5 run starts from the base encoder, like B4, so B5 vs B4 changes one thing.
+# NOT ready to launch. Before launch:
+#   1. story 2 pilot report: set lambda_2 below to `selections.lambda_2` and parent to that rank-l run's id;
+#   2. E05: the S4 challenge set frozen and published (split manifest pointer), the constraint training set rebuilt
+#      after that freeze with constraint_label per pair row and handoff_schema_version 1 (OQ-6 v1);
+#   3. set the four constraint_labels values from that E05 run's run.json, then check (no data, no model):
+#   uv run python -m substituterank.training.teacher_runs --plan configs/teacher_b5.yaml --check
+name: teacher-b5
+base_config: configs/reranker.yaml
+seeds: [13]
+drop_checkpoints: true
+lambda_2: &lambda_2 1.0                  # = story 2 `selections.lambda_2` (B4's λ₂); used by every B5 run
+parent: &parent null                     # the story 2 rank-l<λ₂> run id: the ESCI + ranking parent stage (E04-REQ-09)
+labels: &labels                          # E05 hand-off (E04-REQ-54, REQ-55): copy from the producer's run.json
+  producer_run: null                     # experiments/<ts>-constraints-constraint-training-set-s13
+  schema_version: 1
+  sha256: null                           # run.json output_sha256
+  split_manifest_sha256: null            # run.json split_manifest_sha256
+runs:
+  - name: b5-smoke                       # smoke rung of the three-head stage on CUDA (ladder, E04-REQ-28)
+    set: {heads: [esci, rank, constraint], parent_run_id: *parent, constraint_labels: *labels,
+          model: {artifact_id: teacher-b5-smoke}, loss: {lambda_1: 1.0, lambda_2: 1.0},
+          train: {rung: smoke, max_pairs: 640, max_steps: 20}, selection: {enabled: false}}
+  - name: b5-l1-0.3                      # B5, λ₁ = 0.3 (λ sensitivity, E04-REQ-58, REQ-59)
+    set: {heads: [esci, rank, constraint], parent_run_id: *parent, constraint_labels: *labels,
+          model: {artifact_id: teacher-b5-pilot-l1-03}, loss: {lambda_1: 0.3, lambda_2: *lambda_2}}
+  - name: b5-l1-1.0                      # B5, λ₁ = 1.0
+    set: {heads: [esci, rank, constraint], parent_run_id: *parent, constraint_labels: *labels,
+          model: {artifact_id: teacher-b5-pilot-l1-10}, loss: {lambda_1: 1.0, lambda_2: *lambda_2}}
+  - name: rank-alone                     # single-task ranking head: L_rank only, rank score (E04-REQ-60)
+    set: {heads: [rank], model: {artifact_id: teacher-pilot-rank-alone}, loss: {lambda_2: 1.0}}
+  - name: constraint-alone               # single-task Head 2: L_constraint only, last step kept (no validation gold)
+    set: {heads: [constraint], constraint_labels: *labels, model: {artifact_id: teacher-pilot-constraint-alone},
+          loss: {lambda_1: 1.0}, selection: {enabled: false}}

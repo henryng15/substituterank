@@ -1,0 +1,18 @@
+# E04 story 3: what each head adds (configs for evaluation/teacher_report.py `b5` and `freeze --system B5`; AD-17).
+#   b5     (local CPU, no model): λ sensitivity and choice, B5 vs B4-esci / rank-alone / B4 with paired CIs, Head 2
+#                                 quality on the frozen challenge set; unset inputs stay `pending`
+#   freeze (owner):               the B5 hand-off record for E05 and E06 (E04-REQ-66)
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+tracker: none
+selection_metric: ndcg@10                # λ choice: validation P-A ndcg@10 (as B4's checkpoints) | macro_f1 (P-C)
+challenge_freeze_manifest: null          # the frozen S4 CT-16 FREEZE.json: the only Head 2 gold (E04-REQ-61)
+label_sets: {es: [E, S], e: [E]}         # as configs/b4_eval.yaml
+teacher:
+  artifact_dir: null                     # freeze: models/<the selected B5 artifact>, pulled back by the B5 job
+runs:                                    # run folders (CT-11); null: that section stays pending
+  pilot_plan: null                       # the story 2 teacher_runs plan run (B4-esci, B4-rank-l<λ₂>)
+  b5_plan: null                          # the configs/teacher_b5.yaml plan run (B5 points, rank-alone, constraint-alone)
+  constraint_states: null                # E05 run whose per_query/P-A-validation.jsonl holds constraint_states
+  B5: null                               # freeze: the selected B5 training run (`selections.lambdas.system_id`)
