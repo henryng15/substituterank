@@ -95,9 +95,19 @@ def attach_pooled_audit(report: dict[str, Any], estimates: dict[str, dict[str, A
     return {**report, "pooled_audit": audit}
 
 
+def run_record_path(experiments_root: Path, run_id: str) -> Path:
+    """`<root>/<run_id>/run.json`, or for a run trained on a pod, the copy pulled back under its pod job's folder
+    (`<root>/<pod job run>/pod/experiments/<run_id>/run.json`); the top-level path when neither exists."""
+    top = Path(experiments_root) / run_id / "run.json"
+    if top.is_file():
+        return top
+    pulled = sorted(Path(experiments_root).glob(f"*/pod/experiments/{run_id}/run.json"))
+    return pulled[0] if len(pulled) == 1 else top
+
+
 def check_row(row: dict[str, Any], experiments_root: Path) -> None:
     """INV-22: a reported row needs its CT-11 run record and its CT-12 per-query file."""
-    run_json = Path(experiments_root) / row["run_ids"][0] / "run.json"
+    run_json = run_record_path(experiments_root, row["run_ids"][0])
     for path in (run_json, Path(row["per_query_path"])):
         if not path.is_file():
             raise ReportError(f"row {row.get('system_id')}: missing {path}")

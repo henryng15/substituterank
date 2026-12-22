@@ -162,3 +162,15 @@ def test_pooled_audit_attached():
     assert b1["pooled_audit"] == {"B1": est["B1"]}
     pa_report = rb.build_report(_header("P-A"), _metrics())
     assert rb.attach_pooled_audit(pa_report, est) == pa_report and "pooled_audit" not in pa_report
+
+
+def test_row_run_record_found_under_its_pod_job(tmp_path: Path):
+    """A run trained on a pod is found under `<pod job>/pod/experiments/<run_id>` (INV-22 still holds)."""
+    nested = tmp_path / "20261222-073830-compute-runpod-b2-pilot-s13" / "pod" / "experiments" / "r1"
+    nested.mkdir(parents=True)
+    (nested / "run.json").write_text("{}")
+    per_query = tmp_path / "pq.jsonl"
+    per_query.write_text("")
+    rb.check_row({"system_id": "B2", "run_ids": ["r1"], "per_query_path": str(per_query)}, tmp_path)
+    with pytest.raises(rb.ReportError, match="missing"):
+        rb.check_row({"system_id": "B2", "run_ids": ["r2"], "per_query_path": str(per_query)}, tmp_path)
