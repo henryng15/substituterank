@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-173816-eval-abc-validation-s13",
+  "capability": "eval",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "substituterank.retrieval.abc_report",
+    "--config",
+    "configs/expc.yaml",
+    "--a-run",
+    "experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+    "--b-run",
+    "experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13",
+    "--c-run",
+    "experiments/20261222-131240-compute-runpod-expc-pilot-s13/pod/experiments/20261222-131558-retrieval-expc-rounds-s13",
+    "--b1-run",
+    "experiments/20261222-142513-eval-b1-validation-s13"
+  ],
+  "git_commit": "84eabeb2c83f1c2d8d197feff18d9dbea66b5f20",
+  "git_dirty": false,
+  "config_file": "configs/expc.yaml",
+  "config_sha256": "43f48d8a1b4bc3d8abc82379f9dc9030f638a2115c4a602c3561fa8db3f03a1a",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 773.4,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T17:38:16Z",
+  "ended_at": "2026-12-22T17:39:17Z",
+  "wall_seconds": 60.976,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": {
+    "P-B/es": {
+      "exp-A": {
+        "ndcg@10": 0.3692738861896283,
+        "ndcg@20": 0.3790580730127042,
+        "recall@10": 0.21522779264273229,
+        "recall@50": 0.45554380650964377,
+        "recall@100": 0.5556644404201397,
+        "mrr": 0.559588724289287,
+        "map": 0.268864103558213,
+        "substitute_precision@10": 0.03322615219721329,
+        "substitute_recall@10": 0.08079723252764814,
+        "suitable@10": null,
+        "n_queries": 7464,
+        "duplicate_ids": 0,
+        "excluded_no_relevant": 0,
+        "excluded_no_substitute": 3108,
+        "suitable_null": 7464,
+        "n_failed": 0
+      },
+      "exp-B": {
+        "ndcg@10": 0.37049071616715495,
+        "ndcg@20": 0.37821088924995,
+        "recall@10": 0.21473471324274754,
+        "recall@50": 0.45151579411866327,
+        "recall@100": 0.5526884299659616,
+        "mrr": 0.5659020440973817,
+        "map": 0.2665887192852142,
+        "substitute_precision@10": 0.032931404072883176,
+        "substitute_recall@10": 0.07903101249096979,
+        "suitable@10": null,
+        "n_queries": 7464,
+        "duplicate_ids": 0,
+        "excluded_no_relevant": 0,
+        "excluded_no_substitute": 3108,
+        "suitable_null": 7464,
+        "n_failed": 0
+      },
+      "exp-C": {
+        "ndcg@10": 0.3871386756753148,
+        "ndcg@20": 0.3960222581220916,
+        "recall@10": 0.22526830610838366,
+        "recall@50": 0.46923626301719656,
+        "recall@100": 0.570751948116393,
+        "mrr": 0.5818988286632981,
+        "map": 0.2819915473077403,
+        "substitute_precision@10": 0.03403001071811361,
+        "substitute_recall@10": 0.08176924158875516,
+        "suitable@10": null,
+        "n_queries": 7464,
+        "duplicate_ids": 0,
+        "excluded_no_relevant": 0,
+        "excluded_no_substitute": 3108,
+        "suitable_null": 7464,
+        "n_failed": 0
+      }
+    },
+    "P-B/e": {
+      "exp-A": {
+        "ndcg@10": 0.3692738861896283,
+        "ndcg@20": 0.3790580730127042,
+        "recall@10": 0.28726929634643306,
+        "recall@50": 0.5293606455080675,
+        "recall@100": 0.6240684020145084,
+        "mrr": 0.5343722354072032,
+        "map": 0.30997644915971384,
+        "substitute_precision@10": 0.03322615219721329,
+        "substitute_recall@10": 0.08079723252764814,
+        "suitable@10": null,
+        "n_queries": 7464,
+        "duplicate_ids": 0,
+        "excluded_no_relevant": 0,
+        "excluded_no_substitute": 3108,
+        "suitable_null": 7464,
+        "n_failed": 0
+      },
+      "exp-B": {
+        "ndcg@10": 0.37049071616715495,
+        "ndcg@20": 0.37821088924995,
+        "recall@10": 0.28773093565133895,
+        "recall@50": 0.5253114127861432,
+        "recall@100": 0.6220211906327073,
+        "mrr": 0.5398826536688273,
+        "map": 0.30918839180475854,
+        "substitute_precision@10": 0.032931404072883176,
+        "substitute_recall@10": 0.07903101249096979,
+        "suitable@10": null,
+        "n_queries": 7464,
+        "duplicate_ids": 0,
+        "excluded_no_relevant": 0,
+        "excluded_no_substitute": 3108,
+        "suitable_null": 7464,
+        "n_failed": 0
+      },
+      "exp-C": {
+        "ndcg@10": 0.3871386756753148,
+        "ndcg@20": 0.3960222581220916,
+        "recall@10": 0.30121006287572594,
+        "recall@50": 0.5460630295984443,
+        "recall@100": 0.6408501071147068,
+        "mrr": 0.556825407458446,
+        "map": 0.32612998503092794,
+        "substitute_precision@10": 0.03403001071811361,
+        "substitute_recall@10": 0.08176924158875516,
+        "suitable@10": null,
+        "n_queries": 7464,
+        "duplicate_ids": 0,
+        "excluded_no_relevant": 0,
+        "excluded_no_substitute": 3108,
+        "suitable_null": 7464,
+        "n_failed": 0
+      }
+    }
+  },
+  "per_query_outputs": {
+    "exp-A": "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl",
+    "exp-B": "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+    "exp-C": "<repo>/experiments/20261222-131240-compute-runpod-expc-pilot-s13/pod/experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/per_query/P-B-validation.jsonl",
+    "B1": "<repo>/experiments/20261222-142513-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+  },
+  "evidence_label": "MEASURED",
+  "outcome": "improved",
+  "splits_read": [
+    "validation"
+  ],
+  "train_run_ids": {
+    "exp-A": "20261222-074101-retrieval-b2-train-pilot-s13",
+    "exp-B": "20261222-084920-retrieval-expb-train-pilot-s13",
+    "exp-C": "20261222-160803-retrieval-expc-train-pilot-r3-s13",
+    "B1": "20261222-142513-eval-b1-validation-s13"
+  },
+  "bootstrap_seed": 7,
+  "s2_gate": {
+    "metric": "recall@100",
+    "passed": true,
+    "comparisons": [
+      {
+        "system_a": "exp-A",
+        "system_b": "B1",
+        "delta": 0.036925493039485086,
+        "ci95_low": 0.03365961390006457,
+        "ci95_high": 0.0404164836570544
+      },
+      {
+        "system_a": "exp-C",
+        "system_b": "B1",
+        "delta": 0.05201300073573825,
+        "ci95_low": 0.0488486749562411,
+        "ci95_high": 0.055419896450548956
+      }
+    ]
+  }
+}
