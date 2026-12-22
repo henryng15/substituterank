@@ -1,2 +1,3 @@
 {"cost_usd": 0.0041, "gpu_type": "NVIDIA GeForce RTX 3090", "hourly_price_usd": 0.22, "pod_hours": 0.0187, "pod_id": "td6qusie8ew5x8", "run_id": "20261222-073010-compute-runpod-b2-pilot-s13"}
 {"cost_usd": 0.0065, "gpu_type": "NVIDIA RTX A5000", "hourly_price_usd": 0.27, "pod_hours": 0.0241, "pod_id": "2x6sccq90lajqr", "run_id": "20261222-073352-compute-runpod-b2-pilot-s13"}
+{"cost_usd": 0.2837, "gpu_type": "NVIDIA RTX A5000", "hourly_price_usd": 0.27, "pod_hours": 1.0508, "pod_id": "g7vzdol7jepdnv", "run_id": "20261222-073830-compute-runpod-b2-pilot-s13"}

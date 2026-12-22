@@ -47,3 +47,4 @@ wandb/
 /experiments/*/pod/models/
 /experiments/*/pod/indexes/
 *.npy
+/experiments/**/per_query/

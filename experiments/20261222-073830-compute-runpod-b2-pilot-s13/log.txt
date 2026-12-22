@@ -1,0 +1,13 @@
+2026-12-22T07:38:31Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:38:31Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:38:31Z deploy NVIDIA RTX A4500 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:38:32Z deploy NVIDIA RTX 4000 Ada Generation refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:38:32Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:38:33Z pod g7vzdol7jepdnv on NVIDIA RTX A5000 at $0.27/h; pre-estimate $0.6641
+2026-12-22T07:38:46Z ssh reachable
+2026-12-22T07:38:46Z self-destruct armed: container stops itself after 15482 s
+2026-12-22T07:40:18Z uploads verified
+2026-12-22T08:33:47Z job finished: returncode 0
+2026-12-22T08:41:30Z pulled back 71 files, hashes verified
+2026-12-22T08:41:30Z terminated pod g7vzdol7jepdnv
+2026-12-22T08:41:36Z teardown: no pod left for this run

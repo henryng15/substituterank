@@ -1,0 +1,177 @@
+bootstrap start 2026-12-22T07:40:18Z
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+host CUDA 13.2 -> torch 2.16.0+cu132
+torch 2.16.0+cu132 NVIDIA RTX A5000
+gpu tests start 2026-12-22T07:40:42Z
+..                                                                       [100%]
+2 passed, 22 deselected in 12.12s
+training start 2026-12-22T07:40:58Z
+run record: experiments/20261222-074101-retrieval-b2-train-pilot-s13
+job end 2026-12-22T08:33:47Z
+50000 pairs from 34245 train queries; no challenge set frozen yet (CT-16); nothing to exclude
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9485.60it/s]
+step 1/1564 loss 1.3590 0.794 s/step
+step 2/1564 loss 1.1931 0.482 s/step
+step 3/1564 loss 1.1935 0.377 s/step
+step 4/1564 loss 1.3114 0.325 s/step
+step 5/1564 loss 1.0353 0.291 s/step
+step 50/1564 loss 0.5434 0.166 s/step
+step 100/1564 loss 0.3278 0.161 s/step
+step 150/1564 loss 0.4246 0.160 s/step
+step 200/1564 loss 0.3130 0.160 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.04it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.03it/s]
+step 250/1564 loss 0.3592 0.159 s/step
+step 300/1564 loss 0.3524 0.159 s/step
+step 350/1564 loss 0.2794 0.159 s/step
+step 400/1564 loss 0.2586 0.158 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.75it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.74it/s]
+step 450/1564 loss 0.2763 0.159 s/step
+step 500/1564 loss 0.2598 0.159 s/step
+step 550/1564 loss 0.2946 0.158 s/step
+step 600/1564 loss 0.4369 0.158 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.67it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.66it/s]
+step 650/1564 loss 0.3790 0.158 s/step
+step 700/1564 loss 0.2479 0.158 s/step
+step 750/1564 loss 0.4217 0.159 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.20it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.19it/s]
+step 800/1564 loss 0.2564 0.158 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.08it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.06it/s]
+step 850/1564 loss 0.2716 0.159 s/step
+step 900/1564 loss 0.2524 0.158 s/step
+step 950/1564 loss 0.1727 0.159 s/step
+step 1000/1564 loss 0.2023 0.159 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.41it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.40it/s]
+step 1050/1564 loss 0.1445 0.159 s/step
+step 1100/1564 loss 0.3590 0.159 s/step
+step 1150/1564 loss 0.3821 0.160 s/step
+step 1200/1564 loss 0.1986 0.160 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.74it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.74it/s]
+step 1250/1564 loss 0.3959 0.161 s/step
+step 1300/1564 loss 0.2929 0.161 s/step
+step 1350/1564 loss 0.2672 0.162 s/step
+step 1400/1564 loss 0.2130 0.162 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.02it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.02it/s]
+step 1450/1564 loss 0.3548 0.162 s/step
+step 1500/1564 loss 0.2988 0.163 s/step
+step 1550/1564 loss 0.2187 0.163 s/step
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.26it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.25it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7588.29it/s]
+encoded 64/1215854
+encoded 32064/1215854
+encoded 64064/1215854
+encoded 96064/1215854
+encoded 128064/1215854
+encoded 160064/1215854
+encoded 192064/1215854
+encoded 224064/1215854
+encoded 256064/1215854
+encoded 288064/1215854
+encoded 320064/1215854
+encoded 352064/1215854
+encoded 384064/1215854
+encoded 416064/1215854
+encoded 448064/1215854
+encoded 480064/1215854
+encoded 512064/1215854
+encoded 544064/1215854
+encoded 576064/1215854
+encoded 608064/1215854
+encoded 640064/1215854
+encoded 672064/1215854
+encoded 704064/1215854
+encoded 736064/1215854
+encoded 768064/1215854
+encoded 800064/1215854
+encoded 832064/1215854
+encoded 864064/1215854
+encoded 896064/1215854
+encoded 928064/1215854
+encoded 960064/1215854
+encoded 992064/1215854
+encoded 1024064/1215854
+encoded 1056064/1215854
+encoded 1088064/1215854
+encoded 1120064/1215854
+encoded 1152064/1215854
+encoded 1184064/1215854
+checkpoint step 782: validation P-B recall@100=0.5513390481640913
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9411.27it/s]
+encoded 64/1215854
+encoded 32064/1215854
+encoded 64064/1215854
+encoded 96064/1215854
+encoded 128064/1215854
+encoded 160064/1215854
+encoded 192064/1215854
+encoded 224064/1215854
+encoded 256064/1215854
+encoded 288064/1215854
+encoded 320064/1215854
+encoded 352064/1215854
+encoded 384064/1215854
+encoded 416064/1215854
+encoded 448064/1215854
+encoded 480064/1215854
+encoded 512064/1215854
+encoded 544064/1215854
+encoded 576064/1215854
+encoded 608064/1215854
+encoded 640064/1215854
+encoded 672064/1215854
+encoded 704064/1215854
+encoded 736064/1215854
+encoded 768064/1215854
+encoded 800064/1215854
+encoded 832064/1215854
+encoded 864064/1215854
+encoded 896064/1215854
+encoded 928064/1215854
+encoded 960064/1215854
+encoded 992064/1215854
+encoded 1024064/1215854
+encoded 1056064/1215854
+encoded 1088064/1215854
+encoded 1120064/1215854
+encoded 1152064/1215854
+encoded 1184064/1215854
+checkpoint step 1564: validation P-B recall@100=0.5556644404201397
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11069.26it/s]
