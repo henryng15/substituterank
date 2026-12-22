@@ -50,3 +50,27 @@ def test_unregistered_attribute_rejected():
     with pytest.raises(SchemaError, match="wattage_kw"):
         rows = extract_product(tiny_products()["P001"], extractor=stub)
     assert rows is None
+
+
+def test_final_schema_is_new_version(tmp_path):
+    """E05-REQ-60: a final schema registers as `v1` beside `v0`; new records cite v1, v0 items still load."""
+    from substituterank.constraints.challenge import check_item
+    from substituterank.constraints.schema import load_registry_version, schema_versions
+    from tests.challenge_fixture import items
+
+    v0 = yaml.safe_load(SCHEMA_PATH.read_text())
+    (tmp_path / "attributes_v0.yaml").write_text(yaml.safe_dump(v0))
+    v1 = {**v0, "schema_version": "v1", "attributes": {k: v for k, v in v0["attributes"].items() if k != "material"}}
+    v1["attributes"]["weight_kg"] = {"type": "number", "unit": "kg"}
+    (tmp_path / "attributes.yaml").write_text(yaml.safe_dump(v1))
+    assert sorted(schema_versions(tmp_path)) == ["v0", "v1"]
+    reg1 = load_registry_version("v1", tmp_path)
+    assert parse_query(CASES["queries"]["Q-CABLE"], registry=reg1)["schema_version"] == "v1"
+    assert {r["schema_version"] for r in extract_product(tiny_products()["P002"], registry=reg1)} == {"v1"}
+    braided = next(it for it in items() if it["constraint_type"] == "categorical")  # `material` is v0 only
+    check_item(braided, config_dir=tmp_path)
+    braided["gold_constraints"]["schema_version"] = "v1"
+    with pytest.raises(SchemaError, match="material"):
+        check_item(braided, config_dir=tmp_path)
+    with pytest.raises(SchemaError, match="v9"):
+        load_registry_version("v9", tmp_path)

@@ -86,3 +86,37 @@ def test_real_splits_leakage_free():
     unseen = (splits_dir / manifest["unseen_product_ids_file"]).read_text().split()
     check_unseen_products(unseen, training_product_ids=examples.loc[examples["query_id"].isin(train_val), "product_id"])
     assert set(ids["test_unseen_product"]) <= set(ids["test_official"])
+
+
+def test_constraint_training_set_has_no_unseen_product():
+    """E05-REQ-67 (INV-4): a constraint training row with an unseen-product test product fails the build."""
+    from substituterank.constraints.training_set import build_rows, check_training_rows
+    from tests.challenge_fixture import TRAIN, UNSEEN, examples, rows_by_pid
+
+    rows, _ = build_rows(examples(), rows_by_pid(), train_ids=TRAIN, banned_pairs=set())
+    check_training_rows(rows, UNSEEN)
+    injected = rows + [{**rows[0], "row_id": "ctr-x-P006", "product_id": "P006"}]
+    with pytest.raises(LeakageError, match="P006"):
+        check_training_rows(injected, UNSEEN)
+    with pytest.raises(LeakageError, match="P007"):
+        check_training_rows(rows + [{"row_id": "cf-x", "kind": "counterfactual", "query_id": "1",
+                                     "product_ids": ["P001", "P007"]}], UNSEEN)
+
+
+@pytest.mark.needs_data
+@pytest.mark.slow
+def test_real_constraint_training_set(tmp_path):
+    """INV-4 on the real `train` build: the builder's leakage check passes and the CT-11 record holds the counts."""
+    import json
+
+    from substituterank.constraints import training_set
+
+    if not (REPO_ROOT / "data" / "processed" / "attributes" / "rules-v0.parquet").exists():
+        pytest.skip("build the CT-07 attribute store first")
+    out = tmp_path / "rows.jsonl"
+    assert training_set.main(["--config", str(REPO_ROOT / "configs" / "challenge.yaml"), "--out", str(out),
+                              "--experiments", str(tmp_path / "exp")]) == 0
+    [record] = [json.loads(p.read_text()) for p in (tmp_path / "exp").glob("*/run.json")]
+    metrics = json.loads((tmp_path / "exp" / record["run_id"] / "metrics.json").read_text())
+    assert metrics["n_pair_rows"] > 0 and record["splits_read"] == ["train"]
+    assert sum(1 for _ in out.open()) == metrics["n_pair_rows"] + metrics["n_counterfactual_rows"]

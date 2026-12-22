@@ -1,0 +1,100 @@
+# Challenge set (CT-16) and constraint training set (E05 stories 5.2, 5.3). Hashed into each run record.
+seed: 13
+data_config: configs/data.yaml
+attribute_store: data/processed/attributes/rules-v0.parquet
+# Real queries come from validation only: train queries would trip the trainers' INV-10 query check,
+# and the test splits stay closed until S6 (INV-3). ESCI labels are never read.
+source_split: validation
+max_items: 1200          # candidate pool for review; v0 (~200) and the S4 version (500-1,000) are frozen from it
+max_per_state: 2         # all-satisfied and violating candidates per item (plus one Unknown)
+missing_items: true      # also draft a `missing` item (Unknown candidates) when a pool allows one
+max_pairs: 2             # counterfactual pairs per query (two one-candidate items each)
+template_pool: 300       # catalog products sampled per template query
+# Git-ignored review files (ESCI text): drafts keep the rule states away from the blind sheet.
+drafts: data/audit/challenge/drafts.jsonl
+sheet: data/audit/challenge/review.csv
+second_sheet: data/audit/challenge/second-annotator.csv
+challenge_root: data/challenge_sets          # tracked: reviewed, frozen versions only
+guidelines: docs/CHALLENGE_GUIDELINES.md     # copied and hashed into each frozen version
+training_set:
+  out: data/processed/constraint_training/rules-v0.jsonl
+  max_pairs_per_query: 3
+# TRAINING_PLAN §6.5 categories; a query is kept when it names one of these words.
+categories:
+  computer accessories: [cable, charger, adapter, hard drive, ssd, flash drive, usb, hub, mouse, keyboard,
+                         power bank, power supply, monitor, router, cord, sd card, battery]
+  consumer electronics: [laptop, phone case, phone, case, iphone, ipad, tablet, headphones, earbuds,
+                         speaker, tv, camera, watch band, screen protector, chromebook]
+  household appliances: [kettle, heater, cooker, vacuum, blender, fan, microwave, toaster, coffee maker,
+                         humidifier, air fryer, dehumidifier, refrigerator, iron, hair dryer]
+# {v} is filled with each value (also in `title_has`). A query outside the categories is dropped.
+# `constraints` overrides the rule parse (compatibility has no rule yet).
+templates:
+  # numeric (W, GB, L, V); operators vary: bare quantity means >=
+  - {query: "usb-c cable at least {v}W", values: [30, 60, 65, 100, 140, 240], title_has: cable}
+  - {query: "{v}w usb c cable", values: [60, 100, 240], title_has: cable}
+  - {query: "usb c charger at least {v}w", values: [18, 20, 30, 45, 65, 100, 140], title_has: charger}
+  - {query: "wall charger over {v} watts", values: [20, 30, 65], title_has: charger}
+  - {query: "charger under {v}w", values: [20, 30, 65], title_has: charger}
+  - {query: "laptop charger at least {v} watts", values: [45, 65, 90, 130], title_has: charger}
+  - {query: "power bank at least {v}w", values: [18, 20, 45, 65], title_has: power bank}
+  - {query: "laptop with at least {v}gb ram", values: [4, 8, 16, 32], title_has: laptop}
+  - {query: "laptop with at least {v}gb ssd", values: [128, 256, 512, 1000], title_has: laptop}
+  - {query: "usb flash drive at least {v}gb", values: [32, 64, 128, 256], title_has: flash drive}
+  - {query: "micro sd card at least {v}gb", values: [64, 128, 256, 512], title_has: sd card}
+  - {query: "ssd at least {v}gb", values: [250, 500, 1000, 2000], title_has: ssd}
+  - {query: "electric kettle at least {v} l", values: [1, 1.2, 1.5, 1.7], title_has: kettle}
+  - {query: "rice cooker at least {v} liters", values: [1, 1.5, 2, 3], title_has: rice cooker}
+  - {query: "space heater at least {v}w", values: [500, 750, 1000, 1500], title_has: heater}
+  - {query: "heater under {v} watts", values: [500, 1000, 1500], title_has: heater}
+  - {query: "vacuum at least {v}w", values: [300, 600, 1000, 1200], title_has: vacuum}
+  - {query: "blender at least {v} watts", values: [300, 500, 1000, 1500], title_has: blender}
+  - {query: "hair dryer at least {v}w", values: [1200, 1800, 2000], title_has: hair dryer}
+  - {query: "microwave at least {v} watts", values: [700, 900, 1000, 1200], title_has: microwave}
+  - {query: "exactly {v}v power adapter", values: [5, 9, 12, 19, 24], title_has: adapter}
+  - {query: "{v}v power supply", values: [5, 12, 24], title_has: power supply}
+  - {query: "battery charger at least {v}v", values: [6, 12, 20], title_has: battery}
+  # unit normalization (ft, inch, cm, tb, kw, ml)
+  - {query: "{v} ft usb-c cable", values: [3, 6, 10, 15], title_has: cable}
+  - {query: "lightning cable at least {v} feet", values: [3, 6, 10], title_has: lightning}
+  - {query: "hdmi cable at least {v} ft", values: [6, 10, 15, 25, 50], title_has: hdmi}
+  - {query: "ethernet cable at least {v} feet", values: [10, 25, 50, 100], title_has: ethernet}
+  - {query: "extension cord at least {v} ft", values: [6, 10, 25, 50], title_has: extension cord}
+  - {query: "usb cable under {v} inches", values: [12, 24], title_has: cable}
+  - {query: "aux cable at least {v} cm", values: [50, 100, 150], title_has: aux}
+  - {query: "external hard drive at least {v}tb", values: [1, 2, 4, 5, 8], title_has: hard drive}
+  - {query: "portable ssd at least {v} tb", values: [1, 2, 4], title_has: ssd}
+  - {query: "space heater at least {v} kw", values: [1, 1.5, 2], title_has: heater}
+  # categorical (material)
+  - {query: "braided {v} cable", values: [usb-c, lightning, micro usb, hdmi, charging, aux, usb], title_has: cable}
+  - {query: "nylon {v} cable", values: [charging, usb-c, lightning], title_has: cable}
+  # negation (feature terms and touchscreen)
+  - {query: "{v} without ring", values: [phone case, iphone case, samsung case], title_has: case}
+  - {query: "{v} without kickstand", values: [phone case, tablet case, ipad case], title_has: case}
+  - {query: "{v} without magsafe", values: [phone case, iphone case], title_has: case}
+  - {query: "{v} not touchscreen", values: [laptop, monitor, chromebook], title_has: "{v}"}
+  # compound
+  - {query: "usb-c cable at least {v}w and at least 6 ft", values: [60, 100, 240], title_has: cable}
+  - {query: "usb-c cable at least 100w and at least {v} m", values: [1, 2, 3], title_has: cable}
+  - {query: "laptop with at least {v}gb ram and at least 512gb ssd", values: [8, 16], title_has: laptop}
+  - {query: "laptop with at least 16gb ram and at least {v}gb ssd", values: [256, 1000], title_has: laptop}
+  - {query: "electric kettle at least {v} l and at least 1500w", values: [1, 1.5, 1.7], title_has: kettle}
+  - {query: "braided usb-c cable at least {v}w", values: [60, 100], title_has: cable}
+  - {query: "phone case without ring and without {v}", values: [kickstand, magsafe], title_has: case}
+  # compatibility: no rule reads it yet, so the constraint is given and the title only picks candidates
+  - query: "usb-c cable compatible with {v}"
+    values: [macbook pro, macbook air, ipad pro, samsung galaxy, pixel, nintendo switch, steam deck]
+    title_has: cable
+    constraints: [{attribute: compatible_with, operator: compatible_with, value: "{v}"}]
+  - query: "phone case for {v}"
+    values: [iphone 15, iphone 14, iphone 13, galaxy s23, galaxy s22, pixel 7, pixel 8]
+    title_has: case
+    constraints: [{attribute: compatible_with, operator: compatible_with, value: "{v}"}]
+  - query: "charger compatible with {v}"
+    values: [nintendo switch, macbook air, macbook pro, dell xps, kindle, airpods]
+    title_has: charger
+    constraints: [{attribute: compatible_with, operator: compatible_with, value: "{v}"}]
+  - query: "screen protector for {v}"
+    values: [iphone 15, ipad air, galaxy s23, apple watch]
+    title_has: screen protector
+    constraints: [{attribute: compatible_with, operator: compatible_with, value: "{v}"}]

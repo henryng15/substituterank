@@ -32,6 +32,9 @@ FROZEN = {"train": False, "validation": False, "test_official": True,
           "test_unseen_product": True, "challenge": True}
 NEAR_DUPLICATE_METHODS = ("token_sorted_text", "normalized_text")
 PATH_KEYS = ("raw_dir", "processed_dir", "splits_dir", "tracker")
+# The `challenge` entry before any freeze. The CT-16 pointer is published later and carries its own
+# hash (E05-REQ-49), so the manifest hash always reads this value and earlier run records stay valid.
+UNPUBLISHED_CHALLENGE = {"freeze_manifest": None, "frozen": True}
 
 
 class ManifestError(ValueError):
@@ -52,6 +55,8 @@ def semantic_config(config: dict[str, Any]) -> dict[str, Any]:
 
 def manifest_hash(manifest: dict[str, Any]) -> str:
     body = {k: v for k, v in manifest.items() if k != "split_manifest_sha256"}
+    if "challenge" in body.get("splits", {}):
+        body["splits"] = {**body["splits"], "challenge": UNPUBLISHED_CHALLENGE}
     return hashlib.sha256(canonical_json(body).encode("utf-8")).hexdigest()
 
 
@@ -135,7 +140,7 @@ def build_manifest(examples: pd.DataFrame, assignment: dict[str, Any], config: d
             "frozen": FROZEN[name],
         }
     entries["test_unseen_product"]["subset_of"] = "test_official"
-    entries["challenge"] = {"freeze_manifest": None, "frozen": True}
+    entries["challenge"] = dict(UNPUBLISHED_CHALLENGE)
     unseen_file = splits_dir / "unseen_product_ids.txt"
     manifest = {
         "schema_version": SCHEMA_VERSION,

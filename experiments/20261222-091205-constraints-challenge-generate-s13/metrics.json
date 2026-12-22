@@ -1,0 +1,24 @@
+{
+  "by_origin": {
+    "esci_source_bucket": 57,
+    "template": 766
+  },
+  "by_type": {
+    "categorical": 44,
+    "compatibility": 16,
+    "compound": 40,
+    "missing": 179,
+    "negation": 9,
+    "numeric": 349,
+    "unit": 186
+  },
+  "n_candidates": 1364,
+  "n_counterfactual_items": 234,
+  "n_items": 823,
+  "n_queries_considered": 890,
+  "n_queries_skipped": 693,
+  "n_real_queries": 710,
+  "n_sheet_rows": 1988,
+  "n_template_queries": 180,
+  "n_templates_dropped": 9
+}

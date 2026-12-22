@@ -1,0 +1,5 @@
+{
+  "_note": "Hand-made E05 story 5.2/5.3 fixture products (no real ESCI rows). K-100 and K-65 differ only in wattage.",
+  "K-100": {"product_id": "K-100", "product_locale": "us", "product_title": "100W USB-C Cable"},
+  "K-65": {"product_id": "K-65", "product_locale": "us", "product_title": "65W USB-C Cable"}
+}

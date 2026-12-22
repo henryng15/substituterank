@@ -1,7 +1,8 @@
 """Attribute schema registry v0 (E05-REQ-01 … E05-REQ-03).
 
 The registry is the plain dict from `configs/attributes.yaml`. `feature:<term>` names
-resolve to the `feature:*` boolean entry.
+resolve to the `feature:*` boolean entry. Each `configs/attributes*.yaml` file is one schema
+version (E05-REQ-60): a final schema is added as a new file and the older ones stay loadable.
 """
 
 from __future__ import annotations
@@ -12,7 +13,8 @@ from typing import Any
 
 import yaml
 
-SCHEMA_PATH = Path(__file__).resolve().parents[3] / "configs" / "attributes.yaml"
+CONFIG_DIR = Path(__file__).resolve().parents[3] / "configs"
+SCHEMA_PATH = CONFIG_DIR / "attributes.yaml"
 TYPES = {"number", "enum", "enum_set", "entity_list", "boolean"}
 LIST_TYPES = {"enum_set", "entity_list"}
 FEATURE_PREFIX = "feature:"
@@ -44,6 +46,24 @@ def _load(path: Path) -> dict[str, Any]:
         if spec["type"] == "number" and not spec.get("unit"):
             raise SchemaError(f"attribute {name}: a number needs a canonical unit")
     return data
+
+
+def schema_versions(config_dir: str | Path = CONFIG_DIR) -> dict[str, Path]:
+    """`schema_version` -> file for every `attributes*.yaml` registry in `config_dir`."""
+    out: dict[str, Path] = {}
+    for path in sorted(Path(config_dir).glob("attributes*.yaml")):
+        version = _load(path)["schema_version"]
+        if version in out:
+            raise SchemaError(f"schema {version} is defined twice: {out[version]} and {path}")
+        out[version] = path
+    return out
+
+
+def load_registry_version(version: str, config_dir: str | Path = CONFIG_DIR) -> dict[str, Any]:
+    versions = schema_versions(config_dir)
+    if version not in versions:
+        raise SchemaError(f"no attribute schema {version} in {config_dir} (have {', '.join(versions)})")
+    return _load(versions[version])
 
 
 def attribute_spec(registry: dict[str, Any], name: str) -> dict[str, Any]:

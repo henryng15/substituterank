@@ -125,3 +125,4 @@ Verify: after the owner reviews and freezes slice `v0` and approves the runs, th
 - Assumption: the slice is frozen as `v0` (epic Notes); the stub reranker scores are fixture values, not measurements.
 - Assumption: the challenge tooling reuses E02's `FrozenSplitError`; the guard names `challenge` as a protected split.
 - High-risk check beyond the criteria: before the S3 exit reading, the owner spot-checks 20 slice items' gold states against the product pages' text.
+- Decision (2026-12-22): The challenge tooling of E05-REQ-39 … REQ-47 and REQ-49 (items, generator, blind review sheet, freeze, hash check, CT-04 pointer) was built with story 3, which needs it; see that story's Notes. Its tests: `tests/unit/challenge/`, `tests/gates/test_challenge_freeze.py`, `tests/gates/test_challenge_never_trains.py::test_trainer_request_raises`. The pipeline stages and S3 measurement rows of this story are not built yet.
