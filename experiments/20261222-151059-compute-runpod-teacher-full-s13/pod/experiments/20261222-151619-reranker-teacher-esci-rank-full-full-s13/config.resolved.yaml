@@ -1,0 +1,126 @@
+checkpoint:
+  every_steps: 2000
+  prune: true
+compute:
+  approved_by: owner-overnight-authorization (D-024)
+  device: cuda
+  hourly_price_usd: null
+  num_threads: null
+  platform: runpod
+  pre_estimate_usd: null
+  precision: bf16
+constraint_labels:
+  producer_run: null
+  schema_version: 1
+  sha256: null
+  split_manifest_sha256: null
+data_config: configs/data.yaml
+downloads:
+  approved_by: null
+evaluation_config: configs/evaluation.yaml
+gain_weights:
+- 1.0
+- 0.1
+- 0.01
+- 0.0
+heads:
+- esci
+- rank
+loss:
+  focal_after: null
+  focal_gamma: 2.0
+  imbalance: ce
+  lambda_1: 0.0
+  lambda_2: 1.0
+model:
+  artifact_id: teacher-b4-deberta-v3-base-full
+  base_artifact_id: deberta-v3-base-pretrained
+  download_patterns:
+  - config.json
+  - tokenizer_config.json
+  - spm.model
+  - pytorch_model.bin
+  max_seq_len: 256
+  model_dir: null
+  model_id: microsoft/deberta-v3-base
+  revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+models_dir: models
+parent_run_id: null
+plan:
+  choices:
+    batch_size:
+      reason: 'not swept (D-022 budget): the pilot value, whose run reached validation
+        P-A ndcg@10 0.7949 (B4-rank-l1.0)'
+      value: 32
+    epochs:
+      reason: D-028 budget cap; validation P-A ndcg@10 still rose at the pilot's last
+        checkpoint (0.7949), early stopping on validation ndcg@10 ends it sooner
+      value: 1
+    heads:
+      reason: 'ranking head kept: validation P-A ndcg@10 B4-rank-l1.0 minus B4-esci
+        paired 95% CI [0.0036, 0.0121] (E04-REQ-33)'
+      value:
+      - esci
+      - rank
+    imbalance:
+      reason: 'plain cross-entropy kept: no paired 95% CI of validation P-C macro_f1
+        minus ce lies wholly above zero (balanced_sampling [-0.0299, -0.0168], inverse_frequency
+        [-0.0374, -0.0253], sqrt_inverse_frequency [-0.0151, -0.0046])'
+      value: ce
+    lambda_1:
+      reason: '0.0 (no constraint head in B4; B5 adds it): the chosen pilot B4-rank-l1.0
+        trained at 0.0 reached validation P-A ndcg@10 0.7949'
+      value: 0.0
+    lambda_2:
+      reason: max validation P-A ndcg@10 over ['B4-rank-l0.3', 'B4-rank-l1.0'] (B4-rank-l1.0,
+        0.794874)
+      value: 1.0
+    lr:
+      reason: 'not swept (D-022 budget): the pilot value, whose run reached validation
+        P-A ndcg@10 0.7949 (B4-rank-l1.0)'
+      value: 2.0e-05
+    max_seq_len:
+      reason: 'not swept (D-022 budget): the pilot value, whose run reached validation
+        P-A ndcg@10 0.7949 (B4-rank-l1.0)'
+      value: 256
+    serialization_fields:
+      reason: 'full text kept: validation P-A ndcg@10 full text minus title only paired
+        95% CI [0.0094, 0.0205] (E04-REQ-47)'
+      value:
+      - title
+      - brand
+      - color
+      - features
+      - description
+  name: teacher-full
+  run: full
+  seeds:
+  - 13
+run_tag: full
+seed: 13
+selection:
+  enabled: true
+  metric: ndcg@10
+  patience: 3
+serialization:
+  fields:
+  - title
+  - brand
+  - color
+  - features
+  - description
+tracker: none
+train:
+  batch_size: 32
+  challenge_freeze_manifest: null
+  epochs: 1
+  eval_batch_size: 128
+  lr: 2.0e-05
+  max_grad_norm: 1.0
+  max_pairs: null
+  max_steps: null
+  pilot_run_id: 20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13
+  rung: full
+  version_column: small_version
+  warmup_ratio: 0.1
+  weight_decay: 0.01

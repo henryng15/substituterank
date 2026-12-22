@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-151059-compute-runpod-teacher-full-s13",
+  "capability": "compute",
+  "command": [
+    "<repo>/src/substituterank/compute/runpod.py",
+    "launch",
+    "--job",
+    "configs/jobs/teacher-full.yaml"
+  ],
+  "git_commit": "22e6619c7f1b23f00153fc5349b8fe3d21a587fb",
+  "git_dirty": true,
+  "config_file": "configs/jobs/teacher-full.yaml",
+  "config_sha256": "3da2e952c3cacb2856fb6987f532534e557108fe2496e44948f1b2bd1b364a15",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": null,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T15:10:59Z",
+  "ended_at": "2026-12-22T16:51:33Z",
+  "wall_seconds": 6033.964,
+  "seconds_per_step": 0.426,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "uploads": [
+    {
+      "name": "code.tar.gz",
+      "sha256": "763f9a37d96007e20746dc569c5b215e13e24c8794c11a21b0964d6af12af8c9"
+    },
+    {
+      "name": "data/processed/data_quality.json",
+      "sha256": "4abc5880492017f0fc78f978a09de6736d30bad8b5de9fe12a56cf3e321b6bcb"
+    },
+    {
+      "name": "data/processed/products.parquet",
+      "sha256": "00719fe6fc2501164766bab5042174a9c245ee0dc4b94fae26328719402593f0"
+    },
+    {
+      "name": "data/processed/examples.parquet",
+      "sha256": "8e9a13598443abe20032df4c1120c25ac603c65c877d816fff1e325e550b7aac"
+    },
+    {
+      "name": "data/processed/splits/MANIFEST.json",
+      "sha256": "13f20fc8343ec5bcafbafe831e653e0194a318d9de1425751c040f7d4577f357"
+    },
+    {
+      "name": "data/processed/splits/test_official.txt",
+      "sha256": "af5d031a004d4e0233d45b976a345197d491a01f1253eb992b74f098fada8d45"
+    },
+    {
+      "name": "data/processed/splits/test_unseen_product.txt",
+      "sha256": "714d9069f8cd9e78e053b11971821f76e493dd8046fb7695dc2219caa653dd9a"
+    },
+    {
+      "name": "data/processed/splits/train.txt",
+      "sha256": "aa472caccb26fc90b2b8946078c65f416e89c2ed78cf91cf404068de15c9b3f8"
+    },
+    {
+      "name": "data/processed/splits/unseen_product_ids.txt",
+      "sha256": "aaecd3fc04d0cc948162cd8b70bc1319aecc4a9e7932541f14bba183b5e299d2"
+    },
+    {
+      "name": "data/processed/splits/validation.txt",
+      "sha256": "676cac70f6a304bde053c8b9c3e2c8d286ba87c5835f4d63dcfcfdd0ab4cc994"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/config.json",
+      "sha256": "649f6a1ec33c6bdd9a6486d5c66019d461139e54957073eafe9bbc2d34c75b0b"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/tokenizer_config.json",
+      "sha256": "3f3978e0c036f2c2588cac34a6047cbb0af0b0dc1814254e291028529805496d"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/spm.model",
+      "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/pytorch_model.bin",
+      "sha256": "691d48a2800b926a19e3051def466fc2cca4f59a15e42ce4a0cf7f1b380b5e33"
+    },
+    {
+      "name": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/run.json",
+      "sha256": "704f794f7538980e181a7a1303f61fcbec976d5711274cb422f2b4017135779e"
+    },
+    {
+      "name": "experiments/20261222-143110-eval-rrf-validation-s13/run.json",
+      "sha256": "c4f920c4adbde6971cda02db96ac60d468dce8c97968955a116a26f8f5757a8f"
+    },
+    {
+      "name": "experiments/20261222-143110-eval-rrf-validation-s13/per_query/P-B-validation.jsonl",
+      "sha256": "c86befe1ad3fa7302062aaa905537e45df5141aa5edf1f78d561d7eabe10eaf0"
+    }
+  ],
+  "pulled_files": [
+    {
+      "name": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/run.json",
+      "sha256": "704f794f7538980e181a7a1303f61fcbec976d5711274cb422f2b4017135779e"
+    },
+    {
+      "name": "experiments/20261222-143110-eval-rrf-validation-s13/run.json",
+      "sha256": "c4f920c4adbde6971cda02db96ac60d468dce8c97968955a116a26f8f5757a8f"
+    },
+    {
+      "name": "experiments/20261222-143110-eval-rrf-validation-s13/per_query/P-B-validation.jsonl",
+      "sha256": "c86befe1ad3fa7302062aaa905537e45df5141aa5edf1f78d561d7eabe10eaf0"
+    },
+    {
+      "name": "experiments/pod-timeline.log",
+      "sha256": "9885280a386bbd37a59b8316c1e14605358b774dac2549939a10668f5bf3c029"
+    },
+    {
+      "name": "experiments/pod-bootstrap.log",
+      "sha256": "371aa25a3380e736439ca65b1fc1909e293a7765917b9d232b1b20672d4596be"
+    },
+    {
+      "name": "experiments/teacher-checks.log",
+      "sha256": "9390ffc238a6d44a8161f7848f05933345f6c5a8a2e60feed1904b7e923b6e98"
+    },
+    {
+      "name": "experiments/train-stdout.log",
+      "sha256": "de52eb423c48bc95f7038b45986ffd46ca87922ad586fe69399d2a71d7bdf9bf"
+    },
+    {
+      "name": "experiments/20261222-151618-reranker-teacher-plan-teacher-full-s13/full-s13.yaml",
+      "sha256": "5dd186d7b08fcb67de130482f7ac41d8c859e7e8bbfad497f2917ddc27e4f02e"
+    },
+    {
+      "name": "experiments/20261222-151618-reranker-teacher-plan-teacher-full-s13/config.resolved.yaml",
+      "sha256": "0733c58935933903d2a6e9ff9de219c4cb2f2cdd1f8c80f27f0d95cafad7df69"
+    },
+    {
+      "name": "experiments/20261222-151618-reranker-teacher-plan-teacher-full-s13/log.txt",
+      "sha256": "3f413e57d01a352230cb60fa9049259840d6ee92d83922146db7d6153c06aecf"
+    },
+    {
+      "name": "experiments/20261222-151618-reranker-teacher-plan-teacher-full-s13/metrics.json",
+      "sha256": "935a638e41ce179a4a8cf16b7ded521c650123c7304e59bc7448b8089051e27b"
+    },
+    {
+      "name": "experiments/20261222-151618-reranker-teacher-plan-teacher-full-s13/run.json",
+      "sha256": "bfceb0caa63065a39e2c99d0b9644b3d5c12f4e7a26b42c50565297b47b64496"
+    },
+    {
+      "name": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/curves.jsonl",
+      "sha256": "e17e750f5c937662ac76f4ca31e9e9def06f5d89f8be26e354446c3ddc516ff6"
+    },
+    {
+      "name": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl",
+      "sha256": "c8de97cd971d1d36a9a3f1034e8ebddc0730e38781ffe049c87981be8d65d72d"
+    },
+    {
+      "name": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-C-validation.jsonl",
+      "sha256": "30d9660502910cb71da8a72034cc3d23a9213d6f8091e1f313fc7b57c67bba86"
+    },
+    {
+      "name": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/MANIFEST.json",
+      "sha256": "e47a1ba1f19e57f7f990100e06dcfb07efab415726435573ebb3b363d7a77fe9"
+    },
+    {
+      "name": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/config.resolved.yaml",
+      "sha256": "9504a4644b5b5da8eb58712d0f9870e1a1717c5603e19701d7a14a9366c25f8d"
+    },
+    {
+      "name": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/log.txt",
+      "sha256": "d5998ef0b12c6910a82db795e15a736778974697156527cdb732fa2c7f6484c6"
+    },
+    {
+      "name": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/metrics.json",
+      "sha256": "df4e033b47a5201197ab4090c02dc950cf3120752f06ab3aa85c45b2ec297e9a"
+    },
+    {
+      "name": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/run.json",
+      "sha256": "87252d9ec52f0fa135c61a6325ed454da7d4f42f101aeba3a7c895dbf5037074"
+    },
+    {
+      "name": "experiments/pool-stdout.log",
+      "sha256": "9d1740498ebe5343fbecc7b8111b01e9bbf5ff0721ec50edaa335008139afd76"
+    },
+    {
+      "name": "experiments/20261222-162408-eval-b4-pool-validation-s13/per_query/P-B-validation.jsonl",
+      "sha256": "622d22b274a05a830299e0ed278299ab9d95b78be0b12300d6fd730c70b8a12e"
+    },
+    {
+      "name": "experiments/20261222-162408-eval-b4-pool-validation-s13/config.resolved.yaml",
+      "sha256": "270bae27a15e6e4e18569aee2095b2024c2761ad319f38f45fb511f6cea79778"
+    },
+    {
+      "name": "experiments/20261222-162408-eval-b4-pool-validation-s13/log.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "name": "experiments/20261222-162408-eval-b4-pool-validation-s13/metrics.json",
+      "sha256": "b446ae21c75825d297ad519cc0870cebfaef9fc84b89cfb8a6c93a6aa7443ea6"
+    },
+    {
+      "name": "experiments/20261222-162408-eval-b4-pool-validation-s13/run.json",
+      "sha256": "05e36332062d540b1b21ccc472a1626e1ec92af21ed43a510d7aaa5314a702d6"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/config.json",
+      "sha256": "39d4e1e6bbf464acd0264572f2d27b29b2e57e43d59573f8d513382c32d74ce9"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/model.safetensors",
+      "sha256": "a8643919773737bbfc696df5c77fa1350638bd1dbe577b9dd747e1b95ed1430f"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/tokenizer_config.json",
+      "sha256": "1121ad33ecd98a97b2db184ce896546feb7555bebddf33a2dfe1b1a1077dc847"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/tokenizer.json",
+      "sha256": "a560d65b61341f82d15ad7ad99896cd23a2b1db0be502952ceb3ca972f1437e1"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/MANIFEST.json",
+      "sha256": "e47a1ba1f19e57f7f990100e06dcfb07efab415726435573ebb3b363d7a77fe9"
+    }
+  ],
+  "job_returncode": 0,
+  "failure": null,
+  "pilot_run": "experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13",
+  "timeout_hours": 3.905,
+  "self_destruct_seconds": 21258,
+  "compute": {
+    "provider": "runpod",
+    "pod_id": "51nyadx0qa0wx0",
+    "gpu_type": "NVIDIA GeForce RTX 3090",
+    "pod_hours": 1.6752,
+    "hourly_price_usd": 0.22,
+    "cost_usd": 0.3686,
+    "pre_estimate_usd": 0.82,
+    "pod_terminated": true,
+    "volume_deleted": true,
+    "network_volume": null,
+    "note": "container disk only; no network volume is created, so volume_deleted is true by construction"
+  }
+}

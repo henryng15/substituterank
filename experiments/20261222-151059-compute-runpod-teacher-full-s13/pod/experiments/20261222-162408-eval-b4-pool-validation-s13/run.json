@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-162408-eval-b4-pool-validation-s13",
+  "capability": "eval",
+  "command": [
+    "/workspace/sr/.venv-pod/bin/python",
+    "-m",
+    "__main__",
+    "pool",
+    "--config",
+    "configs/b4_eval.yaml",
+    "--device",
+    "cuda",
+    "--platform",
+    "runpod"
+  ],
+  "git_commit": null,
+  "git_dirty": true,
+  "config_file": "configs/b4_eval.yaml",
+  "config_sha256": "e0d0392fe7a9ddf7f0c9a4c3a7d55db755d793f72a96487f811e5661fa78fac0",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "hardware": {
+    "cpu_model": "AMD EPYC 7C13 64-Core Processor",
+    "logical_cpus": 128,
+    "ram_gb": 251.5,
+    "free_disk_gb": 26.4,
+    "os": "Linux",
+    "kernel": "6.8.0-57-generic",
+    "python_version": "3.12.16",
+    "wsl": false,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3090",
+      "vram_mib": 24576
+    },
+    "gpu_passthrough": "visible"
+  },
+  "library_versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": null
+  },
+  "started_at": "2026-12-22T16:24:08Z",
+  "ended_at": "2026-12-22T16:50:21Z",
+  "wall_seconds": 1572.826,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": "teacher-b4-deberta-v3-base-full@rerank_k=100",
+  "selection_reason": "max validation P-B ndcg@10 over rerank_k [10, 20, 50, 100] (rerank_k=100, 0.433519)",
+  "validation_metrics": {
+    "rerank_k=10": 0.3935325137841862,
+    "rerank_k=20": 0.420669562282421,
+    "rerank_k=50": 0.4314340918008076,
+    "rerank_k=100": 0.43351910015823064
+  },
+  "per_query_outputs": "experiments/20261222-162408-eval-b4-pool-validation-s13/per_query/P-B-validation.jsonl",
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "splits_read": [
+    "validation"
+  ],
+  "model_artifact_id": "teacher-b4-deberta-v3-base-full",
+  "rrf_run_id": "20261222-143110-eval-rrf-validation-s13",
+  "n_scored_pairs": 746400,
+  "rerank_k": 100,
+  "compute": {
+    "provider": "runpod",
+    "device": "cuda",
+    "gpu_type": "NVIDIA GeForce RTX 3090",
+    "gpu_hours": 0.4369,
+    "approved_by": "owner-overnight-authorization (D-024)",
+    "pod_hours": 0.4369,
+    "hourly_price_usd": null,
+    "cost_usd": null,
+    "pre_estimate_usd": null,
+    "pod_terminated": null,
+    "volume_deleted": null
+  }
+}

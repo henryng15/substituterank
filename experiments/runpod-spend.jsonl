@@ -8,3 +8,4 @@
 {"cost_usd": 0.048, "gpu_type": "NVIDIA RTX A4500", "hourly_price_usd": 0.19, "pod_hours": 0.2527, "pod_id": "4uxm44ioo73q8k", "run_id": "20261222-103535-compute-runpod-teacher-pilots-s13"}
 {"cost_usd": 0.2887, "gpu_type": "NVIDIA RTX A5000", "hourly_price_usd": 0.27, "pod_hours": 1.0692, "pod_id": "pl99308qjdq2r3", "run_id": "20261222-095359-compute-runpod-expc-pilot-s13"}
 {"cost_usd": 1.3262, "gpu_type": "NVIDIA RTX PRO 4000 Blackwell", "hourly_price_usd": 0.57, "pod_hours": 2.3267, "pod_id": "2481fwleipehi7", "run_id": "20261222-105219-compute-runpod-teacher-pilots-s13"}
+{"cost_usd": 0.3686, "gpu_type": "NVIDIA GeForce RTX 3090", "hourly_price_usd": 0.22, "pod_hours": 1.6752, "pod_id": "51nyadx0qa0wx0", "run_id": "20261222-151059-compute-runpod-teacher-full-s13"}

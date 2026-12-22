@@ -1,0 +1,34 @@
+{
+  "runs": [
+    {
+      "error": null,
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "name": "full",
+      "outcome": "improved",
+      "run_id": "20261222-151619-reranker-teacher-esci-rank-full-full-s13",
+      "rung": "full",
+      "seed": 13,
+      "selection_reason": "max validation P-A ndcg@10 over 6 checkpoints (step-011748, 0.806327)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5885448079881324,
+        "micro_f1": 0.747354554176153,
+        "n_pairs": 139674,
+        "task3_macro_f1": 0.7196942236206053,
+        "task3_micro_f1": 0.8067786416942309
+      }
+    }
+  ]
+}

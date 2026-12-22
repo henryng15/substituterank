@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-151618-reranker-teacher-plan-teacher-full-s13",
+  "capability": "reranker",
+  "command": [
+    "/workspace/sr/.venv-pod/bin/python",
+    "-m",
+    "__main__",
+    "--plan",
+    "configs/teacher_full.yaml"
+  ],
+  "git_commit": null,
+  "git_dirty": true,
+  "config_file": "configs/teacher_full.yaml",
+  "config_sha256": "59282633f9c9283e43395dec4916babba5c2cddbb71f10497f82c8bc65679e73",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "AMD EPYC 7C13 64-Core Processor",
+    "logical_cpus": 128,
+    "ram_gb": 251.5,
+    "free_disk_gb": 27.1,
+    "os": "Linux",
+    "kernel": "6.8.0-57-generic",
+    "python_version": "3.12.16",
+    "wsl": false,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3090",
+      "vram_mib": 24576
+    },
+    "gpu_passthrough": "visible"
+  },
+  "library_versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": null
+  },
+  "started_at": "2026-12-22T15:16:18Z",
+  "ended_at": "2026-12-22T16:24:02Z",
+  "wall_seconds": 4063.87,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "runs": [
+    {
+      "name": "full",
+      "seed": 13,
+      "run_id": "20261222-151619-reranker-teacher-esci-rank-full-full-s13",
+      "outcome": "improved",
+      "error": null,
+      "imbalance": "ce",
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "rung": "full",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "validation_pc": {
+        "macro_f1": 0.5885448079881324,
+        "micro_f1": 0.747354554176153,
+        "task3_macro_f1": 0.7196942236206053,
+        "task3_micro_f1": 0.8067786416942309,
+        "n_pairs": 139674
+      },
+      "selection_reason": "max validation P-A ndcg@10 over 6 checkpoints (step-011748, 0.806327)"
+    }
+  ],
+  "seeds": [
+    13
+  ],
+  "splits_read": [
+    "train",
+    "validation"
+  ]
+}

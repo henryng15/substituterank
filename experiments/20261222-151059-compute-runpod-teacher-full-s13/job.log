@@ -1,0 +1,282 @@
+bootstrap start 2026-12-22T15:15:21Z
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+host CUDA 13.0 -> torch 2.14.1+cu130
+torch 2.14.1+cu130 NVIDIA GeForce RTX 3090
+pod checks start 2026-12-22T15:16:01Z
+......................                                                   [100%]
+22 passed in 11.50s
+training start 2026-12-22T15:16:16Z
+375938 train pairs from 18746 queries on cuda; 0 challenge pairs excluded
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 4650.45it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/11748 loss 2.5735 0.840 s/step
+step 2/11748 loss 2.3383 0.545 s/step
+step 3/11748 loss 2.2054 0.447 s/step
+step 4/11748 loss 2.4701 0.398 s/step
+step 5/11748 loss 2.1180 0.368 s/step
+step 50/11748 loss 2.6179 0.264 s/step
+step 100/11748 loss 1.9575 0.259 s/step
+step 150/11748 loss 1.8950 0.257 s/step
+step 200/11748 loss 2.2461 0.257 s/step
+step 250/11748 loss 1.6150 0.257 s/step
+step 300/11748 loss 1.6711 0.258 s/step
+step 350/11748 loss 1.5817 0.258 s/step
+step 400/11748 loss 1.6961 0.258 s/step
+step 450/11748 loss 2.0193 0.259 s/step
+step 500/11748 loss 1.4093 0.259 s/step
+step 550/11748 loss 1.3180 0.259 s/step
+step 600/11748 loss 1.4427 0.260 s/step
+step 650/11748 loss 1.5129 0.260 s/step
+step 700/11748 loss 1.3669 0.260 s/step
+step 750/11748 loss 2.2354 0.260 s/step
+step 800/11748 loss 1.9035 0.261 s/step
+step 850/11748 loss 1.6918 0.261 s/step
+step 900/11748 loss 1.7517 0.261 s/step
+step 950/11748 loss 1.5723 0.261 s/step
+step 1000/11748 loss 1.5761 0.261 s/step
+step 1050/11748 loss 1.4589 0.262 s/step
+step 1100/11748 loss 1.6818 0.262 s/step
+step 1150/11748 loss 1.8955 0.262 s/step
+step 1200/11748 loss 1.6006 0.262 s/step
+step 1250/11748 loss 1.5435 0.262 s/step
+step 1300/11748 loss 1.5616 0.262 s/step
+step 1350/11748 loss 1.7550 0.262 s/step
+step 1400/11748 loss 1.1036 0.262 s/step
+step 1450/11748 loss 2.0628 0.262 s/step
+step 1500/11748 loss 1.1705 0.262 s/step
+step 1550/11748 loss 1.3210 0.262 s/step
+step 1600/11748 loss 1.6246 0.262 s/step
+step 1650/11748 loss 1.8759 0.262 s/step
+step 1700/11748 loss 2.1678 0.262 s/step
+step 1750/11748 loss 2.8797 0.263 s/step
+step 1800/11748 loss 1.5007 0.263 s/step
+step 1850/11748 loss 1.3073 0.263 s/step
+step 1900/11748 loss 1.4852 0.263 s/step
+step 1950/11748 loss 1.2782 0.263 s/step
+step 2000/11748 loss 1.6932 0.263 s/step
+step 2000 validation {'step': 2000, 'ndcg@10': 0.7952411222672471, 'macro_f1': 0.5090966526520343}
+step 2050/11748 loss 1.4052 0.263 s/step
+step 2100/11748 loss 1.3136 0.263 s/step
+step 2150/11748 loss 1.5152 0.263 s/step
+step 2200/11748 loss 1.9359 0.263 s/step
+step 2250/11748 loss 0.6784 0.263 s/step
+step 2300/11748 loss 1.3520 0.263 s/step
+step 2350/11748 loss 1.3744 0.263 s/step
+step 2400/11748 loss 1.8706 0.264 s/step
+step 2450/11748 loss 1.1302 0.264 s/step
+step 2500/11748 loss 0.8274 0.264 s/step
+step 2550/11748 loss 1.6883 0.264 s/step
+step 2600/11748 loss 1.4770 0.264 s/step
+step 2650/11748 loss 1.7076 0.264 s/step
+step 2700/11748 loss 0.9257 0.264 s/step
+step 2750/11748 loss 1.4054 0.264 s/step
+step 2800/11748 loss 1.7032 0.265 s/step
+step 2850/11748 loss 1.5194 0.265 s/step
+step 2900/11748 loss 1.6604 0.265 s/step
+step 2950/11748 loss 1.5607 0.265 s/step
+step 3000/11748 loss 1.3942 0.265 s/step
+step 3050/11748 loss 1.2166 0.265 s/step
+step 3100/11748 loss 1.3733 0.265 s/step
+step 3150/11748 loss 1.5242 0.265 s/step
+step 3200/11748 loss 1.9842 0.265 s/step
+step 3250/11748 loss 1.0613 0.266 s/step
+step 3300/11748 loss 0.9945 0.266 s/step
+step 3350/11748 loss 1.1459 0.266 s/step
+step 3400/11748 loss 1.4154 0.266 s/step
+step 3450/11748 loss 1.0503 0.266 s/step
+step 3500/11748 loss 1.2572 0.266 s/step
+step 3550/11748 loss 1.7290 0.266 s/step
+step 3600/11748 loss 1.0190 0.266 s/step
+step 3650/11748 loss 1.7102 0.266 s/step
+step 3700/11748 loss 1.4818 0.266 s/step
+step 3750/11748 loss 1.7741 0.266 s/step
+step 3800/11748 loss 1.4253 0.266 s/step
+step 3850/11748 loss 1.1268 0.266 s/step
+step 3900/11748 loss 1.4452 0.267 s/step
+step 3950/11748 loss 1.3219 0.267 s/step
+step 4000/11748 loss 1.4496 0.267 s/step
+step 4000 validation {'step': 4000, 'ndcg@10': 0.7988063496202001, 'macro_f1': 0.5387042532690197}
+step 4050/11748 loss 1.1648 0.267 s/step
+step 4100/11748 loss 2.2474 0.267 s/step
+step 4150/11748 loss 1.2785 0.267 s/step
+step 4200/11748 loss 0.9705 0.267 s/step
+step 4250/11748 loss 1.5252 0.267 s/step
+step 4300/11748 loss 1.3194 0.267 s/step
+step 4350/11748 loss 1.5980 0.267 s/step
+step 4400/11748 loss 2.1684 0.267 s/step
+step 4450/11748 loss 1.4588 0.267 s/step
+step 4500/11748 loss 1.4676 0.267 s/step
+step 4550/11748 loss 1.5303 0.267 s/step
+step 4600/11748 loss 0.9507 0.268 s/step
+step 4650/11748 loss 0.9780 0.268 s/step
+step 4700/11748 loss 1.2268 0.267 s/step
+step 4750/11748 loss 1.2010 0.267 s/step
+step 4800/11748 loss 1.1633 0.267 s/step
+step 4850/11748 loss 1.1896 0.267 s/step
+step 4900/11748 loss 1.1625 0.267 s/step
+step 4950/11748 loss 1.1711 0.267 s/step
+step 5000/11748 loss 1.5380 0.267 s/step
+step 5050/11748 loss 0.8335 0.267 s/step
+step 5100/11748 loss 1.5717 0.267 s/step
+step 5150/11748 loss 0.7964 0.267 s/step
+step 5200/11748 loss 1.0724 0.267 s/step
+step 5250/11748 loss 1.1939 0.267 s/step
+step 5300/11748 loss 1.6387 0.267 s/step
+step 5350/11748 loss 1.5202 0.267 s/step
+step 5400/11748 loss 1.6360 0.267 s/step
+step 5450/11748 loss 1.6189 0.267 s/step
+step 5500/11748 loss 1.3481 0.267 s/step
+step 5550/11748 loss 1.6918 0.267 s/step
+step 5600/11748 loss 1.2035 0.267 s/step
+step 5650/11748 loss 1.5630 0.267 s/step
+step 5700/11748 loss 1.4101 0.267 s/step
+step 5750/11748 loss 1.1369 0.267 s/step
+step 5800/11748 loss 1.7629 0.267 s/step
+step 5850/11748 loss 1.2653 0.267 s/step
+step 5900/11748 loss 1.0189 0.267 s/step
+step 5950/11748 loss 1.6774 0.267 s/step
+step 6000/11748 loss 1.7923 0.267 s/step
+step 6000 validation {'step': 6000, 'ndcg@10': 0.7998028644994163, 'macro_f1': 0.5648284543996114}
+step 6050/11748 loss 1.8694 0.267 s/step
+step 6100/11748 loss 1.4868 0.267 s/step
+step 6150/11748 loss 1.7305 0.267 s/step
+step 6200/11748 loss 1.1440 0.267 s/step
+step 6250/11748 loss 1.3611 0.267 s/step
+step 6300/11748 loss 1.2890 0.267 s/step
+step 6350/11748 loss 1.7682 0.267 s/step
+step 6400/11748 loss 1.3498 0.267 s/step
+step 6450/11748 loss 1.5140 0.267 s/step
+step 6500/11748 loss 1.2432 0.267 s/step
+step 6550/11748 loss 1.5462 0.267 s/step
+step 6600/11748 loss 1.2583 0.267 s/step
+step 6650/11748 loss 1.3725 0.267 s/step
+step 6700/11748 loss 2.1499 0.267 s/step
+step 6750/11748 loss 2.0074 0.267 s/step
+step 6800/11748 loss 1.3505 0.267 s/step
+step 6850/11748 loss 0.4629 0.267 s/step
+step 6900/11748 loss 1.9391 0.267 s/step
+step 6950/11748 loss 1.4759 0.267 s/step
+step 7000/11748 loss 1.3615 0.267 s/step
+step 7050/11748 loss 1.7212 0.267 s/step
+step 7100/11748 loss 1.0666 0.267 s/step
+step 7150/11748 loss 1.2878 0.267 s/step
+step 7200/11748 loss 2.1454 0.267 s/step
+step 7250/11748 loss 0.8928 0.267 s/step
+step 7300/11748 loss 1.7438 0.267 s/step
+step 7350/11748 loss 0.8845 0.267 s/step
+step 7400/11748 loss 1.4899 0.267 s/step
+step 7450/11748 loss 1.5600 0.267 s/step
+step 7500/11748 loss 1.3601 0.267 s/step
+step 7550/11748 loss 1.0957 0.267 s/step
+step 7600/11748 loss 1.0975 0.267 s/step
+step 7650/11748 loss 0.8927 0.267 s/step
+step 7700/11748 loss 1.8648 0.267 s/step
+step 7750/11748 loss 1.8812 0.267 s/step
+step 7800/11748 loss 1.0946 0.267 s/step
+step 7850/11748 loss 0.9347 0.267 s/step
+step 7900/11748 loss 1.3448 0.267 s/step
+step 7950/11748 loss 1.7974 0.267 s/step
+step 8000/11748 loss 1.6409 0.267 s/step
+step 8000 validation {'step': 8000, 'ndcg@10': 0.8037166282347483, 'macro_f1': 0.5740563570575582}
+step 8050/11748 loss 1.4754 0.267 s/step
+step 8100/11748 loss 1.2676 0.267 s/step
+step 8150/11748 loss 0.5473 0.267 s/step
+step 8200/11748 loss 1.5416 0.267 s/step
+step 8250/11748 loss 1.0148 0.267 s/step
+step 8300/11748 loss 1.5211 0.267 s/step
+step 8350/11748 loss 1.1988 0.267 s/step
+step 8400/11748 loss 1.0884 0.267 s/step
+step 8450/11748 loss 0.9659 0.267 s/step
+step 8500/11748 loss 1.3774 0.267 s/step
+step 8550/11748 loss 1.9659 0.267 s/step
+step 8600/11748 loss 1.3011 0.267 s/step
+step 8650/11748 loss 1.2843 0.267 s/step
+step 8700/11748 loss 1.3154 0.267 s/step
+step 8750/11748 loss 1.7438 0.267 s/step
+step 8800/11748 loss 1.5610 0.267 s/step
+step 8850/11748 loss 1.2345 0.267 s/step
+step 8900/11748 loss 1.0827 0.267 s/step
+step 8950/11748 loss 1.3235 0.267 s/step
+step 9000/11748 loss 1.8623 0.267 s/step
+step 9050/11748 loss 1.0961 0.267 s/step
+step 9100/11748 loss 1.8080 0.267 s/step
+step 9150/11748 loss 1.5694 0.267 s/step
+step 9200/11748 loss 0.9526 0.267 s/step
+step 9250/11748 loss 0.4887 0.267 s/step
+step 9300/11748 loss 2.0295 0.267 s/step
+step 9350/11748 loss 0.3573 0.267 s/step
+step 9400/11748 loss 1.0217 0.267 s/step
+step 9450/11748 loss 0.5800 0.267 s/step
+step 9500/11748 loss 1.2475 0.267 s/step
+step 9550/11748 loss 0.9102 0.266 s/step
+step 9600/11748 loss 0.7722 0.266 s/step
+step 9650/11748 loss 1.0019 0.266 s/step
+step 9700/11748 loss 0.6412 0.266 s/step
+step 9750/11748 loss 1.6780 0.266 s/step
+step 9800/11748 loss 1.2988 0.266 s/step
+step 9850/11748 loss 1.6058 0.266 s/step
+step 9900/11748 loss 1.2944 0.266 s/step
+step 9950/11748 loss 1.0066 0.266 s/step
+step 10000/11748 loss 0.9377 0.266 s/step
+step 10000 validation {'step': 10000, 'ndcg@10': 0.8058632176517693, 'macro_f1': 0.5768822895297868}
+step 10050/11748 loss 1.1299 0.266 s/step
+step 10100/11748 loss 1.7594 0.266 s/step
+step 10150/11748 loss 1.0788 0.266 s/step
+step 10200/11748 loss 1.5049 0.266 s/step
+step 10250/11748 loss 1.5219 0.266 s/step
+step 10300/11748 loss 1.3961 0.266 s/step
+step 10350/11748 loss 1.4728 0.267 s/step
+step 10400/11748 loss 1.2247 0.267 s/step
+step 10450/11748 loss 1.2158 0.267 s/step
+step 10500/11748 loss 1.5031 0.267 s/step
+step 10550/11748 loss 1.7058 0.267 s/step
+step 10600/11748 loss 1.6262 0.267 s/step
+step 10650/11748 loss 0.9662 0.267 s/step
+step 10700/11748 loss 1.5665 0.267 s/step
+step 10750/11748 loss 1.3214 0.267 s/step
+step 10800/11748 loss 1.2958 0.267 s/step
+step 10850/11748 loss 0.7660 0.267 s/step
+step 10900/11748 loss 0.8914 0.267 s/step
+step 10950/11748 loss 1.1506 0.267 s/step
+step 11000/11748 loss 1.7774 0.267 s/step
+step 11050/11748 loss 1.4097 0.267 s/step
+step 11100/11748 loss 1.5269 0.267 s/step
+step 11150/11748 loss 1.8425 0.267 s/step
+step 11200/11748 loss 2.0711 0.267 s/step
+step 11250/11748 loss 1.2739 0.267 s/step
+step 11300/11748 loss 2.1165 0.267 s/step
+step 11350/11748 loss 1.4415 0.267 s/step
+step 11400/11748 loss 1.3151 0.267 s/step
+step 11450/11748 loss 1.4522 0.267 s/step
+step 11500/11748 loss 1.3462 0.267 s/step
+step 11550/11748 loss 1.2256 0.267 s/step
+step 11600/11748 loss 1.4599 0.267 s/step
+step 11650/11748 loss 1.1000 0.267 s/step
+step 11700/11748 loss 1.7404 0.267 s/step
+step 11748 validation {'step': 11748, 'ndcg@10': 0.806326516236352, 'macro_f1': 0.580723587191109}
+plan record: experiments/20261222-151618-reranker-teacher-plan-teacher-full-s13/run.json
+pool start 2026-12-22T16:24:03Z
+run record: experiments/20261222-162408-eval-b4-pool-validation-s13
+job end 2026-12-22T16:50:23Z

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-151619-reranker-teacher-esci-rank-full-full-s13",
+  "capability": "reranker",
+  "command": [
+    "/workspace/sr/.venv-pod/bin/python",
+    "-m",
+    "substituterank.training.train_reranker",
+    "--config",
+    "experiments/20261222-151618-reranker-teacher-plan-teacher-full-s13/full-s13.yaml",
+    "--device",
+    "cuda"
+  ],
+  "git_commit": null,
+  "git_dirty": true,
+  "config_file": "experiments/20261222-151618-reranker-teacher-plan-teacher-full-s13/full-s13.yaml",
+  "config_sha256": "de805fba5af9bf0b40beff372fcb55734cb05a8b53a8419905ffd2a0d6a495a3",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "hardware": {
+    "cpu_model": "AMD EPYC 7C13 64-Core Processor",
+    "logical_cpus": 128,
+    "ram_gb": 251.5,
+    "free_disk_gb": 27.1,
+    "os": "Linux",
+    "kernel": "6.8.0-57-generic",
+    "python_version": "3.12.16",
+    "wsl": false,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3090",
+      "vram_mib": 24576
+    },
+    "gpu_passthrough": "visible"
+  },
+  "library_versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": null
+  },
+  "started_at": "2026-12-22T15:16:19Z",
+  "ended_at": "2026-12-22T16:24:02Z",
+  "wall_seconds": 4063.473,
+  "seconds_per_step": 0.266636,
+  "curves_file": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/curves.jsonl",
+  "selected_checkpoint": "teacher-b4-deberta-v3-base-full@step-011748",
+  "selection_reason": "max validation P-A ndcg@10 over 6 checkpoints (step-011748, 0.806327)",
+  "validation_metrics": {
+    "step-002000": {
+      "step": 2000,
+      "ndcg@10": 0.7952411222672471,
+      "macro_f1": 0.5090966526520343
+    },
+    "step-004000": {
+      "step": 4000,
+      "ndcg@10": 0.7988063496202001,
+      "macro_f1": 0.5387042532690197
+    },
+    "step-006000": {
+      "step": 6000,
+      "ndcg@10": 0.7998028644994163,
+      "macro_f1": 0.5648284543996114
+    },
+    "step-008000": {
+      "step": 8000,
+      "ndcg@10": 0.8037166282347483,
+      "macro_f1": 0.5740563570575582
+    },
+    "step-010000": {
+      "step": 10000,
+      "ndcg@10": 0.8058632176517693,
+      "macro_f1": 0.5768822895297868
+    },
+    "step-011748": {
+      "step": 11748,
+      "ndcg@10": 0.806326516236352,
+      "macro_f1": 0.580723587191109
+    }
+  },
+  "per_query_outputs": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl",
+  "evidence_label": "MEASURED",
+  "outcome": "improved",
+  "rung": "full",
+  "heads": [
+    "esci",
+    "rank"
+  ],
+  "imbalance": "ce",
+  "lambda_1": 0.0,
+  "lambda_2": 1.0,
+  "gain_weights": [
+    1.0,
+    0.1,
+    0.01,
+    0.0
+  ],
+  "parent_run_id": null,
+  "splits_read": [
+    "train",
+    "validation"
+  ],
+  "device": "cuda",
+  "serialization_fields": [
+    "title",
+    "brand",
+    "color",
+    "features",
+    "description"
+  ],
+  "plan": {
+    "name": "teacher-full",
+    "run": "full",
+    "seeds": [
+      13
+    ],
+    "choices": {
+      "lr": {
+        "value": 2e-05,
+        "reason": "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"
+      },
+      "max_seq_len": {
+        "value": 256,
+        "reason": "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"
+      },
+      "batch_size": {
+        "value": 32,
+        "reason": "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"
+      },
+      "epochs": {
+        "value": 1,
+        "reason": "D-028 budget cap; validation P-A ndcg@10 still rose at the pilot's last checkpoint (0.7949), early stopping on validation ndcg@10 ends it sooner"
+      },
+      "imbalance": {
+        "value": "ce",
+        "reason": "plain cross-entropy kept: no paired 95% CI of validation P-C macro_f1 minus ce lies wholly above zero (balanced_sampling [-0.0299, -0.0168], inverse_frequency [-0.0374, -0.0253], sqrt_inverse_frequency [-0.0151, -0.0046])"
+      },
+      "lambda_1": {
+        "value": 0.0,
+        "reason": "0.0 (no constraint head in B4; B5 adds it): the chosen pilot B4-rank-l1.0 trained at 0.0 reached validation P-A ndcg@10 0.7949"
+      },
+      "lambda_2": {
+        "value": 1.0,
+        "reason": "max validation P-A ndcg@10 over ['B4-rank-l0.3', 'B4-rank-l1.0'] (B4-rank-l1.0, 0.794874)"
+      },
+      "heads": {
+        "value": [
+          "esci",
+          "rank"
+        ],
+        "reason": "ranking head kept: validation P-A ndcg@10 B4-rank-l1.0 minus B4-esci paired 95% CI [0.0036, 0.0121] (E04-REQ-33)"
+      },
+      "serialization_fields": {
+        "value": [
+          "title",
+          "brand",
+          "color",
+          "features",
+          "description"
+        ],
+        "reason": "full text kept: validation P-A ndcg@10 full text minus title only paired 95% CI [0.0094, 0.0205] (E04-REQ-47)"
+      }
+    }
+  },
+  "n_train_pairs": 375938,
+  "n_train_queries": 18746,
+  "challenge_excluded_pairs": 0,
+  "challenge_freeze_manifest": null,
+  "class_counts": {
+    "I": 63691,
+    "E": 162812,
+    "S": 132408,
+    "C": 17027
+  },
+  "upload_manifest_checked": "/workspace/sr/upload_manifest.json",
+  "n_validation_pairs": 42452,
+  "n_validation_queries": 7464,
+  "n_steps": 11748,
+  "resumed_from_step": null,
+  "first_loss": 2.573472261428833,
+  "final_loss": 1.0596482753753662,
+  "early_stopped_at_step": null,
+  "per_query_pc": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-C-validation.jsonl",
+  "model_dir": "models/teacher-b4-deberta-v3-base-full",
+  "model_artifact_id": "teacher-b4-deberta-v3-base-full",
+  "validation_pc": {
+    "macro_f1": 0.5885448079881324,
+    "micro_f1": 0.747354554176153,
+    "task3_macro_f1": 0.7196942236206053,
+    "task3_micro_f1": 0.8067786416942309,
+    "n_pairs": 139674
+  },
+  "compute": {
+    "provider": "runpod",
+    "device": "cuda",
+    "gpu_type": "NVIDIA GeForce RTX 3090",
+    "gpu_hours": 1.1287,
+    "approved_by": "owner-overnight-authorization (D-024)",
+    "pod_hours": 1.1287,
+    "hourly_price_usd": null,
+    "cost_usd": null,
+    "pre_estimate_usd": null,
+    "pod_terminated": null,
+    "volume_deleted": null
+  }
+}
