@@ -15,13 +15,13 @@ compute:
 teacher:
   artifact_dir: models/teacher-b4-deberta-v3-base-full   # the B4 candidate the pool scores and freeze hands off
 pool:
-  rrf_run: null                          # eval-RRF-validation run (E03 3.5 benchmark); its P-B file holds the top 100
+  rrf_run: experiments/20261222-143110-eval-rrf-validation-s13                          # eval-RRF-validation run (E03 3.5 benchmark); its P-B file holds the top 100
   rerank_k_grid: [10, 20, 50, 100]       # CT-15 sweep; chosen by validation P-B nDCG@10, ties keep the smaller K
 label_sets: {es: [E, S], e: [E]}         # as configs/retrieval.yaml benchmark.label_sets (O-04)
 runs:                                    # run folders (CT-11); null: that report section stays pending
-  pilot_plan: null                       # the teacher_runs plan run of configs/teacher_pilots.yaml
+  pilot_plan: experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13                       # the teacher_runs plan run of configs/teacher_pilots.yaml
   B4: null                               # the full teacher run (P-A and P-C files)
   B4_pool: null                          # the `pool` run (P-B file, rerank_k)
-  B0: null                               # eval-B0-validation run (P-A and P-B files)
-  B1: null                               # eval-B1-validation run
-  RRF: null                              # eval-RRF-validation run (the same as pool.rrf_run)
+  B0: experiments/20261222-142341-eval-b0-validation-s13                               # eval-B0-validation run (P-A and P-B files)
+  B1: experiments/20261222-142513-eval-b1-validation-s13                               # eval-B1-validation run
+  RRF: experiments/20261222-143110-eval-rrf-validation-s13                              # eval-RRF-validation run (the same as pool.rrf_run)
