@@ -1,0 +1,5818 @@
+{
+  "P-A/e": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.009294489003994677,
+        "ci95_low": 0.0016598577026333884,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.005326798109814226,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.38723589279622306,
+              "query_id": "13956"
+            },
+            {
+              "delta": -0.3826595165119199,
+              "query_id": "70859"
+            },
+            {
+              "delta": -0.37832824071066495,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.34959478680597245,
+              "query_id": "86586"
+            },
+            {
+              "delta": -0.33426115432287673,
+              "query_id": "99633"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6186270174229864,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.6131471927654584,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.5718819219772244,
+              "query_id": "109044"
+            },
+            {
+              "delta": 0.4780596718563015,
+              "query_id": "58971"
+            },
+            {
+              "delta": 0.43584096847078657,
+              "query_id": "56746"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.6968150360268339,
+            "B1": 0.7329542074141763,
+            "B4-esci": 0.787246651485778,
+            "B4-esci-balanced_sampling": 0.7865939590208209,
+            "B4-esci-inverse_frequency": 0.7809482447654305,
+            "B4-esci-sqrt_inverse_frequency": 0.7873922278777716,
+            "B4-esci-title": 0.7720772352155861,
+            "B4-rank-l0.3": 0.7925734495955923,
+            "B4-rank-l1.0": 0.7948737590835563,
+            "RRF": 0.7247697816029486
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.7850376005364988,
+            0.8011767663145783
+          ],
+          "ci95_b": [
+            0.7789003388651438,
+            0.7956085690551375
+          ],
+          "ci95_high": 0.009294489003994677,
+          "ci95_low": 0.0016598577026333884,
+          "ci_excludes_zero": true,
+          "delta": 0.005326798109814226,
+          "mean_a": 0.7925734495955923,
+          "mean_b": 0.787246651485778,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l0.3",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l0.3",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.007228439867633335,
+        "ci95_low": 0.0013842802966241602,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.004230858239233531,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.377642061451828,
+              "query_id": "70859"
+            },
+            {
+              "delta": -0.34478103722651976,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.3065735963827292,
+              "query_id": "46"
+            },
+            {
+              "delta": -0.29789490499716864,
+              "query_id": "85392"
+            },
+            {
+              "delta": -0.27995859245390853,
+              "query_id": "33941"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6131471927654584,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.4709531395689057,
+              "query_id": "58971"
+            },
+            {
+              "delta": 0.44399726140953444,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.37142571964309223,
+              "query_id": "100346"
+            },
+            {
+              "delta": 0.36907024642854247,
+              "query_id": "105123"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B0": 0.7898782556583612,
+            "B1": 0.813869895926835,
+            "B4-esci": 0.850899813590349,
+            "B4-esci-balanced_sampling": 0.8516197657918327,
+            "B4-esci-inverse_frequency": 0.8470873808812402,
+            "B4-esci-sqrt_inverse_frequency": 0.8509569109143343,
+            "B4-esci-title": 0.8416353608824919,
+            "B4-rank-l0.3": 0.8551306718295826,
+            "B4-rank-l1.0": 0.857157750287488,
+            "RRF": 0.8083150951645037
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.8487497005512459,
+            0.8616503481895184
+          ],
+          "ci95_b": [
+            0.8441797567377912,
+            0.8577853153316359
+          ],
+          "ci95_high": 0.007228439867633335,
+          "ci95_low": 0.0013842802966241602,
+          "ci_excludes_zero": true,
+          "delta": 0.004230858239233531,
+          "mean_a": 0.8551306718295826,
+          "mean_b": 0.850899813590349,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l0.3",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l0.3",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.010231072765207284,
+        "ci95_low": 0.0018930785788744465,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.006024200954655962,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.75,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.6666666666666667,
+              "query_id": "85392"
+            },
+            {
+              "delta": -0.6666666666666667,
+              "query_id": "70859"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "53005"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "110824"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.8,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "100346"
+            },
+            {
+              "delta": 0.6666666666666667,
+              "query_id": "108473"
+            },
+            {
+              "delta": 0.6666666666666667,
+              "query_id": "58971"
+            },
+            {
+              "delta": 0.5986904761904762,
+              "query_id": "74599"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B0": 0.640757425242621,
+            "B1": 0.6719434505607633,
+            "B4-esci": 0.7297143781735426,
+            "B4-esci-balanced_sampling": 0.7299097493163064,
+            "B4-esci-inverse_frequency": 0.7238111602779586,
+            "B4-esci-sqrt_inverse_frequency": 0.7301758021012584,
+            "B4-esci-title": 0.7148415851157373,
+            "B4-rank-l0.3": 0.7357385791281985,
+            "B4-rank-l1.0": 0.7388799240053131,
+            "RRF": 0.6644817897417702
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.7257239603422023,
+            0.7460220731762405
+          ],
+          "ci95_b": [
+            0.7195086607906017,
+            0.7401589620448381
+          ],
+          "ci95_high": 0.010231072765207284,
+          "ci95_low": 0.0018930785788744465,
+          "ci_excludes_zero": true,
+          "delta": 0.006024200954655962,
+          "mean_a": 0.7357385791281984,
+          "mean_b": 0.7297143781735427,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l0.3",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l0.3",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.012095110058937281,
+        "ci95_low": 0.0036162576007554154,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.007627107597778247,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.531863149370742,
+              "query_id": "110119"
+            },
+            {
+              "delta": -0.43067655807339306,
+              "query_id": "56117"
+            },
+            {
+              "delta": -0.3895369331621158,
+              "query_id": "7056"
+            },
+            {
+              "delta": -0.37832824071066495,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.35614458240554453,
+              "query_id": "63072"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6577022348984292,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.6131471927654584,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.5718819219772244,
+              "query_id": "109044"
+            },
+            {
+              "delta": 0.4467214813469723,
+              "query_id": "61622"
+            },
+            {
+              "delta": 0.4192670213489546,
+              "query_id": "22603"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.6968150360268339,
+            "B1": 0.7329542074141763,
+            "B4-esci": 0.787246651485778,
+            "B4-esci-balanced_sampling": 0.7865939590208209,
+            "B4-esci-inverse_frequency": 0.7809482447654305,
+            "B4-esci-sqrt_inverse_frequency": 0.7873922278777716,
+            "B4-esci-title": 0.7720772352155861,
+            "B4-rank-l0.3": 0.7925734495955923,
+            "B4-rank-l1.0": 0.7948737590835563,
+            "RRF": 0.7247697816029486
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.7868122880599835,
+            0.8033482963038023
+          ],
+          "ci95_b": [
+            0.7789003388651438,
+            0.7956085690551375
+          ],
+          "ci95_high": 0.012095110058937281,
+          "ci95_low": 0.0036162576007554154,
+          "ci_excludes_zero": true,
+          "delta": 0.007627107597778247,
+          "mean_a": 0.7948737590835563,
+          "mean_b": 0.787246651485778,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l1.0",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l1.0",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.009515612168229931,
+        "ci95_low": 0.0032939487846439077,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.006257936697138963,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.3895369331621158,
+              "query_id": "7056"
+            },
+            {
+              "delta": -0.3525809218721858,
+              "query_id": "63072"
+            },
+            {
+              "delta": -0.34478103722651976,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.3407354474653782,
+              "query_id": "110119"
+            },
+            {
+              "delta": -0.3065735963827292,
+              "query_id": "46"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6131471927654584,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.4830724788849772,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.4164201490654146,
+              "query_id": "28398"
+            },
+            {
+              "delta": 0.37723053078786395,
+              "query_id": "102716"
+            },
+            {
+              "delta": 0.3726044794855199,
+              "query_id": "100346"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B0": 0.7898782556583612,
+            "B1": 0.813869895926835,
+            "B4-esci": 0.850899813590349,
+            "B4-esci-balanced_sampling": 0.8516197657918327,
+            "B4-esci-inverse_frequency": 0.8470873808812402,
+            "B4-esci-sqrt_inverse_frequency": 0.8509569109143343,
+            "B4-esci-title": 0.8416353608824919,
+            "B4-rank-l0.3": 0.8551306718295826,
+            "B4-rank-l1.0": 0.857157750287488,
+            "RRF": 0.8083150951645037
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.8508229599774597,
+            0.8638173342902656
+          ],
+          "ci95_b": [
+            0.8441797567377912,
+            0.8577853153316359
+          ],
+          "ci95_high": 0.009515612168229931,
+          "ci95_low": 0.0032939487846439077,
+          "ci_excludes_zero": true,
+          "delta": 0.006257936697138963,
+          "mean_a": 0.857157750287488,
+          "mean_b": 0.850899813590349,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l1.0",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l1.0",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.014469823141179094,
+        "ci95_low": 0.0044586566083798015,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.009165545831770578,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.75,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.6666666666666667,
+              "query_id": "85392"
+            },
+            {
+              "delta": -0.6333333333333333,
+              "query_id": "7056"
+            },
+            {
+              "delta": -0.460958485958486,
+              "query_id": "110119"
+            },
+            {
+              "delta": -0.43750000000000006,
+              "query_id": "63072"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.8,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "100346"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "28398"
+            },
+            {
+              "delta": 0.7136904761904762,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.6666666666666667,
+              "query_id": "102716"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B0": 0.640757425242621,
+            "B1": 0.6719434505607633,
+            "B4-esci": 0.7297143781735426,
+            "B4-esci-balanced_sampling": 0.7299097493163064,
+            "B4-esci-inverse_frequency": 0.7238111602779586,
+            "B4-esci-sqrt_inverse_frequency": 0.7301758021012584,
+            "B4-esci-title": 0.7148415851157373,
+            "B4-rank-l0.3": 0.7357385791281985,
+            "B4-rank-l1.0": 0.7388799240053131,
+            "RRF": 0.6644817897417702
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.7286715105771163,
+            0.7489993974235428
+          ],
+          "ci95_b": [
+            0.7195086607906017,
+            0.7401589620448381
+          ],
+          "ci95_high": 0.014469823141179094,
+          "ci95_low": 0.0044586566083798015,
+          "ci_excludes_zero": true,
+          "delta": 0.009165545831770578,
+          "mean_a": 0.7388799240053131,
+          "mean_b": 0.7297143781735427,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l1.0",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l1.0",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.02053216765717994,
+        "ci95_low": 0.009411682823064451,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.015169416270191902,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.8381620563382184,
+              "query_id": "38265"
+            },
+            {
+              "delta": -0.6845351232142712,
+              "query_id": "112142"
+            },
+            {
+              "delta": -0.6645225066271492,
+              "query_id": "22603"
+            },
+            {
+              "delta": -0.6221542972432319,
+              "query_id": "34958"
+            },
+            {
+              "delta": -0.6131471927654584,
+              "query_id": "55945"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.8266210515204204,
+              "query_id": "71240"
+            },
+            {
+              "delta": 0.5723305815952466,
+              "query_id": "102051"
+            },
+            {
+              "delta": 0.5065745439910657,
+              "query_id": "61195"
+            },
+            {
+              "delta": 0.4959393584535785,
+              "query_id": "13956"
+            },
+            {
+              "delta": 0.48906103568474746,
+              "query_id": "52563"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.6968150360268339,
+            "B1": 0.7329542074141763,
+            "B4-esci": 0.787246651485778,
+            "B4-esci-balanced_sampling": 0.7865939590208209,
+            "B4-esci-inverse_frequency": 0.7809482447654305,
+            "B4-esci-sqrt_inverse_frequency": 0.7873922278777716,
+            "B4-esci-title": 0.7720772352155861,
+            "B4-rank-l0.3": 0.7925734495955923,
+            "B4-rank-l1.0": 0.7948737590835563,
+            "RRF": 0.7247697816029486
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.7789003388651438,
+            0.7956085690551375
+          ],
+          "ci95_b": [
+            0.7633295463406117,
+            0.7808132340342774
+          ],
+          "ci95_high": 0.02053216765717994,
+          "ci95_low": 0.009411682823064451,
+          "ci_excludes_zero": true,
+          "delta": 0.015169416270191902,
+          "mean_a": 0.787246651485778,
+          "mean_b": 0.7720772352155861,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-esci",
+        "system_b": "B4-esci-title",
+        "systems": [
+          "B4-esci",
+          "B4-esci-title"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T14:56:24+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 795.8,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [],
+    "judgment_version": "small_version",
+    "limitations": [
+      "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+      "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+      "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "B0": 0,
+        "B1": 0,
+        "B4-esci": 0,
+        "B4-esci-balanced_sampling": 0,
+        "B4-esci-inverse_frequency": 0,
+        "B4-esci-sqrt_inverse_frequency": 0,
+        "B4-esci-title": 0,
+        "B4-rank-l0.3": 0,
+        "B4-rank-l1.0": 0,
+        "RRF": 0
+      },
+      "excluded_no_relevant": {
+        "B0": 5378,
+        "B1": 5378,
+        "B4-esci": 5378,
+        "B4-esci-balanced_sampling": 5378,
+        "B4-esci-inverse_frequency": 5378,
+        "B4-esci-sqrt_inverse_frequency": 5378,
+        "B4-esci-title": 5378,
+        "B4-rank-l0.3": 5378,
+        "B4-rank-l1.0": 5378,
+        "RRF": 5378
+      },
+      "excluded_no_substitute": {
+        "B0": 5651,
+        "B1": 5651,
+        "B4-esci": 5651,
+        "B4-esci-balanced_sampling": 5651,
+        "B4-esci-inverse_frequency": 5651,
+        "B4-esci-sqrt_inverse_frequency": 5651,
+        "B4-esci-title": 5651,
+        "B4-rank-l0.3": 5651,
+        "B4-rank-l1.0": 5651,
+        "RRF": 5651
+      },
+      "map": {
+        "B0": 0.640757425242621,
+        "B1": 0.6719434505607633,
+        "B4-esci": 0.7297143781735426,
+        "B4-esci-balanced_sampling": 0.7299097493163064,
+        "B4-esci-inverse_frequency": 0.7238111602779586,
+        "B4-esci-sqrt_inverse_frequency": 0.7301758021012584,
+        "B4-esci-title": 0.7148415851157373,
+        "B4-rank-l0.3": 0.7357385791281985,
+        "B4-rank-l1.0": 0.7388799240053131,
+        "RRF": 0.6644817897417702
+      },
+      "mrr": {
+        "B0": 0.7550434491469966,
+        "B1": 0.7958599659103014,
+        "B4-esci": 0.8469216545678674,
+        "B4-esci-balanced_sampling": 0.8476072531921046,
+        "B4-esci-inverse_frequency": 0.8357966564701943,
+        "B4-esci-sqrt_inverse_frequency": 0.8431837723903879,
+        "B4-esci-title": 0.8301840311068499,
+        "B4-rank-l0.3": 0.854068887062655,
+        "B4-rank-l1.0": 0.8574677745818685,
+        "RRF": 0.7878273904640156
+      },
+      "n_failed": {
+        "B0": 0,
+        "B1": 0,
+        "B4-esci": 0,
+        "B4-esci-balanced_sampling": 0,
+        "B4-esci-inverse_frequency": 0,
+        "B4-esci-sqrt_inverse_frequency": 0,
+        "B4-esci-title": 0,
+        "B4-rank-l0.3": 0,
+        "B4-rank-l1.0": 0,
+        "RRF": 0
+      },
+      "n_queries": {
+        "B0": 7464,
+        "B1": 7464,
+        "B4-esci": 7464,
+        "B4-esci-balanced_sampling": 7464,
+        "B4-esci-inverse_frequency": 7464,
+        "B4-esci-sqrt_inverse_frequency": 7464,
+        "B4-esci-title": 7464,
+        "B4-rank-l0.3": 7464,
+        "B4-rank-l1.0": 7464,
+        "RRF": 7464
+      },
+      "ndcg@10": {
+        "B0": 0.6968150360268339,
+        "B1": 0.7329542074141763,
+        "B4-esci": 0.787246651485778,
+        "B4-esci-balanced_sampling": 0.7865939590208209,
+        "B4-esci-inverse_frequency": 0.7809482447654305,
+        "B4-esci-sqrt_inverse_frequency": 0.7873922278777716,
+        "B4-esci-title": 0.7720772352155861,
+        "B4-rank-l0.3": 0.7925734495955923,
+        "B4-rank-l1.0": 0.7948737590835563,
+        "RRF": 0.7247697816029486
+      },
+      "ndcg@20": {
+        "B0": 0.7898782556583612,
+        "B1": 0.813869895926835,
+        "B4-esci": 0.850899813590349,
+        "B4-esci-balanced_sampling": 0.8516197657918327,
+        "B4-esci-inverse_frequency": 0.8470873808812402,
+        "B4-esci-sqrt_inverse_frequency": 0.8509569109143343,
+        "B4-esci-title": 0.8416353608824919,
+        "B4-rank-l0.3": 0.8551306718295826,
+        "B4-rank-l1.0": 0.857157750287488,
+        "RRF": 0.8083150951645037
+      },
+      "recall@10": {
+        "B0": 0.6659655036845137,
+        "B1": 0.6951298652329803,
+        "B4-esci": 0.7315526029264375,
+        "B4-esci-balanced_sampling": 0.7249973764346783,
+        "B4-esci-inverse_frequency": 0.7219960877575591,
+        "B4-esci-sqrt_inverse_frequency": 0.7295712087986328,
+        "B4-esci-title": 0.718472019560948,
+        "B4-rank-l0.3": 0.7344165199930849,
+        "B4-rank-l1.0": 0.7349226993347229,
+        "RRF": 0.6918340889810356
+      },
+      "recall@100": {
+        "B0": 1.0,
+        "B1": 1.0,
+        "B4-esci": 1.0,
+        "B4-esci-balanced_sampling": 1.0,
+        "B4-esci-inverse_frequency": 1.0,
+        "B4-esci-sqrt_inverse_frequency": 1.0,
+        "B4-esci-title": 1.0,
+        "B4-rank-l0.3": 1.0,
+        "B4-rank-l1.0": 1.0,
+        "RRF": 1.0
+      },
+      "recall@50": {
+        "B0": 0.9991070877384396,
+        "B1": 0.9992519718838032,
+        "B4-esci": 0.9993179787259365,
+        "B4-esci-balanced_sampling": 0.9991142365854734,
+        "B4-esci-inverse_frequency": 0.9991003905721069,
+        "B4-esci-sqrt_inverse_frequency": 0.9991551395410455,
+        "B4-esci-title": 0.9994238739492813,
+        "B4-rank-l0.3": 0.9994029298175992,
+        "B4-rank-l1.0": 0.9993626892620181,
+        "RRF": 0.9993501563420066
+      },
+      "relevant_labels": [
+        "E"
+      ],
+      "substitute_precision@10": {
+        "B0": 0.09013933547695605,
+        "B1": 0.09025991425509111,
+        "B4-esci": 0.08737942122186496,
+        "B4-esci-balanced_sampling": 0.08938906752411577,
+        "B4-esci-inverse_frequency": 0.08964362272240085,
+        "B4-esci-sqrt_inverse_frequency": 0.08881296891747052,
+        "B4-esci-title": 0.08857181136120043,
+        "B4-rank-l0.3": 0.08812968917470525,
+        "B4-rank-l1.0": 0.0879823151125402,
+        "RRF": 0.08897374062165059
+      },
+      "substitute_recall@10": {
+        "B0": 0.4975679367403614,
+        "B1": 0.4971461377258537,
+        "B4-esci": 0.4872870706738343,
+        "B4-esci-balanced_sampling": 0.5013978885077012,
+        "B4-esci-inverse_frequency": 0.49928193507542457,
+        "B4-esci-sqrt_inverse_frequency": 0.4950980478210323,
+        "B4-esci-title": 0.4924304876825548,
+        "B4-rank-l0.3": 0.491910625975824,
+        "B4-rank-l1.0": 0.4903857792098832,
+        "RRF": 0.4899875058601418
+      },
+      "suitable@10": {
+        "B0": 0.0,
+        "B1": 0.0,
+        "B4-esci": 0.0,
+        "B4-esci-balanced_sampling": 0.0,
+        "B4-esci-inverse_frequency": 0.0,
+        "B4-esci-sqrt_inverse_frequency": 0.0,
+        "B4-esci-title": 0.0,
+        "B4-rank-l0.3": 0.0,
+        "B4-rank-l1.0": 0.0,
+        "RRF": 0.0
+      },
+      "suitable_null": {
+        "B0": 2086,
+        "B1": 2086,
+        "B4-esci": 2086,
+        "B4-esci-balanced_sampling": 2086,
+        "B4-esci-inverse_frequency": 2086,
+        "B4-esci-sqrt_inverse_frequency": 2086,
+        "B4-esci-title": 2086,
+        "B4-rank-l0.3": 2086,
+        "B4-rank-l1.0": 2086,
+        "RRF": 2086
+      }
+    },
+    "model_artifact_ids": [],
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B0": "experiments/20261222-142341-eval-b0-validation-s13/per_query/P-A-validation.jsonl",
+      "B1": "experiments/20261222-142513-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+      "B4-esci": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl",
+      "B4-esci-balanced_sampling": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-A-validation.jsonl",
+      "B4-esci-inverse_frequency": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "B4-esci-sqrt_inverse_frequency": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "B4-esci-title": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-A-validation.jsonl",
+      "B4-rank-l0.3": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+      "B4-rank-l1.0": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+      "RRF": "experiments/20261222-143110-eval-rrf-validation-s13/per_query/P-A-validation.jsonl"
+    },
+    "protocol": "P-A",
+    "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+    "relevant_labels": [
+      "E"
+    ],
+    "run_ids": [
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+      "20261222-142341-eval-b0-validation-s13",
+      "20261222-142513-eval-b1-validation-s13",
+      "20261222-143110-eval-rrf-validation-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B4-esci",
+      "B4-esci-inverse_frequency",
+      "B4-esci-sqrt_inverse_frequency",
+      "B4-esci-balanced_sampling",
+      "B4-esci-title",
+      "B4-rank-l0.3",
+      "B4-rank-l1.0",
+      "B0",
+      "B1",
+      "RRF"
+    ]
+  },
+  "P-A/es": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.009294489003994677,
+        "ci95_low": 0.0016598577026333884,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.005326798109814226,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.38723589279622306,
+              "query_id": "13956"
+            },
+            {
+              "delta": -0.3826595165119199,
+              "query_id": "70859"
+            },
+            {
+              "delta": -0.37832824071066495,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.34959478680597245,
+              "query_id": "86586"
+            },
+            {
+              "delta": -0.33426115432287673,
+              "query_id": "99633"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6186270174229864,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.6131471927654584,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.5718819219772244,
+              "query_id": "109044"
+            },
+            {
+              "delta": 0.4780596718563015,
+              "query_id": "58971"
+            },
+            {
+              "delta": 0.43584096847078657,
+              "query_id": "56746"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.6968150360268339,
+            "B1": 0.7329542074141763,
+            "B4-esci": 0.787246651485778,
+            "B4-esci-balanced_sampling": 0.7865939590208209,
+            "B4-esci-inverse_frequency": 0.7809482447654305,
+            "B4-esci-sqrt_inverse_frequency": 0.7873922278777716,
+            "B4-esci-title": 0.7720772352155861,
+            "B4-rank-l0.3": 0.7925734495955923,
+            "B4-rank-l1.0": 0.7948737590835563,
+            "RRF": 0.7247697816029486
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.7850376005364988,
+            0.8011767663145783
+          ],
+          "ci95_b": [
+            0.7789003388651438,
+            0.7956085690551375
+          ],
+          "ci95_high": 0.009294489003994677,
+          "ci95_low": 0.0016598577026333884,
+          "ci_excludes_zero": true,
+          "delta": 0.005326798109814226,
+          "mean_a": 0.7925734495955923,
+          "mean_b": 0.787246651485778,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l0.3",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l0.3",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.007228439867633335,
+        "ci95_low": 0.0013842802966241602,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.004230858239233531,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.377642061451828,
+              "query_id": "70859"
+            },
+            {
+              "delta": -0.34478103722651976,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.3065735963827292,
+              "query_id": "46"
+            },
+            {
+              "delta": -0.29789490499716864,
+              "query_id": "85392"
+            },
+            {
+              "delta": -0.27995859245390853,
+              "query_id": "33941"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6131471927654584,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.4709531395689057,
+              "query_id": "58971"
+            },
+            {
+              "delta": 0.44399726140953444,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.37142571964309223,
+              "query_id": "100346"
+            },
+            {
+              "delta": 0.36907024642854247,
+              "query_id": "105123"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B0": 0.7898782556583612,
+            "B1": 0.813869895926835,
+            "B4-esci": 0.850899813590349,
+            "B4-esci-balanced_sampling": 0.8516197657918327,
+            "B4-esci-inverse_frequency": 0.8470873808812402,
+            "B4-esci-sqrt_inverse_frequency": 0.8509569109143343,
+            "B4-esci-title": 0.8416353608824919,
+            "B4-rank-l0.3": 0.8551306718295826,
+            "B4-rank-l1.0": 0.857157750287488,
+            "RRF": 0.8083150951645037
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.8487497005512459,
+            0.8616503481895184
+          ],
+          "ci95_b": [
+            0.8441797567377912,
+            0.8577853153316359
+          ],
+          "ci95_high": 0.007228439867633335,
+          "ci95_low": 0.0013842802966241602,
+          "ci_excludes_zero": true,
+          "delta": 0.004230858239233531,
+          "mean_a": 0.8551306718295826,
+          "mean_b": 0.850899813590349,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l0.3",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l0.3",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.007602352978475299,
+        "ci95_low": 0.0031476056328399254,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.005355442963865136,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.41666666666666674,
+              "query_id": "46"
+            },
+            {
+              "delta": -0.38888888888888884,
+              "query_id": "17293"
+            },
+            {
+              "delta": -0.3833333333333333,
+              "query_id": "33941"
+            },
+            {
+              "delta": -0.3583333333333333,
+              "query_id": "37855"
+            },
+            {
+              "delta": -0.23611111111111116,
+              "query_id": "81332"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.8,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.6666666666666667,
+              "query_id": "58971"
+            },
+            {
+              "delta": 0.5986904761904762,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "105123"
+            },
+            {
+              "delta": 0.3571428571428572,
+              "query_id": "54035"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B0": 0.8560852536262552,
+            "B1": 0.8779527626943304,
+            "B4-esci": 0.904113914864365,
+            "B4-esci-balanced_sampling": 0.9084498212422998,
+            "B4-esci-inverse_frequency": 0.908612228675397,
+            "B4-esci-sqrt_inverse_frequency": 0.9091417523164329,
+            "B4-esci-title": 0.8992383871230313,
+            "B4-rank-l0.3": 0.9094693578282301,
+            "B4-rank-l1.0": 0.9105074628439963,
+            "RRF": 0.8695136417395418
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.9026771530464242,
+            0.9157024202061695
+          ],
+          "ci95_b": [
+            0.897152147736691,
+            0.9106188903182578
+          ],
+          "ci95_high": 0.007602352978475299,
+          "ci95_low": 0.0031476056328399254,
+          "ci_excludes_zero": true,
+          "delta": 0.005355442963865136,
+          "mean_a": 0.9094693578282301,
+          "mean_b": 0.9041139148643651,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l0.3",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l0.3",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.012095110058937281,
+        "ci95_low": 0.0036162576007554154,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.007627107597778247,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.531863149370742,
+              "query_id": "110119"
+            },
+            {
+              "delta": -0.43067655807339306,
+              "query_id": "56117"
+            },
+            {
+              "delta": -0.3895369331621158,
+              "query_id": "7056"
+            },
+            {
+              "delta": -0.37832824071066495,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.35614458240554453,
+              "query_id": "63072"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6577022348984292,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.6131471927654584,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.5718819219772244,
+              "query_id": "109044"
+            },
+            {
+              "delta": 0.4467214813469723,
+              "query_id": "61622"
+            },
+            {
+              "delta": 0.4192670213489546,
+              "query_id": "22603"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.6968150360268339,
+            "B1": 0.7329542074141763,
+            "B4-esci": 0.787246651485778,
+            "B4-esci-balanced_sampling": 0.7865939590208209,
+            "B4-esci-inverse_frequency": 0.7809482447654305,
+            "B4-esci-sqrt_inverse_frequency": 0.7873922278777716,
+            "B4-esci-title": 0.7720772352155861,
+            "B4-rank-l0.3": 0.7925734495955923,
+            "B4-rank-l1.0": 0.7948737590835563,
+            "RRF": 0.7247697816029486
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.7868122880599835,
+            0.8033482963038023
+          ],
+          "ci95_b": [
+            0.7789003388651438,
+            0.7956085690551375
+          ],
+          "ci95_high": 0.012095110058937281,
+          "ci95_low": 0.0036162576007554154,
+          "ci_excludes_zero": true,
+          "delta": 0.007627107597778247,
+          "mean_a": 0.7948737590835563,
+          "mean_b": 0.787246651485778,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l1.0",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l1.0",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.009515612168229931,
+        "ci95_low": 0.0032939487846439077,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.006257936697138963,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.3895369331621158,
+              "query_id": "7056"
+            },
+            {
+              "delta": -0.3525809218721858,
+              "query_id": "63072"
+            },
+            {
+              "delta": -0.34478103722651976,
+              "query_id": "98991"
+            },
+            {
+              "delta": -0.3407354474653782,
+              "query_id": "110119"
+            },
+            {
+              "delta": -0.3065735963827292,
+              "query_id": "46"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6131471927654584,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.4830724788849772,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.4164201490654146,
+              "query_id": "28398"
+            },
+            {
+              "delta": 0.37723053078786395,
+              "query_id": "102716"
+            },
+            {
+              "delta": 0.3726044794855199,
+              "query_id": "100346"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B0": 0.7898782556583612,
+            "B1": 0.813869895926835,
+            "B4-esci": 0.850899813590349,
+            "B4-esci-balanced_sampling": 0.8516197657918327,
+            "B4-esci-inverse_frequency": 0.8470873808812402,
+            "B4-esci-sqrt_inverse_frequency": 0.8509569109143343,
+            "B4-esci-title": 0.8416353608824919,
+            "B4-rank-l0.3": 0.8551306718295826,
+            "B4-rank-l1.0": 0.857157750287488,
+            "RRF": 0.8083150951645037
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.8508229599774597,
+            0.8638173342902656
+          ],
+          "ci95_b": [
+            0.8441797567377912,
+            0.8577853153316359
+          ],
+          "ci95_high": 0.009515612168229931,
+          "ci95_low": 0.0032939487846439077,
+          "ci_excludes_zero": true,
+          "delta": 0.006257936697138963,
+          "mean_a": 0.857157750287488,
+          "mean_b": 0.850899813590349,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l1.0",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l1.0",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.008921966410487953,
+        "ci95_low": 0.004008762788367143,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.006393547979631237,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.41666666666666674,
+              "query_id": "46"
+            },
+            {
+              "delta": -0.33333333333333337,
+              "query_id": "17293"
+            },
+            {
+              "delta": -0.27453703703703697,
+              "query_id": "82106"
+            },
+            {
+              "delta": -0.2643916689371236,
+              "query_id": "288"
+            },
+            {
+              "delta": -0.236545185583647,
+              "query_id": "104449"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.8,
+              "query_id": "55945"
+            },
+            {
+              "delta": 0.7136904761904762,
+              "query_id": "74599"
+            },
+            {
+              "delta": 0.3571428571428572,
+              "query_id": "54035"
+            },
+            {
+              "delta": 0.33333333333333337,
+              "query_id": "68895"
+            },
+            {
+              "delta": 0.3234126984126984,
+              "query_id": "99007"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B0": 0.8560852536262552,
+            "B1": 0.8779527626943304,
+            "B4-esci": 0.904113914864365,
+            "B4-esci-balanced_sampling": 0.9084498212422998,
+            "B4-esci-inverse_frequency": 0.908612228675397,
+            "B4-esci-sqrt_inverse_frequency": 0.9091417523164329,
+            "B4-esci-title": 0.8992383871230313,
+            "B4-rank-l0.3": 0.9094693578282301,
+            "B4-rank-l1.0": 0.9105074628439963,
+            "RRF": 0.8695136417395418
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.9038865449846429,
+            0.9167672992808373
+          ],
+          "ci95_b": [
+            0.897152147736691,
+            0.9106188903182578
+          ],
+          "ci95_high": 0.008921966410487953,
+          "ci95_low": 0.004008762788367143,
+          "ci_excludes_zero": true,
+          "delta": 0.006393547979631237,
+          "mean_a": 0.9105074628439963,
+          "mean_b": 0.9041139148643651,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-rank-l1.0",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-rank-l1.0",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.02053216765717994,
+        "ci95_low": 0.009411682823064451,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.015169416270191902,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.8381620563382184,
+              "query_id": "38265"
+            },
+            {
+              "delta": -0.6845351232142712,
+              "query_id": "112142"
+            },
+            {
+              "delta": -0.6645225066271492,
+              "query_id": "22603"
+            },
+            {
+              "delta": -0.6221542972432319,
+              "query_id": "34958"
+            },
+            {
+              "delta": -0.6131471927654584,
+              "query_id": "55945"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.8266210515204204,
+              "query_id": "71240"
+            },
+            {
+              "delta": 0.5723305815952466,
+              "query_id": "102051"
+            },
+            {
+              "delta": 0.5065745439910657,
+              "query_id": "61195"
+            },
+            {
+              "delta": 0.4959393584535785,
+              "query_id": "13956"
+            },
+            {
+              "delta": 0.48906103568474746,
+              "query_id": "52563"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.6968150360268339,
+            "B1": 0.7329542074141763,
+            "B4-esci": 0.787246651485778,
+            "B4-esci-balanced_sampling": 0.7865939590208209,
+            "B4-esci-inverse_frequency": 0.7809482447654305,
+            "B4-esci-sqrt_inverse_frequency": 0.7873922278777716,
+            "B4-esci-title": 0.7720772352155861,
+            "B4-rank-l0.3": 0.7925734495955923,
+            "B4-rank-l1.0": 0.7948737590835563,
+            "RRF": 0.7247697816029486
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.7789003388651438,
+            0.7956085690551375
+          ],
+          "ci95_b": [
+            0.7633295463406117,
+            0.7808132340342774
+          ],
+          "ci95_high": 0.02053216765717994,
+          "ci95_low": 0.009411682823064451,
+          "ci_excludes_zero": true,
+          "delta": 0.015169416270191902,
+          "mean_a": 0.787246651485778,
+          "mean_b": 0.7720772352155861,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-esci",
+        "system_b": "B4-esci-title",
+        "systems": [
+          "B4-esci",
+          "B4-esci-title"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T14:56:22+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 795.8,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [],
+    "judgment_version": "small_version",
+    "limitations": [
+      "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+      "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+      "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "B0": 0,
+        "B1": 0,
+        "B4-esci": 0,
+        "B4-esci-balanced_sampling": 0,
+        "B4-esci-inverse_frequency": 0,
+        "B4-esci-sqrt_inverse_frequency": 0,
+        "B4-esci-title": 0,
+        "B4-rank-l0.3": 0,
+        "B4-rank-l1.0": 0,
+        "RRF": 0
+      },
+      "excluded_no_relevant": {
+        "B0": 5378,
+        "B1": 5378,
+        "B4-esci": 5378,
+        "B4-esci-balanced_sampling": 5378,
+        "B4-esci-inverse_frequency": 5378,
+        "B4-esci-sqrt_inverse_frequency": 5378,
+        "B4-esci-title": 5378,
+        "B4-rank-l0.3": 5378,
+        "B4-rank-l1.0": 5378,
+        "RRF": 5378
+      },
+      "excluded_no_substitute": {
+        "B0": 5651,
+        "B1": 5651,
+        "B4-esci": 5651,
+        "B4-esci-balanced_sampling": 5651,
+        "B4-esci-inverse_frequency": 5651,
+        "B4-esci-sqrt_inverse_frequency": 5651,
+        "B4-esci-title": 5651,
+        "B4-rank-l0.3": 5651,
+        "B4-rank-l1.0": 5651,
+        "RRF": 5651
+      },
+      "map": {
+        "B0": 0.8560852536262552,
+        "B1": 0.8779527626943304,
+        "B4-esci": 0.904113914864365,
+        "B4-esci-balanced_sampling": 0.9084498212422998,
+        "B4-esci-inverse_frequency": 0.908612228675397,
+        "B4-esci-sqrt_inverse_frequency": 0.9091417523164329,
+        "B4-esci-title": 0.8992383871230313,
+        "B4-rank-l0.3": 0.9094693578282301,
+        "B4-rank-l1.0": 0.9105074628439963,
+        "RRF": 0.8695136417395418
+      },
+      "mrr": {
+        "B0": 0.9098884855955806,
+        "B1": 0.9327932627189579,
+        "B4-esci": 0.9555125629670213,
+        "B4-esci-balanced_sampling": 0.9526257818563667,
+        "B4-esci-inverse_frequency": 0.9568148959807637,
+        "B4-esci-sqrt_inverse_frequency": 0.9592688977156858,
+        "B4-esci-title": 0.951655404891263,
+        "B4-rank-l0.3": 0.9576509686648709,
+        "B4-rank-l1.0": 0.9587798094629351,
+        "RRF": 0.9267294054086959
+      },
+      "n_failed": {
+        "B0": 0,
+        "B1": 0,
+        "B4-esci": 0,
+        "B4-esci-balanced_sampling": 0,
+        "B4-esci-inverse_frequency": 0,
+        "B4-esci-sqrt_inverse_frequency": 0,
+        "B4-esci-title": 0,
+        "B4-rank-l0.3": 0,
+        "B4-rank-l1.0": 0,
+        "RRF": 0
+      },
+      "n_queries": {
+        "B0": 7464,
+        "B1": 7464,
+        "B4-esci": 7464,
+        "B4-esci-balanced_sampling": 7464,
+        "B4-esci-inverse_frequency": 7464,
+        "B4-esci-sqrt_inverse_frequency": 7464,
+        "B4-esci-title": 7464,
+        "B4-rank-l0.3": 7464,
+        "B4-rank-l1.0": 7464,
+        "RRF": 7464
+      },
+      "ndcg@10": {
+        "B0": 0.6968150360268339,
+        "B1": 0.7329542074141763,
+        "B4-esci": 0.787246651485778,
+        "B4-esci-balanced_sampling": 0.7865939590208209,
+        "B4-esci-inverse_frequency": 0.7809482447654305,
+        "B4-esci-sqrt_inverse_frequency": 0.7873922278777716,
+        "B4-esci-title": 0.7720772352155861,
+        "B4-rank-l0.3": 0.7925734495955923,
+        "B4-rank-l1.0": 0.7948737590835563,
+        "RRF": 0.7247697816029486
+      },
+      "ndcg@20": {
+        "B0": 0.7898782556583612,
+        "B1": 0.813869895926835,
+        "B4-esci": 0.850899813590349,
+        "B4-esci-balanced_sampling": 0.8516197657918327,
+        "B4-esci-inverse_frequency": 0.8470873808812402,
+        "B4-esci-sqrt_inverse_frequency": 0.8509569109143343,
+        "B4-esci-title": 0.8416353608824919,
+        "B4-rank-l0.3": 0.8551306718295826,
+        "B4-rank-l1.0": 0.857157750287488,
+        "RRF": 0.8083150951645037
+      },
+      "recall@10": {
+        "B0": 0.585589903223755,
+        "B1": 0.6060923571026513,
+        "B4-esci": 0.6271483875130769,
+        "B4-esci-balanced_sampling": 0.6316663971675003,
+        "B4-esci-inverse_frequency": 0.6289466130019472,
+        "B4-esci-sqrt_inverse_frequency": 0.6310160893573133,
+        "B4-esci-title": 0.6237542344190947,
+        "B4-rank-l0.3": 0.6305021545992947,
+        "B4-rank-l1.0": 0.631396145182389,
+        "RRF": 0.5981615578120488
+      },
+      "recall@100": {
+        "B0": 1.0,
+        "B1": 1.0,
+        "B4-esci": 1.0,
+        "B4-esci-balanced_sampling": 1.0,
+        "B4-esci-inverse_frequency": 1.0,
+        "B4-esci-sqrt_inverse_frequency": 1.0,
+        "B4-esci-title": 1.0,
+        "B4-rank-l0.3": 1.0,
+        "B4-rank-l1.0": 1.0,
+        "RRF": 1.0
+      },
+      "recall@50": {
+        "B0": 0.9990183180939153,
+        "B1": 0.9991006895970125,
+        "B4-esci": 0.9992647332801525,
+        "B4-esci-balanced_sampling": 0.9991910932736265,
+        "B4-esci-inverse_frequency": 0.999204580183628,
+        "B4-esci-sqrt_inverse_frequency": 0.9992080442810517,
+        "B4-esci-title": 0.999298814885307,
+        "B4-rank-l0.3": 0.999355435395489,
+        "B4-rank-l1.0": 0.999325196379152,
+        "RRF": 0.9990838233980132
+      },
+      "relevant_labels": [
+        "E",
+        "S"
+      ],
+      "substitute_precision@10": {
+        "B0": 0.09013933547695605,
+        "B1": 0.09025991425509111,
+        "B4-esci": 0.08737942122186496,
+        "B4-esci-balanced_sampling": 0.08938906752411577,
+        "B4-esci-inverse_frequency": 0.08964362272240085,
+        "B4-esci-sqrt_inverse_frequency": 0.08881296891747052,
+        "B4-esci-title": 0.08857181136120043,
+        "B4-rank-l0.3": 0.08812968917470525,
+        "B4-rank-l1.0": 0.0879823151125402,
+        "RRF": 0.08897374062165059
+      },
+      "substitute_recall@10": {
+        "B0": 0.4975679367403614,
+        "B1": 0.4971461377258537,
+        "B4-esci": 0.4872870706738343,
+        "B4-esci-balanced_sampling": 0.5013978885077012,
+        "B4-esci-inverse_frequency": 0.49928193507542457,
+        "B4-esci-sqrt_inverse_frequency": 0.4950980478210323,
+        "B4-esci-title": 0.4924304876825548,
+        "B4-rank-l0.3": 0.491910625975824,
+        "B4-rank-l1.0": 0.4903857792098832,
+        "RRF": 0.4899875058601418
+      },
+      "suitable@10": {
+        "B0": 0.0,
+        "B1": 0.0,
+        "B4-esci": 0.0,
+        "B4-esci-balanced_sampling": 0.0,
+        "B4-esci-inverse_frequency": 0.0,
+        "B4-esci-sqrt_inverse_frequency": 0.0,
+        "B4-esci-title": 0.0,
+        "B4-rank-l0.3": 0.0,
+        "B4-rank-l1.0": 0.0,
+        "RRF": 0.0
+      },
+      "suitable_null": {
+        "B0": 2086,
+        "B1": 2086,
+        "B4-esci": 2086,
+        "B4-esci-balanced_sampling": 2086,
+        "B4-esci-inverse_frequency": 2086,
+        "B4-esci-sqrt_inverse_frequency": 2086,
+        "B4-esci-title": 2086,
+        "B4-rank-l0.3": 2086,
+        "B4-rank-l1.0": 2086,
+        "RRF": 2086
+      }
+    },
+    "model_artifact_ids": [],
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B0": "experiments/20261222-142341-eval-b0-validation-s13/per_query/P-A-validation.jsonl",
+      "B1": "experiments/20261222-142513-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+      "B4-esci": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl",
+      "B4-esci-balanced_sampling": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-A-validation.jsonl",
+      "B4-esci-inverse_frequency": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "B4-esci-sqrt_inverse_frequency": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "B4-esci-title": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-A-validation.jsonl",
+      "B4-rank-l0.3": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+      "B4-rank-l1.0": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+      "RRF": "experiments/20261222-143110-eval-rrf-validation-s13/per_query/P-A-validation.jsonl"
+    },
+    "protocol": "P-A",
+    "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+    "relevant_labels": [
+      "E",
+      "S"
+    ],
+    "run_ids": [
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+      "20261222-142341-eval-b0-validation-s13",
+      "20261222-142513-eval-b1-validation-s13",
+      "20261222-143110-eval-rrf-validation-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B4-esci",
+      "B4-esci-inverse_frequency",
+      "B4-esci-sqrt_inverse_frequency",
+      "B4-esci-balanced_sampling",
+      "B4-esci-title",
+      "B4-rank-l0.3",
+      "B4-rank-l1.0",
+      "B0",
+      "B1",
+      "RRF"
+    ]
+  },
+  "P-C": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": -0.025260859384187245,
+        "ci95_low": -0.03737231326994823,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "drop",
+        "delta": -0.031286141759424235,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "89890"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "76785"
+            },
+            {
+              "delta": -0.9375,
+              "query_id": "96356"
+            },
+            {
+              "delta": -0.9375,
+              "query_id": "95685"
+            },
+            {
+              "delta": -0.9375,
+              "query_id": "23808"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.9375,
+              "query_id": "56117"
+            },
+            {
+              "delta": 0.8571428571428571,
+              "query_id": "102450"
+            },
+            {
+              "delta": 0.8125,
+              "query_id": "95705"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "14742"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "22794"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "macro_f1",
+        "metrics": {
+          "macro_f1": {
+            "B4-esci": 0.5507077061392295,
+            "B4-esci-inverse_frequency": 0.5194215643798052
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5105704986985439,
+            0.5282947995579538
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci95_high": -0.025260859384187245,
+          "ci95_low": -0.03737231326994823,
+          "ci_excludes_zero": true,
+          "delta": -0.031286141759424235,
+          "mean_a": 0.5194215643798052,
+          "mean_b": 0.5507077061392295,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-C-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-C-validation.jsonl"
+        ],
+        "protocol": "P-C",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-esci-inverse_frequency",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-esci-inverse_frequency",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": -0.004601202959990339,
+        "ci95_low": -0.015071245334714748,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "drop",
+        "delta": -0.009914406997829417,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "89890"
+            },
+            {
+              "delta": -0.9375,
+              "query_id": "96356"
+            },
+            {
+              "delta": -0.9285714285714286,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.875,
+              "query_id": "95685"
+            },
+            {
+              "delta": -0.875,
+              "query_id": "50998"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.9375,
+              "query_id": "56117"
+            },
+            {
+              "delta": 0.7857142857142858,
+              "query_id": "115669"
+            },
+            {
+              "delta": 0.75,
+              "query_id": "14742"
+            },
+            {
+              "delta": 0.625,
+              "query_id": "109044"
+            },
+            {
+              "delta": 0.625,
+              "query_id": "17733"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "macro_f1",
+        "metrics": {
+          "macro_f1": {
+            "B4-esci": 0.5507077061392295,
+            "B4-esci-sqrt_inverse_frequency": 0.5407932991414001
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5311438125107847,
+            0.5501029440034262
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci95_high": -0.004601202959990339,
+          "ci95_low": -0.015071245334714748,
+          "ci_excludes_zero": true,
+          "delta": -0.009914406997829417,
+          "mean_a": 0.5407932991414001,
+          "mean_b": 0.5507077061392295,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-C-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-C-validation.jsonl"
+        ],
+        "protocol": "P-C",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-esci-sqrt_inverse_frequency",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-esci-sqrt_inverse_frequency",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": -0.016796744486904876,
+        "ci95_low": -0.02991790765860607,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "drop",
+        "delta": -0.023448173588086152,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "72934"
+            },
+            {
+              "delta": -0.9375,
+              "query_id": "95685"
+            },
+            {
+              "delta": -0.9285714285714286,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.8974358974358974,
+              "query_id": "7806"
+            },
+            {
+              "delta": -0.875,
+              "query_id": "96594"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.9285714285714286,
+              "query_id": "102450"
+            },
+            {
+              "delta": 0.8125,
+              "query_id": "19839"
+            },
+            {
+              "delta": 0.8125,
+              "query_id": "51045"
+            },
+            {
+              "delta": 0.8125,
+              "query_id": "58971"
+            },
+            {
+              "delta": 0.8125,
+              "query_id": "90180"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "macro_f1",
+        "metrics": {
+          "macro_f1": {
+            "B4-esci": 0.5507077061392295,
+            "B4-esci-balanced_sampling": 0.5272595325511433
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5189783847230894,
+            0.5358915290247531
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci95_high": -0.016796744486904876,
+          "ci95_low": -0.02991790765860607,
+          "ci_excludes_zero": true,
+          "delta": -0.023448173588086152,
+          "mean_a": 0.5272595325511433,
+          "mean_b": 0.5507077061392295,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-C-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-C-validation.jsonl"
+        ],
+        "protocol": "P-C",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-esci-balanced_sampling",
+        "system_b": "B4-esci",
+        "systems": [
+          "B4-esci-balanced_sampling",
+          "B4-esci"
+        ]
+      },
+      {
+        "ci95_high": 0.045014001782047994,
+        "ci95_low": 0.03011856903103021,
+        "command_and_config": {
+          "config_file": "configs/b4_eval.yaml",
+          "config_sha256": "c6eb5476b3fd78f42ba44251699faa127f399a0307248219bc858c5cfc8b8c0b"
+        },
+        "decision": "keep",
+        "delta": 0.0373652154932993,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "20646"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "110240"
+            },
+            {
+              "delta": -0.9473684210526316,
+              "query_id": "56389"
+            },
+            {
+              "delta": -0.9375,
+              "query_id": "74610"
+            },
+            {
+              "delta": -0.9375,
+              "query_id": "73880"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "89890"
+            },
+            {
+              "delta": 0.9375,
+              "query_id": "39876"
+            },
+            {
+              "delta": 0.875,
+              "query_id": "26537"
+            },
+            {
+              "delta": 0.875,
+              "query_id": "36231"
+            },
+            {
+              "delta": 0.8125,
+              "query_id": "102557"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 795.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "limitations": [
+          "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+          "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+          "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+        ],
+        "metric": "macro_f1",
+        "metrics": {
+          "macro_f1": {
+            "B4-esci": 0.5507077061392295,
+            "B4-esci-title": 0.5133424906459302
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci95_b": [
+            0.5035697594446745,
+            0.5226076829297911
+          ],
+          "ci95_high": 0.045014001782047994,
+          "ci95_low": 0.03011856903103021,
+          "ci_excludes_zero": true,
+          "delta": 0.0373652154932993,
+          "mean_a": 0.5507077061392295,
+          "mean_b": 0.5133424906459302,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-C-validation.jsonl",
+          "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-C-validation.jsonl"
+        ],
+        "protocol": "P-C",
+        "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+        "revisions": {
+          "B0": {
+            "index_ids": [
+              "b0-bm25"
+            ],
+            "run_id": "20261222-142341-eval-b0-validation-s13"
+          },
+          "B1": {
+            "index_ids": [
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-142513-eval-b1-validation-s13"
+          },
+          "B4-esci": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-balanced_sampling": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "balanced_sampling",
+            "lambda_2": 1.0,
+            "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-sqrt_inverse_frequency": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "sqrt_inverse_frequency",
+            "lambda_2": 1.0,
+            "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-esci-title": {
+            "heads": [
+              "esci"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+            "serialization_fields": [
+              "title"
+            ]
+          },
+          "B4-rank-l0.3": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 0.3,
+            "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "B4-rank-l1.0": {
+            "heads": [
+              "esci",
+              "rank"
+            ],
+            "imbalance": "ce",
+            "lambda_2": 1.0,
+            "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+            "serialization_fields": [
+              "title",
+              "brand",
+              "color",
+              "features",
+              "description"
+            ]
+          },
+          "RRF": {
+            "index_ids": [
+              "b0-bm25",
+              "b1-bge-small-flatip"
+            ],
+            "run_id": "20261222-143110-eval-rrf-validation-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B4-esci",
+        "system_b": "B4-esci-title",
+        "systems": [
+          "B4-esci",
+          "B4-esci-title"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T14:56:32+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 795.8,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "imbalance_table": [
+      {
+        "imbalance": "ce",
+        "macro_f1": 0.5507077061392295,
+        "micro_f1": 0.7239500551283703,
+        "per_class_f1": {
+          "C": 0.35756630265210615,
+          "E": 0.8366656778404035,
+          "I": 0.4852850539291217,
+          "S": 0.5233137901352866
+        },
+        "run_id": "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+        "system_id": "B4-esci"
+      },
+      {
+        "imbalance": "inverse_frequency",
+        "macro_f1": 0.5194215643798052,
+        "micro_f1": 0.6701032404026519,
+        "per_class_f1": {
+          "C": 0.3211897219288983,
+          "E": 0.7957670242388806,
+          "I": 0.47012912846219734,
+          "S": 0.49060038288924457
+        },
+        "run_id": "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+        "system_id": "B4-esci-inverse_frequency"
+      },
+      {
+        "imbalance": "sqrt_inverse_frequency",
+        "macro_f1": 0.5407932991414001,
+        "micro_f1": 0.6991924051720435,
+        "per_class_f1": {
+          "C": 0.3525883137080649,
+          "E": 0.8184488014991749,
+          "I": 0.4840702771737254,
+          "S": 0.5080658041846351
+        },
+        "run_id": "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+        "system_id": "B4-esci-sqrt_inverse_frequency"
+      },
+      {
+        "imbalance": "balanced_sampling",
+        "macro_f1": 0.5272595325511433,
+        "micro_f1": 0.690472099316981,
+        "per_class_f1": {
+          "C": 0.3107432598541342,
+          "E": 0.8128639790528644,
+          "I": 0.4698217917341698,
+          "S": 0.5156090995634047
+        },
+        "run_id": "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+        "system_id": "B4-esci-balanced_sampling"
+      }
+    ],
+    "index_ids": [],
+    "judgment_version": "large_version",
+    "limitations": [
+      "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+      "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+      "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+    ],
+    "metrics": {
+      "confusion_matrix": {
+        "B4-esci": [
+          [
+            77561,
+            14170,
+            1637,
+            3664
+          ],
+          [
+            7912,
+            16111,
+            300,
+            3179
+          ],
+          [
+            773,
+            403,
+            1146,
+            673
+          ],
+          [
+            2127,
+            3387,
+            332,
+            6299
+          ]
+        ],
+        "B4-esci-balanced_sampling": [
+          [
+            72023,
+            14837,
+            4805,
+            5367
+          ],
+          [
+            6313,
+            15707,
+            1200,
+            4282
+          ],
+          [
+            440,
+            257,
+            1896,
+            402
+          ],
+          [
+            1400,
+            2623,
+            1307,
+            6815
+          ]
+        ],
+        "B4-esci-inverse_frequency": [
+          [
+            68730,
+            17705,
+            4482,
+            6115
+          ],
+          [
+            5445,
+            15632,
+            1079,
+            5346
+          ],
+          [
+            375,
+            291,
+            1825,
+            504
+          ],
+          [
+            1157,
+            2596,
+            983,
+            7409
+          ]
+        ],
+        "B4-esci-sqrt_inverse_frequency": [
+          [
+            73155,
+            15923,
+            3037,
+            4917
+          ],
+          [
+            6570,
+            15905,
+            706,
+            4321
+          ],
+          [
+            503,
+            329,
+            1587,
+            576
+          ],
+          [
+            1505,
+            2951,
+            677,
+            7012
+          ]
+        ],
+        "B4-esci-title": [
+          [
+            81377,
+            10535,
+            788,
+            4332
+          ],
+          [
+            10560,
+            13238,
+            157,
+            3547
+          ],
+          [
+            1373,
+            299,
+            598,
+            725
+          ],
+          [
+            2845,
+            2785,
+            157,
+            6358
+          ]
+        ],
+        "B4-rank-l0.3": [
+          [
+            76645,
+            14495,
+            1854,
+            4038
+          ],
+          [
+            7367,
+            16434,
+            319,
+            3382
+          ],
+          [
+            706,
+            411,
+            1195,
+            683
+          ],
+          [
+            2001,
+            3351,
+            326,
+            6467
+          ]
+        ],
+        "B4-rank-l1.0": [
+          [
+            75237,
+            16326,
+            1830,
+            3639
+          ],
+          [
+            6889,
+            17058,
+            365,
+            3190
+          ],
+          [
+            703,
+            437,
+            1259,
+            596
+          ],
+          [
+            1758,
+            3722,
+            400,
+            6265
+          ]
+        ]
+      },
+      "macro_f1": {
+        "B4-esci": 0.5507077061392295,
+        "B4-esci-balanced_sampling": 0.5272595325511433,
+        "B4-esci-inverse_frequency": 0.5194215643798052,
+        "B4-esci-sqrt_inverse_frequency": 0.5407932991414001,
+        "B4-esci-title": 0.5133424906459302,
+        "B4-rank-l0.3": 0.5510402957522418,
+        "B4-rank-l1.0": 0.5514147353247547
+      },
+      "micro_f1": {
+        "B4-esci": 0.7239500551283703,
+        "B4-esci-balanced_sampling": 0.690472099316981,
+        "B4-esci-inverse_frequency": 0.6701032404026519,
+        "B4-esci-sqrt_inverse_frequency": 0.6991924051720435,
+        "B4-esci-title": 0.727200481120323,
+        "B4-rank-l0.3": 0.7212580723685152,
+        "B4-rank-l1.0": 0.714656986983977
+      },
+      "n_pairs": {
+        "B4-esci": 139674,
+        "B4-esci-balanced_sampling": 139674,
+        "B4-esci-inverse_frequency": 139674,
+        "B4-esci-sqrt_inverse_frequency": 139674,
+        "B4-esci-title": 139674,
+        "B4-rank-l0.3": 139674,
+        "B4-rank-l1.0": 139674
+      },
+      "per_class": {
+        "B4-esci": {
+          "C": {
+            "f1": 0.35756630265210615,
+            "precision": 0.3355783308931186,
+            "recall": 0.38263772954924874
+          },
+          "E": {
+            "f1": 0.8366656778404035,
+            "precision": 0.8776549398571962,
+            "recall": 0.7993342402506389
+          },
+          "I": {
+            "f1": 0.4852850539291217,
+            "precision": 0.4559536735432501,
+            "recall": 0.5186496500617538
+          },
+          "S": {
+            "f1": 0.5233137901352866,
+            "precision": 0.4728654867776115,
+            "recall": 0.5858119409497491
+          }
+        },
+        "B4-esci-balanced_sampling": {
+          "C": {
+            "f1": 0.3107432598541342,
+            "precision": 0.2059079061685491,
+            "recall": 0.6330550918196995
+          },
+          "E": {
+            "f1": 0.8128639790528644,
+            "precision": 0.8983112153262822,
+            "recall": 0.7422602852667162
+          },
+          "I": {
+            "f1": 0.4698217917341698,
+            "precision": 0.404067354440887,
+            "recall": 0.5611362700699877
+          },
+          "S": {
+            "f1": 0.5156090995634047,
+            "precision": 0.46993178554332216,
+            "recall": 0.5711221002108937
+          }
+        },
+        "B4-esci-inverse_frequency": {
+          "C": {
+            "f1": 0.3211897219288983,
+            "precision": 0.2180666746325726,
+            "recall": 0.6093489148580968
+          },
+          "E": {
+            "f1": 0.7957670242388806,
+            "precision": 0.9078420753695167,
+            "recall": 0.7083230274548602
+          },
+          "I": {
+            "f1": 0.47012912846219734,
+            "precision": 0.3824197377929183,
+            "recall": 0.6100452861259777
+          },
+          "S": {
+            "f1": 0.49060038288924457,
+            "precision": 0.43153710247349825,
+            "recall": 0.5683950258163043
+          }
+        },
+        "B4-esci-sqrt_inverse_frequency": {
+          "C": {
+            "f1": 0.3525883137080649,
+            "precision": 0.2641917762610288,
+            "recall": 0.5298831385642738
+          },
+          "E": {
+            "f1": 0.8184488014991749,
+            "precision": 0.8950485116170946,
+            "recall": 0.7539265396982439
+          },
+          "I": {
+            "f1": 0.4840702771737254,
+            "precision": 0.41673600380363723,
+            "recall": 0.5773569370111157
+          },
+          "S": {
+            "f1": 0.5080658041846351,
+            "precision": 0.4530306482852911,
+            "recall": 0.57832157661261
+          }
+        },
+        "B4-esci-title": {
+          "C": {
+            "f1": 0.25473908413205537,
+            "precision": 0.3517647058823529,
+            "recall": 0.1996661101836394
+          },
+          "E": {
+            "f1": 0.8424686961337978,
+            "precision": 0.8463106442722688,
+            "recall": 0.8386614725039162
+          },
+          "I": {
+            "f1": 0.4691039214962925,
+            "precision": 0.42494318941318004,
+            "recall": 0.5235076163030054
+          },
+          "S": {
+            "f1": 0.48705826082157505,
+            "precision": 0.49290687716424025,
+            "recall": 0.4813468111410079
+          }
+        },
+        "B4-rank-l0.3": {
+          "C": {
+            "f1": 0.3573030348333085,
+            "precision": 0.3234975636166757,
+            "recall": 0.3989983305509182
+          },
+          "E": {
+            "f1": 0.8342267525074694,
+            "precision": 0.8838316862509946,
+            "recall": 0.7898940555692967
+          },
+          "I": {
+            "f1": 0.48414748268762864,
+            "precision": 0.4438572409059712,
+            "recall": 0.5324825030876904
+          },
+          "S": {
+            "f1": 0.5284839129805604,
+            "precision": 0.4737251736761696,
+            "recall": 0.5975565413424478
+          }
+        },
+        "B4-rank-l1.0": {
+          "C": {
+            "f1": 0.3676449116659366,
+            "precision": 0.326673585884795,
+            "recall": 0.4203672787979967
+          },
+          "E": {
+            "f1": 0.8285146377856942,
+            "precision": 0.889462919834017,
+            "recall": 0.7753833786791986
+          },
+          "I": {
+            "f1": 0.4850009676795045,
+            "precision": 0.4576333089846603,
+            "recall": 0.515850144092219
+          },
+          "S": {
+            "f1": 0.5244984241678837,
+            "precision": 0.4543590016780758,
+            "recall": 0.6202458003054323
+          }
+        }
+      },
+      "task3_macro_f1": {
+        "B4-esci": 0.6942685355222409,
+        "B4-esci-balanced_sampling": 0.6902472524398595,
+        "B4-esci-inverse_frequency": 0.6700249412382426,
+        "B4-esci-sqrt_inverse_frequency": 0.6829793720237555,
+        "B4-esci-title": 0.6815638787762632,
+        "B4-rank-l0.3": 0.6967210612771836,
+        "B4-rank-l1.0": 0.6900873664728211
+      },
+      "task3_micro_f1": {
+        "B4-esci": 0.7898606755731202,
+        "B4-esci-balanced_sampling": 0.7887079914658419,
+        "B4-esci-inverse_frequency": 0.767587382046766,
+        "B4-esci-sqrt_inverse_frequency": 0.7794865186076149,
+        "B4-esci-title": 0.8003708635823418,
+        "B4-rank-l0.3": 0.7900468233171528,
+        "B4-rank-l1.0": 0.7785629394160688
+      }
+    },
+    "model_artifact_ids": [],
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B4-esci": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-C-validation.jsonl",
+      "B4-esci-balanced_sampling": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-C-validation.jsonl",
+      "B4-esci-inverse_frequency": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-C-validation.jsonl",
+      "B4-esci-sqrt_inverse_frequency": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-C-validation.jsonl",
+      "B4-esci-title": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-C-validation.jsonl",
+      "B4-rank-l0.3": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-C-validation.jsonl",
+      "B4-rank-l1.0": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-C-validation.jsonl"
+    },
+    "protocol": "P-C",
+    "question": "Does the B4 teacher beat retrieval-only (B0, B1, RRF) on validation, and what do its stage, loss and input choices add?",
+    "references": [
+      {
+        "comparable": false,
+        "note": "official-test numbers: shown beside the validation P-C block, not a comparable row",
+        "source": "Amazon ESCI repository baseline",
+        "split": "test_official",
+        "task2_esci": {
+          "macro_f1": 0.23,
+          "micro_f1": 0.62
+        },
+        "task3_substitute": {
+          "macro_f1": 0.44,
+          "micro_f1": 0.76
+        }
+      }
+    ],
+    "run_ids": [
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+      "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B4-esci",
+      "B4-esci-inverse_frequency",
+      "B4-esci-sqrt_inverse_frequency",
+      "B4-esci-balanced_sampling",
+      "B4-esci-title",
+      "B4-rank-l0.3",
+      "B4-rank-l1.0"
+    ]
+  },
+  "limitations": [
+    "P-B recall is a judged-recall lower bound: unjudged products count as misses",
+    "pilot comparisons change one setting at a time against B4-esci (ce, full text); interactions between the chosen settings are not measured",
+    "single-seed limitation: the teacher runs used seed(s) [13]; fewer than 3 seeds ran, so the CIs cover query sampling only, not seed variance (E04-REQ-42)"
+  ],
+  "pending": [
+    "B4 full run",
+    "B4 pool run (P-B, rerank_k)"
+  ],
+  "rows": [
+    {
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "outcome": "success",
+      "per_query_path": null,
+      "run_id": "20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13/run.json",
+      "seed": 13,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "system_id": "rank-smoke"
+    },
+    {
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl",
+      "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/run.json",
+      "seed": 13,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "system_id": "B4-esci"
+    },
+    {
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "inverse_frequency",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/run.json",
+      "seed": 13,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "system_id": "B4-esci-inverse_frequency"
+    },
+    {
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "sqrt_inverse_frequency",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/run.json",
+      "seed": 13,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "system_id": "B4-esci-sqrt_inverse_frequency"
+    },
+    {
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "balanced_sampling",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-A-validation.jsonl",
+      "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/run.json",
+      "seed": 13,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "system_id": "B4-esci-balanced_sampling"
+    },
+    {
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-A-validation.jsonl",
+      "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/run.json",
+      "seed": 13,
+      "serialization_fields": [
+        "title"
+      ],
+      "system_id": "B4-esci-title"
+    },
+    {
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 0.3,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+      "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/run.json",
+      "seed": 13,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "system_id": "B4-rank-l0.3"
+    },
+    {
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+      "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/run.json",
+      "seed": 13,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "system_id": "B4-rank-l1.0"
+    }
+  ],
+  "selections": {
+    "heads": {
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "selection_reason": "ranking head kept: validation P-A ndcg@10 B4-rank-l1.0 minus B4-esci paired 95% CI [0.0036, 0.0121] (E04-REQ-33)"
+    },
+    "imbalance": {
+      "candidates": {
+        "balanced_sampling": {
+          "ci95_a": [
+            0.5189783847230894,
+            0.5358915290247531
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci95_high": -0.016796744486904876,
+          "ci95_low": -0.02991790765860607,
+          "ci_excludes_zero": true,
+          "delta": -0.023448173588086152,
+          "mean_a": 0.5272595325511433,
+          "mean_b": 0.5507077061392295,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "inverse_frequency": {
+          "ci95_a": [
+            0.5105704986985439,
+            0.5282947995579538
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci95_high": -0.025260859384187245,
+          "ci95_low": -0.03737231326994823,
+          "ci_excludes_zero": true,
+          "delta": -0.031286141759424235,
+          "mean_a": 0.5194215643798052,
+          "mean_b": 0.5507077061392295,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "sqrt_inverse_frequency": {
+          "ci95_a": [
+            0.5311438125107847,
+            0.5501029440034262
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci95_high": -0.004601202959990339,
+          "ci95_low": -0.015071245334714748,
+          "ci_excludes_zero": true,
+          "delta": -0.009914406997829417,
+          "mean_a": 0.5407932991414001,
+          "mean_b": 0.5507077061392295,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        }
+      },
+      "imbalance": "ce",
+      "selection_reason": "plain cross-entropy kept: no paired 95% CI of validation P-C macro_f1 minus ce lies wholly above zero (balanced_sampling [-0.0299, -0.0168], inverse_frequency [-0.0374, -0.0253], sqrt_inverse_frequency [-0.0151, -0.0046])"
+    },
+    "lambda_2": {
+      "lambda_2": 1.0,
+      "selection_reason": "max validation P-A ndcg@10 over ['B4-rank-l0.3', 'B4-rank-l1.0'] (B4-rank-l1.0, 0.794874)",
+      "system_id": "B4-rank-l1.0"
+    },
+    "serialization_fields": {
+      "selection_reason": "full text kept: validation P-A ndcg@10 full text minus title only paired 95% CI [0.0094, 0.0205] (E04-REQ-47)",
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    }
+  }
+}
