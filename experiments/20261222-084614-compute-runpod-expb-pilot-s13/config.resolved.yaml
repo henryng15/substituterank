@@ -1,0 +1,80 @@
+job:
+  command: set -euo pipefail; mkdir -p experiments; export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+    date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+    bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+    . .venv-pod/bin/activate; date -u +%FT%TZ | sed 's/^/gpu tests start /' | tee
+    -a experiments/pod-timeline.log; python -m pytest -q -p no:cacheprovider -m gpu
+    tests/training/ 2>&1 | tee experiments/gpu-tests.log; date -u +%FT%TZ | sed 's/^/training
+    start /' | tee -a experiments/pod-timeline.log; MLFLOW_DISABLE_AGENT_HINT=1 python
+    -m substituterank.retrieval.train_biencoder --config configs/expb.yaml --rung
+    pilot --device cuda --tracker none 2>&1 | tee experiments/train-stdout.log; date
+    -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+  name: expb-pilot
+  outputs:
+  - experiments
+  - models/bi_encoder-b2-expb-bge-small-ft
+  - indexes/b2-expb-bge-small-ft-flatip
+  pilot_run: experiments/20261222-072002-retrieval-b2-train-smoke-s13
+  seed: 13
+  steps: 3128
+  timeout_hours: null
+  upload:
+  - data/processed/data_quality.json
+  - data/processed/products_serialized_v1.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - data/processed/negatives/expb-bm25-r1/negatives.jsonl
+  - data/processed/negatives/expb-bm25-r1/NEGATIVES.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/1_Pooling/config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/MANIFEST.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/config_sentence_transformers.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/model.safetensors
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/modules.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/sentence_bert_config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/special_tokens_map.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer_config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/vocab.txt
+runpod:
+  caps:
+    per_run_usd: 4
+    project_usd: 10
+    setup_overhead_usd: 0.25
+  ledger: experiments/runpod-spend.jsonl
+  runpod:
+    account_confirmed: D-022
+    cloud_type: COMMUNITY
+    container_disk_gb: 40
+    endpoint: https://api.runpod.io/graphql
+    gpus:
+    - hourly_usd: 0.16
+      id: NVIDIA RTX A5000
+    - hourly_usd: 0.17
+      id: NVIDIA RTX A4000
+    - hourly_usd: 0.19
+      id: NVIDIA RTX A4500
+    - hourly_usd: 0.2
+      id: NVIDIA RTX 4000 Ada Generation
+    - hourly_usd: 0.22
+      id: NVIDIA GeForce RTX 3090
+    - cloud: SECURE
+      hourly_usd: 0.27
+      id: NVIDIA RTX A5000
+    - hourly_usd: 0.34
+      id: NVIDIA GeForce RTX 4090
+    - cloud: SECURE
+      hourly_usd: 0.57
+      id: NVIDIA RTX PRO 4000 Blackwell
+    image: runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04
+    min_memory_gb: 24
+    min_vcpu: 4
+    remote_dir: /workspace/sr
+    ssh_private_key: ~/.ssh/substituterank_runpod
+    ssh_public_key: ~/.ssh/substituterank_runpod.pub
+    ssh_wait_seconds: 900

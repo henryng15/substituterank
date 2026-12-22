@@ -1,0 +1,130 @@
+16559 of 50000 pairs have mined negatives
+50000 pairs from 34245 train queries; no challenge set frozen yet (CT-16); nothing to exclude
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5542.05it/s]
+step 1/1564 loss 1.5562 1.302 s/step
+step 2/1564 loss 1.4412 0.780 s/step
+step 3/1564 loss 1.4301 0.616 s/step
+step 4/1564 loss 1.4750 0.532 s/step
+step 5/1564 loss 1.2628 0.477 s/step
+step 50/1564 loss 0.7494 0.283 s/step
+step 100/1564 loss 0.5516 0.274 s/step
+step 150/1564 loss 0.5495 0.269 s/step
+step 200/1564 loss 0.5304 0.267 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.71it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.70it/s]
+step 250/1564 loss 0.5074 0.266 s/step
+step 300/1564 loss 0.5365 0.265 s/step
+step 350/1564 loss 0.5788 0.265 s/step
+step 400/1564 loss 0.4905 0.264 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.73it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.72it/s]
+step 450/1564 loss 0.3250 0.264 s/step
+step 500/1564 loss 0.5345 0.264 s/step
+step 550/1564 loss 0.4359 0.264 s/step
+step 600/1564 loss 0.7299 0.264 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.80it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.79it/s]
+step 650/1564 loss 0.6085 0.263 s/step
+step 700/1564 loss 0.3850 0.264 s/step
+step 750/1564 loss 0.7231 0.264 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.77it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.77it/s]
+step 800/1564 loss 0.3893 0.263 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.34it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.33it/s]
+step 850/1564 loss 0.3322 0.264 s/step
+step 900/1564 loss 0.4690 0.264 s/step
+step 950/1564 loss 0.3870 0.264 s/step
+step 1000/1564 loss 0.4782 0.264 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.12it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.11it/s]
+step 1050/1564 loss 0.3440 0.264 s/step
+step 1100/1564 loss 0.6402 0.264 s/step
+step 1150/1564 loss 0.5557 0.264 s/step
+step 1200/1564 loss 0.3496 0.264 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.09it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.08it/s]
+step 1250/1564 loss 0.5581 0.264 s/step
+step 1300/1564 loss 0.5436 0.264 s/step
+step 1350/1564 loss 0.4475 0.264 s/step
+step 1400/1564 loss 0.3960 0.264 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.11it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.10it/s]
+step 1450/1564 loss 0.3377 0.264 s/step
+step 1500/1564 loss 0.4563 0.264 s/step
+step 1550/1564 loss 0.4416 0.264 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.33it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.32it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4649.05it/s]
+encoded 64/1215854
+encoded 32064/1215854
+encoded 64064/1215854
+encoded 96064/1215854
+encoded 128064/1215854
+encoded 160064/1215854
+encoded 192064/1215854
+encoded 224064/1215854
+encoded 256064/1215854
+encoded 288064/1215854
+encoded 320064/1215854
+encoded 352064/1215854
+encoded 384064/1215854
+encoded 416064/1215854
+encoded 448064/1215854
+encoded 480064/1215854
+encoded 512064/1215854
+encoded 544064/1215854
+encoded 576064/1215854
+encoded 608064/1215854
+encoded 640064/1215854
+encoded 672064/1215854
+encoded 704064/1215854
+encoded 736064/1215854
+encoded 768064/1215854
+encoded 800064/1215854
+encoded 832064/1215854
+encoded 864064/1215854
+encoded 896064/1215854
+encoded 928064/1215854
+encoded 960064/1215854
+encoded 992064/1215854
+encoded 1024064/1215854
+encoded 1056064/1215854
+encoded 1088064/1215854
+encoded 1120064/1215854
+encoded 1152064/1215854
+encoded 1184064/1215854
+checkpoint step 782: validation P-B recall@100=0.5526884299659616
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4513.25it/s]
+encoded 64/1215854
+encoded 32064/1215854
+encoded 64064/1215854
+encoded 96064/1215854
+encoded 128064/1215854
+encoded 160064/1215854
+encoded 192064/1215854
+encoded 224064/1215854
+encoded 256064/1215854
+encoded 288064/1215854
+encoded 320064/1215854
+encoded 352064/1215854
+encoded 384064/1215854
+encoded 416064/1215854
+encoded 448064/1215854
+encoded 480064/1215854
+encoded 512064/1215854
+encoded 544064/1215854
+encoded 576064/1215854
+encoded 608064/1215854
+encoded 640064/1215854
+encoded 672064/1215854
+encoded 704064/1215854
+encoded 736064/1215854
+encoded 768064/1215854
+encoded 800064/1215854
+encoded 832064/1215854
+encoded 864064/1215854
+encoded 896064/1215854
+encoded 928064/1215854
+encoded 960064/1215854
+encoded 992064/1215854
+encoded 1024064/1215854
+encoded 1056064/1215854
+encoded 1088064/1215854
+encoded 1120064/1215854
+encoded 1152064/1215854
+encoded 1184064/1215854
+checkpoint step 1564: validation P-B recall@100=0.5525687988800185
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4584.97it/s]
+run record: experiments/20261222-084920-retrieval-expb-train-pilot-s13

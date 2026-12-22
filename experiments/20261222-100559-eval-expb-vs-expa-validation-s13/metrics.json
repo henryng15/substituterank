@@ -1,0 +1,2402 @@
+{
+  "P-B/e": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.0031839249147654525,
+        "ci95_low": -0.0008194138396406022,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": 0.0012168299775266044,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.7065836017263629,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.5933607200949346,
+              "query_id": "6566"
+            },
+            {
+              "delta": -0.5693234419266069,
+              "query_id": "24818"
+            },
+            {
+              "delta": -0.5112643553459049,
+              "query_id": "82282"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "101888"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.691865986999675,
+              "query_id": "43955"
+            },
+            {
+              "delta": 0.5950458586892222,
+              "query_id": "42715"
+            },
+            {
+              "delta": 0.5548004413470877,
+              "query_id": "104713"
+            },
+            {
+              "delta": 0.5238074794905307,
+              "query_id": "102158"
+            },
+            {
+              "delta": 0.48012640264612216,
+              "query_id": "3736"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "exp-A": 0.3692738861896283,
+            "exp-B": 0.37049071616715495
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.3627037916894552,
+            0.37804552459404833
+          ],
+          "ci95_b": [
+            0.36158743584263564,
+            0.37712357093429316
+          ],
+          "ci95_high": 0.0031839249147654525,
+          "ci95_low": -0.0008194138396406022,
+          "ci_excludes_zero": false,
+          "delta": 0.0012168299775266044,
+          "mean_a": 0.3704907161671549,
+          "mean_b": 0.3692738861896283,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": 0.000782077374877043,
+        "ci95_low": -0.002504175975519901,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.0008471837627542409,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.6641230950171385,
+              "query_id": "35232"
+            },
+            {
+              "delta": -0.6343592005397252,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.5693234419266069,
+              "query_id": "24818"
+            },
+            {
+              "delta": -0.5609657837966224,
+              "query_id": "6566"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "101888"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.5455931930202592,
+              "query_id": "43955"
+            },
+            {
+              "delta": 0.5287584018827854,
+              "query_id": "60205"
+            },
+            {
+              "delta": 0.47764025003326116,
+              "query_id": "3736"
+            },
+            {
+              "delta": 0.4644179024020538,
+              "query_id": "109044"
+            },
+            {
+              "delta": 0.4239452212264177,
+              "query_id": "42715"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "exp-A": 0.3790580730127042,
+            "exp-B": 0.37821088924995
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.3705373452809941,
+            0.38551594804706973
+          ],
+          "ci95_b": [
+            0.3716145177467672,
+            0.38647993095527633
+          ],
+          "ci95_high": 0.000782077374877043,
+          "ci95_low": -0.002504175975519901,
+          "ci_excludes_zero": false,
+          "delta": -0.0008471837627542409,
+          "mean_a": 0.37821088924995,
+          "mean_b": 0.3790580730127042,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": 0.0008214670728325217,
+        "ci95_low": -0.00233542397692489,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.000788057354955283,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.8888888888888888,
+              "query_id": "53227"
+            },
+            {
+              "delta": -0.75,
+              "query_id": "93214"
+            },
+            {
+              "delta": -0.75,
+              "query_id": "24818"
+            },
+            {
+              "delta": -0.75,
+              "query_id": "105175"
+            },
+            {
+              "delta": -0.7013042513042512,
+              "query_id": "20589"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.873015873015873,
+              "query_id": "43955"
+            },
+            {
+              "delta": 0.8,
+              "query_id": "108723"
+            },
+            {
+              "delta": 0.673076923076923,
+              "query_id": "42715"
+            },
+            {
+              "delta": 0.6666666666666667,
+              "query_id": "109044"
+            },
+            {
+              "delta": 0.6666666666666667,
+              "query_id": "1922"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "exp-A": 0.30997644915971384,
+            "exp-B": 0.30918839180475854
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.30194656272740034,
+            0.3166982697765882
+          ],
+          "ci95_b": [
+            0.30266714388227467,
+            0.3173677801624862
+          ],
+          "ci95_high": 0.0008214670728325217,
+          "ci95_low": -0.00233542397692489,
+          "ci_excludes_zero": false,
+          "delta": -0.000788057354955283,
+          "mean_a": 0.30918839180475854,
+          "mean_b": 0.3099764491597138,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": 0.0026521222988031275,
+        "ci95_low": -0.0014888475816157432,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": 0.00046163930490594523,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "85488"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "75503"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "28398"
+            },
+            {
+              "delta": -0.6666666666666667,
+              "query_id": "69021"
+            },
+            {
+              "delta": -0.6666666666666667,
+              "query_id": "67741"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "104713"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "111045"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "29924"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "30977"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "4558"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "recall@10",
+        "metrics": {
+          "recall@10": {
+            "exp-A": 0.28726929634643306,
+            "exp-B": 0.28773093565133895
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.28108566944575814,
+            0.2949188943366099
+          ],
+          "ci95_b": [
+            0.2806056675224448,
+            0.2941533869628952
+          ],
+          "ci95_high": 0.0026521222988031275,
+          "ci95_low": -0.0014888475816157432,
+          "ci_excludes_zero": false,
+          "delta": 0.00046163930490594523,
+          "mean_a": 0.28773093565133895,
+          "mean_b": 0.28726929634643306,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": -0.0018375267133896535,
+        "ci95_low": -0.006414172995137216,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.004049232721924211,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "99596"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "95705"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "90377"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "90202"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "87930"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "30977"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "31684"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "87404"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": 0.6666666666666666,
+              "query_id": "1591"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "recall@50",
+        "metrics": {
+          "recall@50": {
+            "exp-A": 0.5293606455080675,
+            "exp-B": 0.5253114127861432
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5169356228468454,
+            0.5339899302492347
+          ],
+          "ci95_b": [
+            0.521258388748751,
+            0.5377241477380833
+          ],
+          "ci95_high": -0.0018375267133896535,
+          "ci95_low": -0.006414172995137216,
+          "ci_excludes_zero": true,
+          "delta": -0.004049232721924211,
+          "mean_a": 0.5253114127861432,
+          "mean_b": 0.5293606455080675,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": 9.647519628526675e-05,
+        "ci95_low": -0.004088092576000768,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.0020472113818010497,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "86586"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "56546"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "112505"
+            },
+            {
+              "delta": -0.75,
+              "query_id": "34491"
+            },
+            {
+              "delta": -0.75,
+              "query_id": "101112"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "11605"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "16094"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "42639"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "4815"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "60194"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "recall@100",
+        "metrics": {
+          "recall@100": {
+            "exp-A": 0.6240684020145084,
+            "exp-B": 0.6220211906327073
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.6140382828611706,
+            0.6299988164072136
+          ],
+          "ci95_b": [
+            0.6161834709733328,
+            0.631947899829088
+          ],
+          "ci95_high": 9.647519628526675e-05,
+          "ci95_low": -0.004088092576000768,
+          "ci_excludes_zero": false,
+          "delta": -0.0020472113818010497,
+          "mean_a": 0.6220211906327073,
+          "mean_b": 0.6240684020145084,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": 0.010394980562785929,
+        "ci95_low": 0.0010261357691522782,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "keep",
+        "delta": 0.005510418261624049,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "83284"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "77752"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "7711"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "68052"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "49011"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "111798"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "114787"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "22532"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "2604"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "4942"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "mrr",
+        "metrics": {
+          "mrr": {
+            "exp-A": 0.5343722354072032,
+            "exp-B": 0.5398826536688273
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5299796443564028,
+            0.5497454248647475
+          ],
+          "ci95_b": [
+            0.5243983009982306,
+            0.5440048462780075
+          ],
+          "ci95_high": 0.010394980562785929,
+          "ci95_low": 0.0010261357691522782,
+          "ci_excludes_zero": true,
+          "delta": 0.005510418261624049,
+          "mean_a": 0.5398826536688273,
+          "mean_b": 0.5343722354072032,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T10:06:16+00:00",
+    "error_analysis": {
+      "by_category": {
+        "None": {
+          "n": 7345,
+          "ndcg@10": {
+            "delta": 0.0011532004297052367,
+            "exp-A": 0.3712081816713563,
+            "exp-B": 0.3723613821010615
+          },
+          "recall@100": {
+            "delta": -0.0021684085099701322,
+            "exp-A": 0.6254924429307002,
+            "exp-B": 0.62332403442073
+          }
+        },
+        "cable": {
+          "n": 34,
+          "ndcg@10": {
+            "delta": 0.007682395652824026,
+            "exp-A": 0.31112971520905097,
+            "exp-B": 0.318812110861875
+          },
+          "recall@100": {
+            "delta": 0.035571140220794106,
+            "exp-A": 0.6265910776075136,
+            "exp-B": 0.6621622178283078
+          }
+        },
+        "charger": {
+          "n": 38,
+          "ndcg@10": {
+            "delta": 0.005863707308903898,
+            "exp-A": 0.2297873930611666,
+            "exp-B": 0.2356511003700705
+          },
+          "recall@100": {
+            "delta": -0.012315602602998632,
+            "exp-A": 0.4830227982236292,
+            "exp-B": 0.47070719562063057
+          }
+        },
+        "laptop": {
+          "n": 30,
+          "ndcg@10": {
+            "delta": 0.007608849009256485,
+            "exp-A": 0.21699550391875128,
+            "exp-B": 0.22460435292800776
+          },
+          "recall@100": {
+            "delta": -0.002864084839891312,
+            "exp-A": 0.5123459962976092,
+            "exp-B": 0.5094819114577179
+          }
+        },
+        "phone case": {
+          "n": 17,
+          "ndcg@10": {
+            "delta": -0.005889764949313925,
+            "exp-A": 0.23035269248701867,
+            "exp-B": 0.22446292753770475
+          },
+          "recall@100": {
+            "delta": -0.0005252100840336116,
+            "exp-A": 0.5161892029539088,
+            "exp-B": 0.5156639928698752
+          }
+        }
+      },
+      "by_source_bucket": {
+        "behavioral": {
+          "n": 116,
+          "ndcg@10": {
+            "delta": -0.009715113341022319,
+            "exp-A": 0.49903228384324405,
+            "exp-B": 0.48931717050222173
+          },
+          "recall@100": {
+            "delta": -0.00391721972483372,
+            "exp-A": 0.5815226816607415,
+            "exp-B": 0.5776054619359078
+          }
+        },
+        "negations": {
+          "n": 201,
+          "ndcg@10": {
+            "delta": 0.006079006542769327,
+            "exp-A": 0.3732197780869162,
+            "exp-B": 0.3792987846296855
+          },
+          "recall@100": {
+            "delta": 0.006389561413432832,
+            "exp-A": 0.5759847205783497,
+            "exp-B": 0.5823742819917825
+          }
+        },
+        "nlqec": {
+          "n": 12,
+          "ndcg@10": {
+            "delta": 0.032677086933245544,
+            "exp-A": 0.013330017560317646,
+            "exp-B": 0.04600710449356319
+          },
+          "recall@100": {
+            "delta": 0.020833333333333315,
+            "exp-A": 0.14583333333333334,
+            "exp-B": 0.16666666666666666
+          }
+        },
+        "other": {
+          "n": 6840,
+          "ndcg@10": {
+            "delta": 0.001020208206023998,
+            "exp-A": 0.36462937767797826,
+            "exp-B": 0.36564958588400226
+          },
+          "recall@100": {
+            "delta": -0.0022639647735286372,
+            "exp-A": 0.6286314489163957,
+            "exp-B": 0.626367484142867
+          }
+        },
+        "parse_pattern": {
+          "n": 295,
+          "ndcg@10": {
+            "delta": 0.005481839363787877,
+            "exp-A": 0.4377303819322182,
+            "exp-B": 0.44321222129600607
+          },
+          "recall@100": {
+            "delta": -0.0029653256232080594,
+            "exp-A": 0.5872131597940677,
+            "exp-B": 0.5842478341708597
+          }
+        }
+      }
+    },
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 801.8,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [
+      "b2-expb-bge-small-ft-flatip",
+      "b2-bge-small-ft-flatip"
+    ],
+    "judgment_version": "large_version",
+    "limitations": [
+      "recall is a judged-recall lower bound: unjudged products count as misses",
+      "single seed per experiment; the seed set is shared (E03-REQ-49)",
+      "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "exp-A": 0,
+        "exp-B": 0
+      },
+      "excluded_no_relevant": {
+        "exp-A": 0,
+        "exp-B": 0
+      },
+      "excluded_no_substitute": {
+        "exp-A": 3108,
+        "exp-B": 3108
+      },
+      "map": {
+        "exp-A": 0.30997644915971384,
+        "exp-B": 0.30918839180475854
+      },
+      "mrr": {
+        "exp-A": 0.5343722354072032,
+        "exp-B": 0.5398826536688273
+      },
+      "n_failed": {
+        "exp-A": 0,
+        "exp-B": 0
+      },
+      "n_queries": {
+        "exp-A": 7464,
+        "exp-B": 7464
+      },
+      "ndcg@10": {
+        "exp-A": 0.3692738861896283,
+        "exp-B": 0.37049071616715495
+      },
+      "ndcg@20": {
+        "exp-A": 0.3790580730127042,
+        "exp-B": 0.37821088924995
+      },
+      "recall@10": {
+        "exp-A": 0.28726929634643306,
+        "exp-B": 0.28773093565133895
+      },
+      "recall@100": {
+        "exp-A": 0.6240684020145084,
+        "exp-B": 0.6220211906327073
+      },
+      "recall@50": {
+        "exp-A": 0.5293606455080675,
+        "exp-B": 0.5253114127861432
+      },
+      "relevant_labels": [
+        "E"
+      ],
+      "substitute_precision@10": {
+        "exp-A": 0.03322615219721329,
+        "exp-B": 0.032931404072883176
+      },
+      "substitute_recall@10": {
+        "exp-A": 0.08079723252764814,
+        "exp-B": 0.07903101249096979
+      },
+      "suitable@10": {
+        "exp-A": null,
+        "exp-B": null
+      },
+      "suitable_null": {
+        "exp-A": 7464,
+        "exp-B": 7464
+      }
+    },
+    "model_artifact_ids": [
+      "bi_encoder-b2-expb-bge-small-ft",
+      "bi_encoder-b2-bge-small-ft"
+    ],
+    "multi_positive_form": "one_row_per_positive",
+    "n_queries": 7464,
+    "per_query_paths": {
+      "exp-A": "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl",
+      "exp-B": "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl"
+    },
+    "positive_policy": "e_plus_weighted_s",
+    "protocol": "P-B",
+    "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+    "recall_is_lower_bound": true,
+    "relevant_labels": [
+      "E"
+    ],
+    "run_ids": [
+      "20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13",
+      "20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "exp-B",
+      "exp-A"
+    ],
+    "w_s": 0.5
+  },
+  "P-B/es": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.0031839249147654525,
+        "ci95_low": -0.0008194138396406022,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": 0.0012168299775266044,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.7065836017263629,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.5933607200949346,
+              "query_id": "6566"
+            },
+            {
+              "delta": -0.5693234419266069,
+              "query_id": "24818"
+            },
+            {
+              "delta": -0.5112643553459049,
+              "query_id": "82282"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "101888"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.691865986999675,
+              "query_id": "43955"
+            },
+            {
+              "delta": 0.5950458586892222,
+              "query_id": "42715"
+            },
+            {
+              "delta": 0.5548004413470877,
+              "query_id": "104713"
+            },
+            {
+              "delta": 0.5238074794905307,
+              "query_id": "102158"
+            },
+            {
+              "delta": 0.48012640264612216,
+              "query_id": "3736"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "exp-A": 0.3692738861896283,
+            "exp-B": 0.37049071616715495
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.3627037916894552,
+            0.37804552459404833
+          ],
+          "ci95_b": [
+            0.36158743584263564,
+            0.37712357093429316
+          ],
+          "ci95_high": 0.0031839249147654525,
+          "ci95_low": -0.0008194138396406022,
+          "ci_excludes_zero": false,
+          "delta": 0.0012168299775266044,
+          "mean_a": 0.3704907161671549,
+          "mean_b": 0.3692738861896283,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": 0.000782077374877043,
+        "ci95_low": -0.002504175975519901,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.0008471837627542409,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.6641230950171385,
+              "query_id": "35232"
+            },
+            {
+              "delta": -0.6343592005397252,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.5693234419266069,
+              "query_id": "24818"
+            },
+            {
+              "delta": -0.5609657837966224,
+              "query_id": "6566"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "101888"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.5455931930202592,
+              "query_id": "43955"
+            },
+            {
+              "delta": 0.5287584018827854,
+              "query_id": "60205"
+            },
+            {
+              "delta": 0.47764025003326116,
+              "query_id": "3736"
+            },
+            {
+              "delta": 0.4644179024020538,
+              "query_id": "109044"
+            },
+            {
+              "delta": 0.4239452212264177,
+              "query_id": "42715"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "exp-A": 0.3790580730127042,
+            "exp-B": 0.37821088924995
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.3705373452809941,
+            0.38551594804706973
+          ],
+          "ci95_b": [
+            0.3716145177467672,
+            0.38647993095527633
+          ],
+          "ci95_high": 0.000782077374877043,
+          "ci95_low": -0.002504175975519901,
+          "ci_excludes_zero": false,
+          "delta": -0.0008471837627542409,
+          "mean_a": 0.37821088924995,
+          "mean_b": 0.3790580730127042,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": -0.001040563767705642,
+        "ci95_low": -0.003423096552378738,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.002275384272998764,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.75,
+              "query_id": "24818"
+            },
+            {
+              "delta": -0.7013042513042512,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.6666666666666667,
+              "query_id": "101888"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "104241"
+            },
+            {
+              "delta": -0.47140614851012874,
+              "query_id": "30540"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.6666666666666667,
+              "query_id": "3736"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "61833"
+            },
+            {
+              "delta": 0.41666666666666674,
+              "query_id": "115112"
+            },
+            {
+              "delta": 0.40890230309709574,
+              "query_id": "9925"
+            },
+            {
+              "delta": 0.38997717975993273,
+              "query_id": "5033"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "exp-A": 0.268864103558213,
+            "exp-B": 0.2665887192852142
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.2600800655188787,
+            0.27288859890206285
+          ],
+          "ci95_b": [
+            0.2621897543996339,
+            0.27509412896818586
+          ],
+          "ci95_high": -0.001040563767705642,
+          "ci95_low": -0.003423096552378738,
+          "ci_excludes_zero": true,
+          "delta": -0.002275384272998764,
+          "mean_a": 0.2665887192852142,
+          "mean_b": 0.268864103558213,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": 0.000872480876114547,
+        "ci95_low": -0.0017701950644877444,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.000493079399984746,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.6666666666666667,
+              "query_id": "69021"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "58910"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "54035"
+            },
+            {
+              "delta": -0.5,
+              "query_id": "36500"
+            },
+            {
+              "delta": -0.46153846153846156,
+              "query_id": "20589"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.5,
+              "query_id": "109148"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "111045"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "5693"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "8932"
+            },
+            {
+              "delta": 0.4,
+              "query_id": "110745"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "recall@10",
+        "metrics": {
+          "recall@10": {
+            "exp-A": 0.21522779264273229,
+            "exp-B": 0.21473471324274754
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.20972523362665785,
+            0.21982189049846593
+          ],
+          "ci95_b": [
+            0.2102445759222916,
+            0.22017871274246445
+          ],
+          "ci95_high": 0.000872480876114547,
+          "ci95_low": -0.0017701950644877444,
+          "ci_excludes_zero": false,
+          "delta": -0.000493079399984746,
+          "mean_a": 0.21473471324274754,
+          "mean_b": 0.21522779264273229,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": -0.0021751734808127614,
+        "ci95_low": -0.005903493580927373,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.0040280123909805215,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "90202"
+            },
+            {
+              "delta": -0.75,
+              "query_id": "101112"
+            },
+            {
+              "delta": -0.6923076923076923,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.625,
+              "query_id": "115353"
+            },
+            {
+              "delta": -0.5625,
+              "query_id": "6566"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": 0.5333333333333332,
+              "query_id": "6559"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "106913"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "2284"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "2876"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "recall@50",
+        "metrics": {
+          "recall@50": {
+            "exp-A": 0.45554380650964377,
+            "exp-B": 0.45151579411866327
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.4437796738727199,
+            0.45900426905315045
+          ],
+          "ci95_b": [
+            0.4481600047165294,
+            0.4633864093525457
+          ],
+          "ci95_high": -0.0021751734808127614,
+          "ci95_low": -0.005903493580927373,
+          "ci_excludes_zero": true,
+          "delta": -0.0040280123909805215,
+          "mean_a": 0.45151579411866327,
+          "mean_b": 0.45554380650964377,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": -0.0011949266773802984,
+        "ci95_low": -0.004715360091697085,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "drop",
+        "delta": -0.002976010454178231,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "56546"
+            },
+            {
+              "delta": -0.75,
+              "query_id": "101112"
+            },
+            {
+              "delta": -0.6923076923076923,
+              "query_id": "20589"
+            },
+            {
+              "delta": -0.625,
+              "query_id": "91187"
+            },
+            {
+              "delta": -0.5625,
+              "query_id": "115353"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "42639"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "60194"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "86191"
+            },
+            {
+              "delta": 0.5,
+              "query_id": "89603"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "recall@100",
+        "metrics": {
+          "recall@100": {
+            "exp-A": 0.5556644404201397,
+            "exp-B": 0.5526884299659616
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5448880284914981,
+            0.5603311954474594
+          ],
+          "ci95_b": [
+            0.5483337781067558,
+            0.5633302039120803
+          ],
+          "ci95_high": -0.0011949266773802984,
+          "ci95_low": -0.004715360091697085,
+          "ci_excludes_zero": true,
+          "delta": -0.002976010454178231,
+          "mean_a": 0.5526884299659616,
+          "mean_b": 0.5556644404201397,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      },
+      {
+        "ci95_high": 0.011242784146974128,
+        "ci95_low": 0.0020358142363768954,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "--config",
+            "configs/expb.yaml",
+            "--a-run",
+            "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+            "--b-run",
+            "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13"
+          ],
+          "config_sha256": "e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308"
+        },
+        "decision": "keep",
+        "delta": 0.006313319808094728,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "83284"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "77752"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "7711"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "68052"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "49011"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "111798"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "114787"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "22532"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "2604"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "4942"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 801.8,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "recall is a judged-recall lower bound: unjudged products count as misses",
+          "single seed per experiment; the seed set is shared (E03-REQ-49)",
+          "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+        ],
+        "metric": "mrr",
+        "metrics": {
+          "mrr": {
+            "exp-A": 0.559588724289287,
+            "exp-B": 0.5659020440973817
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5559969334286056,
+            0.5750338064508582
+          ],
+          "ci95_b": [
+            0.550035210013355,
+            0.5690373222685823
+          ],
+          "ci95_high": 0.011242784146974128,
+          "ci95_low": 0.0020358142363768954,
+          "ci_excludes_zero": true,
+          "delta": 0.006313319808094728,
+          "mean_a": 0.5659020440973817,
+          "mean_b": 0.559588724289287,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl",
+          "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+        "revisions": {
+          "exp-A": {
+            "negative_set_sha256": null,
+            "negative_source": "in_batch",
+            "selected_checkpoint": "step-001564",
+            "train_run_id": "20261222-074101-retrieval-b2-train-pilot-s13"
+          },
+          "exp-B": {
+            "negative_set_sha256": "6a1600a549b62b62efb08c402dbc6040b86fc4b8c167ff8d4d883e93f666ac94",
+            "negative_source": "bm25",
+            "selected_checkpoint": "step-000782",
+            "train_run_id": "20261222-084920-retrieval-expb-train-pilot-s13"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T10:06:08+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 801.8,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [
+      "b2-expb-bge-small-ft-flatip",
+      "b2-bge-small-ft-flatip"
+    ],
+    "judgment_version": "large_version",
+    "limitations": [
+      "recall is a judged-recall lower bound: unjudged products count as misses",
+      "single seed per experiment; the seed set is shared (E03-REQ-49)",
+      "BM25 negatives below the false-negative margin may still be unjudged substitutes"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "exp-A": 0,
+        "exp-B": 0
+      },
+      "excluded_no_relevant": {
+        "exp-A": 0,
+        "exp-B": 0
+      },
+      "excluded_no_substitute": {
+        "exp-A": 3108,
+        "exp-B": 3108
+      },
+      "map": {
+        "exp-A": 0.268864103558213,
+        "exp-B": 0.2665887192852142
+      },
+      "mrr": {
+        "exp-A": 0.559588724289287,
+        "exp-B": 0.5659020440973817
+      },
+      "n_failed": {
+        "exp-A": 0,
+        "exp-B": 0
+      },
+      "n_queries": {
+        "exp-A": 7464,
+        "exp-B": 7464
+      },
+      "ndcg@10": {
+        "exp-A": 0.3692738861896283,
+        "exp-B": 0.37049071616715495
+      },
+      "ndcg@20": {
+        "exp-A": 0.3790580730127042,
+        "exp-B": 0.37821088924995
+      },
+      "recall@10": {
+        "exp-A": 0.21522779264273229,
+        "exp-B": 0.21473471324274754
+      },
+      "recall@100": {
+        "exp-A": 0.5556644404201397,
+        "exp-B": 0.5526884299659616
+      },
+      "recall@50": {
+        "exp-A": 0.45554380650964377,
+        "exp-B": 0.45151579411866327
+      },
+      "relevant_labels": [
+        "E",
+        "S"
+      ],
+      "substitute_precision@10": {
+        "exp-A": 0.03322615219721329,
+        "exp-B": 0.032931404072883176
+      },
+      "substitute_recall@10": {
+        "exp-A": 0.08079723252764814,
+        "exp-B": 0.07903101249096979
+      },
+      "suitable@10": {
+        "exp-A": null,
+        "exp-B": null
+      },
+      "suitable_null": {
+        "exp-A": 7464,
+        "exp-B": 7464
+      }
+    },
+    "model_artifact_ids": [
+      "bi_encoder-b2-expb-bge-small-ft",
+      "bi_encoder-b2-bge-small-ft"
+    ],
+    "multi_positive_form": "one_row_per_positive",
+    "n_queries": 7464,
+    "per_query_paths": {
+      "exp-A": "<repo>/experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/per_query/P-B-validation.jsonl",
+      "exp-B": "<repo>/experiments/20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13/per_query/P-B-validation.jsonl"
+    },
+    "positive_policy": "e_plus_weighted_s",
+    "protocol": "P-B",
+    "question": "Do BM25 hard negatives (experiment B) beat in-batch negatives (experiment A) on validation P-B?",
+    "recall_is_lower_bound": true,
+    "relevant_labels": [
+      "E",
+      "S"
+    ],
+    "run_ids": [
+      "20261222-084614-compute-runpod-expb-pilot-s13/pod/experiments/20261222-084920-retrieval-expb-train-pilot-s13",
+      "20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "exp-B",
+      "exp-A"
+    ],
+    "w_s": 0.5
+  }
+}
