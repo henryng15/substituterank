@@ -249,7 +249,7 @@ def benchmark(cfg_path: Path, experiments: Path, tracker: str | None = None, arg
                           **({"rrf_k": pipeline.rrf_k, "dense_index_id": m["index_id"]} if system == "RRF" else {}))
         ctx.finish(outcome="success", metrics=out["metrics"])
         rows[system] = out
-        _log(ctx, f"{system}: {json.dumps({k: v.get('ndcg@10') for k, v in out['metrics'].items()})}")
+        _log(ctx, f"{label[system]}: {json.dumps({k: v.get('ndcg@10') for k, v in out['metrics'].items()})}")
 
     name = f"{label['RRF']}-benchmark" if "RRF" in systems else "s1-benchmark"
     bctx = _start(cfg_path, cfg, experiments, "eval", f"{name}-{data.split}", tracker, argv, hardware)
