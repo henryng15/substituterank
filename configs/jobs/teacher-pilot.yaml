@@ -19,7 +19,7 @@ command: >-
   2>&1 | tee experiments/teacher-checks.log;
   date -u +%FT%TZ | sed 's/^/training start /' | tee -a experiments/pod-timeline.log;
   MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.training.train_reranker --config configs/reranker.yaml
-  --device cuda --platform runpod --tracker none;
+  --device cuda --platform runpod --tracker none 2>&1 | tee experiments/train-stdout.log;
   rm -rf experiments/*-reranker-teacher-*/checkpoints;
   date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
 outputs:                            # the selected checkpoint is copied to models/<artifact_id>; raw checkpoints stay on the pod

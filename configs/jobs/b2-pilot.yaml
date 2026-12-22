@@ -15,7 +15,7 @@ command: >-
   python -m pytest -q -p no:cacheprovider -m gpu tests/training/ 2>&1 | tee experiments/gpu-tests.log;
   date -u +%FT%TZ | sed 's/^/training start /' | tee -a experiments/pod-timeline.log;
   MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.retrieval.train_biencoder --config configs/b2.yaml
-  --rung pilot --device cuda --tracker none;
+  --rung pilot --device cuda --tracker none 2>&1 | tee experiments/train-stdout.log;
   date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
 outputs:
   - experiments
