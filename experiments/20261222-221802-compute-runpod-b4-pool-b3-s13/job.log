@@ -1,0 +1,12 @@
+bootstrap start 2026-12-22T22:19:58Z
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+host CUDA 13.0 -> torch 2.14.1+cu130
+/workspace/sr/.venv-pod/lib/python3.12/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError: no CUDA

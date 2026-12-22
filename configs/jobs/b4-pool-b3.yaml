@@ -4,13 +4,17 @@
 # configs/b4_pool_b3.yaml; dry-run; the owner sets approved_by.
 #   uv run python -m substituterank.compute.runpod launch --job configs/jobs/b4-pool-b3.yaml --dry-run
 name: b4-pool-b3
-approved_by: owner (2026-12-22 chat, pre-estimate at most USD 0.36)
+approved_by: "owner, 2026-12-22 chat: first launch at most USD 0.36, relaunch on an RTX 3090 at most USD 0.15"
+gpus: [NVIDIA GeForce RTX 3090]     # the one card with a measured pool time (1,573 s, 746,400 pairs, teacher-full)
+max_usd: 0.40                       # money bound: USD 0.25 setup reserve + 0.68 h x USD 0.22/h
+timeout_hours: 0.68                 # ~30.5 min measured need (upload, bootstrap, tests, pool) + ~10 min margin; the
+                                    # 1.5 x default (0.75 h) would need max_usd 0.42. First launch 20261222-221802:
+                                    # host CUDA error in bootstrap (USD 0.0136); its 0.36 bound gave a 30 min pod life
 pilot_run: experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13
 steps: 4200                         # step-equivalents at the pilot's 0.426 s: the B4 pool of the teacher-full job took
                                     # 1,573 s for 746,400 pairs on an RTX 3090 (~3,690) + ~300 for data load and the
                                     # P-B sweep + ~200 for the pod tests; a slower card than the 3090 is covered by 1.5x timeout
 seed: 13
-timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
 command: >-
   set -euo pipefail; mkdir -p experiments;
   export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
