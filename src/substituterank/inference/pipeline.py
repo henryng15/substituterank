@@ -155,7 +155,11 @@ class SearchPipeline:
             index_m = read_manifest(dense_dir)
             manifests += [_entry("model", model_m["artifact_id"], model_m),
                           _entry("index", index_m["index_id"], index_m)]
-            field = compat_mismatch(model_m, index_m, catalog["catalog_sha256"])
+            # A reduced-size index (E06) serves with `dense.embedding_dim`; the encoder truncates to it (E06-REQ-18).
+            serve_dim = dcfg.get("embedding_dim") or model_m["embedding_dim"]
+            field = compat_mismatch({**model_m, "embedding_dim": serve_dim}, index_m, catalog["catalog_sha256"])
+            if not field and index_m.get("index_type") == "hnsw" and "ann_recall" not in index_m:
+                field = "ann_recall"  # E06-REQ-16: an approximate index is served only with its measured recall
             if not field:
                 try:
                     dense = DenseIndex.load(dense_dir, index_m)
@@ -165,7 +169,7 @@ class SearchPipeline:
                 refused["retrieve_dense"] = field
             else:
                 encoder = Encoder(mdir, max_seq_length=model_m["max_seq_len"], query_prefix=model_m["query_prefix"],
-                                  pooling=model_m["pooling"])
+                                  pooling=model_m["pooling"], output_dim=dcfg.get("embedding_dim"))
         fusion = cfg.get("fusion") or {}
         rr = cfg.get("rerank") or {}
         scorers: dict[str, TeacherScorer | None] = {}

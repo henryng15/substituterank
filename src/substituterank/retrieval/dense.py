@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,7 @@ from substituterank.retrieval.manifests import (dir_size, read_id_map, read_mani
                                                 write_manifest)
 
 EMBEDDINGS_FILE = "embeddings.npy"
+HNSW_FILE = "hnsw.faiss"
 DOWNLOAD_PATTERNS = ["*.json", "vocab.txt", "model.safetensors"]
 APPROVAL_KEY = "downloads.approved_by"
 TIE_MARGIN = 16  # extra neighbours fetched so equal scores at the cut-off still break by key
@@ -45,6 +47,13 @@ def ensure_model(dense: dict[str, Any], models_dir: Path, approved_by: str | Non
     return target
 
 
+def truncate(vectors: np.ndarray, dim: int) -> np.ndarray:
+    """First `dim` coordinates, L2-normalized again (E06 embedding-size experiment; the index and the query
+    encoder use this one function, so both sides of a reduced index agree)."""
+    out = np.ascontiguousarray(vectors[:, :dim], dtype=np.float32)
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-12)
+
+
 def pool(hidden: torch.Tensor, attention_mask: torch.Tensor, pooling: str) -> torch.Tensor:
     """CLS or mean pooling, then L2 normalization; shared by the encoder and the trainer."""
     if pooling == "cls":
@@ -59,7 +68,8 @@ class Encoder:
     """Hugging Face encoder with CLS or mean pooling and L2 normalization; fp32 on CPU by default."""
 
     def __init__(self, path: Path, *, max_seq_length: int, query_prefix: str = "", pooling: str = "cls",
-                 device: str = "cpu", amp: bool = False, num_threads: int | None = None):
+                 device: str = "cpu", amp: bool = False, num_threads: int | None = None,
+                 output_dim: int | None = None):
         if num_threads:
             torch.set_num_threads(num_threads)  # process-wide; fewer threads can be faster on hybrid CPUs
         self.path, self.max_seq_length, self.query_prefix, self.pooling = Path(path), max_seq_length, query_prefix, pooling
@@ -68,6 +78,7 @@ class Encoder:
         self.tokenizer = AutoTokenizer.from_pretrained(str(path))
         self.model = AutoModel.from_pretrained(str(path)).to(self.device).eval()
         self.dim = int(self.model.config.hidden_size)
+        self.output_dim = output_dim if output_dim and output_dim < self.dim else None  # None: full size
 
     @torch.inference_mode()
     def encode(self, texts: list[str], *, query: bool = False, batch_size: int = 64,
@@ -85,7 +96,7 @@ class Encoder:
             out[rows] = pool(hidden, batch["attention_mask"], self.pooling).cpu().numpy()
             if log and n % 500 == 0:
                 log(f"encoded {min(start + batch_size, len(texts))}/{len(texts)}")
-        return out
+        return truncate(out, self.output_dim) if self.output_dim else out
 
     def model_manifest(self, dense: dict[str, Any], *, serialization_version: str, run_id: str | None,
                        split_manifest_sha256: str | None, approved_by: str | None) -> dict[str, Any]:
@@ -105,13 +116,16 @@ class Encoder:
 
 
 class DenseIndex:
-    """faiss IndexFlatIP over L2-normalized float32 vectors, rows in catalog key order."""
+    """faiss IndexFlatIP (or HNSW, E06) over L2-normalized float32 vectors, rows in catalog key order."""
 
-    def __init__(self, vectors: np.ndarray, keys: list[tuple[str, str]], manifest: dict[str, Any]):
+    def __init__(self, vectors: np.ndarray, keys: list[tuple[str, str]], manifest: dict[str, Any],
+                 index: Any = None):
         self.vectors, self.keys, self.manifest = vectors, keys, manifest
         self.row_of = {pid: i for i, (_, pid) in enumerate(keys)}
-        self.index = faiss.IndexFlatIP(vectors.shape[1])
-        self.index.add(np.ascontiguousarray(vectors, dtype=np.float32))
+        if index is None:
+            index = faiss.IndexFlatIP(vectors.shape[1])
+            index.add(np.ascontiguousarray(vectors, dtype=np.float32))
+        self.index = index
 
     @classmethod
     def build(cls, vectors: np.ndarray, keys: list[tuple[str, str]], *, index_id: str, model: dict[str, Any],
@@ -133,6 +147,9 @@ class DenseIndex:
         np.save(directory / EMBEDDINGS_FILE, self.vectors)
         self.manifest.update(write_id_map(directory, self.keys))
         self.manifest["embeddings_sha256"] = sha256_file(directory / EMBEDDINGS_FILE)
+        if self.manifest["index_type"] == "hnsw":
+            faiss.write_index(self.index, str(directory / HNSW_FILE))
+            self.manifest["hnsw"]["sha256"] = sha256_file(directory / HNSW_FILE)
         self.manifest["size_bytes"] = dir_size(directory)
         write_manifest(directory, self.manifest)
         return self.manifest
@@ -141,14 +158,41 @@ class DenseIndex:
     def load(cls, directory: Path, manifest: dict[str, Any] | None = None) -> DenseIndex:
         manifest = manifest or read_manifest(directory)
         vectors = np.load(Path(directory) / manifest["embeddings_file"], mmap_mode="r")  # faiss holds the RAM copy
-        return cls(vectors, read_id_map(directory, manifest), manifest)
+        index = None
+        if manifest.get("index_type") == "hnsw":
+            index = faiss.read_index(str(Path(directory) / HNSW_FILE))
+            index.hnsw.efSearch = int(manifest["hnsw"]["ef_search"])
+        return cls(vectors, read_id_map(directory, manifest), manifest, index)
 
     def search(self, query_vec: np.ndarray, k: int) -> list[tuple[int, float]]:
         n = min(k + TIE_MARGIN, len(self.keys))
         scores, rows = self.index.search(query_vec.reshape(1, -1).astype(np.float32), n)
-        scores, rows = scores[0], rows[0]
+        keep = rows[0] >= 0  # HNSW pads with -1 when it reaches fewer than n items
+        scores, rows = scores[0][keep], rows[0][keep]
         order = np.lexsort((rows, -scores))[:k]  # score desc, then row (= key) asc (AD-19)
         return [(int(rows[i]), float(scores[i])) for i in order]
 
     def score_rows(self, query_vec: np.ndarray, rows: list[int]) -> list[float]:
         return [float(s) for s in self.vectors[rows] @ query_vec]
+
+
+def build_hnsw(flat: DenseIndex, *, index_id: str, m: int, ef_construction: int, ef_search: int) -> DenseIndex:
+    """HNSW (inner product) over the same embeddings as `flat` (E06-REQ-15); serve it only after `ann_recall`."""
+    t0 = time.monotonic()
+    index = faiss.IndexHNSWFlat(flat.vectors.shape[1], m, faiss.METRIC_INNER_PRODUCT)
+    index.hnsw.efConstruction = ef_construction
+    index.add(np.ascontiguousarray(flat.vectors, dtype=np.float32))
+    index.hnsw.efSearch = ef_search
+    keep = {k: v for k, v in flat.manifest.items() if k not in ("size_bytes", "id_map_sha256", "embeddings_sha256")}
+    manifest = {**keep, "index_id": index_id, "index_type": "hnsw", "source_index_id": flat.manifest["index_id"],
+                "build_seconds": round(time.monotonic() - t0, 3),
+                "hnsw": {"file": HNSW_FILE, "m": m, "ef_construction": ef_construction, "ef_search": ef_search}}
+    return DenseIndex(flat.vectors, flat.keys, manifest, index)
+
+
+def ann_recall(approx: Any, exact: Any, query_vecs: np.ndarray, k: int) -> dict[str, Any]:
+    """Mean |approx top-k ∩ exact top-k| / k over `query_vecs`, written into `approx.manifest` (CT-10, REQ-15)."""
+    hits = [len({r for r, _ in approx.search(q, k)} & {r for r, _ in exact.search(q, k)}) / k for q in query_vecs]
+    approx.manifest["ann_recall"] = {"k": k, "recall": round(float(np.mean(hits)), 6), "n_queries": len(hits),
+                                     "exact_index_id": exact.manifest["index_id"]}
+    return approx.manifest["ann_recall"]

@@ -6,6 +6,8 @@ Usage:
   python -m substituterank.evaluation.run_baselines benchmark --config configs/retrieval.yaml
   python -m substituterank.evaluation.run_baselines gate --config configs/retrieval.yaml --workdir /tmp/sr-s1-gate
   python -m substituterank.evaluation.run_baselines rrf --config configs/retrieval.yaml
+  python -m substituterank.evaluation.run_baselines build-reduced --config configs/pf.yaml   # E06 story 1
+  python -m substituterank.evaluation.run_baselines build-hnsw --config configs/pf.yaml      # E06 story 1
 
 Every ranked list comes from `SearchPipeline.search` (AD-2). Labels are read only from official-train rows,
 which hold `train` and `validation` (INV-3).
@@ -22,6 +24,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -36,9 +39,11 @@ from substituterank.evaluation.eval_data import data_dirs as _data_dirs
 from substituterank.evaluation.protocols import judged_lists, per_query_path, run_pa, run_pb, write_per_query
 from substituterank.evaluation.ranking import evaluate_ranking
 from substituterank.evaluation.report import build_comparison, build_report, render_comparisons
+from substituterank.inference.latency import merge, validation_queries
 from substituterank.inference.pipeline import IndexRefused, SearchPipeline, SearchRequest, catalog_info
 from substituterank.retrieval.bm25 import BM25Index, encode_corpus
-from substituterank.retrieval.dense import DenseIndex, DownloadNotApproved, Encoder, ensure_model
+from substituterank.retrieval.dense import (DenseIndex, DownloadNotApproved, Encoder, ann_recall, build_hnsw,
+                                            ensure_model, model_dir, truncate)
 from substituterank.retrieval.manifests import read_manifest, write_manifest
 
 PROTOCOLS = ["P-A", "P-B"]
@@ -441,10 +446,72 @@ def gate(cfg_path: Path, workdir: Path, experiments: Path, tracker: str | None =
     return 0 if passed else 1
 
 
+def _pf_pipeline_cfg(cfg: dict[str, Any]) -> dict[str, Any]:
+    return merge(load_config(cfg["pipeline_config"]), cfg.get("pipeline"))
+
+
+def build_reduced(cfg_path: Path, experiments: Path, argv: list[str] | None = None) -> list[Path]:
+    """E06 embedding-size experiment: each `indexes.reduced` entry truncates a flat index to `embedding_dim`
+    and re-normalizes (the query encoder applies the same `truncate`); no product is encoded again."""
+    cfg = load_config(cfg_path)
+    root = Path(_pf_pipeline_cfg(cfg).get("indexes_dir", "indexes"))
+    ctx = _start(cfg_path, cfg, experiments, "retrieval", "reduced-index-build", None, argv, probe())
+    outs, built = [], []
+    for spec in cfg["indexes"]["reduced"]:
+        src = DenseIndex.load(root / spec["source_index_id"])
+        t0 = time.monotonic()
+        vectors = truncate(src.vectors, int(spec["embedding_dim"]))
+        keep = {k: v for k, v in src.manifest.items() if k not in ("size_bytes", "id_map_sha256", "embeddings_sha256")}
+        manifest = {**keep, "index_id": spec["index_id"], "embedding_dim": int(spec["embedding_dim"]),
+                    "build_seconds": round(time.monotonic() - t0, 3), "source_index_id": spec["source_index_id"],
+                    "reduction": {"method": "truncate", "from_dim": int(src.manifest["embedding_dim"])}}
+        out = root / spec["index_id"]
+        shutil.rmtree(out, ignore_errors=True)
+        built.append(DenseIndex(vectors, src.keys, manifest).save(out))
+        outs.append(out)
+        _log(ctx, f"{spec['index_id']}: {manifest['embedding_dim']} dims from {spec['source_index_id']}")
+    ctx.record.update(selected_checkpoint=None, selection_reason="no selection: index build")
+    ctx.finish(outcome="success", metrics={"indexes": built})
+    return outs
+
+
+def build_hnsw_index(cfg_path: Path, experiments: Path, argv: list[str] | None = None) -> Path:
+    """E06-REQ-15: HNSW over a flat index's embeddings, with recall@k against that exact index measured on a
+    seeded sample of encoded validation queries and recorded in its CT-10 manifest."""
+    cfg = load_config(cfg_path)
+    spec, pcfg = cfg["indexes"]["hnsw"], _pf_pipeline_cfg(cfg)
+    root = Path(pcfg.get("indexes_dir", "indexes"))
+    ctx = _start(cfg_path, cfg, experiments, "retrieval", "hnsw-index-build", None, argv, probe())
+    flat = DenseIndex.load(root / spec["source_index_id"])
+    hnsw = build_hnsw(flat, index_id=spec["index_id"], m=int(spec["m"]), ef_construction=int(spec["ef_construction"]),
+                      ef_search=int(spec["ef_search"]))
+    _log(ctx, f"{spec['index_id']}: graph built in {hnsw.manifest['build_seconds']} s")
+    queries, split_hash = validation_queries(pcfg["data_config"])
+    ids = sorted(queries)
+    rng = np.random.default_rng(int(cfg["seed"]))
+    sample = [ids[i] for i in rng.permutation(len(ids))[:int(spec["recall_queries"])]]
+    dcfg = pcfg["dense"]
+    mdir = model_dir(dcfg, pcfg.get("models_dir", "models"))
+    model_m = read_manifest(mdir)
+    encoder = Encoder(mdir, max_seq_length=model_m["max_seq_len"], query_prefix=model_m["query_prefix"],
+                      pooling=model_m["pooling"], num_threads=dcfg.get("num_threads"),
+                      output_dim=flat.manifest["embedding_dim"])
+    recall = ann_recall(hnsw, flat, encoder.encode([queries[q] for q in sample], query=True), int(spec["recall_k"]))
+    out = root / spec["index_id"]
+    shutil.rmtree(out, ignore_errors=True)
+    manifest = hnsw.save(out)
+    ctx.record.update(split_manifest_sha256=split_hash, splits_read=["validation"],
+                      selected_checkpoint=None, selection_reason="no selection: index build")
+    _log(ctx, f"{spec['index_id']}: recall@{recall['k']} = {recall['recall']} over {recall['n_queries']} queries")
+    ctx.finish(outcome="success", metrics={"index_manifest": manifest})
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["build-b0", "build-b1", "benchmark", "gate", "rrf"])
+    parser.add_argument("command", choices=["build-b0", "build-b1", "benchmark", "gate", "rrf",
+                                                "build-reduced", "build-hnsw"])
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--experiments", default=Path("experiments"), type=Path)
     parser.add_argument("--tracker", default=None)
@@ -461,6 +528,10 @@ def main(argv: list[str] | None = None) -> int:
             build_b1(args.config, args.experiments, tracker, argv, approved_by=args.approved_by)
         elif args.command == "benchmark":
             print(f"run record: {benchmark(args.config, args.experiments, tracker, argv, args.systems)}")
+        elif args.command == "build-reduced":
+            print(f"indexes: {build_reduced(args.config, args.experiments, argv)}")
+        elif args.command == "build-hnsw":
+            print(f"index: {build_hnsw_index(args.config, args.experiments, argv)}")
         elif args.command == "rrf":
             print(f"run record: {tune_rrf(args.config, args.experiments, tracker, argv)}")
         else:

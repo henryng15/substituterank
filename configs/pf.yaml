@@ -1,0 +1,57 @@
+# E06 story 1: P-F latency harness (benchmarks/pf.py; CT-18, AD-22). Hashed into every P-F run record.
+# Latency is measured ONLY on the local serving machine, quiet (no index build, no other CPU job). Order of use:
+#   1. uv run python -m benchmarks.pf trace --config configs/pf.yaml
+#   2. uv run python -m benchmarks.pf run --config configs/pf.yaml --experiment <name>   (one per experiment below)
+#   3. after the quality runs exist: set each `quality` below, then `benchmarks.pf report --experiment <name> --runs ...`
+seed: 13
+data_config: configs/data.yaml
+pipeline_config: configs/retrieval.yaml         # base SearchPipeline config; `pipeline` and variants override it
+serving_hardware_run: experiments/20261222-035248-data-hardware-probe-s13   # S0 record (E01 1.1): CPU must match
+traces_dir: benchmarks/traces                   # CT-18: benchmarks/traces/<run_id>/trace.jsonl (git-ignored)
+trace:
+  file: benchmarks/query_traces/validation-s13-n300.jsonl   # JSONL {query_id, query} + .meta.json (sha256, seed)
+  seed: 13
+  n_queries: 300                                # 1 cold + 20 warm-up + 279 warm; p99 rests on ~3 requests
+replay:
+  system: B4                                    # B4 = RRF pool, top rerank_k reranked by the teacher (teacher-only)
+  top_k: 10
+  rerank_k: 20                                  # must be in {10, 20, 50, 100} (E06-REQ-14); set to B4's chosen K
+  warmup_requests: 20                           # warm requests after the cold one, left out of the percentiles
+  concurrency: 1                                # only sequential replay is built
+  num_threads: 6                                # torch threads; 6 measured fastest on this CPU (retrieval.yaml)
+  max_load_1m: 1.0                              # refuse (machine_busy) when the 1-minute load is higher; null: off
+pipeline:                                       # applied to every variant
+  dense:                                        # B2 fine-tuned retriever (B3 replaces it once frozen)
+    index_id: b2-bge-small-ft-flatip
+    artifact_id: bi_encoder-b2-bge-small-ft
+  rerank:
+    teacher_dir: models/teacher-b4-deberta-v3-base-esci   # pilot teacher; swap in the frozen B4/B5 when ready
+    deadline_ms: null                           # no deadline: measure the full teacher cost
+indexes:                                        # builders: run_baselines build-reduced / build-hnsw --config configs/pf.yaml
+  reduced:
+    - {source_index_id: b2-bge-small-ft-flatip, index_id: b2-bge-small-ft-flatip-d256, embedding_dim: 256}
+    - {source_index_id: b2-bge-small-ft-flatip, index_id: b2-bge-small-ft-flatip-d128, embedding_dim: 128}
+  hnsw: {source_index_id: b2-bge-small-ft-flatip, index_id: b2-bge-small-ft-hnsw-m32, m: 32,
+         ef_construction: 200, ef_search: 128, recall_k: 100, recall_queries: 1000}
+# quality: {file: <evaluation run>/metrics.json, ndcg@10: <dotted key>, recall@100: <dotted key>}; null: pending.
+#   teacher_report pool run: ndcg@10 "grid.rerank_k=20"; run_baselines benchmark run: "P-B/es.ndcg@10", "P-B/es.recall@100"
+experiments:
+  teacher_only:                                 # E06-REQ-19: the reference point
+    reference: teacher_only
+    variants:
+      teacher_only: {quality: null}
+  rerank_k:                                     # E06-REQ-13: K 10/20/50/100, everything else constant
+    rerank_k: [10, 20, 50, 100]
+    quality: null                               # e.g. {file: experiments/<b4-pool>/metrics.json, ndcg@10: "grid.rerank_k={k}"}
+  ann:                                          # exact vs HNSW, dense-only retrieval (B1 system on each index)
+    variants:
+      exact: {replay: {system: B1}, pipeline: {rerank: {teacher_dir: null}}, quality: null}
+      hnsw: {replay: {system: B1}, pipeline: {rerank: {teacher_dir: null}, dense: {index_id: b2-bge-small-ft-hnsw-m32}},
+             quality: null}
+  embedding_dim:                                # E06-REQ-17: full vs truncated dims, dense-only retrieval
+    variants:
+      d384: {replay: {system: B1}, pipeline: {rerank: {teacher_dir: null}}, quality: null}
+      d256: {replay: {system: B1}, quality: null,
+             pipeline: {rerank: {teacher_dir: null}, dense: {index_id: b2-bge-small-ft-flatip-d256, embedding_dim: 256}}}
+      d128: {replay: {system: B1}, quality: null,
+             pipeline: {rerank: {teacher_dir: null}, dense: {index_id: b2-bge-small-ft-flatip-d128, embedding_dim: 128}}}

@@ -49,3 +49,7 @@ wandb/
 /experiments/*/pod/data/
 *.npy
 /experiments/**/per_query/
+
+# P-F query traces hold ESCI query text (dataset content); CT-18 trace.jsonl rows hold IDs only
+/benchmarks/query_traces/
+/benchmarks/traces/*/queries.jsonl
