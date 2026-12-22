@@ -22,7 +22,7 @@ JOBS = [REPO_ROOT / "configs" / "jobs" / "teacher-cache.yaml", REPO_ROOT / "conf
 def test_pod_launch_requires_approval_and_cap(tmp_path: Path, monkeypatch, job_file: Path):
     repo, cfg_path, _ = _setup(tmp_path, monkeypatch)
     shipped = yaml.safe_load(job_file.read_text())
-    assert shipped["pilot_run"] is None  # not launched by this story: no measured pre-estimate yet
+    shipped["pilot_run"] = None  # the no-pre-estimate case; a shipped job may already name its measured smoke
     base_cfg = yaml.safe_load(cfg_path.read_text())
     gql = FakeGql()
     cases = [(lambda c, j: None, "pre-estimate"),                                    # as shipped
