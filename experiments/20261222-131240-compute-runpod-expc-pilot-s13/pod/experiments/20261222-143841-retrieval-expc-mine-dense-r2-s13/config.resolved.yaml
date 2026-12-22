@@ -1,0 +1,80 @@
+bm25:
+  index_id: b0-bm25
+compare:
+  b1_run: null
+  label_sets:
+    e:
+    - E
+    es:
+    - E
+    - S
+data_config: configs/data.yaml
+dense:
+  artifact_id: bi_encoder-b3-expc-r2-bge-small-ft
+  batch_size: 64
+  index_id: b3-expc-r2-bge-small-ft-flatip
+  max_seq_length: 256
+  model_dir: null
+  model_id: BAAI/bge-small-en-v1.5
+  num_threads: 6
+  pooling: cls
+  query_prefix: 'Represent this sentence for searching relevant passages: '
+  revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+downloads:
+  approved_by: null
+evaluation_config: configs/evaluation.yaml
+indexes_dir: indexes
+models_dir: models
+negatives:
+  constraints:
+    attribute_store: data/processed/attributes/rules-v0.parquet
+    schema: configs/attributes.yaml
+  dir: data/processed/negatives/expc-dense-r2
+  margin_grid:
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  max_rounds: 3
+  parity_with: configs/b2.yaml
+  per_query: 8
+  previous_run: experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13
+  round: 2
+  source: dense
+  top_k: 100
+  unjudged_below_margin: keep
+seed: 13
+seeds:
+- 13
+- 17
+- 19
+selection:
+  checkpoints: epoch_end
+  metric: recall@100
+  protocol: P-B
+  relevant_labels:
+  - E
+  - S
+  split: validation
+  top_k: 100
+tracker: mlflow
+train:
+  amp: true
+  base_artifact_id: bi_encoder-bge-small-en-v1.5-pretrained
+  base_model_dir: null
+  batch_size: 64
+  challenge_freeze_manifest: null
+  checkpoint_every: 200
+  device: cpu
+  epochs: 2
+  learning_rate: 2.0e-05
+  max_grad_norm: 1.0
+  max_pairs: 50000
+  multi_positive_form: one_row_per_positive
+  positive_policy: e_plus_weighted_s
+  rung: pilot
+  shared_encoder: true
+  temperature: 0.05
+  w_s: 0.5
+  warmup_ratio: 0.1
+  weight_decay: 0.01

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-131558-retrieval-expc-rounds-s13",
+  "capability": "retrieval",
+  "command": [
+    "/workspace/sr/.venv-pod/bin/python",
+    "-m",
+    "__main__",
+    "--config",
+    "configs/expc.yaml",
+    "--rung",
+    "pilot",
+    "--device",
+    "cuda",
+    "--tracker",
+    "none"
+  ],
+  "git_commit": null,
+  "git_dirty": true,
+  "config_file": "configs/expc.yaml",
+  "config_sha256": "43f48d8a1b4bc3d8abc82379f9dc9030f638a2115c4a602c3561fa8db3f03a1a",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz",
+    "logical_cpus": 48,
+    "ram_gb": 251.8,
+    "free_disk_gb": 23.6,
+    "os": "Linux",
+    "kernel": "6.8.0-48-generic",
+    "python_version": "3.12.16",
+    "wsl": false,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "vram_mib": 20475
+    },
+    "gpu_passthrough": "visible"
+  },
+  "library_versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": null
+  },
+  "started_at": "2026-12-22T13:15:58Z",
+  "ended_at": "2026-12-22T17:23:56Z",
+  "wall_seconds": 14877.554,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": "round-3/step-001564",
+  "selection_reason": "max validation P-B recall@100 over rounds [1, 2, 3], stopping at the first round that does not raise it: round 3 = 0.570752",
+  "validation_metrics": {
+    "round-1": {
+      "recall@100": 0.5689710991622039,
+      "ndcg@10": 0.38578444530968403
+    },
+    "round-2": {
+      "recall@100": 0.5696609486927573,
+      "ndcg@10": 0.38662353111891873
+    },
+    "round-3": {
+      "recall@100": 0.570751948116393,
+      "ndcg@10": 0.3871386756753148
+    }
+  },
+  "per_query_outputs": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/per_query/P-B-validation.jsonl",
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "max_rounds": 3,
+  "rung": "pilot",
+  "rounds": [
+    {
+      "round": 1,
+      "previous_run": "experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13",
+      "mining_run": "experiments/20261222-131604-retrieval-expc-mine-dense-r1-s13",
+      "train_run": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13",
+      "negative_set": "data/processed/negatives/expc-dense-r1",
+      "index_id": "b3-expc-r1-bge-small-ft-flatip",
+      "validation": {
+        "recall@100": 0.5689710991622039,
+        "ndcg@10": 0.38578444530968403
+      }
+    },
+    {
+      "round": 2,
+      "previous_run": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13",
+      "mining_run": "experiments/20261222-143841-retrieval-expc-mine-dense-r2-s13",
+      "train_run": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13",
+      "negative_set": "data/processed/negatives/expc-dense-r2",
+      "index_id": "b3-expc-r2-bge-small-ft-flatip",
+      "validation": {
+        "recall@100": 0.5696609486927573,
+        "ndcg@10": 0.38662353111891873
+      }
+    },
+    {
+      "round": 3,
+      "previous_run": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13",
+      "mining_run": "experiments/20261222-160114-retrieval-expc-mine-dense-r3-s13",
+      "train_run": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13",
+      "negative_set": "data/processed/negatives/expc-dense-r3",
+      "index_id": "b3-expc-r3-bge-small-ft-flatip",
+      "validation": {
+        "recall@100": 0.570751948116393,
+        "ndcg@10": 0.3871386756753148
+      }
+    }
+  ],
+  "selected_round": 3,
+  "selected_train_run": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13",
+  "model_artifact_id": "bi_encoder-b3-expc-r3-bge-small-ft",
+  "index_id": "b3-expc-r3-bge-small-ft-flatip",
+  "splits_read": [
+    "train",
+    "validation"
+  ]
+}

@@ -1,0 +1,3 @@
+2026-12-22T16:01:24Z 34245 train queries, 50000 positive rows
+2026-12-22T16:07:48Z CT-06 parses of the train queries: {'empty': 32256, 'parsed': 1989, 'with_hard_constraint': 1989}
+2026-12-22T16:07:52Z max validation youden_j of the false-negative margin rule over margins [0.02, 0.05, 0.1, 0.2]: margin 0.05 = 0.157999

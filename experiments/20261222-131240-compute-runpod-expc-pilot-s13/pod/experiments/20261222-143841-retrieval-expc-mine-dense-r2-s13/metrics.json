@@ -1,0 +1,163 @@
+{
+  "negative_set": {
+    "anchor": "lowest-scoring sampled positive of the query",
+    "catalog_sha256": "1431e3c88a35bc9965254117005036f866ade09d9716b169dc9e0b9270f5fd71",
+    "challenge_check": "no challenge set frozen yet (CT-16); nothing to exclude",
+    "config_sha256": "be7c50cbcddb8bcf63b39f9c5114e6c8ab399526183846365fd18f37d4babfae",
+    "constraints": {
+      "attribute_store": "data/processed/attributes/rules-v0.parquet",
+      "attribute_store_sha256": "a995240f5e629d1814e542f7e97c568e7ff141b7931e444c77cdaf65a62dfd0d",
+      "product_extractor_version": [
+        "rules-v0"
+      ],
+      "query_extractor_version": "rules-v0",
+      "schema": "configs/attributes.yaml",
+      "schema_version": "v0"
+    },
+    "drop_counts": {
+      "false_negative_margin": 2160437,
+      "per_query_cap": 658333,
+      "suitable_judged": 356172,
+      "unknown_state": 150264
+    },
+    "false_negative_margin": 0.05,
+    "file": "negatives.jsonl",
+    "index_id": "b3-expc-r1-bge-small-ft-flatip",
+    "index_id_map_sha256": "6f3e2b9eefc49dcb8ed1a94f0d16b792ffce5c17732e99a541956d1590ba2a79",
+    "kept_counts": {
+      "judged_unsuitable": 51,
+      "unjudged_below_margin": 1097,
+      "verified_violation": 678
+    },
+    "label_evaluator_disagreements": {
+      "examples": [
+        {
+          "label": "E",
+          "product_id": "B07PQ6LFMX",
+          "query_id": "100685"
+        },
+        {
+          "label": "E",
+          "product_id": "B07TJWFMSV",
+          "query_id": "100685"
+        },
+        {
+          "label": "E",
+          "product_id": "B074FTBV8Q",
+          "query_id": "100685"
+        },
+        {
+          "label": "S",
+          "product_id": "B07BJ2VXLQ",
+          "query_id": "104746"
+        },
+        {
+          "label": "S",
+          "product_id": "B07GKNPK1H",
+          "query_id": "104746"
+        },
+        {
+          "label": "S",
+          "product_id": "B00NQOBUYM",
+          "query_id": "105945"
+        },
+        {
+          "label": "S",
+          "product_id": "B074T6679Z",
+          "query_id": "105965"
+        },
+        {
+          "label": "E",
+          "product_id": "B085M7NVGR",
+          "query_id": "105993"
+        },
+        {
+          "label": "E",
+          "product_id": "B000GATUT6",
+          "query_id": "1062"
+        },
+        {
+          "label": "S",
+          "product_id": "B07VFMVN2S",
+          "query_id": "106282"
+        },
+        {
+          "label": "E",
+          "product_id": "B07DMGGSPR",
+          "query_id": "108195"
+        },
+        {
+          "label": "S",
+          "product_id": "B07G3HNHJZ",
+          "query_id": "109011"
+        },
+        {
+          "label": "S",
+          "product_id": "B083HB2LWR",
+          "query_id": "109011"
+        },
+        {
+          "label": "E",
+          "product_id": "B07T745LPZ",
+          "query_id": "109041"
+        },
+        {
+          "label": "S",
+          "product_id": "B07T745LPZ",
+          "query_id": "109042"
+        },
+        {
+          "label": "S",
+          "product_id": "B07Y7PDQ4N",
+          "query_id": "109042"
+        },
+        {
+          "label": "S",
+          "product_id": "B07D55BHT4",
+          "query_id": "109042"
+        },
+        {
+          "label": "S",
+          "product_id": "B07GZWMGZ2",
+          "query_id": "109063"
+        },
+        {
+          "label": "E",
+          "product_id": "B07PKQSLZ4",
+          "query_id": "109314"
+        },
+        {
+          "label": "E",
+          "product_id": "B06XD9P7DD",
+          "query_id": "1111"
+        }
+      ],
+      "n": 451
+    },
+    "n_negatives": 99294,
+    "n_queries": 34245,
+    "n_queries_with_negatives": 14020,
+    "n_queries_with_states": 1989,
+    "parse_status_counts": {
+      "empty": 32256,
+      "parsed": 1989,
+      "with_hard_constraint": 1989
+    },
+    "per_query": 8,
+    "previous_run_id": "20261222-132254-retrieval-expc-train-pilot-r1-s13",
+    "round": 2,
+    "run_id": "20261222-143841-retrieval-expc-mine-dense-r2-s13",
+    "selection_reason": "max validation youden_j of the false-negative margin rule over margins [0.02, 0.05, 0.1, 0.2]: margin 0.05 = 0.157916",
+    "sha256": "4d2a918d3b7776f8288056b3d91b8e45c5f67c0add3e3123967d9652c39478be",
+    "source": "dense",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "top_k": 100,
+    "unjudged_below_margin": "keep"
+  },
+  "youden_j": {
+    "0.02": 0.14476020533996925,
+    "0.05": 0.1579158075604189,
+    "0.1": 0.12745275825085733,
+    "0.2": 0.04166449753782708
+  }
+}

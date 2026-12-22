@@ -1,0 +1,1124 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-131240-compute-runpod-expc-pilot-s13",
+  "capability": "compute",
+  "command": [
+    "<repo>/src/substituterank/compute/runpod.py",
+    "launch",
+    "--job",
+    "configs/jobs/expc-pilot.yaml"
+  ],
+  "git_commit": "596b2dbf92a6e6be024d019b9b4154520285ad4a",
+  "git_dirty": false,
+  "config_file": "configs/jobs/expc-pilot.yaml",
+  "config_sha256": "2a9bfe23f4d4a0ad1a8c8539e8bc815c0404c6709128e4f577019e187843506f",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": null,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T13:12:40Z",
+  "ended_at": "2026-12-22T17:35:10Z",
+  "wall_seconds": 15749.755,
+  "seconds_per_step": 3.530403,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "uploads": [
+    {
+      "name": "code.tar.gz",
+      "sha256": "10a00195e26b3b10734a8f70e0fc8157672a68da1dcca1ef19b875dcae1c9a54"
+    },
+    {
+      "name": "data/processed/data_quality.json",
+      "sha256": "4abc5880492017f0fc78f978a09de6736d30bad8b5de9fe12a56cf3e321b6bcb"
+    },
+    {
+      "name": "data/processed/products_serialized_v1.parquet",
+      "sha256": "8939d1e9e3414d9774c6b676bb7c622c644fa880da9deee00da44e451bda541a"
+    },
+    {
+      "name": "data/processed/examples.parquet",
+      "sha256": "8e9a13598443abe20032df4c1120c25ac603c65c877d816fff1e325e550b7aac"
+    },
+    {
+      "name": "data/processed/splits/MANIFEST.json",
+      "sha256": "13f20fc8343ec5bcafbafe831e653e0194a318d9de1425751c040f7d4577f357"
+    },
+    {
+      "name": "data/processed/splits/test_official.txt",
+      "sha256": "af5d031a004d4e0233d45b976a345197d491a01f1253eb992b74f098fada8d45"
+    },
+    {
+      "name": "data/processed/splits/test_unseen_product.txt",
+      "sha256": "714d9069f8cd9e78e053b11971821f76e493dd8046fb7695dc2219caa653dd9a"
+    },
+    {
+      "name": "data/processed/splits/train.txt",
+      "sha256": "aa472caccb26fc90b2b8946078c65f416e89c2ed78cf91cf404068de15c9b3f8"
+    },
+    {
+      "name": "data/processed/splits/unseen_product_ids.txt",
+      "sha256": "aaecd3fc04d0cc948162cd8b70bc1319aecc4a9e7932541f14bba183b5e299d2"
+    },
+    {
+      "name": "data/processed/splits/validation.txt",
+      "sha256": "676cac70f6a304bde053c8b9c3e2c8d286ba87c5835f4d63dcfcfdd0ab4cc994"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/1_Pooling/config.json",
+      "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/MANIFEST.json",
+      "sha256": "fc9c96d3bb98383c60dee1360233227bc42199a82a20e8ec79ddfd7b4a4226b0"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/config.json",
+      "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/config_sentence_transformers.json",
+      "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/model.safetensors",
+      "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/modules.json",
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/sentence_bert_config.json",
+      "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/special_tokens_map.json",
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer_config.json",
+      "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+    },
+    {
+      "name": "models/bi_encoder-bge-small-en-v1.5-pretrained/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    {
+      "name": "data/processed/attributes/rules-v0.parquet",
+      "sha256": "a995240f5e629d1814e542f7e97c568e7ff141b7931e444c77cdaf65a62dfd0d"
+    },
+    {
+      "name": "experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/run.json",
+      "sha256": "348e20a19c746b387bd048358c24fd120a92e62008aed25b1343321582182e71"
+    },
+    {
+      "name": "indexes/b2-bge-small-ft-flatip/MANIFEST.json",
+      "sha256": "3dcc5f18be8157696f5eafe8ea0aed83f3968b3f8a92dfe950aaac9bbf73c057"
+    },
+    {
+      "name": "indexes/b2-bge-small-ft-flatip/id_map.tsv",
+      "sha256": "6f3e2b9eefc49dcb8ed1a94f0d16b792ffce5c17732e99a541956d1590ba2a79"
+    },
+    {
+      "name": "indexes/b2-bge-small-ft-flatip/embeddings.npy",
+      "sha256": "4ed1bbbc882c7359a35bb99fd07c70105bf7654d6c0bfe10fc50ac3840048c1d"
+    },
+    {
+      "name": "models/bi_encoder-b2-bge-small-ft/MANIFEST.json",
+      "sha256": "12a85701fb389d37b03c82b79230c87dc0c3bfbc1532a521919f02a5a8e2679d"
+    },
+    {
+      "name": "models/bi_encoder-b2-bge-small-ft/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "models/bi_encoder-b2-bge-small-ft/model.safetensors",
+      "sha256": "7dae9358364edc3fe60f4fc3068e4480edadd5a019b353bf1d91ac5b6802f608"
+    },
+    {
+      "name": "models/bi_encoder-b2-bge-small-ft/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "models/bi_encoder-b2-bge-small-ft/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    }
+  ],
+  "pulled_files": [
+    {
+      "name": "experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/run.json",
+      "sha256": "348e20a19c746b387bd048358c24fd120a92e62008aed25b1343321582182e71"
+    },
+    {
+      "name": "experiments/pod-timeline.log",
+      "sha256": "b70d8dd9a1d6ccbd80a829cabe1de27298faeba6848239751472fcebd2a3b62b"
+    },
+    {
+      "name": "experiments/pod-bootstrap.log",
+      "sha256": "45d2c9dd3102018f76e897f329b29d2da2c9999cdec7529dfc16e98822975708"
+    },
+    {
+      "name": "experiments/gpu-tests.log",
+      "sha256": "e46dff0c62a8bad256aed26782a29ea187cf04d0ca0ae123cdee8771fb0c02a1"
+    },
+    {
+      "name": "experiments/train-stdout.log",
+      "sha256": "f0f47d4193604d213d5696441bac22012e6c1a15b67145f328c56abd5829a252"
+    },
+    {
+      "name": "experiments/20261222-131558-retrieval-expc-rounds-s13/round-1.yaml",
+      "sha256": "80ae1cb518f88ff11b2af34675e4d37753c1cb10e28c0dba1db3c763d8f03528"
+    },
+    {
+      "name": "experiments/20261222-131558-retrieval-expc-rounds-s13/round-2.yaml",
+      "sha256": "25ac0afe70a17cec8040142f58401820f9b69c435c591276f9626d22449e3a73"
+    },
+    {
+      "name": "experiments/20261222-131558-retrieval-expc-rounds-s13/round-3.yaml",
+      "sha256": "eea36bc6ef75bb9163d7040e22a7d4d6ad4e43840269fb972b6b9d4aaec9c2d5"
+    },
+    {
+      "name": "experiments/20261222-131558-retrieval-expc-rounds-s13/config.resolved.yaml",
+      "sha256": "0a8522d14faf6509ebf98dc5f34dd0cbde97921f69ae611c20cdbe9d89864807"
+    },
+    {
+      "name": "experiments/20261222-131558-retrieval-expc-rounds-s13/log.txt",
+      "sha256": "9f11f3587eadc7c4b25fdebc34c2e2f040eb89ce0a362146a7f4a724d13078e0"
+    },
+    {
+      "name": "experiments/20261222-131558-retrieval-expc-rounds-s13/metrics.json",
+      "sha256": "a798b70d467f667ddbe7b0c671114bd7b694694255bfef67e01bb4493a69c399"
+    },
+    {
+      "name": "experiments/20261222-131558-retrieval-expc-rounds-s13/run.json",
+      "sha256": "240311d032691312bd8e37a96d351821b348db99a4531300c4a50c8ce25d0fc5"
+    },
+    {
+      "name": "experiments/20261222-131604-retrieval-expc-mine-dense-r1-s13/config.resolved.yaml",
+      "sha256": "0a8522d14faf6509ebf98dc5f34dd0cbde97921f69ae611c20cdbe9d89864807"
+    },
+    {
+      "name": "experiments/20261222-131604-retrieval-expc-mine-dense-r1-s13/log.txt",
+      "sha256": "87e39c9fc552917e7b5bed288f0d47048178a10e99f9e8d4b25fb9524b1a47ba"
+    },
+    {
+      "name": "experiments/20261222-131604-retrieval-expc-mine-dense-r1-s13/metrics.json",
+      "sha256": "a7149bd1930c118a470f068287bd03011b53aaf2f2453579d2efdd6f619b7b41"
+    },
+    {
+      "name": "experiments/20261222-131604-retrieval-expc-mine-dense-r1-s13/run.json",
+      "sha256": "db8f88d7a336732746a0870467fdb54216fad554586c70b4d83809566abac604"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000200/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000200/model.safetensors",
+      "sha256": "7cd7ebb6374a969c5d6ae865114c19a65eeba191fe5742ed19e10cacc552bc88"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000200/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000200/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000200/trainer_state.pt",
+      "sha256": "d132d3fccbe7285befa41f3a9a0ca26c3975fee13f0792e406234d873c5f5f4f"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000200/checkpoint.json",
+      "sha256": "a1f564e69e95a4e2c85862109869295a996f0652ac50d9e282d7c99c2bbdf3e7"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000400/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000400/model.safetensors",
+      "sha256": "898e967fb29457ca1da8af26d1ca693e060b3758a577093cc0aec1824c0ce53f"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000400/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000400/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000400/trainer_state.pt",
+      "sha256": "3e70ec2dd57c7c358df288d2923953dbbf0940c5ab039d4adfa752a64f2ab5c6"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000400/checkpoint.json",
+      "sha256": "f182e7a09338fe1f41bb0038039622f9d1caa6b42e44177e9c4f41b9297b5f66"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000600/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000600/model.safetensors",
+      "sha256": "c5b04ab445f4206bb25ade2b9f71db20bf8f37bc0e63aee0eefb9ee155202ca6"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000600/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000600/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000600/trainer_state.pt",
+      "sha256": "13a9d2b9021394532207ee902e7a44ba71addda71f594d0a51a02e8cc7f0f6e0"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000600/checkpoint.json",
+      "sha256": "a5c8c6d630d651bd3e9bf9c685223f198f0923de46a5e654faff927361174065"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000782/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000782/model.safetensors",
+      "sha256": "55d7319cdce045c780c66f31e3e8b42ab070a0bbb29a101e609647ae7215751a"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000782/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000782/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000782/trainer_state.pt",
+      "sha256": "2655062143cc2d82f6de92eeef8e926264a33fb1f32e449c620884ac825f6881"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000782/checkpoint.json",
+      "sha256": "660dff74e254a6815d4f91bdbd1233e23969e413634424fe97f51b4200901f38"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000800/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000800/model.safetensors",
+      "sha256": "3321b798174d59f636c6fde6535a453913ceda4991cb2f4da33ad3c23450bfe1"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000800/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000800/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000800/trainer_state.pt",
+      "sha256": "8cb7651f1bf70349f9bec04f4da050de0de6cb0556816da1ec8c274a4e9150be"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-000800/checkpoint.json",
+      "sha256": "500cd345d90d6fa97950e3e916759fc89036bcab0e8a21dd0753840dfff2140d"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001000/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001000/model.safetensors",
+      "sha256": "f22c0367cd07435db9fc760baf6215f0e62cfa122e345cf79a1379fa06e06219"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001000/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001000/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001000/trainer_state.pt",
+      "sha256": "3ee0a6177598ddfb032f5b1010a5e7a5c36298a7f0acea795d2c3f580e16166c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001000/checkpoint.json",
+      "sha256": "f486219715508742ab16d660fe9480f19aad47a3531ac16c2874fc2b7e78b92f"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001200/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001200/model.safetensors",
+      "sha256": "0df6e0700306978941290f6535f28f1b8aa51ea0e7d7a6df6da752fc8fdfa6f2"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001200/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001200/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001200/trainer_state.pt",
+      "sha256": "f5bf8240d24bd8148b3bdb52de5838184aff4e189c046dd7d7f9dfdd60abbfc8"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001200/checkpoint.json",
+      "sha256": "9c474f36523c6acb6b83293d2ce407550d85921cbde3bbad419ab306ac5be575"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001400/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001400/model.safetensors",
+      "sha256": "7ff2e9a3edd0812db39f6a306afc64eed355d2ebb9610ee058922161f659fe3e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001400/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001400/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001400/trainer_state.pt",
+      "sha256": "8c32f026e637fe73a19ef7c281e9d7ec984e950fc4ae6ffbdc0c7db213b7c22f"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001400/checkpoint.json",
+      "sha256": "6a171f5c8f788d7ac5c8449082665d637a18b13db58c2a2dfbd8bf4072431414"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001564/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001564/model.safetensors",
+      "sha256": "49544090cbc12bbbe966db642ce7a969db85ba592ccd74ce2490957040bf391c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001564/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001564/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001564/trainer_state.pt",
+      "sha256": "43f07d47526294f1dee32b3d5de4b712e819ecbc3527a9549419b635940832a7"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/checkpoints/step-001564/checkpoint.json",
+      "sha256": "709df131e004760bccc880252f6011176fedeb34739219545ac9e49e44eb89c8"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/curves.jsonl",
+      "sha256": "a25bc6a5116af71a2f9eb9c959d31258a87831cb0059b6d73367d5334d1ab8d0"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/per_query/P-B-validation.jsonl",
+      "sha256": "3516066a0dc0dcdef5bb36839a35026a2d2f575a9b56259ba73dbd20b197023f"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/config.resolved.yaml",
+      "sha256": "1e17ffb2f132e545da04585ffda1b4f7f0f2da2d318d454a05b72e213c22c3ad"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/log.txt",
+      "sha256": "9f5b6cbfaf36992b0b6582152c09d77879c05c75ba7c0ff11fedb410e46c2a6e"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/metrics.json",
+      "sha256": "f9abd4d4995f69d05bae7ddaa7e9a8a538f352cf3f074a0d0ecab089068ec202"
+    },
+    {
+      "name": "experiments/20261222-132254-retrieval-expc-train-pilot-r1-s13/run.json",
+      "sha256": "4b873b5634d0a1819a39c604487836823683a20f5d5e48d03466c772dc37f322"
+    },
+    {
+      "name": "experiments/20261222-143841-retrieval-expc-mine-dense-r2-s13/config.resolved.yaml",
+      "sha256": "037dac70471f049d6a30360c00e89323a70b2f6600cce11a6418c352ba2ff743"
+    },
+    {
+      "name": "experiments/20261222-143841-retrieval-expc-mine-dense-r2-s13/log.txt",
+      "sha256": "814b84785b20ec15eff0c6483ab015533de8b77a63be7ea521bdfa682dd9944d"
+    },
+    {
+      "name": "experiments/20261222-143841-retrieval-expc-mine-dense-r2-s13/metrics.json",
+      "sha256": "1295fc9cdcbf91dd6c920c190df142ea688a149911154b832cd92eb22fe97493"
+    },
+    {
+      "name": "experiments/20261222-143841-retrieval-expc-mine-dense-r2-s13/run.json",
+      "sha256": "01b26879f9b18fee85f47b3f7056dafe4a287b178dfee97a56d1d867f07b7459"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000200/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000200/model.safetensors",
+      "sha256": "5a8a31e9da2b035889c9b6eaf1402721ea12c64d4e00c97bdbc9c1a96ca0c7c6"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000200/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000200/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000200/trainer_state.pt",
+      "sha256": "07642b7f90d1ec0acc97940df5ae0a703f1bfd94d992d194a6f85472ef068dfe"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000200/checkpoint.json",
+      "sha256": "a1f564e69e95a4e2c85862109869295a996f0652ac50d9e282d7c99c2bbdf3e7"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000400/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000400/model.safetensors",
+      "sha256": "2cc7627fbe315ddbaca4bc5797c241f9dbb69d13a984d35c259d4d732e6e1017"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000400/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000400/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000400/trainer_state.pt",
+      "sha256": "d95d1452f0c0742ac10e9fdf7bdc4ffa4033319472f9fcac0497bf20d72a3e02"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000400/checkpoint.json",
+      "sha256": "f182e7a09338fe1f41bb0038039622f9d1caa6b42e44177e9c4f41b9297b5f66"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000600/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000600/model.safetensors",
+      "sha256": "9ddfd685fab70d867181ef152e783079a23f530feef6a1c9cdeb4e58ef086d3e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000600/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000600/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000600/trainer_state.pt",
+      "sha256": "b7f3eb1e22fbbb1cdc6a44f1908c13ac86ccb65f713e8abb585957d56506296f"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000600/checkpoint.json",
+      "sha256": "a5c8c6d630d651bd3e9bf9c685223f198f0923de46a5e654faff927361174065"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000782/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000782/model.safetensors",
+      "sha256": "966a646985844d2cde52eb5dd9b9122c0496e7ec66b494b197a64b4d7ea227f8"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000782/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000782/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000782/trainer_state.pt",
+      "sha256": "36a8c9d09961df86993808ae7e60fec515eda6e599036838311168a91d4cf685"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000782/checkpoint.json",
+      "sha256": "660dff74e254a6815d4f91bdbd1233e23969e413634424fe97f51b4200901f38"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000800/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000800/model.safetensors",
+      "sha256": "bfff535f51ad876a79a92064d186e91acf7eab35200a08bfa133deb0e3e0cb85"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000800/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000800/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000800/trainer_state.pt",
+      "sha256": "972f24d8ce297a6cb9d3a293c89aaba9d2b3b0f3e4e15139f1949cdaba960d66"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-000800/checkpoint.json",
+      "sha256": "500cd345d90d6fa97950e3e916759fc89036bcab0e8a21dd0753840dfff2140d"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001000/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001000/model.safetensors",
+      "sha256": "a4b5d3968d83f01dfdac2b2d6c1adb80264d787849e2d7c1e71ac9a4c130b473"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001000/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001000/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001000/trainer_state.pt",
+      "sha256": "2131a48476ee55efab1f559d72ed470e0f34b379d89ae6a18e769e65ebc991d4"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001000/checkpoint.json",
+      "sha256": "f486219715508742ab16d660fe9480f19aad47a3531ac16c2874fc2b7e78b92f"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001200/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001200/model.safetensors",
+      "sha256": "61428b761dc15272d017c1b9f2a8d024f1554103d5b4fb6364c8f91b3e92ef28"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001200/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001200/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001200/trainer_state.pt",
+      "sha256": "e9a05865be794b2553ec93c40d201f74320443c87785faa5e3d02229adae21bb"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001200/checkpoint.json",
+      "sha256": "9c474f36523c6acb6b83293d2ce407550d85921cbde3bbad419ab306ac5be575"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001400/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001400/model.safetensors",
+      "sha256": "e280a59c9c0a4b9a2c566b55b3230e10ccec1b77090220a3e5422bf9936d990b"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001400/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001400/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001400/trainer_state.pt",
+      "sha256": "fa935c3f5c34671a2d07d18721a22a735bf4c07143471c7554059a8b3a1ee240"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001400/checkpoint.json",
+      "sha256": "6a171f5c8f788d7ac5c8449082665d637a18b13db58c2a2dfbd8bf4072431414"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001564/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001564/model.safetensors",
+      "sha256": "f5beb005eca239e79704a75da48eb4ed7348215c0c443d30f55106ae09e88d55"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001564/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001564/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001564/trainer_state.pt",
+      "sha256": "655db328d0232145368ab09f6fba646329ecc022d4562c955b27e0eceb679fdd"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/checkpoints/step-001564/checkpoint.json",
+      "sha256": "709df131e004760bccc880252f6011176fedeb34739219545ac9e49e44eb89c8"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/curves.jsonl",
+      "sha256": "577ab92f7bef6a2895aa0babc811ee7489b4dfb74965074e6cd5b7dd1e868465"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/per_query/P-B-validation.jsonl",
+      "sha256": "97d9ba0c91d57d59fa375ef66d7ea2d982a174953dfc59912907aab23c2a88c0"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/config.resolved.yaml",
+      "sha256": "96e4c17fb248620cb269e6f2821037a9fcd63e7f6556517318e7e4674ec52d98"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/log.txt",
+      "sha256": "dfbb334d62b361c78918a91c60c4596a18650291034ed50a0f639d8039ab0b21"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/metrics.json",
+      "sha256": "44379efb7e26963532b40ec5a518da384cd839923ec80ed6b433b0f2c130a4c7"
+    },
+    {
+      "name": "experiments/20261222-144530-retrieval-expc-train-pilot-r2-s13/run.json",
+      "sha256": "c5198dc61eb90e62f35aceca1838ec4596ef1293ec565cb07f28fdc164be0ee2"
+    },
+    {
+      "name": "experiments/20261222-160114-retrieval-expc-mine-dense-r3-s13/config.resolved.yaml",
+      "sha256": "9e7cd5d9f8bb2d6b928049bb79c3f6063252ae24b4595a72ad197f5ec7cb2f6e"
+    },
+    {
+      "name": "experiments/20261222-160114-retrieval-expc-mine-dense-r3-s13/log.txt",
+      "sha256": "bd93ae7af80309b3bacf58d659b7da72be2ed202caa66d966e60705a4cc7674c"
+    },
+    {
+      "name": "experiments/20261222-160114-retrieval-expc-mine-dense-r3-s13/metrics.json",
+      "sha256": "89d717204a4f367477d745db62bab2187567e8062c48e822184e3aad9ae93868"
+    },
+    {
+      "name": "experiments/20261222-160114-retrieval-expc-mine-dense-r3-s13/run.json",
+      "sha256": "c31eb2735e711b84fa650288726339d39314118f539da6eca020d594fd2f3af1"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000200/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000200/model.safetensors",
+      "sha256": "617f5969f8b0c95f1000d2c936f87b90868fe6160c46129a6109a97d9efa1e35"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000200/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000200/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000200/trainer_state.pt",
+      "sha256": "0a70d365a37dbfce60eca6ec04bb45a53a88395cb94d30626a5b44f5d5f6c16c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000200/checkpoint.json",
+      "sha256": "a1f564e69e95a4e2c85862109869295a996f0652ac50d9e282d7c99c2bbdf3e7"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000400/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000400/model.safetensors",
+      "sha256": "6dd8ad1f8bb47d0ee76bcf81adfd6fa04336a8d0ecb52cd37f97f7b4c27ca33f"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000400/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000400/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000400/trainer_state.pt",
+      "sha256": "bb2c819421d1e2bd4a36348643b9432a5ed574cb9799c44ad363b2403a2eb731"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000400/checkpoint.json",
+      "sha256": "f182e7a09338fe1f41bb0038039622f9d1caa6b42e44177e9c4f41b9297b5f66"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000600/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000600/model.safetensors",
+      "sha256": "5d3ee4b4c1246f55aa82f63e453da33058c850d227cccd91f3239908eab9cfce"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000600/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000600/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000600/trainer_state.pt",
+      "sha256": "2ad0e12ec35d2648bed2b7330e1470484e87a729e5d2d468d9da1c77f3d8f251"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000600/checkpoint.json",
+      "sha256": "a5c8c6d630d651bd3e9bf9c685223f198f0923de46a5e654faff927361174065"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000782/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000782/model.safetensors",
+      "sha256": "d755e0ba5ea81e259a4fccae0cba7504606428fd24d61743e862517b68340d78"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000782/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000782/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000782/trainer_state.pt",
+      "sha256": "3aa4fda7a4b6c515e2610c1431a76ba14bd08addf1818df3f3ad95855e09ea19"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000782/checkpoint.json",
+      "sha256": "660dff74e254a6815d4f91bdbd1233e23969e413634424fe97f51b4200901f38"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000800/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000800/model.safetensors",
+      "sha256": "d4e55226cadcb25cb9caa29b248f1e65a1d79d0b1db18c2a30dbffd91c76fa11"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000800/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000800/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000800/trainer_state.pt",
+      "sha256": "94bd1a5c97d70ec28d1cfd8e6f55b16d8c53099bfff5f598b6a304b686fa8700"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-000800/checkpoint.json",
+      "sha256": "500cd345d90d6fa97950e3e916759fc89036bcab0e8a21dd0753840dfff2140d"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001000/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001000/model.safetensors",
+      "sha256": "db8902876f54dcea7bc40cc6e2b4bc3953c7e0e92eb9a3bde273f502c647f1a1"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001000/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001000/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001000/trainer_state.pt",
+      "sha256": "b5b105fee6392af366e71e5690193395fa766b6198b3762b666e4130a4cdda4c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001000/checkpoint.json",
+      "sha256": "f486219715508742ab16d660fe9480f19aad47a3531ac16c2874fc2b7e78b92f"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001200/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001200/model.safetensors",
+      "sha256": "be26a4fabb024351a97a6eeadc8a81c7758bdd1ae364f6b6a3f907cc4353dc85"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001200/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001200/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001200/trainer_state.pt",
+      "sha256": "95e3f862599294847e4033a8eb7e49360b343f5998deb85b1504a635b8f33c19"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001200/checkpoint.json",
+      "sha256": "9c474f36523c6acb6b83293d2ce407550d85921cbde3bbad419ab306ac5be575"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001400/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001400/model.safetensors",
+      "sha256": "7945342ea7d359c151024af7974f24719cada1895f0217a5cc8f6d015b2abedc"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001400/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001400/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001400/trainer_state.pt",
+      "sha256": "fddbb2716988eeb45c62a0ad7b3cf281cc6391e5fa786bd472fcaaf04ae6bf2d"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001400/checkpoint.json",
+      "sha256": "6a171f5c8f788d7ac5c8449082665d637a18b13db58c2a2dfbd8bf4072431414"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001564/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001564/model.safetensors",
+      "sha256": "87accbae54d09d2aca66ab98c9e738305291cf859d41617055263a824e4822a1"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001564/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001564/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001564/trainer_state.pt",
+      "sha256": "bec004f431331ef262d6e774dbacaf30fbe992bcc319c9caf3c33dff46cc7353"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/checkpoints/step-001564/checkpoint.json",
+      "sha256": "709df131e004760bccc880252f6011176fedeb34739219545ac9e49e44eb89c8"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/curves.jsonl",
+      "sha256": "fcdfddd114f09643544c354496587f0ec11a6f5c1c5cf21d01aebc1e2a6ddbcb"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/per_query/P-B-validation.jsonl",
+      "sha256": "94f10c063ec2c8230d0b2ff58c006e482d2025281a6123dbc7b06cc2c8124497"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/config.resolved.yaml",
+      "sha256": "9874789410f83ea8150ce8c626ccc53b989bd29863cc3564f51372fc46f9116d"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/log.txt",
+      "sha256": "595deb7d4e21d247c8ae37ea643ba8137a4f57b2aac0d7b9c5acd2db268cbfc2"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/metrics.json",
+      "sha256": "a1995fe3ecebe73ccc58a994c6df7d58935a922fc9c67cf05451c8c6734f185e"
+    },
+    {
+      "name": "experiments/20261222-160803-retrieval-expc-train-pilot-r3-s13/run.json",
+      "sha256": "d759535a600079072b9665ca991795f5f0c5bbc453c5f4d1203139d1560ac1c2"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r1-bge-small-ft/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r1-bge-small-ft/model.safetensors",
+      "sha256": "49544090cbc12bbbe966db642ce7a969db85ba592ccd74ce2490957040bf391c"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r1-bge-small-ft/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r1-bge-small-ft/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r1-bge-small-ft/MANIFEST.json",
+      "sha256": "a433b03f8a63a540a2a84c16ec3919bce0913600048502cb2a9e928f7798cd9e"
+    },
+    {
+      "name": "indexes/b3-expc-r1-bge-small-ft-flatip/embeddings.npy",
+      "sha256": "ef2db040689dffcc37ff7e635ef02a9fba8d8df2625557d30b8c99b4499f90c2"
+    },
+    {
+      "name": "indexes/b3-expc-r1-bge-small-ft-flatip/id_map.tsv",
+      "sha256": "6f3e2b9eefc49dcb8ed1a94f0d16b792ffce5c17732e99a541956d1590ba2a79"
+    },
+    {
+      "name": "indexes/b3-expc-r1-bge-small-ft-flatip/MANIFEST.json",
+      "sha256": "c6b8bf3d7f10bef88172b86457be505a18bef3ee7f4431a923634595b013f297"
+    },
+    {
+      "name": "data/processed/negatives/expc-dense-r1/negatives.jsonl",
+      "sha256": "503e1a16f74ac2a4b73d7d19754ba1d65f6b165569eec65b48b4011f3dec2c54"
+    },
+    {
+      "name": "data/processed/negatives/expc-dense-r1/NEGATIVES.json",
+      "sha256": "7294281506e09c1a407cfcccf98014a396f890be77882f1cce6ed0eeb7813f34"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r2-bge-small-ft/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r2-bge-small-ft/model.safetensors",
+      "sha256": "f5beb005eca239e79704a75da48eb4ed7348215c0c443d30f55106ae09e88d55"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r2-bge-small-ft/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r2-bge-small-ft/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r2-bge-small-ft/MANIFEST.json",
+      "sha256": "3c63d891b83739013eac99be40dc28c59d2fc42bd17ed08dd8b70f38f100c7e9"
+    },
+    {
+      "name": "indexes/b3-expc-r2-bge-small-ft-flatip/embeddings.npy",
+      "sha256": "c1e9154f4b5190a91615e8f88c498a5b962576b45d56e10ab0644232afcb9334"
+    },
+    {
+      "name": "indexes/b3-expc-r2-bge-small-ft-flatip/id_map.tsv",
+      "sha256": "6f3e2b9eefc49dcb8ed1a94f0d16b792ffce5c17732e99a541956d1590ba2a79"
+    },
+    {
+      "name": "indexes/b3-expc-r2-bge-small-ft-flatip/MANIFEST.json",
+      "sha256": "b63fdcf8a79b8a1a70fe405c339e8eff8f67ce9504e6845c98e533d56b16b7ae"
+    },
+    {
+      "name": "data/processed/negatives/expc-dense-r2/negatives.jsonl",
+      "sha256": "4d2a918d3b7776f8288056b3d91b8e45c5f67c0add3e3123967d9652c39478be"
+    },
+    {
+      "name": "data/processed/negatives/expc-dense-r2/NEGATIVES.json",
+      "sha256": "c9722541c86eedd4d34c12bcb701bc6f7d45713af404593f498e62d723a7532f"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r3-bge-small-ft/config.json",
+      "sha256": "36152c2778aedf5d770f472a3a984f2bcc856fd162c7f56c42a2fc40bf9b4900"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r3-bge-small-ft/model.safetensors",
+      "sha256": "87accbae54d09d2aca66ab98c9e738305291cf859d41617055263a824e4822a1"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r3-bge-small-ft/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r3-bge-small-ft/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "models/bi_encoder-b3-expc-r3-bge-small-ft/MANIFEST.json",
+      "sha256": "eb8234527f3eb11b37ea0c3c7b395834ed032a05d690350b4c9c386abb41f0b9"
+    },
+    {
+      "name": "indexes/b3-expc-r3-bge-small-ft-flatip/embeddings.npy",
+      "sha256": "096eb00d53c75c649126aaaad1e01afa4ae12bb2175b87e48bc574498e090a34"
+    },
+    {
+      "name": "indexes/b3-expc-r3-bge-small-ft-flatip/id_map.tsv",
+      "sha256": "6f3e2b9eefc49dcb8ed1a94f0d16b792ffce5c17732e99a541956d1590ba2a79"
+    },
+    {
+      "name": "indexes/b3-expc-r3-bge-small-ft-flatip/MANIFEST.json",
+      "sha256": "1e70029c356bcb3c6d024a8e9135fc864af4593e9d8c31d7ac88f67652166cf1"
+    },
+    {
+      "name": "data/processed/negatives/expc-dense-r3/negatives.jsonl",
+      "sha256": "fab3a264686796e9ef7c32be446fd4382fbcb0a0d29127c5b7c170f507299153"
+    },
+    {
+      "name": "data/processed/negatives/expc-dense-r3/NEGATIVES.json",
+      "sha256": "9720f3b65629b9575ec9254669ce2f6e1df0dd93ef07f4f016df008ede5b54ba"
+    }
+  ],
+  "job_returncode": 0,
+  "failure": null,
+  "pilot_run": "experiments/20261222-072002-retrieval-b2-train-smoke-s13",
+  "timeout_hours": 14.3423,
+  "self_destruct_seconds": 58832,
+  "compute": {
+    "provider": "runpod",
+    "pod_id": "y27oifb3axv0e9",
+    "gpu_type": "NVIDIA RTX 4000 Ada Generation",
+    "pod_hours": 4.374,
+    "hourly_price_usd": 0.2,
+    "cost_usd": 0.8748,
+    "pre_estimate_usd": 2.16,
+    "pod_terminated": true,
+    "volume_deleted": true,
+    "network_volume": null,
+    "note": "container disk only; no network volume is created, so volume_deleted is true by construction"
+  }
+}
