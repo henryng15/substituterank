@@ -1,0 +1,53 @@
+# B2 (experiment A, E03 story 3.1): fine-tune one shared BGE-small encoder with masked InfoNCE on in-batch
+# negatives. Hashed into every run record. Values are pilot starts (TRAINING_PLAN §8), not tuned values.
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+indexes_dir: indexes                       # git-ignored; the selected checkpoint's CT-10 index goes here
+models_dir: models                         # git-ignored; the selected checkpoint's CT-09 artifact goes here
+tracker: mlflow
+downloads:
+  approved_by: null                        # INV-24: only needed if the base BGE is not downloaded yet
+bm25:
+  index_id: b0-bm25                        # SearchPipeline also loads B0 when it is built
+dense:                                     # the fine-tuned B2 artifact SearchPipeline loads
+  index_id: b2-bge-small-ft-flatip
+  artifact_id: bi_encoder-b2-bge-small-ft
+  model_id: BAAI/bge-small-en-v1.5         # base checkpoint
+  revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  model_dir: null                          # null: models/<artifact_id>/
+  max_seq_length: 256
+  query_prefix: "Represent this sentence for searching relevant passages: "   # same as B1, so B2 - B1 is fine-tuning only
+  pooling: cls
+  batch_size: 64                           # catalog encoding batch
+  num_threads: 6                           # CPU threads for training and encoding; 2026-12-22 on this hybrid P/E-core CPU: 6 -> 49 items/s, 8 -> 22, 16 -> 16
+train:
+  base_artifact_id: bi_encoder-bge-small-en-v1.5-pretrained   # B1's downloaded base folder under models_dir
+  base_model_dir: null                     # null: models/<base_artifact_id>/
+  shared_encoder: true                     # one module for queries and products (E03-REQ-01)
+  rung: pilot                              # smoke | pilot | full (TRAINING_PLAN §8.1); --rung overrides
+  max_pairs: 50000                         # pilot range 50,000-100,000; null = every train pair
+  positive_policy: e_plus_weighted_s       # O-04 open: e_only | e_plus_s | e_plus_weighted_s
+  w_s: 0.5                                 # S-row weight under e_plus_weighted_s; chosen on validation (AD-8)
+  multi_positive_form: one_row_per_positive
+  temperature: 0.05                        # loss.temperature, tau
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  batch_size: 64                           # in-batch negatives = batch_size - 1
+  epochs: 2
+  checkpoint_every: 200                    # N steps (AD-21); also at each epoch end
+  device: cpu                              # cpu | cuda | auto; --device overrides
+  amp: true                                # fp16 autocast, used on cuda only
+  challenge_freeze_manifest: null          # null: the CT-04 challenge pointer; INV-10 check
+selection:
+  split: validation                        # INV-2: only validation selects
+  protocol: P-B
+  metric: recall@100
+  relevant_labels: [E, S]
+  checkpoints: epoch_end                   # all | epoch_end; each candidate encodes the full catalog
+  top_k: 100                               # P-B retrieves the top 100 from the full catalog
+compare:
+  b1_run: null                             # null: latest eval-b1-<split>-s<seed> run under --experiments
+  label_sets: {es: [E, S], e: [E]}

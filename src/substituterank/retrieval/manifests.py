@@ -14,7 +14,7 @@ KNOWN_SCHEMA_VERSIONS = {1}
 MANIFEST_FILE = "MANIFEST.json"
 ID_MAP_FILE = "id_map.tsv"
 # CT-10 compatibility rule (AD-9): a vector index is refused when one of these differs.
-COMPAT_FIELDS = ("model_revision", "embedding_dim", "normalization", "distance", "serialization_version",
+COMPAT_FIELDS = ("model_artifact_id", "model_revision", "embedding_dim", "normalization", "distance", "serialization_version",
                  "catalog_sha256")
 DISTANCE_FOR = {"cosine": "inner_product", "dot": "inner_product"}
 
@@ -58,6 +58,7 @@ def read_manifest(location: Path) -> dict[str, Any]:
 def compat_mismatch(model: dict[str, Any], index: dict[str, Any], catalog_sha256: str) -> str | None:
     """First CT-10 compatibility field where the index differs from the encoder or catalog, else None."""
     expected = {
+        "model_artifact_id": model["artifact_id"],  # a fine-tuned encoder shares the base revision (B2 vs B1)
         "model_revision": model["base_checkpoint"]["revision"],
         "embedding_dim": model["embedding_dim"],
         "normalization": model["normalization"],

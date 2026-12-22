@@ -22,6 +22,7 @@ dense:
   query_prefix: "Represent this sentence for searching relevant passages: "   # products get no prefix
   pooling: cls
   batch_size: 64
+  num_threads: 6                           # CPU threads; 2026-12-22 on this hybrid P/E-core CPU: 6 -> 49 items/s, 8 -> 22, 16 -> 16
 benchmark:
   systems: [B0, B1]
   split: validation

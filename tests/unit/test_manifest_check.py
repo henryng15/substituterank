@@ -15,7 +15,7 @@ pytestmark = pytest.mark.unit
 DENSE = "b1-bge-small-flatip"
 
 
-@pytest.mark.parametrize("field,value", [("model_revision", "other-sha"), ("embedding_dim", 16),
+@pytest.mark.parametrize("field,value", [("model_artifact_id", "bi_encoder-other"), ("model_revision", "other-sha"), ("embedding_dim", 16),
                                          ("normalization", "none"), ("distance", "l2"),
                                          ("serialization_version", "v2"), ("catalog_sha256", "0" * 64)])
 def test_mismatch_refuses_dense(s1_workspace: Path, tmp_path: Path, field: str, value):

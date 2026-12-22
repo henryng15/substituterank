@@ -45,13 +45,28 @@ def ensure_model(dense: dict[str, Any], models_dir: Path, approved_by: str | Non
     return target
 
 
-class Encoder:
-    """Hugging Face encoder with CLS or mean pooling and L2 normalization, fp32 on CPU."""
+def pool(hidden: torch.Tensor, attention_mask: torch.Tensor, pooling: str) -> torch.Tensor:
+    """CLS or mean pooling, then L2 normalization; shared by the encoder and the trainer."""
+    if pooling == "cls":
+        pooled = hidden[:, 0]
+    else:
+        mask = attention_mask.unsqueeze(-1).to(hidden.dtype)
+        pooled = (hidden * mask).sum(1) / mask.sum(1).clamp(min=1e-9)
+    return torch.nn.functional.normalize(pooled.float(), p=2, dim=1)
 
-    def __init__(self, path: Path, *, max_seq_length: int, query_prefix: str = "", pooling: str = "cls"):
+
+class Encoder:
+    """Hugging Face encoder with CLS or mean pooling and L2 normalization; fp32 on CPU by default."""
+
+    def __init__(self, path: Path, *, max_seq_length: int, query_prefix: str = "", pooling: str = "cls",
+                 device: str = "cpu", amp: bool = False, num_threads: int | None = None):
+        if num_threads:
+            torch.set_num_threads(num_threads)  # process-wide; fewer threads can be faster on hybrid CPUs
         self.path, self.max_seq_length, self.query_prefix, self.pooling = Path(path), max_seq_length, query_prefix, pooling
+        self.device = torch.device(device)
+        self.amp = amp and self.device.type == "cuda"  # fp16 autocast only on a GPU
         self.tokenizer = AutoTokenizer.from_pretrained(str(path))
-        self.model = AutoModel.from_pretrained(str(path)).eval()
+        self.model = AutoModel.from_pretrained(str(path)).to(self.device).eval()
         self.dim = int(self.model.config.hidden_size)
 
     @torch.inference_mode()
@@ -64,14 +79,10 @@ class Encoder:
         for n, start in enumerate(range(0, len(texts), batch_size)):
             rows = order[start:start + batch_size]
             batch = self.tokenizer([texts[i] for i in rows], padding=True, truncation=True,
-                                   max_length=self.max_seq_length, return_tensors="pt")
-            hidden = self.model(**batch).last_hidden_state
-            if self.pooling == "cls":
-                pooled = hidden[:, 0]
-            else:
-                mask = batch["attention_mask"].unsqueeze(-1).to(hidden.dtype)
-                pooled = (hidden * mask).sum(1) / mask.sum(1).clamp(min=1e-9)
-            out[rows] = torch.nn.functional.normalize(pooled, p=2, dim=1).numpy()
+                                   max_length=self.max_seq_length, return_tensors="pt").to(self.device)
+            with torch.autocast("cuda", dtype=torch.float16, enabled=self.amp):
+                hidden = self.model(**batch).last_hidden_state
+            out[rows] = pool(hidden, batch["attention_mask"], self.pooling).cpu().numpy()
             if log and n % 500 == 0:
                 log(f"encoded {min(start + batch_size, len(texts))}/{len(texts)}")
         return out
