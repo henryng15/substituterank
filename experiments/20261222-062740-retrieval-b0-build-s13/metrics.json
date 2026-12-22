@@ -1,0 +1,65 @@
+{
+  "chosen": {
+    "b": 0.75,
+    "k1": 0.9,
+    "ndcg@10": 0.32715734413534087
+  },
+  "grid": [
+    {
+      "b": 0.4,
+      "k1": 0.9,
+      "ndcg@10": 0.3078039274198859
+    },
+    {
+      "b": 0.75,
+      "k1": 0.9,
+      "ndcg@10": 0.32715734413534087
+    },
+    {
+      "b": 0.4,
+      "k1": 1.2,
+      "ndcg@10": 0.30117080149971587
+    },
+    {
+      "b": 0.75,
+      "k1": 1.2,
+      "ndcg@10": 0.3227567685226055
+    },
+    {
+      "b": 0.4,
+      "k1": 1.5,
+      "ndcg@10": 0.2942705988649305
+    },
+    {
+      "b": 0.75,
+      "k1": 1.5,
+      "ndcg@10": 0.3180344074126675
+    }
+  ],
+  "index_manifest": {
+    "b": 0.75,
+    "build_seconds": 102.052,
+    "catalog_sha256": "1431e3c88a35bc9965254117005036f866ade09d9716b169dc9e0b9270f5fd71",
+    "distance": null,
+    "embedding_dim": null,
+    "id_map_file": "id_map.tsv",
+    "id_map_sha256": "6f3e2b9eefc49dcb8ed1a94f0d16b792ffce5c17732e99a541956d1590ba2a79",
+    "index_id": "b0-bm25",
+    "index_kind": "bm25",
+    "index_type": "bm25s-0.3.17",
+    "k1": 0.9,
+    "method": "lucene",
+    "model_artifact_id": null,
+    "model_revision": null,
+    "n_items": 1215854,
+    "normalization": null,
+    "serialization_version": "v1",
+    "size_bytes": 1076116728,
+    "tokenizer": {
+      "lowercase": true,
+      "pattern": "[^\\W_]+",
+      "stemmer": null,
+      "stopwords": null
+    }
+  }
+}

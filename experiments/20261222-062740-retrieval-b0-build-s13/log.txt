@@ -1,0 +1,7 @@
+2026-12-22T06:31:28Z B0 k1=0.9 b=0.4 validation P-B ndcg@10=0.3078039274198859
+2026-12-22T06:34:18Z B0 k1=0.9 b=0.75 validation P-B ndcg@10=0.32715734413534087
+2026-12-22T06:37:06Z B0 k1=1.2 b=0.4 validation P-B ndcg@10=0.30117080149971587
+2026-12-22T06:39:53Z B0 k1=1.2 b=0.75 validation P-B ndcg@10=0.3227567685226055
+2026-12-22T06:42:50Z B0 k1=1.5 b=0.4 validation P-B ndcg@10=0.2942705988649305
+2026-12-22T06:45:50Z B0 k1=1.5 b=0.75 validation P-B ndcg@10=0.3180344074126675
+WARNING tracker mirror failed: MlflowException: Invalid value "chosen.ndcg@10" for parameter 'metrics[2].name' supplied: Names may only contain alphanumerics, underscores (_), dashes (-), periods (.), spaces ( ), colon(:) and slashes (/).

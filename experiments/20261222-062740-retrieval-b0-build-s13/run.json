@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-062740-retrieval-b0-build-s13",
+  "capability": "retrieval",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "__main__",
+    "build-b0",
+    "--config",
+    "configs/retrieval.yaml"
+  ],
+  "git_commit": "48c9c8c1ca9ec5462df2c8c5ea6c5f95dab06d46",
+  "git_dirty": false,
+  "config_file": "configs/retrieval.yaml",
+  "config_sha256": "90e2f9a1b3089c59f7a0feeab5def679e2b8cc61ccd25cba534ba23431772b3c",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": null,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T06:27:40Z",
+  "ended_at": "2026-12-22T06:47:33Z",
+  "wall_seconds": 1193.366,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": "b0-bm25",
+  "selection_reason": "max validation P-B ndcg@10 over the k1 x b grid (k1=0.9, b=0.75)",
+  "validation_metrics": {
+    "k1=0.9,b=0.4": 0.3078039274198859,
+    "k1=0.9,b=0.75": 0.32715734413534087,
+    "k1=1.2,b=0.4": 0.30117080149971587,
+    "k1=1.2,b=0.75": 0.3227567685226055,
+    "k1=1.5,b=0.4": 0.2942705988649305,
+    "k1=1.5,b=0.75": 0.3180344074126675
+  },
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "grid": [
+    {
+      "k1": 0.9,
+      "b": 0.4,
+      "ndcg@10": 0.3078039274198859
+    },
+    {
+      "k1": 0.9,
+      "b": 0.75,
+      "ndcg@10": 0.32715734413534087
+    },
+    {
+      "k1": 1.2,
+      "b": 0.4,
+      "ndcg@10": 0.30117080149971587
+    },
+    {
+      "k1": 1.2,
+      "b": 0.75,
+      "ndcg@10": 0.3227567685226055
+    },
+    {
+      "k1": 1.5,
+      "b": 0.4,
+      "ndcg@10": 0.2942705988649305
+    },
+    {
+      "k1": 1.5,
+      "b": 0.75,
+      "ndcg@10": 0.3180344074126675
+    }
+  ],
+  "splits_read": [
+    "validation"
+  ],
+  "n_validation_queries": 7464
+}
