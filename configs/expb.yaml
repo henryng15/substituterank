@@ -2,6 +2,7 @@
 # equal to b2.yaml except the output names dense.index_id / dense.artifact_id; the trainer checks it (E03-REQ-49).
 # Mine first: python -m substituterank.retrieval.mine_negatives --config configs/expb.yaml
 seed: 13
+seeds: [13, 17, 19]                       # E03-REQ-60: one seed set shared by experiments A, B and C; runs so far use seed 13 only
 data_config: configs/data.yaml
 evaluation_config: configs/evaluation.yaml
 indexes_dir: indexes                       # git-ignored; the selected checkpoint's CT-10 index goes here

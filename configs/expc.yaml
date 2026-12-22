@@ -1,0 +1,75 @@
+# Experiment C / B3 (E03 story 3.4): configs/b2.yaml (experiment A) plus dense hard negatives mined from the previous
+# round's fine-tuned index, with verified constraint violations kept and Unknown states dropped (D-014). Every other
+# key must stay equal to b2.yaml except the output names dense.index_id / dense.artifact_id (E03-REQ-49).
+# One mining round (round 1, local CPU or pod):
+#   OMP_NUM_THREADS=4 uv run python -m substituterank.retrieval.mine_negatives --config configs/expc.yaml
+# All rounds (mine -> train -> measure, at most negatives.max_rounds; pod job configs/jobs/expc-pilot.yaml):
+#   uv run python -m substituterank.retrieval.mining_rounds --config configs/expc.yaml --rung pilot --device cuda
+seed: 13
+seeds: [13, 17, 19]                       # E03-REQ-60: one seed set shared by experiments A, B and C; runs so far use seed 13 only
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+indexes_dir: indexes                       # git-ignored; the selected checkpoint's CT-10 index goes here
+models_dir: models                         # git-ignored; the selected checkpoint's CT-09 artifact goes here
+tracker: mlflow
+downloads:
+  approved_by: null                        # INV-24: only needed if the base BGE is not downloaded yet
+bm25:
+  index_id: b0-bm25                        # SearchPipeline also loads B0 when it is built
+dense:                                     # the fine-tuned B2 artifact SearchPipeline loads
+  index_id: b3-expc-r1-bge-small-ft-flatip   # output name; the -r1 round tag becomes -r<round> in each round
+  artifact_id: bi_encoder-b3-expc-r1-bge-small-ft
+  model_id: BAAI/bge-small-en-v1.5         # base checkpoint
+  revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  model_dir: null                          # null: models/<artifact_id>/
+  max_seq_length: 256
+  query_prefix: "Represent this sentence for searching relevant passages: "   # same as B1, so B2 - B1 is fine-tuning only
+  pooling: cls
+  batch_size: 64                           # catalog encoding batch
+  num_threads: 6                           # CPU threads for training and encoding; 2026-12-22 on this hybrid P/E-core CPU: 6 -> 49 items/s, 8 -> 22, 16 -> 16
+train:
+  base_artifact_id: bi_encoder-bge-small-en-v1.5-pretrained   # B1's downloaded base folder under models_dir
+  base_model_dir: null                     # null: models/<base_artifact_id>/
+  shared_encoder: true                     # one module for queries and products (E03-REQ-01)
+  rung: pilot                              # smoke | pilot | full (TRAINING_PLAN §8.1); --rung overrides
+  max_pairs: 50000                         # pilot range 50,000-100,000; null = every train pair
+  positive_policy: e_plus_weighted_s       # O-04 open: e_only | e_plus_s | e_plus_weighted_s
+  w_s: 0.5                                 # S-row weight under e_plus_weighted_s; chosen on validation (AD-8)
+  multi_positive_form: one_row_per_positive
+  temperature: 0.05                        # loss.temperature, tau
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  batch_size: 64                           # in-batch negatives = batch_size - 1
+  epochs: 2
+  checkpoint_every: 200                    # N steps (AD-21); also at each epoch end
+  device: cpu                              # cpu | cuda | auto; --device overrides
+  amp: true                                # fp16 autocast, used on cuda only
+  challenge_freeze_manifest: null          # null: the CT-04 challenge pointer; INV-10 check
+selection:
+  split: validation                        # INV-2: only validation selects
+  protocol: P-B
+  metric: recall@100
+  relevant_labels: [E, S]
+  checkpoints: epoch_end                   # all | epoch_end; each candidate encodes the full catalog
+  top_k: 100                               # P-B retrieves the top 100 from the full catalog
+compare:
+  b1_run: null                             # null: latest eval-b1-<split>-s<seed> run under --experiments
+  label_sets: {es: [E, S], e: [E]}
+negatives:                                 # experiment C (E03 story 3.4); the only section A does not have
+  source: dense                            # dense candidates + CT-08 verified violations (TRAINING_PLAN §4.1-4.2)
+  previous_run: experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13
+                                           # round 1 mines the index this run built (experiment A, B2 pilot, step 1564);
+                                           # its run.json names the CT-10 index (E03-REQ-51); later rounds chain on
+  round: 1
+  max_rounds: 3                            # E03-REQ-55 cap; a round that does not raise validation Recall@100 stops (REQ-57)
+  top_k: 100                               # dense candidates per train query, as B's BM25 top_k
+  per_query: 8                             # kept negatives per query, dense rank order; one is drawn per row per step
+  margin_grid: [0.02, 0.05, 0.1, 0.2]      # cosine units below the lowest sampled positive; chosen on validation (INV-2)
+  unjudged_below_margin: keep              # same policy as experiment B, so B and C differ only in the source
+  dir: data/processed/negatives/expc-dense-r1   # git-ignored; the -r1 round tag becomes -r<round>
+  parity_with: configs/b2.yaml             # E03-REQ-49
+  constraints:                             # E05 artifacts experiment C refuses to start without (E03-REQ-54)
+    attribute_store: data/processed/attributes/rules-v0.parquet   # CT-07 store (E05 story 5.1)
+    schema: configs/attributes.yaml        # CT-06 / CT-08 attribute schema registry; parses use rules-v0 at mining time

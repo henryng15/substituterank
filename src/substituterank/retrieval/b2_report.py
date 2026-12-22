@@ -68,6 +68,39 @@ def error_analysis(res_a: dict[str, Any], res_b: dict[str, Any], names: tuple[st
     return out
 
 
+def evaluate_systems(rows: dict[str, dict[str, Any]], judged: dict[str, dict[str, str]], eval_cfg: dict[str, Any],
+                     labels: list[str], sources: dict[str, str], categories: dict[str, Any]
+                     ) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(evaluate_ranking result per system, report metrics {metric: {system: value}}) for one label set."""
+    cfg = {**eval_cfg, "relevant_labels": list(labels)}
+    res = {s: evaluate_ranking([{**ln, "category": categories.get(ln["query_id"])} for ln in r["lines"]],
+                               judged, cfg, sources) for s, r in rows.items()}
+    first = next(iter(res.values()))["metrics"]
+    metrics: dict[str, Any] = {n: {s: res[s]["metrics"][n] for s in res} for n in first
+                               if n not in ("relevant_labels", "breakdowns")}
+    metrics["relevant_labels"] = list(labels)
+    return res, metrics
+
+
+def pair_comparison(res: dict[str, Any], prov: dict[str, dict[str, Any]], sa: str, sb: str, metric: str, *,
+                    fields: dict[str, Any], metrics: dict[str, Any], eval_cfg: dict[str, Any], experiments_root: Path,
+                    label_set: str) -> dict[str, Any] | None:
+    """One paired-bootstrap `comparisons[]` entry, `sa` - `sb` on `metric`; None when no query has both values."""
+    a, b = res[sa]["per_query"], res[sb]["per_query"]
+    qids = [q for q in a if q in b and a[q][metric] is not None and b[q][metric] is not None]
+    if not qids:
+        return None
+    entry = build_comparison(prov[sa], prov[sb], {q: a[q][metric] for q in qids}, {q: b[q][metric] for q in qids},
+                             {**fields, "metrics": {metric: metrics[metric]}}, experiments_root=experiments_root,
+                             metric=metric, n_resamples=int(eval_cfg["n_resamples"]),
+                             seed=int(eval_cfg["bootstrap_seed"]), n_examples=int(eval_cfg["n_examples"]))
+    ci = entry["paired_ci"]
+    entry.update(system_a=sa, system_b=sb, label_set=label_set, delta=ci["delta"], ci95_low=ci["ci95_low"],
+                 ci95_high=ci["ci95_high"], n_resamples=ci["n_resamples"], paired=True,
+                 decision="keep" if ci["ci95_low"] > 0 else "drop")
+    return entry
+
+
 def compare_lines(b2: dict[str, Any], b1: dict[str, Any], judged: dict[str, dict[str, str]], *,
                   context: dict[str, Any], eval_cfg: dict[str, Any], label_sets: dict[str, list[str]],
                   experiments_root: Path, sources: dict[str, str], categories: dict[str, Any],
@@ -78,40 +111,24 @@ def compare_lines(b2: dict[str, Any], b1: dict[str, Any], judged: dict[str, dict
     sa, sb = names
     limitations = list(LIMITATIONS if limitations is None else limitations)
     rows = {r["system_id"]: r for r in (b2, b1)}
-    lines = {s: [{**ln, "category": categories.get(ln["query_id"])} for ln in r["lines"]] for s, r in rows.items()}
     prov = {s: {"protocol": PROTOCOL, "system_id": s, "run_ids": [r["run_id"]], "per_query_path": r["per_query_path"]}
             for s, r in rows.items()}
     question = question or f"Does fine-tuned B2 beat pretrained B1 on {context['split']} {PROTOCOL}?"
+    fields = {"question": question, "split_manifest_sha256": context["split_manifest_sha256"],
+              "revisions": context["revisions"], "command_and_config": context["command_and_config"],
+              "seeds": context["seeds"], "hardware": context["hardware"], "decision": "pending",
+              "limitations": limitations}
     reports = {}
     for name, labels in label_sets.items():
-        cfg = {**eval_cfg, "relevant_labels": list(labels)}
-        res = {s: evaluate_ranking(lines[s], judged, cfg, sources) for s in names}
-        metric_names = [n for n in res[sa]["metrics"] if n not in ("relevant_labels", "breakdowns")]
-        metrics: dict[str, Any] = {n: {s: res[s]["metrics"][n] for s in res} for n in metric_names}
-        metrics["relevant_labels"] = list(labels)
-        comparisons = []
-        for metric in COMPARED[PROTOCOL]:
-            a, b = res[sa]["per_query"], res[sb]["per_query"]
-            qids = [q for q in a if q in b and a[q][metric] is not None and b[q][metric] is not None]
-            if not qids:
-                continue
-            fields = {"question": question, "split_manifest_sha256": context["split_manifest_sha256"],
-                      "revisions": context["revisions"], "command_and_config": context["command_and_config"],
-                      "seeds": context["seeds"], "hardware": context["hardware"],
-                      "metrics": {metric: metrics[metric]}, "decision": "pending", "limitations": limitations}
-            entry = build_comparison(prov[sa], prov[sb], {q: a[q][metric] for q in qids},
-                                     {q: b[q][metric] for q in qids}, fields, experiments_root=experiments_root,
-                                     metric=metric, n_resamples=int(eval_cfg["n_resamples"]),
-                                     seed=int(eval_cfg["bootstrap_seed"]), n_examples=int(eval_cfg["n_examples"]))
-            ci = entry["paired_ci"]
-            entry.update(system_a=sa, system_b=sb, label_set=name, delta=ci["delta"], ci95_low=ci["ci95_low"],
-                         ci95_high=ci["ci95_high"], n_resamples=ci["n_resamples"], paired=True,
-                         decision="keep" if ci["ci95_low"] > 0 else "drop")
-            comparisons.append(entry)
+        res, metrics = evaluate_systems({s: rows[s] for s in names}, judged, eval_cfg, labels, sources, categories)
+        comparisons = [c for metric in COMPARED[PROTOCOL]
+                       if (c := pair_comparison(res, prov, sa, sb, metric, fields=fields, metrics=metrics,
+                                                eval_cfg=eval_cfg, experiments_root=experiments_root,
+                                                label_set=name)) is not None]
         header = {"protocol": PROTOCOL, "question": question, "systems": [sa, sb], "split": context["split"],
                   "split_manifest_sha256": context["split_manifest_sha256"],
                   "run_ids": [b2["run_id"], b1["run_id"]], "seeds": context["seeds"], "hardware": context["hardware"],
-                  "n_queries": len(lines[sa]), "evidence_label": "MEASURED",
+                  "n_queries": len(rows[sa]["lines"]), "evidence_label": "MEASURED",
                   "judgment_version": JUDGED_VERSION[PROTOCOL],
                   "per_query_paths": {s: r["per_query_path"] for s, r in rows.items()},
                   "positive_policy": context["positive_policy"], "w_s": context.get("w_s"),

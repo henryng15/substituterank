@@ -59,6 +59,21 @@ def check_parity(cfg_a: dict[str, Any], cfg_b: dict[str, Any]) -> None:
                           "(E03-REQ-49); align them before training")
 
 
+def check_seed_set(cfgs: list[dict[str, Any]]) -> list[int]:
+    """E03-REQ-60: experiments A, B and C declare one shared `seeds` list of at least 3 seeds, holding each `seed`."""
+    sets = [c.get("seeds") for c in cfgs]
+    if any(s is None for s in sets):
+        raise ParityError("every experiment config needs `seeds`, the one shared seed set (E03-REQ-60)")
+    if any(s != sets[0] for s in sets):
+        raise ParityError(f"experiment seed sets differ: {sets} (E03-REQ-60)")
+    if len(set(sets[0])) < 3:
+        raise ParityError(f"seed set {sets[0]} needs at least 3 distinct seeds (E03-REQ-60)")
+    for c in cfgs:
+        if c.get("seed") not in sets[0]:
+            raise ParityError(f"seed {c.get('seed')} is not in the shared seed set {sets[0]}")
+    return list(sets[0])
+
+
 def _record(run: Path) -> dict[str, Any]:
     return json.loads((Path(run) / "run.json").read_text())
 

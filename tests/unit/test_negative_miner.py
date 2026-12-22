@@ -105,3 +105,77 @@ def test_per_query_cap_counts_and_anchor_without_positive(tmp_path: Path):
     kept, drops = mn.filter_candidates(F_MINE_CANDIDATES, F_MINE_JUDGED, anchor=float("-inf"), margin=0.1,
                                        unjudged_below_margin="keep")
     assert [k["product_id"] for k in kept] == ["p3", "p4"] and drops["false_negative_margin"] == 3
+
+
+# --- Experiment C (story 3.4): verified constraint violations on F-CON (E03-REQ-52, REQ-53) ---
+
+from substituterank.constraints.query_rules import parse_query  # noqa: E402
+from substituterank.constraints.schema import load_registry  # noqa: E402
+from tests.expc_fixture import (EMPTY_CANDIDATES, EMPTY_JUDGED, EMPTY_QUERY, F_CON_CANDIDATES,  # noqa: E402
+                                F_CON_JUDGED, F_CON_QUERY, F_CON_ROWS)
+
+
+def _states() -> dict[str, str] | None:
+    pids = [p for p, _ in F_CON_CANDIDATES]
+    return mn.candidate_states(parse_query(F_CON_QUERY), F_CON_ROWS, pids, load_registry())
+
+
+def _con(policy: str = "keep"):
+    kept, drops = mn.filter_candidates(F_CON_CANDIDATES, F_CON_JUDGED, anchor=0.80, margin=0.10,
+                                       unjudged_below_margin=policy, states=_states())
+    return {k["product_id"]: k for k in kept}, drops
+
+
+def test_f_con_states_come_from_the_evaluator():
+    assert _states() == {"p8": "satisfied", "p9": "violated", "p11": "violated", "p10": "unknown",
+                         "p12": "satisfied", "p7": "violated"}
+    assert mn.candidate_states(parse_query(EMPTY_QUERY), {}, ["p20"], load_registry()) is None
+
+
+@pytest.mark.parametrize("policy", ["keep", "drop"])
+def test_verified_violation_kept(policy: str):
+    kept, _ = _con(policy)  # p7: unjudged, Violated, 0.55 < 0.70; kept even when unjudged rows are dropped
+    assert kept["p7"]["reason"] == "verified_violation" and kept["p7"]["state"] == "violated"
+
+
+def test_violation_above_margin_still_dropped():
+    kept, drops = _con()  # p9: unjudged, Violated, 0.74 > 0.70
+    assert "p9" not in kept and drops["false_negative_margin"] == 1
+
+
+def test_judged_e_wins_over_violation(tmp_path: Path):
+    kept, drops = _con()
+    assert "p11" not in kept and drops["suitable_judged"] == 2  # p8 (E, Satisfied) and p11 (E, Violated)
+    assert mn.disagreements(F_CON_CANDIDATES, F_CON_JUDGED, _states()) == [{"product_id": "p11", "label": "E"}]
+    meta = _mine_con(tmp_path)
+    assert meta["label_evaluator_disagreements"] == {"n": 1, "examples": [
+        {"query_id": "q2", "product_id": "p11", "label": "E"}]}
+
+
+def _mine_con(tmp: Path) -> dict:
+    queries = {"q2": F_CON_QUERY, "q4": EMPTY_QUERY}
+    manifest = split_manifest(tmp / "splits", train=["q2", "q4"], validation=[])
+    by_text = {F_CON_QUERY: (F_CON_CANDIDATES, dict(F_CON_CANDIDATES).get),
+               EMPTY_QUERY: (EMPTY_CANDIDATES, dict(EMPTY_CANDIDATES).get)}
+    return mn.mine_set(lambda text: by_text[text], queries, {"q2": ["p8"], "q4": []},
+                       {"q2": F_CON_JUDGED, "q4": EMPTY_JUDGED}, manifest_path=manifest, freeze_manifest=None,
+                       per_query=10, margin=0.10, unjudged_below_margin="keep", out_dir=tmp / "c",
+                       meta={"round": 1, "source": "dense"}, states={"q2": _states(), "q4": None})
+
+
+def test_unknown_state_dropped(tmp_path: Path):
+    kept, drops = _con()  # p10: judged I, power_w missing -> Unknown (INV-9)
+    assert "p10" not in kept and drops["unknown_state"] == 1
+    meta = _mine_con(tmp_path)
+    assert meta["drop_counts"]["unknown_state"] == 1
+    lines = {json.loads(x)["query_id"]: json.loads(x)["negatives"]
+             for x in (tmp_path / "c" / "negatives.jsonl").read_text().splitlines()}
+    assert lines["q4"] == [{"product_id": "p20", "label": "I", "score": 0.5}]  # empty parse: no state, kept
+    assert meta["kept_counts"] == {"judged_unsuitable": 1, "verified_violation": 1}
+    assert meta["n_queries_with_states"] == 1
+
+
+def test_judged_c_with_satisfied_state_kept():
+    kept, drops = _con()  # p12: judged C, Satisfied -> the E03-REQ-42 path
+    assert kept["p12"]["reason"] == "judged_unsuitable" and kept["p12"]["state"] == "satisfied"
+    assert list(kept) == ["p12", "p7"] and sum(drops.values()) == 4

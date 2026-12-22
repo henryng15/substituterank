@@ -56,6 +56,7 @@ STATE_FILE = "trainer_state.pt"
 META_FILE = "checkpoint.json"
 NEGATIVES_FILE = "negatives.jsonl"       # one line per query: {query_id, negatives: [{product_id, label, score}]}
 NEGATIVES_META = "NEGATIVES.json"        # its SHA-256, round, source, index_id, margin and drop counts
+EXPERIMENTS = {"bm25": "expb", "dense": "expc"}  # run-name prefix per negative source (A: b2)
 
 
 class TrainConfigError(ValueError):
@@ -93,6 +94,13 @@ def validate_train_config(t: dict[str, Any]) -> None:
                                f"only {FORMS} (E03 arch-epic)")
     if t.get("shared_encoder") is not True:
         raise TrainConfigError("train.shared_encoder must be true: one module encodes queries and products")
+
+
+def run_name(cfg: dict[str, Any], rung: str) -> str:
+    """b2-train-<rung> (A), expb-train-<rung> (B), expc-train-<rung>-r<round> (C: one run per mining round)."""
+    n = cfg.get("negatives") or {}
+    prefix = EXPERIMENTS.get(n.get("source"), "b2")
+    return f"{prefix}-train-{rung}" + (f"-r{n['round']}" if n.get("source") == "dense" else "")
 
 
 def label_weights(t: dict[str, Any]) -> dict[str, float]:
@@ -546,7 +554,7 @@ def run(cfg_path: Path, experiments: Path, *, rung: str | None = None, device: s
     if dcfg.get("num_threads"):
         torch.set_num_threads(int(dcfg["num_threads"]))  # training and encoding share the CPU thread count
     ctx = RunContext.start(experiments_root=experiments, capability="retrieval",
-                           name=f"{'expb' if cfg.get('negatives') else 'b2'}-train-{t['rung']}",
+                           name=run_name(cfg, t["rung"]),
                            seed=seed, config=cfg, config_file=str(cfg_path), tracker=tracker or "none",
                            hardware=probe(), command=[sys.executable, "-m", __name__, *(argv or [])])
     if resume:

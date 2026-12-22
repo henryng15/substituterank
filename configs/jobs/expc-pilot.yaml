@@ -1,0 +1,66 @@
+# Pod job: experiment C pilot rung (E03 story 3.4): up to 3 mining rounds (mine dense + verified-violation
+# negatives -> train -> measure on validation), same rung, steps per round and seed as b2-pilot.yaml (experiment A).
+# Round 1 mines experiment A's B2 pilot index (uploaded below); round r mines round r-1's index, built on the pod.
+# Launch (not launched by the story 3.4 agent; owner or the D-024 guardrails decide):
+#   uv run python -m substituterank.compute.runpod launch --job configs/jobs/expc-pilot.yaml
+name: expc-pilot
+pilot_run: experiments/20261222-072002-retrieval-b2-train-smoke-s13   # A's measured CPU smoke, 3.53 s/step at batch 16 (pre-estimate source)
+steps: 9750                        # cost bound: 3 rounds x 3128 (one experiment B run each: 1564 steps x 2 for the
+                                   # mined negatives) + 3 x ~120 step-equivalents (~7 min) for each round's mining
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  mkdir -p models/bi_encoder-b3-expc-r1-bge-small-ft indexes/b3-expc-r1-bge-small-ft-flatip data/processed/negatives/expc-dense-r1 models/bi_encoder-b3-expc-r2-bge-small-ft indexes/b3-expc-r2-bge-small-ft-flatip data/processed/negatives/expc-dense-r2 models/bi_encoder-b3-expc-r3-bge-small-ft indexes/b3-expc-r3-bge-small-ft-flatip data/processed/negatives/expc-dense-r3;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/gpu tests start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider -m gpu tests/training/ 2>&1 | tee experiments/gpu-tests.log;
+  date -u +%FT%TZ | sed 's/^/rounds start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.retrieval.mining_rounds --config configs/expc.yaml
+  --rung pilot --device cuda --tracker none 2>&1 | tee experiments/train-stdout.log;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:                            # every round's folders exist (mkdir above), so an early stop still pulls back
+  - experiments
+  - models/bi_encoder-b3-expc-r1-bge-small-ft
+  - indexes/b3-expc-r1-bge-small-ft-flatip
+  - data/processed/negatives/expc-dense-r1
+  - models/bi_encoder-b3-expc-r2-bge-small-ft
+  - indexes/b3-expc-r2-bge-small-ft-flatip
+  - data/processed/negatives/expc-dense-r2
+  - models/bi_encoder-b3-expc-r3-bge-small-ft
+  - indexes/b3-expc-r3-bge-small-ft-flatip
+  - data/processed/negatives/expc-dense-r3
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products_serialized_v1.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/1_Pooling/config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/MANIFEST.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/config_sentence_transformers.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/model.safetensors
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/modules.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/sentence_bert_config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/special_tokens_map.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer_config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/vocab.txt
+  - data/processed/attributes/rules-v0.parquet
+  - experiments/20261222-073830-compute-runpod-b2-pilot-s13/pod/experiments/20261222-074101-retrieval-b2-train-pilot-s13/run.json
+  - indexes/b2-bge-small-ft-flatip/MANIFEST.json
+  - indexes/b2-bge-small-ft-flatip/id_map.tsv
+  - indexes/b2-bge-small-ft-flatip/embeddings.npy
+  - models/bi_encoder-b2-bge-small-ft/MANIFEST.json
+  - models/bi_encoder-b2-bge-small-ft/config.json
+  - models/bi_encoder-b2-bge-small-ft/model.safetensors
+  - models/bi_encoder-b2-bge-small-ft/tokenizer.json
+  - models/bi_encoder-b2-bge-small-ft/tokenizer_config.json

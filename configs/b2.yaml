@@ -1,6 +1,7 @@
 # B2 (experiment A, E03 story 3.1): fine-tune one shared BGE-small encoder with masked InfoNCE on in-batch
 # negatives. Hashed into every run record. Values are pilot starts (TRAINING_PLAN §8), not tuned values.
 seed: 13
+seeds: [13, 17, 19]                       # E03-REQ-60: one seed set shared by experiments A, B and C; runs so far use seed 13 only
 data_config: configs/data.yaml
 evaluation_config: configs/evaluation.yaml
 indexes_dir: indexes                       # git-ignored; the selected checkpoint's CT-10 index goes here
