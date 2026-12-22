@@ -1,0 +1,26 @@
+{
+  "embedding_dim": 384,
+  "encode_seconds": 24240.276,
+  "index_manifest": {
+    "build_seconds": 24240.276,
+    "catalog_sha256": "1431e3c88a35bc9965254117005036f866ade09d9716b169dc9e0b9270f5fd71",
+    "distance": "inner_product",
+    "embedding_dim": 384,
+    "embeddings_file": "embeddings.npy",
+    "embeddings_sha256": "c10e917e5ecbc4fd530e18de7f01d4364af5c525e06ea240bebfe3b00330af76",
+    "faiss_version": "1.16.1",
+    "id_map_file": "id_map.tsv",
+    "id_map_sha256": "6f3e2b9eefc49dcb8ed1a94f0d16b792ffce5c17732e99a541956d1590ba2a79",
+    "index_id": "b1-bge-small-flatip",
+    "index_kind": "vector",
+    "index_type": "flat_ip",
+    "model_artifact_id": "bi_encoder-bge-small-en-v1.5-pretrained",
+    "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n_items": 1215854,
+    "normalization": "l2",
+    "serialization_version": "v1",
+    "size_bytes": 1884573828
+  },
+  "items_per_second": 50.2,
+  "n_items": 1215854
+}
