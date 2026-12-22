@@ -140,6 +140,7 @@ def render_comparisons(comparisons: list[dict[str, Any]]) -> str:
              "| --- | --- | --- | --- | --- | --- | --- |"]
     for c in comparisons:
         ci = c["paired_ci"]
-        lines.append(f"| {' vs '.join(c['systems'])} | {c['protocol']} | {c['metric']} | {ci['delta']:.6f} | "
+        labels = f" ({'+'.join(c['label_set'].upper())})" if c.get("label_set") else ""  # e.g. P-B (E+S)
+        lines.append(f"| {' vs '.join(c['systems'])} | {c['protocol']}{labels} | {c['metric']} | {ci['delta']:.6f} | "
                      f"[{ci['ci95_low']:.6f}, {ci['ci95_high']:.6f}] | {c.get('outcome', '')} | {c['decision']} |")
     return "\n".join(lines) + "\n"

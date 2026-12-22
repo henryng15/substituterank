@@ -122,6 +122,8 @@ def test_negative_results_kept(tmp_path: Path):
     assert report["comparisons"] == [entry]
     table = rb.render_comparisons(report["comparisons"])
     assert "reversed vs perfect" in table and "| negative | drop |" in table
+    labelled = rb.render_comparisons([{**entry, "label_set": "es"}])
+    assert f"| {entry['protocol']} (E+S) |" in labelled
 
 
 def test_multi_seed_summary():
