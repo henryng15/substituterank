@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "name": "code.tar.gz",
+      "sha256": "f8c14170d8ff00da0b8e2413996dd6f7fc7401e35769007b25e9028b925f1f15"
+    },
+    {
+      "name": "data/processed/data_quality.json",
+      "sha256": "4abc5880492017f0fc78f978a09de6736d30bad8b5de9fe12a56cf3e321b6bcb"
+    },
+    {
+      "name": "data/processed/products.parquet",
+      "sha256": "00719fe6fc2501164766bab5042174a9c245ee0dc4b94fae26328719402593f0"
+    },
+    {
+      "name": "data/processed/examples.parquet",
+      "sha256": "8e9a13598443abe20032df4c1120c25ac603c65c877d816fff1e325e550b7aac"
+    },
+    {
+      "name": "data/processed/splits/MANIFEST.json",
+      "sha256": "13f20fc8343ec5bcafbafe831e653e0194a318d9de1425751c040f7d4577f357"
+    },
+    {
+      "name": "data/processed/splits/test_official.txt",
+      "sha256": "af5d031a004d4e0233d45b976a345197d491a01f1253eb992b74f098fada8d45"
+    },
+    {
+      "name": "data/processed/splits/test_unseen_product.txt",
+      "sha256": "714d9069f8cd9e78e053b11971821f76e493dd8046fb7695dc2219caa653dd9a"
+    },
+    {
+      "name": "data/processed/splits/train.txt",
+      "sha256": "aa472caccb26fc90b2b8946078c65f416e89c2ed78cf91cf404068de15c9b3f8"
+    },
+    {
+      "name": "data/processed/splits/unseen_product_ids.txt",
+      "sha256": "aaecd3fc04d0cc948162cd8b70bc1319aecc4a9e7932541f14bba183b5e299d2"
+    },
+    {
+      "name": "data/processed/splits/validation.txt",
+      "sha256": "676cac70f6a304bde053c8b9c3e2c8d286ba87c5835f4d63dcfcfdd0ab4cc994"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/config.json",
+      "sha256": "649f6a1ec33c6bdd9a6486d5c66019d461139e54957073eafe9bbc2d34c75b0b"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/tokenizer_config.json",
+      "sha256": "3f3978e0c036f2c2588cac34a6047cbb0af0b0dc1814254e291028529805496d"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/spm.model",
+      "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+    },
+    {
+      "name": "models/deberta-v3-base-pretrained/pytorch_model.bin",
+      "sha256": "691d48a2800b926a19e3051def466fc2cca4f59a15e42ce4a0cf7f1b380b5e33"
+    }
+  ]
+}
