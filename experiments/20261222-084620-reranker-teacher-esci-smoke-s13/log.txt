@@ -1,0 +1,6 @@
+2026-12-22T08:46:22Z 321 train pairs from 16 queries on cpu; 0 challenge pairs excluded
+2026-12-22T08:46:32Z step 1/20 loss 1.8745 6.925 s/step
+2026-12-22T08:46:38Z step 2/20 loss 1.9073 6.487 s/step
+2026-12-22T08:46:44Z step 3/20 loss 1.5549 6.320 s/step
+2026-12-22T08:46:48Z step 4/20 loss 1.5568 5.888 s/step
+2026-12-22T08:46:54Z step 5/20 loss 1.9355 5.898 s/step

@@ -4,7 +4,7 @@
 # pilot_run to its run folder; its measured seconds/step is the pre-estimate source (E04-REQ-29).
 # Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-pilot.yaml
 name: teacher-pilot
-pilot_run: null                     # experiments/<run_id> of the teacher CPU smoke (required by the launcher)
+pilot_run: experiments/20261222-084620-reranker-teacher-esci-smoke-s13   # measured CPU smoke, 5.13 s/step at batch 32 fp32 (pre-estimate source)
 steps: 2000                         # ~64,000 pairs (whole queries) / batch 32 x 1 epoch
 seed: 13
 timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
