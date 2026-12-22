@@ -1,0 +1,21 @@
+{
+  "n_products": 1215854,
+  "n_products_with_rows": 919413,
+  "n_rows": 2818432,
+  "rows_per_attribute": {
+    "capacity_l": 79414,
+    "color": 809750,
+    "connector": 49842,
+    "feature:kickstand": 8891,
+    "feature:magsafe": 1593,
+    "feature:ring": 88248,
+    "length_m": 1436495,
+    "material": 101145,
+    "power_w": 101748,
+    "ram_gb": 7517,
+    "right_angle": 2251,
+    "storage_gb": 6105,
+    "touchscreen": 14718,
+    "voltage_v": 110715
+  }
+}
