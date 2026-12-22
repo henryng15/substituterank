@@ -47,3 +47,12 @@ def test_backend_failure_keeps_run_record(tmp_path: Path, tracker):
     log = (run_dir / "log.txt").read_text()
     warnings = [line for line in log.splitlines() if line.startswith("WARNING tracker")]
     assert len(warnings) == (1 if tracker == "failing" else 0)
+
+
+@pytest.mark.unit
+def test_mlflow_name_sanitizes_metric_keys():
+    from substituterank.common.tracking import mlflow_name
+
+    assert mlflow_name("chosen.ndcg@10") == "chosen.ndcg_at_10"
+    assert mlflow_name("grid[0].k1") == "grid_0_.k1"
+    assert mlflow_name("recall@100/es") == "recall_at_100/es"

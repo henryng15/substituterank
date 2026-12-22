@@ -5,6 +5,8 @@ The adapter mirrors params and metrics. A tracker failure never breaks the run r
 
 from __future__ import annotations
 
+import re
+
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -22,6 +24,11 @@ def _flatten(data: dict[str, Any], prefix: str = "") -> dict[str, Any]:
         else:
             flat[name] = value
     return flat
+
+
+def mlflow_name(name: str) -> str:
+    """MLflow allows only alphanumerics, `_ - . space : /` in names; `ndcg@10` becomes `ndcg_at_10`."""
+    return re.sub(r"[^A-Za-z0-9_\-. :/]", "_", name.replace("@", "_at_"))
 
 
 class MlflowBackend:
@@ -42,8 +49,8 @@ class MlflowBackend:
         mlflow.set_tracking_uri(self.tracking_uri)
         mlflow.set_experiment(self.experiment)
         with mlflow.start_run(run_name=run_id):
-            mlflow.log_params({k: str(v) for k, v in params.items()})
-            numeric = {k: float(v) for k, v in _flatten(metrics).items()
+            mlflow.log_params({mlflow_name(k): str(v) for k, v in params.items()})
+            numeric = {mlflow_name(k): float(v) for k, v in _flatten(metrics).items()
                        if isinstance(v, (int, float)) and not isinstance(v, bool)}
             if numeric:
                 mlflow.log_metrics(numeric)
