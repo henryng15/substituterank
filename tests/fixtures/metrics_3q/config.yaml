@@ -1,0 +1,13 @@
+# Fixture evaluation config (story 2.1); same keys as configs/evaluation.yaml.
+relevant_labels: [E, S]
+gains: {E: 1.0, S: 0.1, C: 0.01, I: 0.0}
+substitute_gains: null
+ndcg_cutoffs: [10, 20]
+recall_cutoffs: [10, 50, 100]
+mrr_cutoff: 10
+substitute_k: 10
+suitable_k: 10
+n_resamples: 1000
+bootstrap_seed: 7
+calibration_bins: 10
+n_examples: 5

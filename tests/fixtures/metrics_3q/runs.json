@@ -1,0 +1,8 @@
+{
+  "_comment": "Ranked lists. A list means descending scores n..1; a mapping gives explicit scores in input order.",
+  "perfect": {"q1": ["A", "B", "C", "D"], "q2": ["E", "F", "G"], "q3": ["H", "J", "K"]},
+  "reversed": {"q1": ["D", "C", "B", "A"], "q2": ["G", "F", "E"], "q3": ["K", "J", "H"]},
+  "ties": {"q1": {"C": 0.8, "B": 0.8, "A": 0.2, "D": 0.1}, "q2": ["E", "F", "G"], "q3": ["H", "J", "K"]},
+  "dups": {"q1": ["A", "A", "B", "C", "D"], "q2": ["E", "F", "G"], "q3": ["H", "J", "K"]},
+  "empty": {"q1": [], "q2": [], "q3": []}
+}

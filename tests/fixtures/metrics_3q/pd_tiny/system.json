@@ -1,0 +1,8 @@
+{
+  "q1": {"p1": {"eligible": true, "states": ["satisfied"]},
+         "p2": {"eligible": true, "states": ["satisfied"]},
+         "p3": {"eligible": true, "states": ["unknown"]}},
+  "q2": {"p4": {"eligible": true, "states": ["satisfied"]},
+         "p5": {"eligible": true, "states": ["satisfied"]},
+         "p6": {"eligible": false, "states": ["violated"]}}
+}

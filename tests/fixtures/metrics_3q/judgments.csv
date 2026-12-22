@@ -1,0 +1,11 @@
+query_id,product_id,product_locale,esci_label,small_version,large_version,source
+q1,A,us,E,1,1,Negations
+q1,B,us,S,1,1,Negations
+q1,C,us,C,1,1,Negations
+q1,D,us,I,1,1,Negations
+q2,E,us,E,1,1,Behavioral
+q2,F,us,I,1,1,Behavioral
+q2,G,us,I,1,1,Behavioral
+q3,H,us,S,1,1,Behavioral
+q3,J,us,S,1,1,Behavioral
+q3,K,us,I,1,1,Behavioral

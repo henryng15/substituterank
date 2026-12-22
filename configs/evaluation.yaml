@@ -1,0 +1,14 @@
+# Evaluation config for E02 (story 2.1). Hashed into every evaluation run record.
+relevant_labels: [E, S]              # Recall@K, MRR, MAP; O-04 open, story 2 also reports [E]
+gains: {E: 1.0, S: 0.1, C: 0.01, I: 0.0}   # official ESCI gains (E02-REQ-01)
+substitute_gains: null               # e.g. {E: 1.0, S: 0.5, C: 0.01, I: 0.0}; shown beside, never instead
+ndcg_cutoffs: [10, 20]
+recall_cutoffs: [10, 50, 100]
+mrr_cutoff: 10
+substitute_k: 10
+suitable_k: 10
+n_resamples: 1000                    # paired bootstrap over whole queries (INV-1)
+bootstrap_seed: 7
+calibration_bins: 10
+n_examples: 5                        # wins and losses per comparison
+frozen_ledger: experiments/frozen-openings.jsonl
