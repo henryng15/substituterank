@@ -1,0 +1,11 @@
+2026-12-22T09:14:26Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T09:14:26Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T09:14:27Z deploy NVIDIA RTX A4500 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T09:14:27Z pod t9ycgyz9u94cfn on NVIDIA RTX 4000 Ada Generation at $0.2/h; pre-estimate $0.8203
+2026-12-22T09:14:39Z ssh reachable
+2026-12-22T09:14:39Z self-destruct armed: container stops itself after 22597 s
+2026-12-22T09:15:20Z uploads verified
+2026-12-22T09:43:27Z job finished: returncode 0
+2026-12-22T09:43:56Z pulled back 15 files, hashes verified
+2026-12-22T09:43:56Z terminated pod t9ycgyz9u94cfn
+2026-12-22T09:44:02Z teardown: no pod left for this run
