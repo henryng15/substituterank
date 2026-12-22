@@ -1,0 +1,23 @@
+{
+  "cache": {
+    "files": [
+      {
+        "name": "scores.parquet",
+        "sha256": "e1c51733710dfbf5e363a1cf2cd4d64db6d6c2246365bedf9aa5fda0de21cc74"
+      }
+    ],
+    "label_order": [
+      "E",
+      "S",
+      "C",
+      "I"
+    ],
+    "n_queries": 16,
+    "n_rows": 321,
+    "schema_version": 1,
+    "serialization_version": "v1-title+brand+color+features+description",
+    "sha256": "e1c51733710dfbf5e363a1cf2cd4d64db6d6c2246365bedf9aa5fda0de21cc74",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "teacher_artifact_id": "teacher-b4-deberta-v3-base-esci"
+  }
+}

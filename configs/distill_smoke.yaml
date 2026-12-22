@@ -26,7 +26,7 @@ teacher:                                 # the frozen E04 checkpoint (CT-09); ne
   per_query_validation: null             # the teacher run's per_query/P-A-validation.jsonl, for retention (REQ-37)
 cache:                                   # CT-17 teacher score cache (training split rows only)
   dir: data/processed/teacher_cache/ct17-teacher-b4-smoke    # git-ignored: scores.parquet + MANIFEST.json
-  sha256: null                           # SHA-256 of scores.parquet, copied from the cache step's output
+  sha256: e1c51733710dfbf5e363a1cf2cd4d64db6d6c2246365bedf9aa5fda0de21cc74 # SHA-256 of scores.parquet, copied from the cache step's output
   max_pairs: 320                         # smoke: a few hundred pairs, whole queries kept
   challenge_freeze_manifest: null        # null: the CT-04 challenge pointer; INV-10 exclusion
 model:                                   # B7 student: ESCI head on the B-A0 MiniLM-L-12 pin (configs/b_a0.yaml)

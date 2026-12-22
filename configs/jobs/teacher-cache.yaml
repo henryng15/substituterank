@@ -10,7 +10,7 @@
 # recompute its SHA-256, compare it with the cache run record and experiments/cache-sha256.txt, then write it into
 # configs/distill.yaml cache.sha256 (story Risk).
 name: teacher-cache
-pilot_run: null                     # the CPU smoke run folder (measured seconds/step)
+pilot_run: experiments/20261222-165736-distill-teacher-cache-s13   # CPU smoke, 8.77 s/step (S1 encoding ran beside it)
 steps: 800                          # ~50,000 pairs (cache.max_pairs, whole queries) / teacher.batch_size 64
 seed: 13
 timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
