@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -105,6 +106,22 @@ def measure_run(run: Path, cfg: dict[str, Any], judged: dict[str, dict[str, str]
     return {m: metrics[m] for m in MEASURED}
 
 
+def _stage(module: str, args: list[str]) -> Path:
+    """Run one mining or training stage in its own process, so each round starts with the memory of a fresh
+    process (the in-process chain of mine -> train -> select ran a 24 GB pod out of RAM, 2026-12-22).
+    The stage's output is streamed through; its last `run record: <dir>` line names the run folder."""
+    proc = subprocess.Popen([sys.executable, "-m", module, *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, bufsize=1)
+    run_dir = None
+    for line in proc.stdout:  # type: ignore[union-attr]
+        sys.stdout.write(line)
+        if line.startswith("run record: "):
+            run_dir = Path(line.removeprefix("run record: ").strip())
+    if proc.wait() != 0 or run_dir is None:
+        raise RoundsError(f"{module} {' '.join(args)} exited with {proc.returncode}")
+    return run_dir
+
+
 def run(cfg_path: Path, experiments: Path, *, rung: str | None = None, device: str | None = None,
         tracker: str | None = None, argv: list[str] | None = None) -> Path:
     cfg = load_config(cfg_path)
@@ -136,15 +153,14 @@ def run(cfg_path: Path, experiments: Path, *, rung: str | None = None, device: s
             path.write_text(yaml.safe_dump(rc, sort_keys=False))
             return path
 
+        common = ["--experiments", str(experiments), *(["--tracker", tracker] if tracker else [])]
+
         def mine(rc: dict[str, Any]) -> Path:
-            path = write(rc)
-            return mn.run(path, experiments, tracker=tracker, argv=["--config", str(path)])
+            return _stage(mn.__name__, ["--config", str(write(rc)), *common])
 
         def train(rc: dict[str, Any]) -> Path:
-            path = write(rc)
-            return tb.run(path, experiments, rung=rung, device=device, tracker=tracker,
-                          argv=["--config", str(path), *(["--rung", rung] if rung else []),
-                                *(["--device", device] if device else [])])
+            return _stage(tb.__name__, ["--config", str(write(rc)), *common, *(["--rung", rung] if rung else []),
+                                        *(["--device", device] if device else [])])
 
         summary = run_rounds(cfg, mine=mine, train=train, measure=lambda r: measure_run(r, cfg, judged, eval_cfg),
                              log=ctx.log)
