@@ -105,7 +105,7 @@ def compare_runs(cfg_path: Path, a_run: Path, b_run: Path, experiments: Path, tr
     hardware = probe()
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name=f"expb-vs-expa-{sel['split']}",
                            seed=seed, config=cfg, config_file=str(cfg_path), tracker=tracker or "none",
-                           hardware=hardware, command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=hardware, command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     sources, categories = b2_report.breakdown_inputs(cfg, data)
     context = {"split": sel["split"], "split_manifest_sha256": data.split_manifest_sha256, "seeds": [seed],
                "hardware": hardware, "positive_policy": t["positive_policy"], "w_s": t.get("w_s"),

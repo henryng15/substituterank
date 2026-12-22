@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None, which: Callable[[str], str | None] = shu
 
     ctx = RunContext.start(experiments_root=Path(args.experiments), capability="data",
                            name="hardware-probe", seed=args.seed, config={"seed": args.seed},
-                           config_file=None, command=[sys.executable, "-m", __name__, *(argv or [])],
+                           config_file=None, command=[sys.executable, "-m", __spec__.name, *(argv or [])],
                            hardware=record)
     ctx.log(f"gpu_passthrough={record['gpu_passthrough']}")
     run_dir = ctx.finish(outcome="success", metrics={"hardware": record})

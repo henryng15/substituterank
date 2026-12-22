@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     ctx = RunContext.start(
         experiments_root=Path(args.experiments), capability="constraints", name="attribute-store", seed=seed,
         config=config, config_file=args.config,
-        command=[sys.executable, "-m", __name__, *(argv if argv is not None else sys.argv[1:])],
+        command=[sys.executable, "-m", __spec__.name, *(argv if argv is not None else sys.argv[1:])],
         tracker="none", hardware=probe(),
     )
     ctx.record["evidence_label"] = "IMPLEMENTED_UNVERIFIED"  # until the owner reviews real rows

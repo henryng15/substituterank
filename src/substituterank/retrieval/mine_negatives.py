@@ -376,7 +376,7 @@ def run(cfg_path: Path, experiments: Path, *, tracker: str | None = None, argv: 
     ctx = RunContext.start(experiments_root=experiments, capability="retrieval",
                            name=f"{EXPERIMENT[n['source']]}-mine-{n['source']}-r{n['round']}", seed=seed, config=cfg,
                            config_file=str(cfg_path), tracker=tracker or "none", hardware=probe(),
-                           command=[sys.executable, "-m", __name__, *(argv or [])])
+                           command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     ctx.record.update(split_manifest_sha256=split_m["split_manifest_sha256"], index_id=index_m["index_id"],
                       negative_source=n["source"], unjudged_below_margin=n["unjudged_below_margin"])
     if n["source"] == "dense":

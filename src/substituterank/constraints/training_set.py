@@ -154,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     check_output_path(out)  # refuse before any work
     ctx = RunContext.start(experiments_root=args.experiments, capability="constraints", name="constraint-training-set",
                            seed=int(cfg.get("seed", 13)), config=cfg, config_file=str(args.config), tracker="none",
-                           hardware=probe(), command=[sys.executable, "-m", __name__, *argv])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, *argv])
     ctx.record["evidence_label"] = "IMPLEMENTED_UNVERIFIED"  # until the owner reads 20 rows (story 5.3 Notes)
     registry = load_registry()
     train_ids = [int(q) for q in split_ids(splits_dir, manifest, "train")]

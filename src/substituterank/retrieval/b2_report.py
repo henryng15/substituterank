@@ -166,7 +166,7 @@ def compare(cfg_path: Path, experiments: Path, tracker: str | None = None, argv:
     hardware = probe()
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name=f"b2-vs-b1-{split}", seed=seed,
                            config=cfg, config_file=str(cfg_path), tracker=tracker or "none", hardware=hardware,
-                           command=[sys.executable, "-m", __name__, *(argv or [])])
+                           command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     assert pipeline.dense is not None
     model_m = read_manifest(model_dir(dcfg, Path(cfg.get("models_dir", "models"))))
     lines = run_protocol(pipeline, "B1", PROTOCOL, data, sel["top_k"], [pid for _, pid in pipeline.dense.keys])

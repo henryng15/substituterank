@@ -166,7 +166,7 @@ def pool(cfg_path: Path, experiments: Path, *, device: str | None = None, platfo
     dev = resolve_device(device or cfg["compute"]["device"])
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name="b4-pool-validation",
                            seed=int(cfg["seed"]), config=cfg, config_file=str(cfg_path), tracker=tracker or "none",
-                           hardware=probe(), command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     t0 = time.monotonic()
     pairs = sorted({(ln["query_id"], it["product_id"]) for ln in rrf if not ln.get("failed")
                     for it in ln["ranked"][:max(grid)] if it.get("product_locale", "us") == "us"})
@@ -439,7 +439,7 @@ def report(cfg_path: Path, experiments: Path, *, tracker: str | None = None, arg
     hardware = probe()
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name="b4-validation-report",
                            seed=int(cfg["seed"]), config=cfg, config_file=str(cfg_path), tracker=tracker or "none",
-                           hardware=hardware, command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=hardware, command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     sources, categories = b2.breakdown_inputs(cfg, data)
     out = build_reports(cfg, cfg_path, data, root=root, hardware=hardware, sources=sources, categories=categories)
     ctx.run_dir.mkdir(parents=True, exist_ok=True)
@@ -655,7 +655,7 @@ def b5(cfg_path: Path, experiments: Path, *, tracker: str | None = None, argv: l
     hardware = probe()
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name="b5-validation-report",
                            seed=int(cfg["seed"]), config=cfg, config_file=str(cfg_path), tracker=tracker or "none",
-                           hardware=hardware, command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=hardware, command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     sources, categories = b2.breakdown_inputs(cfg, data)
     out = b5_reports(cfg, cfg_path, data, root=root, hardware=hardware, sources=sources, categories=categories)
     ctx.run_dir.mkdir(parents=True, exist_ok=True)
@@ -695,7 +695,7 @@ def freeze(cfg_path: Path, experiments: Path, *, approved_by: str | None, system
         check_selection_reason(reason)
     ctx = RunContext.start(experiments_root=experiments, capability="reranker", name=f"{system.lower()}-freeze",
                            seed=int(train_rec["seed"]), config=cfg, config_file=str(cfg_path), tracker="none",
-                           hardware=probe(), command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     ctx.record.update(artifact_id=manifest["artifact_id"], manifest_sha256=sha256_file(art / "MANIFEST.json"),
                       model_dir=str(art), selection_reason=manifest["selection_reason"],
                       selected_checkpoint=train_rec["selected_checkpoint"], train_run_id=train_rec["run_id"],

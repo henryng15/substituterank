@@ -257,7 +257,7 @@ def write_run(experiments: Path, cfg: dict[str, Any], cfg_path: Path | str, *, s
     check_states(lines["B6-rules"])
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name=f"b6-{split}-{policy}",
                            seed=int(cfg["seed"]), config=cfg, config_file=str(cfg_path), tracker="none",
-                           hardware=probe(), command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     paths = {s: str(write_per_query(ctx.run_dir / "per_query" / f"{protocol}-{split}-{s}.jsonl", lines[s]))
              for s in SYSTEMS}
     ctx.record.update(split_manifest_sha256=split_manifest_sha256, splits_read=[split], per_query_outputs=paths,
@@ -368,7 +368,7 @@ def report(cfg_path: Path, experiments: Path, argv: list[str] | None = None) -> 
                if not (runs.get(s) or {}).get(p)] + ([] if runs.get("extraction") else ["extraction"])
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name="b6-report", seed=int(cfg["seed"]),
                            config=cfg, config_file=str(cfg_path), tracker="none", hardware=probe(),
-                           command=[sys.executable, "-m", __name__, *(argv or [])])
+                           command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     v = val[default]
     out: dict[str, Any] = {
         "violation_policy": default, "pending": pending,

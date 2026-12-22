@@ -114,7 +114,7 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, appro
     metric = tcfg["selection_metric"]
     ctx = RunContext.start(experiments_root=experiments, capability="ba0", name="train", seed=seed, config=cfg,
                            config_file=str(cfg_path), tracker=tracker or cfg.get("tracker", "none"), hardware=probe(),
-                           command=[sys.executable, "-m", __name__, *(argv or [])])
+                           command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     ctx.record.update(base_checkpoint_revision=mcfg["revision"], splits_read=["train", "validation"])
     t0 = time.monotonic()
     out_dir = models_dir / mcfg["artifact_id"]
@@ -221,7 +221,7 @@ def evaluate(cfg_path: Path, experiments: Path, *, benchmark_run: Path | None = 
     hardware = probe()
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name="b-a0-validation", seed=seed,
                            config=cfg, config_file=str(cfg_path), tracker=tracker or cfg.get("tracker", "none"),
-                           hardware=hardware, command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=hardware, command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     rows, data = load_pairs(cfg, "validation", Path(eval_cfg["frozen_ledger"]))
     tokenizer = AutoTokenizer.from_pretrained(str(mdir))
     model = AutoModelForSequenceClassification.from_pretrained(str(mdir)).to(dev)

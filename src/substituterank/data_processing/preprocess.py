@@ -172,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     ctx = RunContext.start(
         experiments_root=Path(args.experiments), capability="data", name="preprocess", seed=seed,
         config=config, config_file=args.config,
-        command=[sys.executable, "-m", __name__, *(argv if argv is not None else sys.argv[1:])],
+        command=[sys.executable, "-m", __spec__.name, *(argv if argv is not None else sys.argv[1:])],
         tracker=args.tracker or config.get("tracker", "none"), hardware=probe(),
         raw_manifest_sha256=manifest_sha256(raw_dir),
     )

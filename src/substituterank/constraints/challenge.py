@@ -524,7 +524,7 @@ def run_generate(cfg_path: Path, experiments: Path, argv: list[str] | None = Non
     store_path = Path(cfg["attribute_store"])
     ctx = RunContext.start(experiments_root=experiments, capability="constraints", name="challenge-generate",
                            seed=seed, config=cfg, config_file=str(cfg_path), tracker="none", hardware=probe(),
-                           command=[sys.executable, "-m", __name__, *(argv or [])])
+                           command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     ctx.record["evidence_label"] = "IMPLEMENTED_UNVERIFIED"  # drafts only; the owner's review makes gold
     examples_path = processed / "examples.parquet"
     real = real_queries(cfg, examples_path, splits_dir, manifest)

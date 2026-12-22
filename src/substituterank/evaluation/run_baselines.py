@@ -103,7 +103,7 @@ def _start(cfg_path: Path, cfg: dict[str, Any], experiments: Path, capability: s
     seed_everything(seed)
     return RunContext.start(experiments_root=experiments, capability=capability, name=name, seed=seed, config=cfg,
                             config_file=str(cfg_path), tracker=tracker or "none", hardware=hardware,
-                            command=[sys.executable, "-m", __name__, *(argv or [])])
+                            command=[sys.executable, "-m", __spec__.name, *(argv or [])])
 
 
 def build_b0(cfg_path: Path, experiments: Path, tracker: str | None = None, argv: list[str] | None = None) -> Path:
@@ -184,7 +184,7 @@ def _report_fields(cfg: dict[str, Any], data: EvalData, revisions: dict[str, Any
                    argv: list[str] | None) -> dict[str, Any]:
     return {"question": f"How do {', '.join(revisions)} compare on {data.split}?",
             "split_manifest_sha256": data.split_manifest_sha256, "revisions": revisions,
-            "command_and_config": {"command": [sys.executable, "-m", __name__, *(argv or [])],
+            "command_and_config": {"command": [sys.executable, "-m", __spec__.name, *(argv or [])],
                                    "config_sha256": config_sha256(cfg)},
             "seeds": [int(cfg["seed"])], "hardware": hardware, "decision": "pending",
             "limitations": ["single run: retrieval is deterministic for fixed artifacts, no seed variance"]}

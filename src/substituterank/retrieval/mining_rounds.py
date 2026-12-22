@@ -140,7 +140,7 @@ def run(cfg_path: Path, experiments: Path, *, rung: str | None = None, device: s
         raise RoundsError("rounds are measured on validation only (INV-2)")
     ctx = RunContext.start(experiments_root=experiments, capability="retrieval", name="expc-rounds",
                            seed=int(cfg["seed"]), config=cfg, config_file=str(cfg_path), tracker=tracker or "none",
-                           hardware=probe(), command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     ctx.record.update(split_manifest_sha256=split_m["split_manifest_sha256"], max_rounds=n["max_rounds"],
                       rung=rung or cfg["train"]["rung"])
     try:

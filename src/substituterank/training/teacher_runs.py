@@ -80,7 +80,7 @@ def run_plan(plan_path: Path, experiments: Path, *, device: str | None = None, p
         return None
     ctx = RunContext.start(experiments_root=experiments, capability="reranker", name=f"teacher-plan-{plan['name']}",
                            seed=configs[0][1], config=plan, config_file=str(plan_path), tracker="none",
-                           hardware=probe(), command=[sys.executable, "-m", __name__, "--plan", str(plan_path)])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, "--plan", str(plan_path)])
     ctx.run_dir.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, Any]] = []
     for name, seed, cfg in configs:

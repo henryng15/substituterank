@@ -473,7 +473,7 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
                            name="-".join(["teacher", *cfg["heads"], t["rung"], *filter(None, [cfg.get("run_tag")])]),
                            seed=seed, config=cfg,
                            config_file=str(cfg_path), tracker=tracker or cfg.get("tracker", "none"), hardware=probe(),
-                           command=[sys.executable, "-m", __name__, *(argv or [])])
+                           command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     if resume:
         ctx.run_dir = Path(resume)
         ctx.record["run_id"] = ctx.run_dir.name

@@ -214,7 +214,7 @@ def run_freeze(args: argparse.Namespace, argv: list[str]) -> Path:
     target = tuple(int(x) for x in args.target.split("-")) if args.target else None
     ctx = RunContext.start(experiments_root=args.experiments, capability="constraints", name="challenge-freeze",
                            seed=int(cfg.get("seed", 13)), config=cfg, config_file=str(args.config), tracker="none",
-                           command=[sys.executable, "-m", __name__, *argv])
+                           command=[sys.executable, "-m", __spec__.name, *argv])
     path = freeze_version(items, version=args.version, guidelines=Path(cfg["guidelines"]),
                           root=Path(cfg["challenge_root"]), split_manifest=None if args.no_pointer else split_manifest,
                           second=second, target=target, base=args.base, drop_pending=args.drop_pending)

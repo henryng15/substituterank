@@ -150,7 +150,7 @@ def run(cfg_path: Path, experiments: Path, *, device: str | None = None, platfor
     ledger = Path(load_config(cfg["evaluation_config"])["frozen_ledger"])
     ctx = RunContext.start(experiments_root=experiments, capability="distill", name="teacher-cache", seed=seed,
                            config=cfg, config_file=str(cfg_path), tracker=tracker or cfg.get("tracker", "none"),
-                           hardware=probe(), command=[sys.executable, "-m", __name__, *(argv or [])])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     ctx.record.update(splits_read=["train"], device=str(dev), teacher_artifact_id=te["artifact_id"])
     t0 = time.monotonic()
     try:

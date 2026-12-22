@@ -188,7 +188,7 @@ def compare(cfg_path: Path, runs: dict[str, Path], experiments: Path, *, b_confi
     hardware = probe()
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name=f"abc-{split}", seed=int(cfg["seed"]),
                            config=cfg, config_file=str(cfg_path), tracker=tracker or "none", hardware=hardware,
-                           command=[sys.executable, "-m", __name__, *(argv or [])])
+                           command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     sources, categories = b2.breakdown_inputs(cfg, data)
     context = {"split": split, "split_manifest_sha256": data.split_manifest_sha256, "hardware": hardware,
                "positive_policy": t["positive_policy"], "w_s": t.get("w_s"), "multi_positive_form": t["multi_positive_form"],

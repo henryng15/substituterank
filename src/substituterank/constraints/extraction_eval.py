@@ -217,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
         return compare(cfg, args, lines, argv)
     ctx = RunContext.start(experiments_root=args.experiments, capability="constraints", name="extraction-eval",
                            seed=int(cfg["seed"]), config=cfg, config_file=str(args.config), tracker="none",
-                           hardware=probe(), command=[sys.executable, "-m", __name__, *argv])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, *argv])
     ctx.record.update(annotations=str(path), extractor_version=EXTRACTOR_VERSION, splits_read=["validation"],
                       split_manifest_sha256=read_split_manifest(data_dirs(cfg)[1])["split_manifest_sha256"],
                       n_lines={side: sum(ln["side"] == side for ln in lines) for side in SIDES})
@@ -241,7 +241,7 @@ def compare(cfg: dict[str, Any], args: argparse.Namespace, lines: list[dict[str,
     report["wdc_pave"] = wdc_pave(cfg.get("wdc_pave"), {"rules": extract_product_rules, "neural": neural.product_rows})
     ctx = RunContext.start(experiments_root=args.experiments, capability="constraints", name="extractor-compare",
                            seed=int(cfg["seed"]), config=cfg, config_file=str(args.config), tracker="none",
-                           hardware=probe(), command=[sys.executable, "-m", __name__, *argv])
+                           hardware=probe(), command=[sys.executable, "-m", __spec__.name, *argv])
     ctx.record.update(annotations=str(path), heldout_sha256=sha, splits_read=["validation"],
                       split_manifest_sha256=read_split_manifest(data_dirs(cfg)[1])["split_manifest_sha256"],
                       extractor_versions={"rules": EXTRACTOR_VERSION, "neural": neural.version},

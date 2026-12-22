@@ -191,7 +191,7 @@ def _start(cfg_path: Path, cfg: dict[str, Any], experiments: Path, name: str, tr
     seed_everything(seed)
     return RunContext.start(experiments_root=experiments, capability="eval", name=name, seed=seed, config=cfg,
                             config_file=str(cfg_path), tracker=tracker or cfg.get("tracker", "none"),
-                            command=[sys.executable, "-m", __name__, *(argv or [])])
+                            command=[sys.executable, "-m", __spec__.name, *(argv or [])])
 
 
 def make_sheet(cfg_path: Path, experiments: Path, *, out: Path | None = None, tracker: str | None = None,
