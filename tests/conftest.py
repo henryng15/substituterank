@@ -99,3 +99,19 @@ def train40() -> pd.DataFrame:
             rows.append({"query_id": q, "query": f"query {q:02d}", "product_id": f"Q{q:02d}P{j}",
                          "esci_label": label, "split": "train"})
     return pd.DataFrame(rows)
+
+
+@pytest.fixture(scope="session")
+def s1_workspace(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Story 2.2: esci_tiny with B0 and B1 built; treat as read-only (use `s1_fixture.variant` to edit)."""
+    from tests.s1_fixture import make_workspace
+
+    return make_workspace(tmp_path_factory.mktemp("s1"))
+
+
+@pytest.fixture(scope="session")
+def s1_bench(s1_workspace: Path) -> Path:
+    """Run folder of one S1 benchmark on the fixture workspace."""
+    from substituterank.evaluation.run_baselines import benchmark
+
+    return benchmark(s1_workspace, s1_workspace.parent / "experiments")

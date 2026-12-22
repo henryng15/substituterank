@@ -59,3 +59,58 @@ def test_real_rebuild_reproduces_hashes(tmp_path: Path):
     assert record["hashes_match"] is True
     assert record["evidence_label"] == "MEASURED"
     assert record["hardware"] and record["stored"] == record["rebuilt"]
+
+
+def test_missing_tolerance_key_fails(s1_workspace: Path, tmp_path: Path, capsys):
+    """E02-REQ-84."""
+    from substituterank.evaluation import run_baselines as rb
+
+    with pytest.raises(rb.GateError, match=r"reproducibility\.b1_tolerance"):
+        rb.b1_tolerance({"n_resamples": 10})
+    rc = rb.main(["gate", "--config", str(s1_workspace), "--workdir", str(tmp_path / "gate"),
+                  "--experiments", str(tmp_path / "exp"), "--tracker", "none"])
+    assert rc != 0 and "reproducibility.b1_tolerance" in capsys.readouterr().err
+
+
+def test_fixture_s1_gate_reproduces_and_proposes(s1_workspace: Path, s1_bench: Path, tmp_path: Path):
+    """E02-REQ-82, REQ-83, REQ-85 on the fixture: rebuild from raw, compare, propose evidence rows."""
+    import yaml
+
+    from substituterank.evaluation import run_baselines as rb
+    from tests.s1_fixture import check_proposal
+
+    cfg = yaml.safe_load(s1_workspace.read_text())
+    ev = yaml.safe_load(Path(cfg["evaluation_config"]).read_text())
+    ev["reproducibility"] = {"b1_tolerance": 1e-6}
+    (tmp_path / "evaluation.yaml").write_text(yaml.safe_dump(ev))
+    cfg["evaluation_config"] = str(tmp_path / "evaluation.yaml")
+    (tmp_path / "retrieval.yaml").write_text(yaml.safe_dump(cfg))
+    exp = tmp_path / "experiments"
+    shutil.copytree(s1_bench.parent, exp)
+    assert rb.gate(tmp_path / "retrieval.yaml", tmp_path / "gate", exp) == 0
+    (gate_run,) = exp.glob("*-eval-s1-reproducibility-gate-s13")
+    check_proposal(gate_run / "evidence_proposal.json")
+
+
+@pytest.mark.needs_data
+@pytest.mark.slow
+def test_b0_rerun_exact(tmp_path: Path, monkeypatch):
+    """E02-REQ-82: preprocess, split, B0 build and evaluation rerun from data/raw match byte for byte."""
+    from substituterank.evaluation import run_baselines as rb
+
+    monkeypatch.chdir(REPO_ROOT)
+    if not (REPO_ROOT / "indexes" / "b0-bm25" / "MANIFEST.json").exists():
+        pytest.skip("B0 not built yet")
+    assert rb.gate(Path("configs/retrieval.yaml"), tmp_path / "gate", Path("experiments"), only=["b0"]) == 0
+
+
+@pytest.mark.needs_data
+@pytest.mark.slow
+def test_b1_rerun_within_tolerance(tmp_path: Path, monkeypatch):
+    """E02-REQ-83: B1 re-encoding and evaluation within reproducibility.b1_tolerance."""
+    from substituterank.evaluation import run_baselines as rb
+
+    monkeypatch.chdir(REPO_ROOT)
+    if not (REPO_ROOT / "indexes" / "b1-bge-small-flatip" / "MANIFEST.json").exists():
+        pytest.skip("B1 not built yet")
+    assert rb.gate(Path("configs/retrieval.yaml"), tmp_path / "gate", Path("experiments"), only=["b1"]) == 0

@@ -122,3 +122,14 @@ def test_real_manifest_refuses_frozen_splits(tmp_path: Path):
             load_split_ids(manifest, split, caller="trainer", ledger=tmp_path / "ledger.jsonl")
         with pytest.raises(FrozenSplitError, match="no freeze record|flag"):
             load_split_ids(manifest, split, caller="evaluator", ledger=tmp_path / "ledger.jsonl")
+
+
+def test_s1_benchmark_reads_no_frozen_split(s1_bench: Path, s1_workspace: Path):
+    """E02-REQ-86: the S1 benchmark opens no frozen split and reads labels of train/validation only."""
+    assert not (s1_workspace.parent / "frozen-openings.jsonl").exists()
+    runs = [p for p in s1_bench.parent.iterdir() if "-eval-" in p.name or "-b0-build-" in p.name]
+    assert len(runs) == 4
+    for run in runs:
+        record = json.loads((run / "run.json").read_text())
+        assert set(record["splits_read"]) <= {"train", "validation"}, run.name
+        assert "frozen_openings" not in record

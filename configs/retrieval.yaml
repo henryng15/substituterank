@@ -1,0 +1,29 @@
+# Retrieval config for E02 story 2.2: B0 BM25 and B1 pretrained BGE exact search. Hashed into every run record.
+seed: 13
+data_config: configs/data.yaml             # processed_dir and splits come from the E01 data config
+evaluation_config: configs/evaluation.yaml
+indexes_dir: indexes                       # git-ignored; one folder per index_id with MANIFEST.json (CT-10)
+models_dir: models                         # git-ignored; one folder per artifact_id with MANIFEST.json (CT-09)
+tracker: mlflow
+downloads:
+  approved_by: null                        # INV-24: owner name approves the BGE download (or pass --approved-by)
+bm25:                                      # tokenizer fixed in retrieval/bm25.py: lowercase, [^\W_]+, no stopwords, no stemming
+  index_id: b0-bm25
+  grid: {k1: [0.9, 1.2, 1.5], b: [0.4, 0.75]}
+  selection_protocol: P-B                  # INV-2: chosen on validation only
+  selection_metric: ndcg@10
+dense:
+  index_id: b1-bge-small-flatip
+  artifact_id: bi_encoder-bge-small-en-v1.5-pretrained
+  model_id: BAAI/bge-small-en-v1.5
+  revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  model_dir: null                          # null: models/<artifact_id>/ (downloaded once with approval)
+  max_seq_length: 256
+  query_prefix: "Represent this sentence for searching relevant passages: "   # products get no prefix
+  pooling: cls
+  batch_size: 64
+benchmark:
+  systems: [B0, B1]
+  split: validation
+  top_k: 100                               # P-B retrieves the top 100 from the full catalog
+  label_sets: {es: [E, S], e: [E]}         # O-04 open: Recall@K and MRR under E+S and E-only side by side

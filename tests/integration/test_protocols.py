@@ -160,3 +160,30 @@ def test_category_breakdown_when_present():
     assert (category["cable"]["n"], category["laptop"]["n"]) == (2, 1)
     plain = evaluate_ranking(_pa_lines(), fx.judged(), fx.config())["metrics"]
     assert "breakdowns" not in plain
+
+
+def test_pb_calls_pipeline_search(monkeypatch):
+    """E02-REQ-78: P-B lists come only from `SearchPipeline.search` (AD-2)."""
+    from substituterank.evaluation import run_baselines as rb
+    from substituterank.inference.pipeline import SearchResponse, SearchResult
+    from substituterank.retrieval.bm25 import BM25Index
+    from substituterank.retrieval.dense import DenseIndex
+
+    def forbidden(*_a, **_k):
+        raise AssertionError("evaluation called an index directly")
+
+    for cls, names in ((BM25Index, ("search", "scores", "score_rows")), (DenseIndex, ("search", "score_rows"))):
+        for name in names:
+            monkeypatch.setattr(cls, name, forbidden)
+
+    class Stub:
+        calls = 0
+
+        def search(self, request):
+            Stub.calls += 1
+            return SearchResponse(request_id="r", system_id=request.system, artifacts={}, timings_ms={},
+                                  results=[SearchResult(rank=1, product_id="P001", product_locale="us", score=1.0)])
+
+    data = rb.EvalData("validation", ["1", "2", "3"], {"1": "a", "2": "b", "3": "c"}, None, "h")  # type: ignore[arg-type]
+    lines = rb.run_protocol(Stub(), "B0", "P-B", data, 100, ["P001", "P002"])
+    assert Stub.calls == 3 and [ln["ranked"][0]["product_id"] for ln in lines] == ["P001"] * 3
