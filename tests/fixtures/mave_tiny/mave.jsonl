@@ -1,0 +1,3 @@
+{"id": "B0UNSEEN01", "text": "65w usb-c charger", "spans": [{"attribute": "power_w", "start": 0, "end": 3, "operator": "=", "polarity": "positive"}]}
+{"id": "B0SEEN0001", "text": "braided usb-c cable 2m", "spans": [{"attribute": "material", "start": 0, "end": 7, "operator": "=", "polarity": "positive"}]}
+{"id": "B0UNSEEN01", "text": "65w usb-c wall charger", "spans": [{"attribute": "power_w", "start": 0, "end": 3, "operator": "=", "polarity": "positive"}]}

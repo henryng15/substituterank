@@ -1,0 +1,57 @@
+# E05 story 4: neural BIO attribute extractor (constraints/train_extractor.py) and its comparison with the rule
+# extractor (constraints/extraction_eval.py compare). Every tunable lives here (AD-17); the resolved config is
+# hashed into each run record. Values are pilot starts (TRAINING_PLAN §8), not tuned values.
+#   smoke (CPU, measures s/step):  train_extractor --config configs/extractor.yaml   with train.max_steps: 20,
+#                                  selection.enabled: false
+#   pilot (CPU):                   train_extractor --config configs/extractor.yaml
+#   compare (CPU):                 extraction_eval compare --config configs/extractor.yaml [--reason "..."]
+seed: 13
+data_config: configs/data.yaml
+models_dir: models                         # git-ignored; the chosen checkpoint goes to models/<artifact_id>/
+extraction_annotations: data/audit/extraction/heldout.jsonl   # git-ignored; the owner annotates it (E05-REQ-50)
+challenge_root: data/challenge_sets        # INV-10: challenge queries and candidates never train
+training_files: []                         # owner-annotated training sheets (held-out format); llm_draft allowed here only
+downloads:
+  approved_by: null                        # INV-24: no download is due with the default base below (already local)
+compute:
+  approved_by: null
+  platform: local                          # local | runpod (no pod job: CPU is practical, story Notes 2026-12-22)
+  device: cpu                              # cpu | cuda | auto
+  num_threads: 6                           # fastest setting on the owner's Ultra 7 255H
+  hourly_price_usd: null                   # RunPod only
+  pre_estimate_usd: null                   # RunPod only
+model:
+  artifact_id: extractor-deberta-v3-base-v0
+  base_artifact_id: deberta-v3-base-pretrained   # local since D-024 (E04 base); no new download
+  model_id: microsoft/deberta-v3-base
+  revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3   # main (2022-09-22), as configs/reranker.yaml
+  # Alternative (smaller, ~2x faster on CPU, needs a download and the owner's approval):
+  #   base_artifact_id: deberta-v3-small-pretrained, model_id: microsoft/deberta-v3-small,
+  #   revision: a36c739020e01763fe789b4b85e2df55d6180012 (main, 2022-09-26, read from the Hub API 2026-12-22)
+  model_dir: null                          # null: models/<base_artifact_id>/
+  download_patterns: [config.json, tokenizer_config.json, spm.model, pytorch_model.bin]
+  max_seq_len: 64                          # queries and titles are short; longer words are cut and tagged O
+train:
+  max_lines_per_side: 10000                # lines with rule spans kept per side (queries, titles)
+  empty_share: 0.3                         # share of span-less lines among the kept ones
+  batch_size: 32
+  epochs: 2
+  max_steps: null                          # null: the whole schedule
+  lr: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+checkpoint:
+  every_steps: 250                         # AD-21; also at each epoch end and the last step
+selection:
+  enabled: true                            # false: smoke rung, no gold needed
+  validation_fraction: 0.5                 # line-id hash split of the annotated file: validation vs held-out
+mave:                                      # O-06 open: disabled, the file is never opened
+  enabled: false
+  path: data/processed/extraction/mave-mapped.jsonl
+wdc_pave:                                  # E05-REQ-76; download not approved: the report says so
+  enabled: false
+  path: data/processed/extraction/wdc-pave-mapped.jsonl
+  reason: null
+comparison:
+  reason: null                             # E05-REQ-78: required when neural does not beat the rules on a side

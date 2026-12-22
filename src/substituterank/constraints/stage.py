@@ -5,6 +5,9 @@ INV-12, INV-13) and the `soft_score_adjustment` to each candidate. `rank_and_exp
 all-Satisfied candidates first, then eligible ones with an Unknown (INV-14), then, under `demote`, the Violated
 ones; `filter` moves those to the excluded list. Preferences only adjust scores (INV-15). An unparsed query
 keeps the reranked order (FP-3). Explanation templates are not built here (SC-E05-3).
+
+`select_extractor` picks the query extractor with the higher validation span F1 (E05-REQ-79); a neural extractor
+that fails to load, or whose parse fails, gives way to the rule extractor (`fallback`, E05-REQ-80).
 """
 
 from __future__ import annotations
@@ -25,14 +28,19 @@ class ConstraintStage:
 
     def __init__(self, rows: Mapping[str, list[dict[str, Any]]], *, policy: str = "filter", soft_weight: float = 0.05,
                  extractor: Callable[[str], dict[str, Any]] = extract_query_rules,
-                 registry: dict[str, Any] | None = None):
+                 registry: dict[str, Any] | None = None, fallback: Callable[[str], dict[str, Any]] | None = None,
+                 selection: dict[str, Any] | None = None):
         if policy not in POLICIES:
             raise ValueError(f"violation_policy {policy!r} is not one of {', '.join(POLICIES)}")
         self.rows, self.policy, self.soft_weight = rows, policy, float(soft_weight)
         self.extractor, self.registry = extractor, registry or load_registry()
+        self.fallback, self.selection = fallback, selection
 
     def extract(self, query: str) -> dict[str, Any]:
-        return parse_query(query, self.extractor, self.registry)
+        parsed = parse_query(query, self.extractor, self.registry)
+        if parsed["parse_status"] == "failed" and self.fallback is not None:
+            return {**parse_query(query, self.fallback, self.registry), "fallback_from": parsed["extractor"]}
+        return parsed
 
     def soft_adjustment(self, preferences: list[dict[str, Any]], rows: list[dict[str, Any]]) -> float:
         """+weight per Satisfied preference, -weight per Violated one, 0 for Unknown; never a removal."""
@@ -73,3 +81,19 @@ class ConstraintStage:
             return [it for it in ordered if it["eligible"]], [it for it in ordered if not it["eligible"]]
         return ordered, []
 
+
+
+def select_extractor(validation_f1: Mapping[str, float], load_neural: Callable[[], Callable[[str], dict[str, Any]]]
+                     ) -> tuple[Callable[[str], dict[str, Any]], dict[str, Any]]:
+    """(query extractor, selection record). Neural only when its validation span F1 is strictly higher; a neural
+    load error serves the rules and is recorded. Pass the rules as the stage `fallback` for call-time errors."""
+    selected = "neural" if validation_f1.get("neural", -1.0) > validation_f1["rules"] else "rules"
+    selection = {"selected": selected, "served": selected, "validation_span_f1": dict(validation_f1),
+                 "load_error": None}
+    if selected == "rules":
+        return extract_query_rules, selection
+    try:
+        return load_neural(), selection
+    except Exception as exc:  # noqa: BLE001 - any load failure serves the rules (E05-REQ-80)
+        selection.update(served="rules", load_error=repr(exc))
+        return extract_query_rules, selection

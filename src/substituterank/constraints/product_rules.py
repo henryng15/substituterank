@@ -77,13 +77,15 @@ def extract_product_rules(product: dict[str, Any], registry: dict[str, Any] | No
 
 
 def extract_product(product: dict[str, Any], extractor: Callable[[dict[str, Any]], list[dict]] | None = None,
-                    registry: dict[str, Any] | None = None) -> list[dict[str, Any]]:
-    """CT-07 rows for one product. Raises SchemaError on an unregistered attribute."""
+                    registry: dict[str, Any] | None = None, *, name: str = "rules",
+                    version: str = EXTRACTOR_VERSION) -> list[dict[str, Any]]:
+    """CT-07 rows for one product. Raises SchemaError on an unregistered attribute. A row's own `confidence`
+    (neural) overrides the rules' null."""
     registry = registry or load_registry()
     raw = extractor(product) if extractor else extract_product_rules(product, registry)
     for row in raw:
         attribute_spec(registry, row["attribute"])
     base = {"product_locale": product.get("product_locale"), "product_id": product.get("product_id"),
-            "extractor": "rules", "extractor_version": EXTRACTOR_VERSION, "confidence": None,
+            "extractor": name, "extractor_version": version, "confidence": None,
             "schema_version": registry["schema_version"]}
     return [{**base, **row} for row in raw]

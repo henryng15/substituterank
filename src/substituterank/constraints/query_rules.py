@@ -104,10 +104,11 @@ def extract_query_rules(text: str) -> dict[str, Any]:
 
 def parse_query(query: str, extractor: Callable[[str], dict[str, Any]] = extract_query_rules,
                 registry: dict[str, Any] | None = None) -> dict[str, Any]:
-    """CT-06 object. An extractor error or unregistered attribute yields `parse_status` `failed`."""
+    """CT-06 object. An extractor error or unregistered attribute yields `parse_status` `failed`. An extractor
+    object may carry `name` and `version` (the neural one does); a plain function is the rule extractor."""
     registry = registry or load_registry()
-    record = {"schema_version": registry["schema_version"], "extractor": "rules",
-              "extractor_version": EXTRACTOR_VERSION}
+    record = {"schema_version": registry["schema_version"], "extractor": getattr(extractor, "name", "rules"),
+              "extractor_version": getattr(extractor, "version", EXTRACTOR_VERSION)}
     try:
         body = extractor(normalize_query(query))
         for c in body["constraints"] + body["preferences"]:

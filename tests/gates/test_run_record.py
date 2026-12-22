@@ -48,3 +48,24 @@ def test_pulled_checkpoint_hashes_match_manifest(tmp_path: Path):
     (artifact / "model.safetensors").write_bytes(bytes(data))
     with pytest.raises(GuardError, match="model.safetensors"):
         check_manifest_hashes(artifact / "MANIFEST.json")
+
+
+def test_pod_fields_required(tmp_path: Path):
+    """E05-REQ-83: an extractor pod run record holds the D-022 cost and teardown fields; without
+    `pod_terminated` it fails validation. The trainer writes them through `compute_record` (platform runpod)."""
+    import torch
+
+    from substituterank.models.cross_encoder import compute_record
+
+    cfg = {"compute": {"platform": "runpod", "hourly_price_usd": 0.16, "pre_estimate_usd": 0.4}}
+    written = compute_record(cfg, torch.device("cpu"), 1800.0, "owner")
+    assert set(COST_FIELDS) - {"gpu_type"} <= set(written)   # filled in by the pod runner after pull-back
+    record = {"run_id": "20261222-000000-constraints-neural-extractor-s13", "capability": "constraints",
+              "compute": {**written, "gpu_type": "NVIDIA RTX A5000", "pod_terminated": True, "volume_deleted": True}}
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    check_runpod_record(path)
+    record["compute"].pop("pod_terminated")
+    path.write_text(json.dumps(record))
+    with pytest.raises(GuardError, match="pod_terminated"):
+        check_runpod_record(path)

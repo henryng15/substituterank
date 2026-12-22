@@ -120,3 +120,18 @@ def test_real_constraint_training_set(tmp_path):
     metrics = json.loads((tmp_path / "exp" / record["run_id"] / "metrics.json").read_text())
     assert metrics["n_pair_rows"] > 0 and record["splits_read"] == ["train"]
     assert sum(1 for _ in out.open()) == metrics["n_pair_rows"] + metrics["n_counterfactual_rows"]
+
+
+@pytest.mark.fixture
+def test_mave_unseen_asins_dropped(fixture_split, tmp_path):
+    """E05-REQ-75 (INV-4): enabled, unseen-test ASINs are dropped and counted; disabled, no MAVE row is read."""
+    from substituterank.constraints.train_extractor import mave_lines
+
+    _, a = fixture_split
+    unseen = set(a["unseen_product_ids"]) | {"B0UNSEEN01"}
+    path = REPO_ROOT / "tests" / "fixtures" / "mave_tiny" / "mave.jsonl"
+    lines, stats = mave_lines({"enabled": True, "path": str(path)}, unseen)
+    assert [ln["id"] for ln in lines] == ["B0SEEN0001"] and lines[0]["origin"] == "mave"
+    assert stats["n_rows"] == 3 and stats["n_dropped_unseen"] == 2
+    lines, stats = mave_lines({"enabled": False, "path": str(tmp_path / "absent.jsonl")}, unseen)
+    assert lines == [] and stats == {"enabled": False}

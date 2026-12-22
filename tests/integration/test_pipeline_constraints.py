@@ -164,3 +164,59 @@ def test_per_query_states_present(tmp_path: Path):
 def test_extractor_failure_rate_recorded(tmp_path: Path):
     run = _write(tmp_path, "filter")
     assert json.loads((run / "metrics.json").read_text())["query_extractor_failure_rate"] == 0.25
+
+
+# --- story 4: extractor selection and rule fallback (E05-REQ-79, REQ-80) -------------------------------------------
+
+from substituterank.constraints.stage import select_extractor  # noqa: E402
+
+
+class StubNeural:
+    """A neural query extractor stand-in: the rule parse, so only the record's `extractor` tells them apart."""
+
+    name, version = "neural", "neural-stub"
+
+    def __init__(self, fail: bool = False):
+        self.fail = fail
+
+    def __call__(self, text: str) -> dict:
+        if self.fail:
+            raise RuntimeError("stub neural failure at call time")
+        body = extract_query_rules(text)
+        for c in body["constraints"] + body["preferences"]:
+            c["confidence"] = 0.9
+        return body
+
+
+def selected_pipeline(f1: dict, load) -> SearchPipeline:
+    extractor, selection = select_extractor(f1, load)
+    stage = ConstraintStage(ROWS, extractor=extractor, fallback=extract_query_rules, selection=selection)
+    return SearchPipeline(bm25=StubIndex(POOL, "stub-bm25"), dense=StubIndex(POOL, "stub-dense"),
+                          encoder=StubEncoder(), teacher=StubTeacher(SCORES), rerank_k=4, constraints=stage)
+
+
+def test_extractor_selected_by_validation_f1(tmp_path: Path):
+    for f1, want in (({"rules": 0.60, "neural": 0.70}, "neural"), ({"rules": 0.70, "neural": 0.60}, "rules")):
+        p = selected_pipeline(f1, StubNeural)
+        assert p.search(SearchRequest(query=Q_CABLE, system="B6-rules")).parsed["extractor"] == want
+        lines = {s: b6.run_lines(p, s, {"q1": Q_CABLE}, {"q1": POOLS["q1"]}, protocol="P-D", policy="filter",
+                                 rerank_k={"q1": 4}) for s in b6.SYSTEMS}
+        run = b6.write_run(tmp_path / want, {"seed": 13}, "fixture.yaml", split="challenge", policy="filter",
+                           protocol="P-D", lines=lines, metrics={}, n_queries=1, split_manifest_sha256="a" * 64,
+                           extra={"extractor_selection": p.constraints.selection})
+        record = json.loads((run / "run.json").read_text())["extractor_selection"]
+        assert record["selected"] == record["served"] == want and record["validation_span_f1"] == f1
+
+
+def test_rule_fallback_on_neural_failure():
+    def missing():
+        raise FileNotFoundError("models/extractor-deberta-v3-base-v0: no manifest")
+
+    for p in (selected_pipeline({"rules": 0.6, "neural": 0.7}, missing),
+              selected_pipeline({"rules": 0.6, "neural": 0.7}, lambda: StubNeural(fail=True))):
+        parsed = p.search(SearchRequest(query=Q_CABLE, system="B6-rules")).parsed
+        assert parsed["extractor"] == "rules" and parsed["parse_status"] == "parsed"
+    assert "FileNotFoundError" in selected_pipeline({"rules": 0.6, "neural": 0.7}, missing).constraints.selection[
+        "load_error"]
+    failed_call = selected_pipeline({"rules": 0.6, "neural": 0.7}, lambda: StubNeural(fail=True))
+    assert failed_call.constraints.extract(Q_CABLE)["fallback_from"] == "neural"

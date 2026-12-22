@@ -388,6 +388,14 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
 
 
+def check_no_llm_drafts(path: Path) -> None:
+    """E05-REQ-74: an evaluation or challenge file holds no LLM-drafted pre-annotation (training data only)."""
+    for n, row in enumerate(read_jsonl(path), start=1):
+        if row.get("origin") == "llm_draft":
+            raise ChallengeError(f"{path} line {n} (row {row.get('item_id') or row.get('id')}): origin llm_draft is "
+                                 "allowed in training data only (TRAINING_PLAN §6.4)")
+
+
 def write_jsonl(path: Path, rows: list[dict]) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
