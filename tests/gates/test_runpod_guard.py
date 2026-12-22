@@ -133,7 +133,7 @@ class FakeSsh:
         self.commands.append(command)
         if self.interrupt and "SR_UPLOAD_MANIFEST" in command:
             raise KeyboardInterrupt
-        if "runpodctl remove pod" in command:  # the pod self-destruct timer: recorded, never run locally
+        if "kill -TERM 1" in command:  # the pod self-destruct timer: recorded, never run locally
             return 0, ""
         done = subprocess.run(["bash", "-c", command.replace("bash -lc ", "bash -c ", 1)],
                               capture_output=True, text=True, timeout=timeout, check=False)
@@ -213,7 +213,7 @@ def test_runner_happy_path_records_cost_teardown_and_ledger(tmp_path: Path, monk
     assert compute["pre_estimate_usd"] == 0.42 and compute["hourly_price_usd"] == 0.50
     assert compute["pod_terminated"] is True and compute["volume_deleted"] is True
     assert record["timeout_hours"] == pytest.approx(1.5 * 3125 * 0.40 / 3600, abs=1e-4)
-    armed = [c for c in ssh.commands if "runpodctl remove pod" in c]
+    armed = [c for c in ssh.commands if "kill -TERM 1" in c]
     assert len(armed) == 1 and f"sleep {record['self_destruct_seconds']};" in armed[0]
     deploy = next(q for q in gql.calls if "podFindAndDeployOnDemand" in q)
     for part in ["cloudType: COMMUNITY", 'ports: "22/tcp"', 'key: "PUBLIC_KEY"', "volumeInGb: 0", "supportPublicIp: true"]:

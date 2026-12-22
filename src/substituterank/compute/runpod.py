@@ -141,18 +141,23 @@ class Ssh:
         self.host, self.port = host, str(port)
         self.opts = ["-i", str(key_file), "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no",
                      "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR",
-                     "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=30"]
+                     "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=30",
+                     # one multiplexed connection: many fresh handshakes got "connection reset" on a pod
+                     "-o", "ControlMaster=auto", "-o", "ControlPath=~/.ssh/sr-%C", "-o", "ControlPersist=600"]
 
     def run(self, command: str, timeout: float) -> tuple[int, str]:
         done = subprocess.run(["ssh", *self.opts, "-p", self.port, f"root@{self.host}", command],
                               capture_output=True, text=True, timeout=timeout, check=False)
         return done.returncode, done.stdout + done.stderr
 
-    def _scp(self, source: str, target: str, timeout: float) -> None:
-        done = subprocess.run(["scp", "-r", *self.opts, "-P", self.port, source, target],
-                              capture_output=True, text=True, timeout=timeout, check=False)
-        if done.returncode != 0:
-            raise RunPodError(f"scp {source} failed: {done.stderr.strip()[-300:]}")
+    def _scp(self, source: str, target: str, timeout: float, attempts: int = 4) -> None:
+        for attempt in range(attempts):  # transient resets are retried; a copy is idempotent
+            done = subprocess.run(["scp", "-r", *self.opts, "-P", self.port, source, target],
+                                  capture_output=True, text=True, timeout=timeout, check=False)
+            if done.returncode == 0:
+                return
+            time.sleep(5 * 2 ** attempt)
+        raise RunPodError(f"scp {source} failed: {done.stderr.strip()[-300:]}")
 
     def put(self, local: Path, remote: str, timeout: float) -> None:
         self._scp(str(local), f"root@{self.host}:{remote}", timeout)
@@ -315,9 +320,10 @@ def launch(job_path: Path, config_path: Path, *, api: RunPodApi, connect: Callab
         # Second line of defence if this process dies: the pod removes itself at the money bound.
         life_s = int(min(cap_hours, timeout_h + 2.0) * 3600)
         record["self_destruct_seconds"] = life_s
-        _, has_ctl = executor.run("command -v runpodctl && runpodctl version || echo missing", timeout=30)
-        executor.run(f"nohup sh -c 'sleep {life_s}; runpodctl remove pod $RUNPOD_POD_ID' >/dev/null 2>&1 &", timeout=30)
-        ctx.log(f"self-destruct armed for {life_s} s; runpodctl: {has_ctl.strip()[:80]}")
+        # runpodctl on the pod has no API key, and the account key never goes to a pod: stop the container instead.
+        executor.run(f"nohup sh -c 'sleep {life_s}; kill -TERM 1; sleep 30; kill -KILL 1' >/dev/null 2>&1 &",
+                     timeout=30)
+        ctx.log(f"self-destruct armed: container stops itself after {life_s} s")
         executor.run(f"mkdir -p {shlex.quote(remote)}", timeout=60)
         executor.put(files[0][0], f"{remote}/{CODE_TAR}", timeout=600)
         executor.run(f"cd {shlex.quote(remote)} && tar xzf {CODE_TAR}", timeout=300)

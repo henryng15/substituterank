@@ -1,0 +1,10 @@
+2026-12-22T07:30:10Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:30:11Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:30:11Z deploy NVIDIA RTX A4500 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:30:11Z deploy NVIDIA RTX 4000 Ada Generation refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:30:12Z pod td6qusie8ew5x8 on NVIDIA GeForce RTX 3090 at $0.22/h; pre-estimate $0.5874
+2026-12-22T07:30:24Z ssh reachable
+2026-12-22T07:30:25Z self-destruct armed for 15482 s; runpodctl: /usr/bin/runpodctl
+Runpod config file not found, please run `runpodctl config` t
+2026-12-22T07:31:14Z terminated pod td6qusie8ew5x8
+2026-12-22T07:31:19Z teardown: no pod left for this run
