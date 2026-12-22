@@ -1,0 +1,32 @@
+compute:
+  approved_by: owner-overnight-authorization (D-024)
+  device: auto
+  eval_batch_size: 128
+  platform: local
+  precision: bf16
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+label_sets:
+  e:
+  - E
+  es:
+  - E
+  - S
+pool:
+  rerank_k_grid:
+  - 10
+  - 20
+  - 50
+  - 100
+  rrf_run: experiments/20261222-143110-eval-rrf-validation-s13
+runs:
+  B0: experiments/20261222-142341-eval-b0-validation-s13
+  B1: experiments/20261222-142513-eval-b1-validation-s13
+  B4: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13
+  B4_pool: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-162408-eval-b4-pool-validation-s13
+  RRF: experiments/20261222-143110-eval-rrf-validation-s13
+  pilot_plan: experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105552-reranker-teacher-plan-teacher-pilots-s13
+seed: 13
+teacher:
+  artifact_dir: models/teacher-b4-deberta-v3-base-full
+tracker: none

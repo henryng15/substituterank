@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-165321-eval-b4-validation-report-s13",
+  "capability": "eval",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "substituterank.evaluation.teacher_report",
+    "report",
+    "--config",
+    "configs/b4_eval.yaml"
+  ],
+  "git_commit": "d2ba4a704c153f481a77f07780af366151579920",
+  "git_dirty": false,
+  "config_file": "configs/b4_eval.yaml",
+  "config_sha256": "3493f214240a1e0de8f40dd1b8ef6ac13eff67b11ce0a293dd5a7d50e87e1d2e",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 791.6,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T16:53:21Z",
+  "ended_at": "2026-12-22T16:54:12Z",
+  "wall_seconds": 51.213,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": {
+    "rank-smoke": null,
+    "B4-esci": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl",
+    "B4-esci-inverse_frequency": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+    "B4-esci-sqrt_inverse_frequency": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+    "B4-esci-balanced_sampling": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-A-validation.jsonl",
+    "B4-esci-title": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-A-validation.jsonl",
+    "B4-rank-l0.3": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+    "B4-rank-l1.0": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+    "B4": "experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl"
+  },
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "splits_read": [
+    "validation"
+  ],
+  "selections": {
+    "imbalance": {
+      "imbalance": "ce",
+      "candidates": {
+        "inverse_frequency": {
+          "n_queries": 7464,
+          "mean_a": 0.5194215643798052,
+          "mean_b": 0.5507077061392295,
+          "delta": -0.031286141759424235,
+          "ci95_low": -0.03737231326994823,
+          "ci95_high": -0.025260859384187245,
+          "ci95_a": [
+            0.5105704986985439,
+            0.5282947995579538
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci_excludes_zero": true,
+          "n_resamples": 1000,
+          "seed": 7,
+          "paired": true
+        },
+        "sqrt_inverse_frequency": {
+          "n_queries": 7464,
+          "mean_a": 0.5407932991414001,
+          "mean_b": 0.5507077061392295,
+          "delta": -0.009914406997829417,
+          "ci95_low": -0.015071245334714748,
+          "ci95_high": -0.004601202959990339,
+          "ci95_a": [
+            0.5311438125107847,
+            0.5501029440034262
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci_excludes_zero": true,
+          "n_resamples": 1000,
+          "seed": 7,
+          "paired": true
+        },
+        "balanced_sampling": {
+          "n_queries": 7464,
+          "mean_a": 0.5272595325511433,
+          "mean_b": 0.5507077061392295,
+          "delta": -0.023448173588086152,
+          "ci95_low": -0.02991790765860607,
+          "ci95_high": -0.016796744486904876,
+          "ci95_a": [
+            0.5189783847230894,
+            0.5358915290247531
+          ],
+          "ci95_b": [
+            0.5412834072999984,
+            0.560757918850067
+          ],
+          "ci_excludes_zero": true,
+          "n_resamples": 1000,
+          "seed": 7,
+          "paired": true
+        }
+      },
+      "selection_reason": "plain cross-entropy kept: no paired 95% CI of validation P-C macro_f1 minus ce lies wholly above zero (balanced_sampling [-0.0299, -0.0168], inverse_frequency [-0.0374, -0.0253], sqrt_inverse_frequency [-0.0151, -0.0046])"
+    },
+    "lambda_2": {
+      "lambda_2": 1.0,
+      "system_id": "B4-rank-l1.0",
+      "selection_reason": "max validation P-A ndcg@10 over ['B4-rank-l0.3', 'B4-rank-l1.0'] (B4-rank-l1.0, 0.794874)"
+    },
+    "heads": {
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "selection_reason": "ranking head kept: validation P-A ndcg@10 B4-rank-l1.0 minus B4-esci paired 95% CI [0.0036, 0.0121] (E04-REQ-33)"
+    },
+    "serialization_fields": {
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ],
+      "selection_reason": "full text kept: validation P-A ndcg@10 full text minus title only paired 95% CI [0.0094, 0.0205] (E04-REQ-47)"
+    }
+  },
+  "pending": [],
+  "rows": [
+    {
+      "system_id": "rank-smoke",
+      "run_id": "20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105552-reranker-teacher-esci-rank-smoke-rank-smoke-s13/run.json",
+      "per_query_path": null,
+      "outcome": "success",
+      "seed": 13,
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    },
+    {
+      "system_id": "B4-esci",
+      "run_id": "20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/run.json",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13/per_query/P-A-validation.jsonl",
+      "outcome": "improved",
+      "seed": 13,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    },
+    {
+      "system_id": "B4-esci-inverse_frequency",
+      "run_id": "20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/run.json",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "outcome": "improved",
+      "seed": 13,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "inverse_frequency",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    },
+    {
+      "system_id": "B4-esci-sqrt_inverse_frequency",
+      "run_id": "20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/run.json",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13/per_query/P-A-validation.jsonl",
+      "outcome": "improved",
+      "seed": 13,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "sqrt_inverse_frequency",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    },
+    {
+      "system_id": "B4-esci-balanced_sampling",
+      "run_id": "20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/run.json",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13/per_query/P-A-validation.jsonl",
+      "outcome": "improved",
+      "seed": 13,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "balanced_sampling",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    },
+    {
+      "system_id": "B4-esci-title",
+      "run_id": "20261222-122218-reranker-teacher-esci-pilot-esci-title-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/run.json",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13/per_query/P-A-validation.jsonl",
+      "outcome": "improved",
+      "seed": 13,
+      "heads": [
+        "esci"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "serialization_fields": [
+        "title"
+      ]
+    },
+    {
+      "system_id": "B4-rank-l0.3",
+      "run_id": "20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/run.json",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13/per_query/P-A-validation.jsonl",
+      "outcome": "improved",
+      "seed": 13,
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 0.3,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    },
+    {
+      "system_id": "B4-rank-l1.0",
+      "run_id": "20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13",
+      "run_record": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/run.json",
+      "per_query_path": "experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/per_query/P-A-validation.jsonl",
+      "outcome": "improved",
+      "seed": 13,
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": 0.0,
+      "lambda_2": 1.0,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    },
+    {
+      "system_id": "B4",
+      "run_id": "20261222-151619-reranker-teacher-esci-rank-full-full-s13",
+      "run_record": "experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/run.json",
+      "per_query_path": "experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl",
+      "outcome": "improved",
+      "seed": 13,
+      "heads": [
+        "esci",
+        "rank"
+      ],
+      "imbalance": "ce",
+      "lambda_1": null,
+      "lambda_2": 1.0,
+      "serialization_fields": [
+        "title",
+        "brand",
+        "color",
+        "features",
+        "description"
+      ]
+    }
+  ]
+}
