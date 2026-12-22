@@ -105,7 +105,7 @@ Producer = the epic that first writes the contract under the PRD Epic Map. "Firs
 |---|---|
 | End-to-end latency p95 < 200 ms, L fixed in S0/S1 | OKR-8 (OQ-3) |
 | Candidate budget 100 per branch → top 100 fused → rerank 20–50 (K swept 10/20/50/100) → return 10 | OKR-2, OKR-8; rerank K chosen on validation (INV-2) |
-| Ranking quality beats B0 and B1 with non-overlapping paired-bootstrap CIs | OKR-1 |
+| Ranking quality beats B0 and B1 with a paired-bootstrap 95% CI of the delta excluding 0 (D-019) | OKR-1 |
 | Constraint safety: drop in violation rate and false eligibility vs B4 | OKR-5 |
 | Distillation keeps most of teacher nDCG@10, much faster | OKR-9 (OQ-2) |
 | Effort split about 75% ML research, 15% inference and optimization, 10% backend and frontend | no OKR; E07 boundary |

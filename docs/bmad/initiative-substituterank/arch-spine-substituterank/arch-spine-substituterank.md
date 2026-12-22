@@ -59,7 +59,7 @@ companions:
 |---|---|---|
 | End-to-end latency | p95 < 200 ms on the documented serving machine; L fixed in S0/S1 | ARCHITECTURE.md §4, BENCHMARK_PLAN.md §3 |
 | Candidate budget | retrieve 100 per branch → top 100 after fusion → rerank 20–50 (K swept 10/20/50/100) → return 10 | ARCHITECTURE.md §4 |
-| Ranking quality | beat B0 and B1 with non-overlapping paired-bootstrap intervals | BENCHMARK_PLAN.md §8 |
+| Ranking quality | beat B0 and B1 with a paired-bootstrap 95% CI of the delta excluding 0 (D-019) | BENCHMARK_PLAN.md §8 |
 | Constraint safety | clear drop in violation rate and false eligibility rate on P-D vs B4 | BENCHMARK_PLAN.md §8 |
 | Distillation | student keeps most of teacher nDCG@10 and runs much faster on the same hardware | BENCHMARK_PLAN.md §8 |
 | Effort split | about 75% ML research, 15% inference and optimization, 10% backend and frontend | IDEAL_EXPECTATIONS.md §7 |

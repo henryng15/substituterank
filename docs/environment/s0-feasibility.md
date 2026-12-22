@@ -1,6 +1,6 @@
 # S0 feasibility note
 
-**Status: S0 measured on 2026-12-22 (UTC); waiting for the owner's S1 approval.** Story 1.1 of
+**Status: S0 done on 2026-12-22; the owner approved the S1 scope (D-015 … D-019).** Story 1.1 of
 [E01](../bmad/initiative-substituterank/tickets/epic-data-foundation-and-splits/epic-data-foundation-and-splits.md).
 Every measured number cites the run ID of its record in `experiments/<run_id>/run.json`.
 Evidence label for the measured rows: MEASURED. Gate: `uv run pytest -m "gate and needs_data" tests/gates/test_s0_note.py`.
@@ -149,4 +149,4 @@ RunPod from S2 (D-011, D-013) under the BUILD_PLAN §3.1 guardrails.
 | O-03 | Core + Full (S0–S6) as one goal (D-018) |
 | O-09 | Local MLflow (D-017) |
 | OQ-1 | No Full-tier cut planned; revisit if the calendar slips (D-018) |
-| OQ-9 | open |
+| OQ-9 | Bands approved with three changes (D-019) |

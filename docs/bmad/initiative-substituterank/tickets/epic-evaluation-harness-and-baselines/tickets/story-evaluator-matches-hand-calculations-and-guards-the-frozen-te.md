@@ -199,4 +199,4 @@ Verify: run `uv run pytest -m "not needs_data and not slow and not gpu and not b
 - Assumption: a repeat opening under the same frozen config hash counts as the same opening (it reproduces, as E07's demo step 5 needs) and is logged as a repeat; a different hash is refused. The opening ledger path (`experiments/frozen-openings.jsonl`) is decided in the build plan.
 - Assumption: the percentile method gives the 95% bootstrap bounds; the build plan may pick BCa if the owner asks.
 - Open question: Recall@K, MRR and MAP default relevant label set until O-04 is answered; story 2 reports E-only and E + S side by side until then (epic Notes).
-- Open question: How "non-overlapping paired-bootstrap CIs" in the OKR bands is read: delta CI excluding zero or the two systems' own CIs not overlapping; E02-REQ-47 records both (epic Notes).
+- Open question: How "a paired-bootstrap 95% CI of the delta excluding 0 (D-019)" in the OKR bands is read: delta CI excluding zero or the two systems' own CIs not overlapping; E02-REQ-47 records both (epic Notes).

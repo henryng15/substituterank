@@ -24,6 +24,7 @@ Recorded decisions are listed with their dates and reasons. Open questions belon
 | D-016 | 2026-12-21 | **Python 3.12** is pinned for the project (local CPU and the RunPod CUDA image) (O-09 sibling, E01-REQ-20) | Widest wheel support for PyTorch, FAISS and transformers; uv installs it | Re-check wheels in the RunPod image before the first pod run |
 | D-017 | 2026-12-21 | **Local MLflow** is the experiment tracker (resolves O-09) | No account and no data upload; `mlruns/` stays git-ignored | `run.json` stays the source of truth; MLflow is a mirror |
 | D-018 | 2026-12-21 | **Scope: Core + Full (S0–S6) as one goal** (resolves O-03 and OQ-1); S7 stays optional | Owner choice | The calendar is re-estimated after the S2 smoke and pilot runs; if it slips, OQ-1's cut candidates come back as a question |
+| D-019 | 2026-12-22 | **OKR bands approved (resolves OQ-9)** as proposed in the PRD, with three changes: (1) every "non-overlapping CIs" criterion means **the paired-bootstrap 95% CI of the delta excludes 0** (OKR-1, 2, 3, 5, 7 and all stories); (2) OKR-9 thresholds: student keeps **≥ 95% of teacher nDCG@10** and is **≥ 5× faster** on the same hardware (TARGET_ONLY, revisited after measurement); (3) OKR-8 keeps **L = 200 ms p95** as the working value, confirmed at the end of S1 (OQ-3) | Owner approval; paired deltas match BENCHMARK_PLAN statistics | Thresholds stay TARGET_ONLY until measured |
 
 ## Open: owner decisions needed
 
