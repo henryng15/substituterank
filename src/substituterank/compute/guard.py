@@ -87,6 +87,17 @@ def seconds_per_step_from(pilot_run: str | Path | None) -> float:
     return float(value)
 
 
+TIMEOUT_MARGIN = 1.5   # the launcher's default hard timeout: 1.5 x the estimated compute hours
+
+
+def worst_case_usd(seconds_per_step: float, steps: int, hourly_usd: float, setup_usd: float,
+                   timeout_hours: float | None = None) -> float:
+    """The spend if the job runs to its timeout (an approved `timeout_hours`, else 1.5 x the estimate): the figure
+    an owner approves before a launch."""
+    return (float(timeout_hours) if timeout_hours else TIMEOUT_MARGIN * hours(steps, seconds_per_step)) \
+        * hourly_usd + setup_usd
+
+
 def pre_estimate_usd(seconds_per_step: float, steps: int, hourly_usd: float, setup_usd: float) -> float:
     """BUILD_PLAN.md §3.1 item 2: steps × s/step ÷ 3600 × hourly price + setup overhead."""
     return hours(steps, seconds_per_step) * hourly_usd + setup_usd
@@ -121,7 +132,7 @@ def check_owner_gate(config: dict[str, Any]) -> tuple[float, float]:
 
 
 def check_launch(config: dict[str, Any], *, seconds_per_step: float | None, steps: int,
-                 hourly_usd: float, ledger: Path | None = None) -> float:
+                 hourly_usd: float, ledger: Path | None = None, timeout_hours: float | None = None) -> float:
     """Refuse unless the account and caps are set and the pre-estimate fits the per-run cap
     and the remaining project cap. Returns the unrounded estimate in USD."""
     per_run, project = check_owner_gate(config)
@@ -136,6 +147,16 @@ def check_launch(config: dict[str, Any], *, seconds_per_step: float | None, step
     remaining = project - spent_usd(ledger or ledger_path(config))
     if estimate > remaining:
         raise GuardError(f"pre-estimate ${estimate:.4f} exceeds the remaining project cap ${remaining:.2f} (O-14)")
+    # The pod's life is clamped to the per-run cap; it must still cover the job's timeout (its explicit,
+    # owner-approved `timeout_hours`, else 1.5 x the estimate), or the pod would be stopped before the job can end
+    # and the spend is lost (b4-pool-b3, 2026-12-22).
+    pod_hours = (per_run - setup) / hourly_usd
+    needed = min(float(timeout_hours), TIMEOUT_MARGIN * hours(steps, seconds_per_step)) if timeout_hours \
+        else TIMEOUT_MARGIN * hours(steps, seconds_per_step)
+    if pod_hours < needed:
+        raise GuardError(f"per-run cap ${per_run:.2f} buys {pod_hours:.3f} h of pod time, below the job's timeout "
+                         f"margin ({needed:.3f} h); raise the cap, cut the steps or set an approved "
+                         "timeout_hours (O-14)")
     return estimate
 
 

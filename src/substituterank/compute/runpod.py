@@ -26,6 +26,7 @@ Job config (YAML):
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import shlex
 import signal
@@ -43,6 +44,7 @@ from substituterank.common.config import load_config
 from substituterank.common.run_record import RunContext
 from substituterank.compute.guard import (
     REPO_ROOT,
+    TIMEOUT_MARGIN,
     GuardError,
     append_spend,
     check_launch,
@@ -54,6 +56,7 @@ from substituterank.compute.guard import (
     reject_key_fields,
     seconds_per_step_from,
     spent_usd,
+    worst_case_usd,
     verify_files,
 )
 from substituterank.data_processing.raw_loader import sha256_file
@@ -239,20 +242,61 @@ def load_job(path: Path) -> dict[str, Any]:
     return job
 
 
+def job_bounds(config: dict[str, Any], job: dict[str, Any]) -> dict[str, Any]:
+    """The config with the job's owner-approved bounds: `max_usd` lowers the per-run cap (never raises it) and
+    `gpus` keeps only the named GPU ids of configs/runpod.yaml, so an approval lives in the committed job file."""
+    config = copy.deepcopy(config)
+    if job.get("max_usd") is not None:
+        bound, cap = float(job["max_usd"]), float(config["caps"]["per_run_usd"])
+        if bound > cap:
+            raise GuardError(f"job max_usd ${bound:.2f} is above the per-run cap ${cap:.2f} (O-14)")
+        config["caps"]["per_run_usd"] = bound
+    if job.get("gpus"):
+        listed = [g["id"] for g in config["runpod"]["gpus"]]
+        unknown = [g for g in job["gpus"] if g not in listed]
+        if unknown:
+            raise GuardError(f"job gpus {unknown} are not in configs/runpod.yaml runpod.gpus")
+        config["runpod"]["gpus"] = [g for g in config["runpod"]["gpus"] if g["id"] in job["gpus"]]
+    return config
+
+
 def plan(config: dict[str, Any], job: dict[str, Any], ledger: Path) -> list[tuple[dict[str, Any], float]]:
     """(gpu, estimate) for every listed GPU that passes the launch guard, cheapest first."""
+    config = job_bounds(config, job)
     check_owner_gate(config)
     sps = seconds_per_step_from(job.get("pilot_run"))
     ok, refused = [], []
     for gpu in config["runpod"]["gpus"]:
         try:
             ok.append((gpu, check_launch(config, seconds_per_step=sps, steps=int(job["steps"]),
-                                         hourly_usd=float(gpu["hourly_usd"]), ledger=ledger)))
+                                         hourly_usd=float(gpu["hourly_usd"]), ledger=ledger,
+                                         timeout_hours=job.get("timeout_hours"))))
         except GuardError as error:
             refused.append(error)
     if not ok:
         raise refused[0]
     return ok
+
+
+def _deploy(api: RunPodApi, candidates: list[tuple[dict[str, Any], float]], rp: dict[str, Any], record: dict[str, Any],
+            public_key: str, ctx: RunContext, clock: Callable[[], float]) -> tuple[Any, ...]:
+    """One pass over the allowed GPUs, cheapest first: (pod_id, gpu, estimate, hourly, t0), pod_id None if no stock."""
+    for gpu, estimate in candidates:
+        spec = {"cloudType": Enum(gpu.get("cloud") or rp.get("cloud_type", "COMMUNITY")), "gpuCount": 1, "volumeInGb": 0,
+                "containerDiskInGb": int(rp.get("container_disk_gb", 40)), "minVcpuCount": int(rp.get("min_vcpu", 2)),
+                "minMemoryInGb": int(rp.get("min_memory_gb", 15)),
+                "gpuTypeId": gpu["id"], "name": record["run_id"], "imageName": rp["image"], "dockerArgs": "",
+                "ports": "22/tcp", "supportPublicIp": True, "startSsh": True,
+                "env": [{"key": "PUBLIC_KEY", "value": public_key}]}
+        try:
+            pod = api.deploy(spec)
+        except RunPodError as error:
+            ctx.log(f"deploy {gpu['id']} refused: {error}")
+            continue
+        hourly = float(pod.get("costPerHr") or gpu["hourly_usd"])
+        ctx.log(f"pod {pod['id']} on {gpu['id']} at ${hourly}/h; pre-estimate ${estimate:.4f}")
+        return pod["id"], gpu, estimate, hourly, clock()
+    return None, None, None, None, None
 
 
 def _sigterm(*_: Any) -> None:
@@ -261,15 +305,18 @@ def _sigterm(*_: Any) -> None:
 
 def launch(job_path: Path, config_path: Path, *, api: RunPodApi, connect: Callable[[str, int], Executor] | None = None,
            experiments_root: Path | None = None, repo: Path = REPO_ROOT, secret: str | None = None,
-           clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep) -> Path:
-    """Run one job on one pod. Returns the run folder. Raises after teardown if any step failed."""
+           clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep,
+           retries: int = 0, retry_wait_seconds: float = 600) -> Path:
+    """Run one job on one pod. Returns the run folder. Raises after teardown if any step failed.
+    `retries`: extra passes over the GPU list, `retry_wait_seconds` apart, when no listed GPU is in stock."""
     config, job = load_runpod_config(config_path), load_job(job_path)
     if "approved_by" in job and not job["approved_by"]:
         raise GuardError(f"owner approval missing: {job_path} declares approved_by but it is empty; the owner fills "
                          "it in after reviewing the --dry-run pre-estimate (E04-REQ-27, INV-24)")
-    rp, caps = config["runpod"], config["caps"]
     ledger = ledger_path(config)
     candidates = plan(config, job, ledger)
+    config = job_bounds(config, job)   # the job's max_usd and gpus also bound the timeout and the self-destruct
+    rp, caps = config["runpod"], config["caps"]
     public_key_file = Path(rp["ssh_public_key"]).expanduser()
     if not public_key_file.is_file():
         raise GuardError(f"SSH public key {public_key_file} not found")
@@ -294,30 +341,22 @@ def launch(job_path: Path, config_path: Path, *, api: RunPodApi, connect: Callab
     failure: BaseException | None = None
     old_handler = signal.signal(signal.SIGTERM, _sigterm)
     try:
-        for gpu, estimate in candidates:
-            spec = {"cloudType": Enum(gpu.get("cloud") or rp.get("cloud_type", "COMMUNITY")), "gpuCount": 1, "volumeInGb": 0,
-                    "containerDiskInGb": int(rp.get("container_disk_gb", 40)), "minVcpuCount": int(rp.get("min_vcpu", 2)),
-                    "minMemoryInGb": int(rp.get("min_memory_gb", 15)),
-                    "gpuTypeId": gpu["id"], "name": record["run_id"], "imageName": rp["image"], "dockerArgs": "",
-                    "ports": "22/tcp", "supportPublicIp": True, "startSsh": True,
-                    "env": [{"key": "PUBLIC_KEY", "value": public_key}]}
-            try:
-                pod = api.deploy(spec)
-            except RunPodError as error:
-                ctx.log(f"deploy {gpu['id']} refused: {error}")
-                continue
-            t0, pod_id = clock(), pod["id"]
-            hourly = float(pod.get("costPerHr") or gpu["hourly_usd"])
-            ctx.log(f"pod {pod_id} on {gpu['id']} at ${hourly}/h; pre-estimate ${estimate:.4f}")
-            break
+        for attempt in range(retries + 1):
+            if attempt:
+                ctx.log(f"no listed GPU in stock, retry {attempt}/{retries} in {retry_wait_seconds:.0f} s")
+                sleep(retry_wait_seconds)
+            pod_id, gpu, estimate, hourly, t0 = _deploy(api, candidates, rp, record, public_key, ctx, clock)
+            if pod_id is not None:
+                break
         if pod_id is None:
             raise RunPodError("no listed GPU could be deployed")
         if hourly > float(gpu["hourly_usd"]):   # actual price above the list price: re-check both caps
-            estimate = check_launch(config, seconds_per_step=sps, steps=int(job["steps"]), hourly_usd=hourly, ledger=ledger)
+            estimate = check_launch(config, seconds_per_step=sps, steps=int(job["steps"]), hourly_usd=hourly,
+                                    ledger=ledger, timeout_hours=job.get("timeout_hours"))
 
         compute_hours = int(job["steps"]) * sps / 3600
         cap_hours = (float(caps["per_run_usd"]) - float(caps.get("setup_overhead_usd") or 0)) / hourly
-        timeout_h = min(float(job.get("timeout_hours") or 1.5 * compute_hours), cap_hours)
+        timeout_h = min(float(job.get("timeout_hours") or TIMEOUT_MARGIN * compute_hours), cap_hours)
         record["timeout_hours"] = round(timeout_h, 4)
 
         executor = wait_for_ssh(api, pod_id, connect, float(rp.get("ssh_wait_seconds", 900)), clock, sleep)
@@ -423,6 +462,8 @@ def main(argv: list[str] | None = None, api: RunPodApi | None = None) -> int:
     run.add_argument("--job", type=Path, required=True)
     run.add_argument("--experiments", type=Path, default=REPO_ROOT / "experiments")
     run.add_argument("--dry-run", action="store_true", help="guard check and estimate only; no API call")
+    run.add_argument("--retries", type=int, default=0, help="extra passes over the GPU list when none is in stock")
+    run.add_argument("--retry-wait", type=float, default=600, help="seconds between those passes")
     sub.add_parser("status", help="balance, spend and pods (read-only)")
     kill = sub.add_parser("terminate-all", help="emergency: terminate every pod on the account")
     kill.add_argument("--yes", action="store_true")
@@ -431,15 +472,21 @@ def main(argv: list[str] | None = None, api: RunPodApi | None = None) -> int:
 
     if args.cmd == "launch" and args.dry_run:
         job = load_job(args.job)
+        bounded = job_bounds(config, job)
+        sps = seconds_per_step_from(job.get("pilot_run"))
+        setup = float(bounded["caps"].get("setup_overhead_usd") or 0)
         for gpu, estimate in plan(config, job, ledger_path(config)):
-            print(f"allowed: {gpu['id']} at ${gpu['hourly_usd']}/h, pre-estimate ${estimate:.4f}")
+            worst = worst_case_usd(sps, int(job["steps"]), float(gpu["hourly_usd"]), setup, job.get("timeout_hours"))
+            print(f"allowed: {gpu['id']} at ${gpu['hourly_usd']}/h, pre-estimate ${estimate:.4f}, "
+                  f"worst case ${worst:.4f} at the timeout")
         if "approved_by" in job and not job["approved_by"]:
             print("approval: missing; launch is refused until the owner sets approved_by in the job")
         return 0
     key = load_runpod_key()
     api = api or RunPodApi(GraphQL(key, config["runpod"].get("endpoint", "https://api.runpod.io/graphql")))
     if args.cmd == "launch":
-        run_dir = launch(args.job, args.config, api=api, experiments_root=args.experiments, secret=key)
+        run_dir = launch(args.job, args.config, api=api, experiments_root=args.experiments, secret=key,
+                         retries=args.retries, retry_wait_seconds=args.retry_wait)
         print(f"run record: {run_dir / 'run.json'}")
     elif args.cmd == "status":
         me = api.myself()

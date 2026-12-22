@@ -20,6 +20,7 @@ from substituterank.compute.guard import (
     check_runpod_record,
     pre_estimate_usd,
     seconds_per_step_from,
+    worst_case_usd,
 )
 
 pytestmark = pytest.mark.gate
@@ -56,6 +57,8 @@ def test_launch_refused_without_account_or_caps(tmp_path: Path):
 def test_pre_estimate_against_caps(tmp_path: Path):
     sps = seconds_per_step_from(_pilot(tmp_path))
     assert pre_estimate_usd(sps, 3125, 0.50, 0.25) == pytest.approx(0.4236, abs=1e-4)
+    assert worst_case_usd(sps, 3125, 0.50, 0.25) == pytest.approx(1.5 * 0.1736 + 0.25, abs=1e-3)   # 1.5 x timeout
+    assert worst_case_usd(sps, 3125, 0.50, 0.25, timeout_hours=0.2) == pytest.approx(0.35)          # approved one
     ledger = tmp_path / "spend.jsonl"
     kwargs = {"seconds_per_step": sps, "steps": 3125, "hourly_usd": 0.50, "ledger": ledger}
     with pytest.raises(GuardError, match="per-run cap"):                                   # (a)
@@ -64,8 +67,13 @@ def test_pre_estimate_against_caps(tmp_path: Path):
     with pytest.raises(GuardError, match="remaining project cap"):
         check_launch(_cfg(), **kwargs)
     ledger.unlink()
-    estimate = check_launch(_cfg(), **kwargs)                                               # (c)
+    estimate = check_launch(_cfg(**{"caps.per_run_usd": 0.55}), **kwargs)                   # (c)
     assert round(estimate, 2) == 0.42
+    with pytest.raises(GuardError, match="timeout margin"):                                 # (e) 0.42 fits 0.50, but
+        check_launch(_cfg(), **kwargs)                       # (0.50 - 0.25) / 0.50 = 0.50 h < 1.5 x 0.347 h = 0.52 h
+    assert check_launch(_cfg(), **kwargs, timeout_hours=0.50) == pytest.approx(estimate)  # (f) an approved, shorter
+    with pytest.raises(GuardError, match="timeout margin"):                               # timeout fits the 0.50 h
+        check_launch(_cfg(), **kwargs, timeout_hours=0.51)
     with pytest.raises(GuardError, match="pre-estimate"):                                   # (d)
         seconds_per_step_from(None)
     with pytest.raises(GuardError, match="pre-estimate"):
@@ -318,3 +326,42 @@ def test_cli_status_and_terminate_all(tmp_path: Path, monkeypatch, capsys):
     assert runpod.main(["--config", str(cfg_path), "terminate-all"], api=api) == 2 and gql.pods
     assert runpod.main(["--config", str(cfg_path), "terminate-all", "--yes"], api=api) == 0 and not gql.pods
     assert KEY not in capsys.readouterr().out
+
+
+def test_job_bounds_lower_the_cap_and_restrict_gpus(tmp_path: Path, monkeypatch):
+    """A job's owner-approved `max_usd` replaces a higher per-run cap, and `gpus` keeps only the named GPU."""
+    repo, cfg_path, job_path = _setup(tmp_path, monkeypatch, max_usd=1.00, gpus=["NVIDIA GeForce RTX 3090"])
+    gql = FakeGql()
+    _launch(tmp_path, repo, cfg_path, job_path, gql, FakeSsh())
+    record = _only_run(tmp_path)
+    assert record["compute"]["gpu_type"] == "NVIDIA GeForce RTX 3090"
+    assert record["timeout_hours"] == pytest.approx(1.5 * 3125 * 0.40 / 3600, abs=1e-4)
+    assert record["self_destruct_seconds"] <= int((1.00 - 0.25) / 0.50 * 3600)
+    deploys = [q for q in gql.calls if "podFindAndDeployOnDemand" in q]
+    assert len(deploys) == 1 and "RTX 3090" in deploys[0]
+
+
+@pytest.mark.parametrize("over, match", [({"max_usd": 5.0}, "above the per-run cap"),
+                                         ({"gpus": ["NVIDIA H100"]}, "not in configs"),
+                                         ({"max_usd": 0.50}, "timeout margin")])
+def test_job_bounds_refused_before_any_api_call(tmp_path: Path, monkeypatch, over, match):
+    repo, cfg_path, job_path = _setup(tmp_path, monkeypatch, **over)
+    gql = FakeGql()
+    with pytest.raises(GuardError, match=match):
+        _launch(tmp_path, repo, cfg_path, job_path, gql, FakeSsh())
+    assert gql.calls == []
+
+
+def test_no_stock_retries_inside_one_run(tmp_path: Path, monkeypatch):
+    """--retries: a pass where no GPU deploys waits, then tries again in the same run folder; nothing is deleted."""
+    repo, cfg_path, job_path = _setup(tmp_path, monkeypatch)
+    waits: list[float] = []
+    run_dir = runpod.launch(job_path, cfg_path, api=runpod.RunPodApi(FakeGql(deploy_failures=3)), connect=FakeSsh(),
+                            repo=repo, experiments_root=tmp_path / "experiments", secret=KEY, sleep=waits.append,
+                            retries=2, retry_wait_seconds=600)
+    assert json.loads((run_dir / "run.json").read_text())["outcome"] == "success"
+    assert 600 in waits and "no listed GPU in stock, retry 1/2" in (run_dir / "log.txt").read_text()
+    with pytest.raises(runpod.RunPodError, match="no listed GPU could be deployed"):
+        runpod.launch(job_path, cfg_path, api=runpod.RunPodApi(FakeGql(deploy_failures=9)), connect=FakeSsh(),
+                      repo=repo, experiments_root=tmp_path / "experiments-2", secret=KEY, sleep=lambda s: None,
+                      retries=1, retry_wait_seconds=600)
