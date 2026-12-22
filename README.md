@@ -30,6 +30,47 @@ A shopper wants a product that is out of stock, too expensive or discontinued. S
 
 All documentation lives under [docs/](docs/README.md). BMAD Method planning artifacts (initiative PRD, architecture spine, epics, stories with acceptance tests) are in [docs/bmad/](docs/bmad/initiative-substituterank/).
 
+## Quick start
+
+The API runs on the local CPU machine. The frozen artifacts are git-ignored, so a clean clone needs them first.
+
+1. Install the locked environment:
+
+   ```bash
+   uv sync
+   ```
+
+2. Copy the frozen artifacts that `configs/serving.yaml` names into `data/processed/`, `indexes/` and `models/`, then check them. The check names each missing path and the command that builds it:
+
+   ```bash
+   uv run python -m substituterank.evaluation.demo_gate check --serving configs/serving.yaml
+   ```
+
+3. Start the API (it binds to 127.0.0.1), then search from a second terminal:
+
+   ```bash
+   uv run python -m api.app --config configs/serving.yaml --host 127.0.0.1 --port 8000
+   curl -s http://127.0.0.1:8000/health
+   curl -s -X POST http://127.0.0.1:8000/search -H 'Content-Type: application/json' -d '{"query": "USB-C cable at least 100W 2m braided"}'
+   ```
+
+Public deployment needs separate authorization from the owner.
+
+## Demo gate (S6)
+
+The owner runs it from a fresh clone after the quick-start, with the S6 report spec `configs/report.yaml` ([BUILD_PLAN.md §4](docs/plans/BUILD_PLAN.md)). The demo script calls only the local `/search` and `/health` endpoints, and every step first checks that `/health` serves the report's frozen artifact IDs.
+
+```bash
+uv run python -m api.app --config configs/serving_b0.yaml --port 8001   # column B0, own terminal
+uv run python -m api.app --config configs/serving_b1.yaml --port 8002   # column B1, own terminal
+uv run python -m substituterank.evaluation.demo_gate step 1 --spec configs/report.yaml
+uv run python -m substituterank.evaluation.demo_gate step 2 --spec configs/report.yaml
+uv run python -m substituterank.evaluation.demo_gate step 3 --spec configs/report.yaml
+# restart the port-8000 API with the forced-timeout serving config, then:
+uv run python -m substituterank.evaluation.demo_gate step 4 --spec configs/report.yaml
+uv run python -m substituterank.evaluation.demo_gate step 5 --spec configs/report.yaml --row "B0 · P-A · nDCG@10"
+```
+
 ## Why this replaces DevSeek
 
 | Question | DevSeek (archived) | SubstituteRank |

@@ -1,0 +1,6 @@
+# E07 story 3: demo step 1 column "B1" (pretrained BGE, exact) over the S1 pipeline config; run on port 8002.
+pipeline_config: configs/retrieval.yaml
+system: B1
+max_query_chars: 256
+top_k_max: 10
+rerank_k_choices: [10, 20, 50, 100]
