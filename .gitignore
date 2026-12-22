@@ -44,3 +44,6 @@ wandb/
 # OS
 .DS_Store
 /data/audit/
+/experiments/*/pod/models/
+/experiments/*/pod/indexes/
+*.npy

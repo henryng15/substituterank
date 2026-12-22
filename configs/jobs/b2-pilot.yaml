@@ -1,0 +1,43 @@
+# Pod job: B2 pilot rung (E03 story 3.1 pilot, run through the story 3.2 guardrails; D-024, D-025).
+# Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/b2-pilot.yaml
+name: b2-pilot
+pilot_run: experiments/20261222-072002-retrieval-b2-train-smoke-s13   # measured CPU smoke, 3.53 s/step at batch 16 (pre-estimate source, E03-REQ-30)
+steps: 1564                         # ceil(50,000 pairs / batch 64) = 782 per epoch x 2 epochs
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/gpu tests start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider -m gpu tests/training/ 2>&1 | tee experiments/gpu-tests.log;
+  date -u +%FT%TZ | sed 's/^/training start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.retrieval.train_biencoder --config configs/b2.yaml
+  --rung pilot --device cuda --tracker none;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:
+  - experiments
+  - models/bi_encoder-b2-bge-small-ft
+  - indexes/b2-bge-small-ft-flatip
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products_serialized_v1.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/1_Pooling/config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/MANIFEST.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/config_sentence_transformers.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/model.safetensors
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/modules.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/sentence_bert_config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/special_tokens_map.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/tokenizer_config.json
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/vocab.txt

@@ -286,7 +286,8 @@ def launch(job_path: Path, config_path: Path, *, api: RunPodApi, connect: Callab
     try:
         for gpu, estimate in candidates:
             spec = {"cloudType": Enum(rp.get("cloud_type", "COMMUNITY")), "gpuCount": 1, "volumeInGb": 0,
-                    "containerDiskInGb": int(rp.get("container_disk_gb", 40)), "minVcpuCount": 2, "minMemoryInGb": 15,
+                    "containerDiskInGb": int(rp.get("container_disk_gb", 40)), "minVcpuCount": int(rp.get("min_vcpu", 2)),
+                    "minMemoryInGb": int(rp.get("min_memory_gb", 15)),
                     "gpuTypeId": gpu["id"], "name": record["run_id"], "imageName": rp["image"], "dockerArgs": "",
                     "ports": "22/tcp", "supportPublicIp": True, "startSsh": True,
                     "env": [{"key": "PUBLIC_KEY", "value": public_key}]}

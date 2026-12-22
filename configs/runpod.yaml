@@ -5,6 +5,8 @@ runpod:
   endpoint: https://api.runpod.io/graphql
   cloud_type: COMMUNITY
   image: runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04
+  min_vcpu: 8                              # tokenization and catalog loading run on the pod CPU
+  min_memory_gb: 32                        # selection holds the 1.2M-product catalog and its embeddings in RAM
   container_disk_gb: 40                    # container disk only: no network volume, so volume_deleted is trivially true
   ssh_public_key: ~/.ssh/substituterank_runpod.pub
   ssh_private_key: ~/.ssh/substituterank_runpod

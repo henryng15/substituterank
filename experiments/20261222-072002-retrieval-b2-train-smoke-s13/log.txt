@@ -1,0 +1,8 @@
+2026-12-22T07:20:08Z 1600 pairs from 1574 train queries; no challenge set frozen yet (CT-16); nothing to exclude
+2026-12-22T07:20:14Z step 1/100 loss 0.4031 4.126 s/step
+2026-12-22T07:20:18Z step 2/100 loss 0.4059 3.907 s/step
+2026-12-22T07:20:21Z step 3/100 loss 0.4838 3.838 s/step
+2026-12-22T07:20:25Z step 4/100 loss 0.6953 3.792 s/step
+2026-12-22T07:20:29Z step 5/100 loss 0.4021 3.757 s/step
+2026-12-22T07:23:07Z step 50/100 loss 0.1892 3.537 s/step
+2026-12-22T07:26:03Z step 100/100 loss 0.1388 3.530 s/step
