@@ -1,4 +1,5 @@
-"""Run-record gate (INV-2, E02-REQ-60, REQ-61) and the TensorServe import boundary (INV-23, REQ-62)."""
+"""Run-record gate (INV-2, E02-REQ-60, REQ-61), the TensorServe import boundary (INV-23, REQ-62) and the root
+documentation gate (AD-18, E07-REQ-51)."""
 
 from __future__ import annotations
 
@@ -11,6 +12,8 @@ from typing import Any
 GATED_FIELDS = ["seed", "split_manifest_sha256"]
 NON_VALIDATION_SPLITS = {"train", "test", "test_official", "test_unseen_product", "challenge"}
 BOUNDARY_PACKAGES = ["evaluation", "retrieval", "inference", "models", "training"]
+DOC_SUFFIXES = {".md", ".rst", ".txt", ".adoc", ".pdf", ".docx"}
+ROOT_DOCS = {"README.md", "AGENTS.md"}
 
 
 class RunRecordGateError(ValueError):
@@ -39,3 +42,9 @@ def tensorserve_imports(paths: list[Path]) -> list[str]:
                      else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])
             hits += [f"{f}: {n}" for n in names if n.lower().startswith("tensorserve")]
     return hits
+
+
+def root_docs(repo: Path) -> list[str]:
+    """Documentation files at the repository root other than README.md and AGENTS.md (AD-18)."""
+    return sorted(p.name for p in Path(repo).iterdir()
+                  if p.is_file() and p.suffix.lower() in DOC_SUFFIXES and p.name not in ROOT_DOCS)

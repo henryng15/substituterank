@@ -1,0 +1,62 @@
+{
+  "comparable_to": null,
+  "comparisons": [],
+  "created_at": "2026-12-20T10:05:00Z",
+  "evidence_label": "MEASURED",
+  "hardware": {
+    "cpu_model": "Fixture CPU",
+    "gpu": null,
+    "logical_cpus": 16,
+    "os": "Linux",
+    "ram_gb": 19.5
+  },
+  "index_ids": [],
+  "limitations": [
+    "synthetic fixture"
+  ],
+  "metrics": {
+    "map": {
+      "B2": 0.325,
+      "B3": 0.355,
+      "B4": 0.385,
+      "B5": 0.415,
+      "B6": 0.445
+    },
+    "ndcg@10": {
+      "B2": 0.375,
+      "B3": 0.405,
+      "B4": 0.435,
+      "B5": 0.465,
+      "B6": 0.495
+    }
+  },
+  "model_artifact_ids": [],
+  "n_queries": 4,
+  "per_query_paths": {
+    "B2": "experiments/fx-val-systems/per_query/P-A-validation.jsonl",
+    "B3": "experiments/fx-val-systems/per_query/P-A-validation.jsonl",
+    "B4": "experiments/fx-val-systems/per_query/P-A-validation.jsonl",
+    "B5": "experiments/fx-val-systems/per_query/P-A-validation.jsonl",
+    "B6": "experiments/fx-val-systems/per_query/P-A-validation.jsonl"
+  },
+  "protocol": "P-A",
+  "question": "fixture P-A validation",
+  "run_ids": [
+    "fx-val-systems"
+  ],
+  "schema_version": 1,
+  "seeds": [
+    13,
+    42,
+    7
+  ],
+  "split": "validation",
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "systems": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+  ]
+}

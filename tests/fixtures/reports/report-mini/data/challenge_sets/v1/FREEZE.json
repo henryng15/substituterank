@@ -1,0 +1,9 @@
+{
+  "frozen_at": "2026-12-20T08:00:00Z",
+  "guidelines_file": "guidelines.md",
+  "guidelines_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+  "items_file": "items.jsonl",
+  "n_items": 12,
+  "sha256": "abababababababababababababababababababababababababababababababab",
+  "version": "v1"
+}

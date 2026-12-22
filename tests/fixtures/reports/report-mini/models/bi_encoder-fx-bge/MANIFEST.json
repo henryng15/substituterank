@@ -1,0 +1,21 @@
+{
+  "artifact_id": "bi_encoder-fx-bge",
+  "backend": "pytorch",
+  "base_checkpoint": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "files": [
+    {
+      "name": "config.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "max_seq_len": 256,
+  "precision": "fp32",
+  "role": "bi_encoder",
+  "run_id": "fx-train-bi",
+  "schema_version": 1,
+  "serialization_version": "v1",
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+}

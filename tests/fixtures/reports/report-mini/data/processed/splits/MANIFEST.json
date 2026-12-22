@@ -1,0 +1,65 @@
+{
+  "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "schema_version": 1,
+  "seed": 13,
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "splits": {
+    "challenge": {
+      "freeze_manifest": "data/challenge_sets/v1/FREEZE.json",
+      "frozen": true
+    },
+    "test_official": {
+      "frozen": true,
+      "label_distribution": {
+        "C": 2,
+        "E": 9,
+        "I": 3,
+        "S": 4
+      },
+      "n_pairs": 18,
+      "n_queries": 6,
+      "query_ids_file": "x.txt",
+      "query_ids_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "test_unseen_product": {
+      "frozen": true,
+      "label_distribution": {
+        "C": 1,
+        "E": 3,
+        "I": 1,
+        "S": 1
+      },
+      "n_pairs": 6,
+      "n_queries": 2,
+      "query_ids_file": "x.txt",
+      "query_ids_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "subset_of": "test_official"
+    },
+    "train": {
+      "frozen": false,
+      "label_distribution": {
+        "C": 5,
+        "E": 30,
+        "I": 10,
+        "S": 15
+      },
+      "n_pairs": 60,
+      "n_queries": 20,
+      "query_ids_file": "x.txt",
+      "query_ids_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "validation": {
+      "frozen": false,
+      "label_distribution": {
+        "C": 1,
+        "E": 6,
+        "I": 2,
+        "S": 3
+      },
+      "n_pairs": 12,
+      "n_queries": 4,
+      "query_ids_file": "x.txt",
+      "query_ids_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}

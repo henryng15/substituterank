@@ -1,0 +1,6 @@
+{"degraded": [], "metrics": {"ndcg@10": 0.41}, "protocol": "P-E", "query_id": "q2", "ranked": [{"product_id": "Pq2", "rank": 1, "score": 1.0}], "system_id": "B0"}
+{"degraded": [], "metrics": {"ndcg@10": 0.44}, "protocol": "P-E", "query_id": "q5", "ranked": [{"product_id": "Pq5", "rank": 1, "score": 1.0}], "system_id": "B0"}
+{"degraded": [], "metrics": {"ndcg@10": 0.47}, "protocol": "P-E", "query_id": "q2", "ranked": [{"product_id": "Pq2", "rank": 1, "score": 1.0}], "system_id": "B1"}
+{"degraded": [], "metrics": {"ndcg@10": 0.5}, "protocol": "P-E", "query_id": "q5", "ranked": [{"product_id": "Pq5", "rank": 1, "score": 1.0}], "system_id": "B1"}
+{"degraded": [], "metrics": {"ndcg@10": 0.61}, "protocol": "P-E", "query_id": "q2", "ranked": [{"product_id": "Pq2", "rank": 1, "score": 1.0}], "system_id": "B8"}
+{"degraded": [], "metrics": {"ndcg@10": 0.66}, "protocol": "P-E", "query_id": "q5", "ranked": [{"product_id": "Pq5", "rank": 1, "score": 1.0}], "system_id": "B8"}

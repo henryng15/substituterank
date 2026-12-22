@@ -1,0 +1,16 @@
+{"degraded": [], "metrics": {"ndcg@10": 0.3}, "protocol": "P-B", "query_id": "v1", "ranked": [{"product_id": "Pv1", "rank": 1, "score": 1.0}], "system_id": "exp-A"}
+{"degraded": [], "metrics": {"ndcg@10": 0.34}, "protocol": "P-B", "query_id": "v2", "ranked": [{"product_id": "Pv2", "rank": 1, "score": 1.0}], "system_id": "exp-A"}
+{"degraded": [], "metrics": {"ndcg@10": 0.28}, "protocol": "P-B", "query_id": "v3", "ranked": [{"product_id": "Pv3", "rank": 1, "score": 1.0}], "system_id": "exp-A"}
+{"degraded": [], "metrics": {"ndcg@10": 0.4}, "protocol": "P-B", "query_id": "v4", "ranked": [{"product_id": "Pv4", "rank": 1, "score": 1.0}], "system_id": "exp-A"}
+{"degraded": [], "metrics": {"ndcg@10": 0.33}, "protocol": "P-B", "query_id": "v1", "ranked": [{"product_id": "Pv1", "rank": 1, "score": 1.0}], "system_id": "exp-B"}
+{"degraded": [], "metrics": {"ndcg@10": 0.36}, "protocol": "P-B", "query_id": "v2", "ranked": [{"product_id": "Pv2", "rank": 1, "score": 1.0}], "system_id": "exp-B"}
+{"degraded": [], "metrics": {"ndcg@10": 0.31}, "protocol": "P-B", "query_id": "v3", "ranked": [{"product_id": "Pv3", "rank": 1, "score": 1.0}], "system_id": "exp-B"}
+{"degraded": [], "metrics": {"ndcg@10": 0.42}, "protocol": "P-B", "query_id": "v4", "ranked": [{"product_id": "Pv4", "rank": 1, "score": 1.0}], "system_id": "exp-B"}
+{"degraded": [], "metrics": {"ndcg@10": 0.31}, "protocol": "P-B", "query_id": "v1", "ranked": [{"product_id": "Pv1", "rank": 1, "score": 1.0}], "system_id": "exp-C"}
+{"degraded": [], "metrics": {"ndcg@10": 0.35}, "protocol": "P-B", "query_id": "v2", "ranked": [{"product_id": "Pv2", "rank": 1, "score": 1.0}], "system_id": "exp-C"}
+{"degraded": [], "metrics": {"ndcg@10": 0.27}, "protocol": "P-B", "query_id": "v3", "ranked": [{"product_id": "Pv3", "rank": 1, "score": 1.0}], "system_id": "exp-C"}
+{"degraded": [], "metrics": {"ndcg@10": 0.41}, "protocol": "P-B", "query_id": "v4", "ranked": [{"product_id": "Pv4", "rank": 1, "score": 1.0}], "system_id": "exp-C"}
+{"degraded": [], "metrics": {"ndcg@10": 0.36}, "protocol": "P-B", "query_id": "v1", "ranked": [{"product_id": "Pv1", "rank": 1, "score": 1.0}], "system_id": "B2"}
+{"degraded": [], "metrics": {"ndcg@10": 0.38}, "protocol": "P-B", "query_id": "v2", "ranked": [{"product_id": "Pv2", "rank": 1, "score": 1.0}], "system_id": "B2"}
+{"degraded": [], "metrics": {"ndcg@10": 0.33}, "protocol": "P-B", "query_id": "v3", "ranked": [{"product_id": "Pv3", "rank": 1, "score": 1.0}], "system_id": "B2"}
+{"degraded": [], "metrics": {"ndcg@10": 0.45}, "protocol": "P-B", "query_id": "v4", "ranked": [{"product_id": "Pv4", "rank": 1, "score": 1.0}], "system_id": "B2"}

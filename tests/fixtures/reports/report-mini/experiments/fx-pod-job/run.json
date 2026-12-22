@@ -1,0 +1,57 @@
+{
+  "base_checkpoint_revision": null,
+  "capability": "compute",
+  "command": [
+    "python",
+    "-m",
+    "substituterank.compute.runpod",
+    "run",
+    "--job",
+    "configs/jobs/teacher.yaml"
+  ],
+  "compute": {
+    "cost_usd": 0.5,
+    "gpu_type": "Fixture GPU 24GB",
+    "hourly_price_usd": 0.5,
+    "pod_hours": 1.0,
+    "pod_terminated": true,
+    "pre_estimate_usd": 0.6,
+    "provider": "runpod",
+    "volume_deleted": true
+  },
+  "config_file": "configs/jobs/teacher.yaml",
+  "config_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "curves_file": null,
+  "ended_at": "2026-12-20T10:05:00Z",
+  "evidence_label": "MEASURED",
+  "git_commit": "0000000000000000000000000000000000000000",
+  "git_dirty": false,
+  "hardware": {
+    "cpu_model": "Fixture CPU",
+    "gpu": null,
+    "logical_cpus": 16,
+    "os": "Linux",
+    "ram_gb": 19.5
+  },
+  "library_versions": {
+    "faiss-cpu": "1.0.0+fixture",
+    "mlflow": null,
+    "numpy": "1.0.0+fixture",
+    "python": "3.12.3",
+    "torch": "1.0.0+fixture",
+    "transformers": "1.0.0+fixture"
+  },
+  "outcome": "improved",
+  "per_query_outputs": "experiments/fx-pod-job/per_query",
+  "raw_manifest_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+  "run_id": "fx-pod-job",
+  "schema_version": 1,
+  "seconds_per_step": null,
+  "seed": 13,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "started_at": "2026-12-20T10:00:00Z",
+  "validation_metrics": null,
+  "wall_seconds": 300.0
+}

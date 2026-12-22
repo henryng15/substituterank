@@ -1,0 +1,329 @@
+{
+  "P-A": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.23833333333333329,
+        "ci95_low": 0.11166666666666669,
+        "command_and_config": {
+          "command": [
+            "python",
+            "-m",
+            "substituterank.evaluation.run_baselines",
+            "final",
+            "--config",
+            "configs/final.yaml"
+          ],
+          "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "decision": "keep",
+        "delta": 0.17166666666666663,
+        "error_examples": {
+          "losses": [],
+          "wins": [
+            {
+              "delta": 0.29999999999999993,
+              "query_id": "q1"
+            },
+            {
+              "delta": 0.22000000000000003,
+              "query_id": "q3"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Fixture CPU",
+          "gpu": null,
+          "logical_cpus": 16,
+          "os": "Linux",
+          "ram_gb": 19.5
+        },
+        "limitations": [
+          "synthetic fixture"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.48166666666666663,
+            "B8": 0.6533333333333333
+          }
+        },
+        "n_resamples": 1000,
+        "outcome": "improved",
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5983333333333333,
+            0.693375
+          ],
+          "ci95_b": [
+            0.39333333333333337,
+            0.5650416666666667
+          ],
+          "ci95_high": 0.23833333333333329,
+          "ci95_low": 0.11166666666666669,
+          "ci_excludes_zero": true,
+          "delta": 0.17166666666666663,
+          "mean_a": 0.6533333333333333,
+          "mean_b": 0.48166666666666663,
+          "n_queries": 6,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/fx-final-eval/per_query/P-A-test_official.jsonl",
+          "experiments/fx-final-eval/per_query/P-A-test_official.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does B8 beat B0?",
+        "revisions": {
+          "B0": {
+            "run_id": "fixture"
+          },
+          "B8": {
+            "run_id": "fixture"
+          },
+          "data": "fixture-v1"
+        },
+        "seeds": [
+          13,
+          42,
+          7
+        ],
+        "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "system_a": "B8",
+        "system_b": "B0",
+        "systems": [
+          "B8",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.19341666666666654,
+        "ci95_low": 0.09166666666666667,
+        "command_and_config": {
+          "command": [
+            "python",
+            "-m",
+            "substituterank.evaluation.run_baselines",
+            "final",
+            "--config",
+            "configs/final.yaml"
+          ],
+          "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "decision": "keep",
+        "delta": 0.1416666666666667,
+        "error_examples": {
+          "losses": [],
+          "wins": [
+            {
+              "delta": 0.24999999999999994,
+              "query_id": "q1"
+            },
+            {
+              "delta": 0.17000000000000004,
+              "query_id": "q3"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Fixture CPU",
+          "gpu": null,
+          "logical_cpus": 16,
+          "os": "Linux",
+          "ram_gb": 19.5
+        },
+        "limitations": [
+          "synthetic fixture"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B1": 0.5116666666666666,
+            "B8": 0.6533333333333333
+          }
+        },
+        "n_resamples": 1000,
+        "outcome": "improved",
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5983333333333333,
+            0.693375
+          ],
+          "ci95_b": [
+            0.4383333333333334,
+            0.573375
+          ],
+          "ci95_high": 0.19341666666666654,
+          "ci95_low": 0.09166666666666667,
+          "ci_excludes_zero": true,
+          "delta": 0.1416666666666667,
+          "mean_a": 0.6533333333333333,
+          "mean_b": 0.5116666666666666,
+          "n_queries": 6,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/fx-final-eval/per_query/P-A-test_official.jsonl",
+          "experiments/fx-final-eval/per_query/P-A-test_official.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does B8 beat B1?",
+        "revisions": {
+          "B1": {
+            "run_id": "fixture"
+          },
+          "B8": {
+            "run_id": "fixture"
+          },
+          "data": "fixture-v1"
+        },
+        "seeds": [
+          13,
+          42,
+          7
+        ],
+        "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "system_a": "B8",
+        "system_b": "B1",
+        "systems": [
+          "B8",
+          "B1"
+        ]
+      }
+    ],
+    "created_at": "2026-12-20T10:05:00Z",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Fixture CPU",
+      "gpu": null,
+      "logical_cpus": 16,
+      "os": "Linux",
+      "ram_gb": 19.5
+    },
+    "index_ids": [],
+    "limitations": [
+      "synthetic fixture"
+    ],
+    "metrics": {
+      "map": {
+        "B0": 0.431667,
+        "B1": 0.461667,
+        "B8": 0.603333
+      },
+      "ndcg@10": {
+        "B0": 0.481667,
+        "B1": 0.511667,
+        "B8": 0.653333
+      },
+      "ndcg@20": {
+        "B0": 0.501667,
+        "B1": 0.531667,
+        "B8": 0.673333
+      },
+      "relevant_labels": [
+        "E"
+      ]
+    },
+    "model_artifact_ids": [
+      "bi_encoder-fx-bge",
+      "student_ce-fx-minilm",
+      "teacher-fx-deberta"
+    ],
+    "n_queries": 6,
+    "per_query_paths": {
+      "B0": "experiments/fx-final-eval/per_query/P-A-test_official.jsonl",
+      "B1": "experiments/fx-final-eval/per_query/P-A-test_official.jsonl",
+      "B8": "experiments/fx-final-eval/per_query/P-A-test_official.jsonl"
+    },
+    "protocol": "P-A",
+    "question": "fixture P-A test_official",
+    "run_ids": [
+      "fx-final-eval"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13,
+      42,
+      7
+    ],
+    "split": "test_official",
+    "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "systems": [
+      "B0",
+      "B1",
+      "B8"
+    ]
+  },
+  "P-E": {
+    "comparable_to": null,
+    "comparisons": [],
+    "created_at": "2026-12-20T10:05:00Z",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Fixture CPU",
+      "gpu": null,
+      "logical_cpus": 16,
+      "os": "Linux",
+      "ram_gb": 19.5
+    },
+    "index_ids": [],
+    "limitations": [
+      "synthetic fixture"
+    ],
+    "metrics": {
+      "map": {
+        "B0": 0.375,
+        "B1": 0.435,
+        "B8": 0.585
+      },
+      "ndcg@10": {
+        "B0": 0.425,
+        "B1": 0.485,
+        "B8": 0.635
+      },
+      "ndcg@20": {
+        "B0": 0.445,
+        "B1": 0.505,
+        "B8": 0.655
+      },
+      "relevant_labels": [
+        "E"
+      ]
+    },
+    "model_artifact_ids": [
+      "bi_encoder-fx-bge",
+      "student_ce-fx-minilm",
+      "teacher-fx-deberta"
+    ],
+    "n_queries": 2,
+    "per_query_paths": {
+      "B0": "experiments/fx-final-eval/per_query/P-E-test_unseen_product.jsonl",
+      "B1": "experiments/fx-final-eval/per_query/P-E-test_unseen_product.jsonl",
+      "B8": "experiments/fx-final-eval/per_query/P-E-test_unseen_product.jsonl"
+    },
+    "protocol": "P-E",
+    "question": "fixture P-E test_unseen_product",
+    "run_ids": [
+      "fx-final-eval"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13,
+      42,
+      7
+    ],
+    "split": "test_unseen_product",
+    "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "systems": [
+      "B0",
+      "B1",
+      "B8"
+    ]
+  }
+}

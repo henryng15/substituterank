@@ -1,0 +1,62 @@
+{
+  "comparable_to": null,
+  "comparisons": [],
+  "created_at": "2026-12-20T10:05:00Z",
+  "evidence_label": "MEASURED",
+  "hardware": {
+    "cpu_model": "Fixture CPU",
+    "gpu": null,
+    "logical_cpus": 16,
+    "os": "Linux",
+    "ram_gb": 19.5
+  },
+  "index_ids": [],
+  "limitations": [
+    "synthetic fixture"
+  ],
+  "metrics": {
+    "ndcg@10": {
+      "B4 lambda1=0.3": 0.4575,
+      "B4 lambda1=1.0": 0.4675,
+      "B4 lambda2=0.5": 0.4775,
+      "B4 rerank K=20": 0.5275,
+      "B6 T=2": 0.4975,
+      "B6 alpha=0.5": 0.4875,
+      "B8 threshold=0.6": 0.5075,
+      "RRF k=60": 0.5175
+    }
+  },
+  "model_artifact_ids": [],
+  "n_queries": 4,
+  "per_query_paths": {
+    "B4 lambda1=0.3": "experiments/fx-val-sensitivity/per_query/P-A-validation.jsonl",
+    "B4 lambda1=1.0": "experiments/fx-val-sensitivity/per_query/P-A-validation.jsonl",
+    "B4 lambda2=0.5": "experiments/fx-val-sensitivity/per_query/P-A-validation.jsonl",
+    "B4 rerank K=20": "experiments/fx-val-sensitivity/per_query/P-A-validation.jsonl",
+    "B6 T=2": "experiments/fx-val-sensitivity/per_query/P-A-validation.jsonl",
+    "B6 alpha=0.5": "experiments/fx-val-sensitivity/per_query/P-A-validation.jsonl",
+    "B8 threshold=0.6": "experiments/fx-val-sensitivity/per_query/P-A-validation.jsonl",
+    "RRF k=60": "experiments/fx-val-sensitivity/per_query/P-A-validation.jsonl"
+  },
+  "protocol": "P-A",
+  "question": "fixture P-A validation",
+  "run_ids": [
+    "fx-val-sensitivity"
+  ],
+  "schema_version": 1,
+  "seeds": [
+    13
+  ],
+  "split": "validation",
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "systems": [
+    "B4 lambda1=0.3",
+    "B4 lambda1=1.0",
+    "B4 lambda2=0.5",
+    "B6 alpha=0.5",
+    "B6 T=2",
+    "B8 threshold=0.6",
+    "RRF k=60",
+    "B4 rerank K=20"
+  ]
+}

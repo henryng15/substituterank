@@ -1,0 +1,44 @@
+{
+  "comparable_to": null,
+  "comparisons": [],
+  "created_at": "2026-12-20T10:05:00Z",
+  "evidence_label": "MEASURED",
+  "hardware": {
+    "cpu_model": "Fixture CPU",
+    "gpu": null,
+    "logical_cpus": 16,
+    "os": "Linux",
+    "ram_gb": 19.5
+  },
+  "index_ids": [],
+  "limitations": [
+    "synthetic fixture"
+  ],
+  "metrics": {
+    "map": {
+      "B7": 0.525
+    },
+    "ndcg@10": {
+      "B7": 0.575
+    }
+  },
+  "model_artifact_ids": [],
+  "n_queries": 4,
+  "per_query_paths": {
+    "B7": "experiments/fx-b7-single-seed/per_query/P-A-validation.jsonl"
+  },
+  "protocol": "P-A",
+  "question": "fixture P-A validation",
+  "run_ids": [
+    "fx-b7-single-seed"
+  ],
+  "schema_version": 1,
+  "seeds": [
+    13
+  ],
+  "split": "validation",
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "systems": [
+    "B7"
+  ]
+}

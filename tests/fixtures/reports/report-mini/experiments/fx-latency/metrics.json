@@ -1,0 +1,142 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "benchmarks.pf",
+    "run"
+  ],
+  "config_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "evidence_label": "MEASURED",
+  "experiment": "cascade",
+  "hardware": {
+    "cpu_model": "Fixture CPU",
+    "gpu": null,
+    "logical_cpus": 16,
+    "os": "Linux",
+    "ram_gb": 19.5
+  },
+  "limitations": [
+    "synthetic fixture"
+  ],
+  "protocol": "P-F",
+  "question": "fixture P-F",
+  "raw_trace_paths": {
+    "cascade-0.6": "benchmarks/traces/fx-latency/trace.jsonl",
+    "cascade-0.8": "benchmarks/traces/fx-latency/trace.jsonl",
+    "student": "benchmarks/traces/fx-latency/trace.jsonl",
+    "teacher-only": "benchmarks/traces/fx-latency/trace.jsonl"
+  },
+  "rows": [
+    {
+      "cold_start_ms": 5200.0,
+      "config_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "hardware": "local CPU, 16 logical CPUs, 19 GB RAM",
+      "indexes": {
+        "fx-flat": {
+          "ann_recall": null,
+          "index_type": "flat_ip"
+        }
+      },
+      "label": "teacher-only",
+      "ndcg@10": 0.64,
+      "p95_ms": 900.0,
+      "quality_source": "experiments/fx-val-systems/metrics.json",
+      "raw_trace_path": "benchmarks/traces/fx-latency/trace.jsonl",
+      "rerank_k": 20,
+      "retained_quality": null,
+      "run_id": "fx-latency",
+      "system": "B8",
+      "total_ms": {
+        "p50": 300.0,
+        "p95": 900.0,
+        "p99": 1300.0
+      }
+    },
+    {
+      "cold_start_ms": 1500.0,
+      "config_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "hardware": "local CPU, 16 logical CPUs, 19 GB RAM",
+      "indexes": {
+        "fx-flat": {
+          "ann_recall": null,
+          "index_type": "flat_ip"
+        }
+      },
+      "label": "student",
+      "ndcg@10": 0.58,
+      "p95_ms": 60.0,
+      "quality_source": "experiments/fx-val-systems/metrics.json",
+      "raw_trace_path": "benchmarks/traces/fx-latency/trace.jsonl",
+      "rerank_k": 20,
+      "retained_quality": 0.9062,
+      "run_id": "fx-latency",
+      "system": "B8",
+      "total_ms": {
+        "p50": 20.0,
+        "p95": 60.0,
+        "p99": 90.0
+      }
+    },
+    {
+      "cold_start_ms": 2000.0,
+      "config_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "hardware": "local CPU, 16 logical CPUs, 19 GB RAM",
+      "indexes": {
+        "fx-flat": {
+          "ann_recall": null,
+          "index_type": "flat_ip"
+        }
+      },
+      "label": "cascade-0.6",
+      "ndcg@10": 0.605,
+      "p95_ms": 140.0,
+      "quality_source": "experiments/fx-val-systems/metrics.json",
+      "raw_trace_path": "benchmarks/traces/fx-latency/trace.jsonl",
+      "rerank_k": 20,
+      "retained_quality": 0.9453,
+      "run_id": "fx-latency",
+      "system": "B8",
+      "total_ms": {
+        "p50": 35.0,
+        "p95": 140.0,
+        "p99": 210.0
+      }
+    },
+    {
+      "cold_start_ms": 2100.0,
+      "config_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "hardware": "local CPU, 16 logical CPUs, 19 GB RAM",
+      "indexes": {
+        "fx-flat": {
+          "ann_recall": null,
+          "index_type": "flat_ip"
+        }
+      },
+      "label": "cascade-0.8",
+      "ndcg@10": 0.6214999999999999,
+      "p95_ms": 180.0,
+      "quality_source": "experiments/fx-val-systems/metrics.json",
+      "raw_trace_path": "benchmarks/traces/fx-latency/trace.jsonl",
+      "rerank_k": 20,
+      "retained_quality": 0.9789,
+      "run_id": "fx-latency",
+      "system": "B8",
+      "total_ms": {
+        "p50": 40.0,
+        "p95": 180.0,
+        "p99": 260.0
+      }
+    }
+  ],
+  "run_ids": [
+    "fx-latency"
+  ],
+  "schema_version": 1,
+  "seed": 13,
+  "split": "validation",
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "systems": [
+    "B8"
+  ],
+  "trace_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+}

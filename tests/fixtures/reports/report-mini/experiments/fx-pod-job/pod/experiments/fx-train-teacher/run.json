@@ -1,0 +1,46 @@
+{
+  "base_checkpoint_revision": null,
+  "capability": "reranker",
+  "command": [
+    "python",
+    "-m",
+    "substituterank.models.train_teacher",
+    "--config",
+    "configs/reranker.yaml"
+  ],
+  "config_file": "configs/reranker.yaml",
+  "config_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+  "curves_file": null,
+  "ended_at": "2026-12-20T10:05:00Z",
+  "evidence_label": "MEASURED",
+  "git_commit": "0000000000000000000000000000000000000000",
+  "git_dirty": false,
+  "hardware": {
+    "cpu_model": "Fixture CPU",
+    "gpu": "Fixture GPU 24GB",
+    "logical_cpus": 16,
+    "os": "Linux",
+    "ram_gb": 19.5
+  },
+  "library_versions": {
+    "faiss-cpu": "1.0.0+fixture",
+    "mlflow": null,
+    "numpy": "1.0.0+fixture",
+    "python": "3.12.3",
+    "torch": "1.0.0+fixture",
+    "transformers": "1.0.0+fixture"
+  },
+  "outcome": "improved",
+  "per_query_outputs": "experiments/fx-train-teacher/per_query",
+  "raw_manifest_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+  "run_id": "fx-train-teacher",
+  "schema_version": 1,
+  "seconds_per_step": null,
+  "seed": 13,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "started_at": "2026-12-20T10:00:00Z",
+  "validation_metrics": null,
+  "wall_seconds": 300.0
+}

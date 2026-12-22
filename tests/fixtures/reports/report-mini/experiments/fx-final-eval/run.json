@@ -1,0 +1,68 @@
+{
+  "base_checkpoint_revision": null,
+  "capability": "eval",
+  "command": [
+    "python",
+    "-m",
+    "substituterank.evaluation.run_baselines",
+    "final",
+    "--config",
+    "configs/final.yaml"
+  ],
+  "config_file": "configs/final.yaml",
+  "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "curves_file": null,
+  "ended_at": "2026-12-20T10:05:00Z",
+  "evidence_label": "MEASURED",
+  "frozen_evaluation": true,
+  "frozen_openings": [
+    {
+      "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "repeat": false,
+      "run_id": "fx-final-eval",
+      "split": "test_official",
+      "time": "2026-12-20T10:00:00Z"
+    },
+    {
+      "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "repeat": false,
+      "run_id": "fx-final-eval",
+      "split": "test_unseen_product",
+      "time": "2026-12-20T10:00:00Z"
+    }
+  ],
+  "git_commit": "0000000000000000000000000000000000000000",
+  "git_dirty": false,
+  "hardware": {
+    "cpu_model": "Fixture CPU",
+    "gpu": null,
+    "logical_cpus": 16,
+    "os": "Linux",
+    "ram_gb": 19.5
+  },
+  "library_versions": {
+    "faiss-cpu": "1.0.0+fixture",
+    "mlflow": null,
+    "numpy": "1.0.0+fixture",
+    "python": "3.12.3",
+    "torch": "1.0.0+fixture",
+    "transformers": "1.0.0+fixture"
+  },
+  "outcome": "improved",
+  "per_query_outputs": "experiments/fx-final-eval/per_query",
+  "raw_manifest_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+  "run_id": "fx-final-eval",
+  "schema_version": 1,
+  "seconds_per_step": null,
+  "seed": 13,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "splits_read": [
+    "test_official",
+    "test_unseen_product"
+  ],
+  "started_at": "2026-12-20T10:00:00Z",
+  "validation_metrics": null,
+  "wall_seconds": 300.0
+}

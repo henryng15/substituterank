@@ -1,0 +1,4 @@
+{"degraded": [], "metrics": {"ndcg@10": 0.57}, "protocol": "P-A", "query_id": "v1", "ranked": [{"product_id": "Pv1", "rank": 1, "score": 1.0}], "system_id": "B7"}
+{"degraded": [], "metrics": {"ndcg@10": 0.59}, "protocol": "P-A", "query_id": "v2", "ranked": [{"product_id": "Pv2", "rank": 1, "score": 1.0}], "system_id": "B7"}
+{"degraded": [], "metrics": {"ndcg@10": 0.61}, "protocol": "P-A", "query_id": "v3", "ranked": [{"product_id": "Pv3", "rank": 1, "score": 1.0}], "system_id": "B7"}
+{"degraded": [], "metrics": {"ndcg@10": 0.53}, "protocol": "P-A", "query_id": "v4", "ranked": [{"product_id": "Pv4", "rank": 1, "score": 1.0}], "system_id": "B7"}

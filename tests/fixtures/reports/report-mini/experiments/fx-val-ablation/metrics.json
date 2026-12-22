@@ -1,0 +1,404 @@
+{
+  "P-A": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.007499999999999951,
+        "ci95_low": -0.007499999999999951,
+        "command_and_config": {
+          "command": [
+            "python",
+            "-m",
+            "substituterank.evaluation.run_baselines",
+            "final",
+            "--config",
+            "configs/final.yaml"
+          ],
+          "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "decision": "keep",
+        "delta": 0.0,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.010000000000000009,
+              "query_id": "v4"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.010000000000000009,
+              "query_id": "v1"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Fixture CPU",
+          "gpu": null,
+          "logical_cpus": 16,
+          "os": "Linux",
+          "ram_gb": 19.5
+        },
+        "limitations": [
+          "synthetic fixture"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B4-multi": 0.51,
+            "B4-single": 0.51
+          }
+        },
+        "n_resamples": 1000,
+        "outcome": "flat",
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.4875,
+            0.5325624999999999
+          ],
+          "ci95_b": [
+            0.485,
+            0.537625
+          ],
+          "ci95_high": 0.007499999999999951,
+          "ci95_low": -0.007499999999999951,
+          "ci_excludes_zero": false,
+          "delta": 0.0,
+          "mean_a": 0.51,
+          "mean_b": 0.51,
+          "n_queries": 4,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/fx-val-ablation/per_query/P-A-validation.jsonl",
+          "experiments/fx-val-ablation/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "Does B4-multi beat B4-single?",
+        "revisions": {
+          "B4-multi": {
+            "run_id": "fixture"
+          },
+          "B4-single": {
+            "run_id": "fixture"
+          },
+          "data": "fixture-v1"
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "system_a": "B4-multi",
+        "system_b": "B4-single",
+        "systems": [
+          "B4-multi",
+          "B4-single"
+        ]
+      }
+    ],
+    "created_at": "2026-12-20T10:05:00Z",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Fixture CPU",
+      "gpu": null,
+      "logical_cpus": 16,
+      "os": "Linux",
+      "ram_gb": 19.5
+    },
+    "index_ids": [],
+    "limitations": [
+      "synthetic fixture"
+    ],
+    "metrics": {
+      "ndcg@10": {
+        "B4-multi": 0.51,
+        "B4-single": 0.51
+      },
+      "relevant_labels": [
+        "E"
+      ]
+    },
+    "model_artifact_ids": [],
+    "n_queries": 4,
+    "per_query_paths": {
+      "B4-multi": "experiments/fx-val-ablation/per_query/P-A-validation.jsonl",
+      "B4-single": "experiments/fx-val-ablation/per_query/P-A-validation.jsonl"
+    },
+    "protocol": "P-A",
+    "question": "fixture P-A validation",
+    "run_ids": [
+      "fx-val-ablation"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "systems": [
+      "B4-single",
+      "B4-multi"
+    ]
+  },
+  "P-B/e": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": -0.019999999999999962,
+        "ci95_low": -0.030000000000000027,
+        "command_and_config": {
+          "command": [
+            "python",
+            "-m",
+            "substituterank.evaluation.run_baselines",
+            "final",
+            "--config",
+            "configs/final.yaml"
+          ],
+          "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "decision": "drop",
+        "delta": -0.02500000000000001,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.030000000000000027,
+              "query_id": "v3"
+            },
+            {
+              "delta": -0.030000000000000027,
+              "query_id": "v2"
+            }
+          ],
+          "wins": []
+        },
+        "hardware": {
+          "cpu_model": "Fixture CPU",
+          "gpu": null,
+          "logical_cpus": 16,
+          "os": "Linux",
+          "ram_gb": 19.5
+        },
+        "limitations": [
+          "synthetic fixture"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B2": 0.38,
+            "B3": 0.355
+          }
+        },
+        "n_resamples": 1000,
+        "outcome": "negative",
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.32,
+            0.4075625
+          ],
+          "ci95_b": [
+            0.345,
+            0.42762499999999987
+          ],
+          "ci95_high": -0.019999999999999962,
+          "ci95_low": -0.030000000000000027,
+          "ci_excludes_zero": true,
+          "delta": -0.02500000000000001,
+          "mean_a": 0.355,
+          "mean_b": 0.38,
+          "n_queries": 4,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/fx-b3-train/per_query/P-B-validation.jsonl",
+          "experiments/fx-val-ablation/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does B3 beat B2?",
+        "revisions": {
+          "B2": {
+            "run_id": "fixture"
+          },
+          "B3": {
+            "run_id": "fixture"
+          },
+          "data": "fixture-v1"
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "system_a": "B3",
+        "system_b": "B2",
+        "systems": [
+          "B3",
+          "B2"
+        ]
+      },
+      {
+        "ci95_high": 0.02999999999999997,
+        "ci95_low": 0.019999999999999962,
+        "command_and_config": {
+          "command": [
+            "python",
+            "-m",
+            "substituterank.evaluation.run_baselines",
+            "final",
+            "--config",
+            "configs/final.yaml"
+          ],
+          "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "decision": "keep",
+        "delta": 0.02499999999999998,
+        "error_examples": {
+          "losses": [],
+          "wins": [
+            {
+              "delta": 0.030000000000000027,
+              "query_id": "v1"
+            },
+            {
+              "delta": 0.02999999999999997,
+              "query_id": "v3"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Fixture CPU",
+          "gpu": null,
+          "logical_cpus": 16,
+          "os": "Linux",
+          "ram_gb": 19.5
+        },
+        "limitations": [
+          "synthetic fixture"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "exp-A": 0.33,
+            "exp-B": 0.355
+          }
+        },
+        "n_resamples": 1000,
+        "outcome": "improved",
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.32,
+            0.39768749999999986
+          ],
+          "ci95_b": [
+            0.29000000000000004,
+            0.3752499999999998
+          ],
+          "ci95_high": 0.02999999999999997,
+          "ci95_low": 0.019999999999999962,
+          "ci_excludes_zero": true,
+          "delta": 0.02499999999999998,
+          "mean_a": 0.355,
+          "mean_b": 0.33,
+          "n_queries": 4,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/fx-val-ablation/per_query/P-B-validation.jsonl",
+          "experiments/fx-val-ablation/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "Does exp-B beat exp-A?",
+        "revisions": {
+          "data": "fixture-v1",
+          "exp-A": {
+            "run_id": "fixture"
+          },
+          "exp-B": {
+            "run_id": "fixture"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "system_a": "exp-B",
+        "system_b": "exp-A",
+        "systems": [
+          "exp-B",
+          "exp-A"
+        ]
+      }
+    ],
+    "created_at": "2026-12-20T10:05:00Z",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Fixture CPU",
+      "gpu": null,
+      "logical_cpus": 16,
+      "os": "Linux",
+      "ram_gb": 19.5
+    },
+    "index_ids": [],
+    "limitations": [
+      "synthetic fixture"
+    ],
+    "metrics": {
+      "ndcg@10": {
+        "B2": 0.38,
+        "B3": 0.355,
+        "exp-A": 0.33,
+        "exp-B": 0.355,
+        "exp-C": 0.335
+      },
+      "recall@100": {
+        "B2": 0.58,
+        "B3": 0.555,
+        "exp-A": 0.53,
+        "exp-B": 0.555,
+        "exp-C": 0.535
+      },
+      "relevant_labels": [
+        "E"
+      ]
+    },
+    "model_artifact_ids": [],
+    "n_queries": 4,
+    "per_query_paths": {
+      "B2": "experiments/fx-val-ablation/per_query/P-B-validation.jsonl",
+      "B3": "experiments/fx-b3-train/per_query/P-B-validation.jsonl",
+      "exp-A": "experiments/fx-val-ablation/per_query/P-B-validation.jsonl",
+      "exp-B": "experiments/fx-val-ablation/per_query/P-B-validation.jsonl",
+      "exp-C": "experiments/fx-val-ablation/per_query/P-B-validation.jsonl"
+    },
+    "protocol": "P-B",
+    "question": "fixture P-B validation",
+    "run_ids": [
+      "fx-val-ablation",
+      "fx-val-ablation",
+      "fx-val-ablation",
+      "fx-val-ablation",
+      "fx-b3-train"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "systems": [
+      "exp-A",
+      "exp-B",
+      "exp-C",
+      "B2",
+      "B3"
+    ]
+  }
+}

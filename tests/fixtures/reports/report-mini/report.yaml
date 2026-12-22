@@ -1,0 +1,11 @@
+# report-mini (E07 story 2): hand-made run folders; every number in them is a synthetic test input, never a result.
+experiments: experiments
+systems: [fx-final-eval, fx-val-systems, fx-b7-single-seed]   # the B0–B8 table
+ablation: [fx-val-ablation]                                   # A/B/C and single- vs multi-task
+sensitivity: [fx-val-sensitivity]                             # λ1, λ2, α, T, cascade threshold, RRF k, rerank K
+latency: {run: fx-latency, chosen: cascade-0.8, budget_ms: 200, plot: benchmarks/plots/fx-latency-pareto.svg}
+models: [models/bi_encoder-fx-bge/MANIFEST.json, models/student_ce-fx-minilm/MANIFEST.json,
+         models/teacher-fx-deberta/MANIFEST.json]
+raw_manifest: data/raw/MANIFEST.json
+split_manifest: data/processed/splits/MANIFEST.json
+challenge_freeze: data/challenge_sets/v1/FREEZE.json
