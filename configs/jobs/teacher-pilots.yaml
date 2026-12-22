@@ -7,7 +7,7 @@
 #   uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-pilots.yaml --dry-run
 #   uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-pilots.yaml
 name: teacher-pilots
-approved_by: null                   # the owner, after reviewing the dry-run pre-estimate
+approved_by: owner-overnight-authorization (D-024)   # agent under D-024 after the dry-run; owner review pending
 pilot_run: experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13
 steps: 34600                        # step-equivalents at 0.426 s: 7 runs x 4,900 (2,000 steps + 5 P-A validation
                                     # passes of 42,452 pairs at ~303 pairs/s + 1 P-C pass of 139,674 pairs, from the
