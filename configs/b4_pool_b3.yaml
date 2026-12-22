@@ -16,6 +16,6 @@ compute:
 teacher:
   artifact_dir: models/teacher-b4-deberta-v3-base-full   # unchanged B4 candidate (not frozen yet, REQ-49)
 pool:
-  rrf_run: null                          # the clean eval-RRF-B3-validation run of configs/retrieval_b3.yaml
+  rrf_run: experiments/20261222-220501-eval-rrf-b3-validation-s13   # eval-RRF-B3-validation run of configs/retrieval_b3.yaml (k = 10)
   rerank_k_grid: [10, 20, 50, 100]       # as configs/b4_eval.yaml; chosen by validation P-B nDCG@10, ties keep the smaller K
 label_sets: {es: [E, S], e: [E]}

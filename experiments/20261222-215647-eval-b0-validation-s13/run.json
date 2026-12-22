@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-215647-eval-b0-validation-s13",
+  "capability": "eval",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "substituterank.evaluation.run_baselines",
+    "rrf",
+    "--config",
+    "configs/retrieval_b3.yaml",
+    "--tracker",
+    "none"
+  ],
+  "git_commit": "1350ea857bd95379ce1d6407660ba1ad375102c1",
+  "git_dirty": false,
+  "config_file": "configs/retrieval_b3.yaml",
+  "config_sha256": "e04dd31739fc03a99a24ccc5cfc61783d0bdea93940289dd98e36cbf7944a4e7",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 773.0,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T21:56:47Z",
+  "ended_at": "2026-12-22T21:58:25Z",
+  "wall_seconds": 97.93,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": {
+    "P-A/es": {
+      "ndcg@10": 0.6968150360268339,
+      "ndcg@20": 0.7898782556583612,
+      "recall@10": 0.585589903223755,
+      "recall@50": 0.9990183180939153,
+      "recall@100": 1.0,
+      "mrr": 0.9098884855955806,
+      "map": 0.8560852536262552,
+      "substitute_precision@10": 0.09013933547695605,
+      "substitute_recall@10": 0.4975679367403614,
+      "suitable@10": 0.0,
+      "n_queries": 7464,
+      "duplicate_ids": 0,
+      "excluded_no_relevant": 5378,
+      "excluded_no_substitute": 5651,
+      "suitable_null": 2086,
+      "n_failed": 0,
+      "relevant_labels": [
+        "E",
+        "S"
+      ]
+    },
+    "P-A/e": {
+      "ndcg@10": 0.6968150360268339,
+      "ndcg@20": 0.7898782556583612,
+      "recall@10": 0.6659655036845137,
+      "recall@50": 0.9991070877384396,
+      "recall@100": 1.0,
+      "mrr": 0.7550434491469966,
+      "map": 0.640757425242621,
+      "substitute_precision@10": 0.09013933547695605,
+      "substitute_recall@10": 0.4975679367403614,
+      "suitable@10": 0.0,
+      "n_queries": 7464,
+      "duplicate_ids": 0,
+      "excluded_no_relevant": 5378,
+      "excluded_no_substitute": 5651,
+      "suitable_null": 2086,
+      "n_failed": 0,
+      "relevant_labels": [
+        "E"
+      ]
+    },
+    "P-B/es": {
+      "ndcg@10": 0.32715734413534087,
+      "ndcg@20": 0.3341620152400621,
+      "recall@10": 0.19155828892852908,
+      "recall@50": 0.39243320471123405,
+      "recall@100": 0.4738504460394247,
+      "mrr": 0.5010391147348543,
+      "map": 0.2301258655511896,
+      "substitute_precision@10": 0.02916666666666667,
+      "substitute_recall@10": 0.07508784018698206,
+      "suitable@10": null,
+      "n_queries": 7464,
+      "duplicate_ids": 0,
+      "excluded_no_relevant": 0,
+      "excluded_no_substitute": 3108,
+      "suitable_null": 7464,
+      "n_failed": 0,
+      "relevant_labels": [
+        "E",
+        "S"
+      ]
+    },
+    "P-B/e": {
+      "ndcg@10": 0.32715734413534087,
+      "ndcg@20": 0.3341620152400621,
+      "recall@10": 0.2594279822243738,
+      "recall@50": 0.4669085897921616,
+      "recall@100": 0.5470327437472758,
+      "mrr": 0.47343667593868555,
+      "map": 0.27074365878622586,
+      "substitute_precision@10": 0.02916666666666667,
+      "substitute_recall@10": 0.07508784018698206,
+      "suitable@10": null,
+      "n_queries": 7464,
+      "duplicate_ids": 0,
+      "excluded_no_relevant": 0,
+      "excluded_no_substitute": 3108,
+      "suitable_null": 7464,
+      "n_failed": 0,
+      "relevant_labels": [
+        "E"
+      ]
+    }
+  },
+  "per_query_outputs": "experiments/20261222-215647-eval-b0-validation-s13/per_query",
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "splits_read": [
+    "validation"
+  ],
+  "pipeline_health": {
+    "status": "healthy",
+    "degraded": [],
+    "index_ids": [
+      "b0-bm25",
+      "b3-expc-r3-bge-small-ft-flatip"
+    ],
+    "manifests": [
+      {
+        "kind": "index",
+        "id": "b0-bm25",
+        "schema_version": 1
+      },
+      {
+        "kind": "model",
+        "id": "bi_encoder-b3-expc-r3-bge-small-ft",
+        "schema_version": 1
+      },
+      {
+        "kind": "index",
+        "id": "b3-expc-r3-bge-small-ft-flatip",
+        "schema_version": 1
+      }
+    ],
+    "refused": {},
+    "loaded_stages": [
+      "retrieve_bm25",
+      "retrieve_dense",
+      "fuse"
+    ],
+    "absent_stages": [
+      "extract",
+      "rerank_student",
+      "rerank_teacher",
+      "verify",
+      "rank_and_explain"
+    ],
+    "fallback_counts": {
+      "no_rerank": 0
+    }
+  },
+  "absent_stages": [
+    "extract",
+    "rerank_student",
+    "rerank_teacher",
+    "verify",
+    "rank_and_explain"
+  ],
+  "index_ids": [
+    "b0-bm25"
+  ]
+}

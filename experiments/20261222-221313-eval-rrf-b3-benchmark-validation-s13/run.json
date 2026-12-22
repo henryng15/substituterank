@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222-221313-eval-rrf-b3-benchmark-validation-s13",
+  "capability": "eval",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "substituterank.evaluation.run_baselines",
+    "rrf",
+    "--config",
+    "configs/retrieval_b3.yaml",
+    "--tracker",
+    "none"
+  ],
+  "git_commit": "1350ea857bd95379ce1d6407660ba1ad375102c1",
+  "git_dirty": false,
+  "config_file": "configs/retrieval_b3.yaml",
+  "config_sha256": "e04dd31739fc03a99a24ccc5cfc61783d0bdea93940289dd98e36cbf7944a4e7",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 773.0,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-22T22:13:13Z",
+  "ended_at": "2026-12-22T22:13:45Z",
+  "wall_seconds": 31.36,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": {
+    "P-A/es": {
+      "B0": 0.6968150360268339,
+      "B3": 0.7453219335518193,
+      "RRF-B3": 0.7334927617654561
+    },
+    "P-A/e": {
+      "B0": 0.6968150360268339,
+      "B3": 0.7453219335518193,
+      "RRF-B3": 0.7334927617654561
+    },
+    "P-B/es": {
+      "B0": 0.32715734413534087,
+      "B3": 0.38708630918129794,
+      "RRF-B3": 0.39830786387752154
+    },
+    "P-B/e": {
+      "B0": 0.32715734413534087,
+      "B3": 0.38708630918129794,
+      "RRF-B3": 0.39830786387752154
+    }
+  },
+  "per_query_outputs": [
+    {
+      "P-A": "experiments/20261222-215647-eval-b0-validation-s13/per_query/P-A-validation.jsonl",
+      "P-B": "experiments/20261222-215647-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+    },
+    {
+      "P-A": "experiments/20261222-215825-eval-b3-validation-s13/per_query/P-A-validation.jsonl",
+      "P-B": "experiments/20261222-215825-eval-b3-validation-s13/per_query/P-B-validation.jsonl"
+    },
+    {
+      "P-A": "experiments/20261222-220501-eval-rrf-b3-validation-s13/per_query/P-A-validation.jsonl",
+      "P-B": "experiments/20261222-220501-eval-rrf-b3-validation-s13/per_query/P-B-validation.jsonl"
+    }
+  ],
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "splits_read": [
+    "validation"
+  ],
+  "absent_stages": [
+    "extract",
+    "rerank_student",
+    "rerank_teacher",
+    "verify",
+    "rank_and_explain"
+  ]
+}
