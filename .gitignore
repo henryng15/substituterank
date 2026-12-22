@@ -22,28 +22,28 @@ venv/
 *.bin
 *.onnx
 *.gguf
-/models/
+/models
 /checkpoints/
 
 # Vector indexes
 *.faiss
 *.index
-/indexes/
+/indexes
 
 # Datasets (raw and processed); challenge_sets/ stays tracked
-/data/raw/
-/data/processed/
+/data/raw
+/data/processed
 *.parquet
 *.jsonl.gz
 
 # Experiment tracking and run outputs
-mlruns/
+mlruns
 wandb/
 /experiments/**/checkpoints/
 
 # OS
 .DS_Store
-/data/audit/
+/data/audit
 /experiments/*/pod/models/
 /experiments/*/pod/indexes/
 *.npy
