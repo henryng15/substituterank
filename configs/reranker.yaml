@@ -9,7 +9,7 @@ tracker: none
 downloads:
   approved_by: null                      # INV-24: owner approval of the base download (or --approved-by)
 compute:
-  approved_by: null                      # recorded in the run record; pod runs are gated by compute/runpod.py
+  approved_by: owner-overnight-authorization (D-024)                      # recorded in the run record; pod runs are gated by compute/runpod.py
   platform: local                        # local | runpod
   device: auto                           # auto | cpu | cuda (or --device)
   precision: bf16                        # fp32 | bf16; bf16 autocast on CUDA only, CPU always runs fp32
