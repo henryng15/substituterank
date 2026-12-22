@@ -1,0 +1,48 @@
+# Pod job 1 of 2, E06 story 2: the CT-17 teacher score cache from the frozen E04 teacher, run through the
+# E03 story 3.2 guardrails (D-022, D-024). NOT launched by story 2 part 1.
+# Before launch: the teacher pilot has landed in models/teacher-b4-deberta-v3-base-esci (check the upload names
+# below against its MANIFEST.json files[]); run the CPU smoke
+#   uv run python -m substituterank.training.teacher_cache --config configs/distill_smoke.yaml
+# and set pilot_run to its run folder: its seconds_per_step (one scoring batch of teacher.batch_size = 64 on the
+# local CPU) is the pre-estimate source and errs high for a GPU (~3.4 s/step -> ~USD 0.4 with setup).
+# Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-cache.yaml
+# After: copy experiments/<run>/pod/data/processed/teacher_cache/ct17-teacher-b4-pilot to data/processed/teacher_cache/,
+# recompute its SHA-256, compare it with the cache run record and experiments/cache-sha256.txt, then write it into
+# configs/distill.yaml cache.sha256 (story Risk).
+name: teacher-cache
+pilot_run: null                     # the CPU smoke run folder (measured seconds/step)
+steps: 800                          # ~50,000 pairs (cache.max_pairs, whole queries) / teacher.batch_size 64
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/cpu checks start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider tests/training/test_teacher_cache.py tests/gates/test_teacher_cache_guard.py
+  tests/unit/test_teacher_cache.py 2>&1 | tee experiments/cache-checks.log;
+  date -u +%FT%TZ | sed 's/^/cache start /' | tee -a experiments/pod-timeline.log;
+  python -m substituterank.training.teacher_cache --config configs/distill.yaml --device cuda --platform runpod
+  --tracker none 2>&1 | tee experiments/cache-stdout.log;
+  sha256sum data/processed/teacher_cache/ct17-teacher-b4-pilot/scores.parquet | tee experiments/cache-sha256.txt;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:
+  - experiments
+  - data/processed/teacher_cache/ct17-teacher-b4-pilot
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/teacher-b4-deberta-v3-base-esci/MANIFEST.json
+  - models/teacher-b4-deberta-v3-base-esci/config.json
+  - models/teacher-b4-deberta-v3-base-esci/model.safetensors
+  - models/teacher-b4-deberta-v3-base-esci/tokenizer.json
+  - models/teacher-b4-deberta-v3-base-esci/tokenizer_config.json

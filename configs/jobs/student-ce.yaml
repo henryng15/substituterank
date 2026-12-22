@@ -1,0 +1,53 @@
+# Pod job 2 of 2, E06 story 2: the B7 MiniLM-L-12 cross-encoder student distilled from the CT-17 cache, run
+# through the E03 story 3.2 guardrails (D-022, D-024). NOT launched by story 2 part 1.
+# Before launch: configs/distill.yaml cache.sha256 holds the recomputed cache hash (job 1);
+# teacher.per_query_validation names the teacher pilot's per_query/P-A-validation.jsonl (add that path to upload);
+# the MiniLM base is in
+# models/ce-ms-marco-minilm-l12-v2-pretrained (D-024 download); run the CPU smoke
+#   uv run python -m substituterank.training.distill --config configs/distill_smoke.yaml
+# and set pilot_run to its run folder: its seconds_per_step (batch 32, fp32, local CPU) is the pre-estimate source.
+# A random-init MiniLM-L-12 shape took ~7.5 s/step on 4 CPU threads (2026-12-22, ad hoc, not a run record):
+# 9,400 steps -> ~USD 3.4 at USD 0.16/h with setup, under the USD 4 cap. Expected GPU time ~0.6-0.8 h.
+# Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/student-ce.yaml
+# The trainer recomputes the cache SHA-256 on the pod and refuses a mismatch before step 1 (E06-REQ-23).
+name: student-ce
+pilot_run: null                     # the CPU smoke run folder (measured seconds/step)
+steps: 9400                         # 6 candidates (kd x alpha {0.3, 0.7} x T {1, 2}, mse, margin_mse) x 50,000 / 32
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/cpu checks start /' | tee -a experiments/pod-timeline.log;
+  sha256sum data/processed/teacher_cache/ct17-teacher-b4-pilot/scores.parquet | tee experiments/cache-sha256.txt;
+  python -m pytest -q -p no:cacheprovider tests/unit/test_distill_losses.py tests/training/test_distill_smoke.py
+  tests/training/test_distill_resume.py tests/unit/test_teacher_cache.py 2>&1 | tee experiments/distill-checks.log;
+  date -u +%FT%TZ | sed 's/^/training start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.training.distill --config configs/distill.yaml
+  --device cuda --platform runpod --tracker none 2>&1 | tee experiments/train-stdout.log;
+  rm -rf experiments/*-distill-student-ce-*/candidates/*/checkpoints;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:                            # the selected student is copied to models/<artifact_id>; checkpoints stay on the pod
+  - experiments
+  - models/student_ce-b7-minilm-l12-esci
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - data/processed/teacher_cache/ct17-teacher-b4-pilot/MANIFEST.json
+  - data/processed/teacher_cache/ct17-teacher-b4-pilot/scores.parquet
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/config.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer_config.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/special_tokens_map.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/vocab.txt
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/model.safetensors

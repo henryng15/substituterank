@@ -1,0 +1,81 @@
+# E06 story 2: the CT-17 teacher score cache and the B7 MiniLM cross-encoder student (TRAINING_PLAN §7).
+# Two steps, each its own command and pod job (configs/jobs/teacher-cache.yaml, configs/jobs/student-ce.yaml):
+#   1. python -m substituterank.training.teacher_cache --config configs/distill.yaml    # writes cache.dir
+#   2. python -m substituterank.training.distill --config configs/distill.yaml          # needs cache.sha256
+# The teacher-trainer keys (model, heads, loss, train, checkpoint, selection) mean what they mean in
+# configs/reranker.yaml; every tunable lives here (AD-17). Values are pilot starts, chosen on validation (INV-2).
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+models_dir: models                       # git-ignored; the selected student goes to models/<model.artifact_id>/
+tracker: none
+downloads:
+  approved_by: null                      # INV-24: owner approval of the MiniLM download (or --approved-by)
+compute:
+  approved_by: null                      # recorded in the run record; pod runs are gated by compute/runpod.py
+  platform: local                        # local | runpod
+  device: auto                           # auto | cpu | cuda (or --device)
+  precision: bf16                        # fp32 | bf16; bf16 autocast on CUDA only, CPU always runs fp32
+  num_threads: null
+  hourly_price_usd: null                 # RunPod only (D-022), for cost_usd in the run record
+  pre_estimate_usd: null                 # RunPod only: the estimate approved before renting
+teacher:                                 # the frozen E04 checkpoint (CT-09); never changed by this story
+  artifact_dir: models/teacher-b4-deberta-v3-base-esci
+  artifact_id: teacher-b4-deberta-v3-base-esci   # the cache and the trainer refuse any other teacher (E06-REQ-23)
+  batch_size: 64                         # scoring batch of the cache step; one "step" of its pre-estimate
+  per_query_validation: null             # the teacher run's per_query/P-A-validation.jsonl, for retention (REQ-37)
+cache:                                   # CT-17 teacher score cache (training split rows only)
+  dir: data/processed/teacher_cache/ct17-teacher-b4-pilot    # git-ignored: scores.parquet + MANIFEST.json
+  sha256: null                           # SHA-256 of scores.parquet, copied from the cache step's output
+  max_pairs: 50000                       # pilot lower bound (TRAINING_PLAN §8.1), whole queries, seeded; keeps
+                                         # the CPU-based pre-estimate of 6 candidates under the USD 4 per-run cap
+  challenge_freeze_manifest: null        # null: the CT-04 challenge pointer; INV-10 exclusion
+model:                                   # B7 student: ESCI head on the B-A0 MiniLM-L-12 pin (configs/b_a0.yaml)
+  artifact_id: student_ce-b7-minilm-l12-esci
+  base_artifact_id: ce-ms-marco-minilm-l12-v2-pretrained   # the same folder B-A0 downloads
+  model_id: cross-encoder/ms-marco-MiniLM-L-12-v2          # the Hub redirects to cross-encoder/ms-marco-MiniLM-L12-v2
+  revision: 7b0235231ca2674cb8ca8f022859a6eba2b1c968       # main on 2025-08-29, read from the Hub API on 2026-12-22
+  # Fallback if L-12 misses the 5x speed-up (owner decision): cross-encoder/ms-marco-MiniLM-L6-v2 at
+  # 233902d25c440f23af6f7d6e94d2946bac0bee0a (main on 2026-08-09, read from the Hub API on 2026-12-22).
+  model_dir: null                        # null: models/<base_artifact_id>/ (downloaded once with approval)
+  download_patterns: [config.json, tokenizer_config.json, tokenizer.json, special_tokens_map.json, vocab.txt,
+                      model.safetensors]
+  max_seq_len: 256                       # the teacher's length, so both read the same text
+heads: [esci]                            # the student carries the ESCI head only (CT-17 caches ESCI logits)
+parent_run_id: null
+serialization:
+  fields: [title, brand, color, features, description]   # must equal the teacher's (the cache checks it)
+gain_weights: [1.0, 0.1, 0.01, 0.0]      # Σ wₖ·pₖ: the student's rank score (E, S, C, I)
+loss:                                    # teacher-trainer keys; the student's loss is distill.* below
+  imbalance: ce
+  focal_gamma: 2.0
+  lambda_1: 0.0
+  lambda_2: 1.0
+distill:                                 # one candidate per (objective, alpha, T); alpha and T apply to kd only
+  objectives: [kd, mse, margin_mse]      # kd: (1-a)CE + a T^2 KL; mse: logits; margin_mse: same-query pairs
+  alpha: [0.3, 0.7]
+  temperature: [1.0, 2.0]
+okr9:                                    # D-019 thresholds, TARGET_ONLY; absent -> verdict threshold_unset
+  retention_threshold: 0.95              # student nDCG@10 / teacher nDCG@10 on validation P-A
+  speedup_threshold: 5.0                 # teacher p95 / student p95 on one hardware record (P-F, story 1 harness)
+  n_resamples: 1000
+  bootstrap_seed: 0
+train:
+  rung: pilot                            # smoke | pilot | full (TRAINING_PLAN §8.1)
+  version_column: small_version
+  max_pairs: null                        # the cache already holds the subsample
+  batch_size: 32
+  epochs: 1
+  max_steps: null
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  eval_batch_size: 256
+  challenge_freeze_manifest: null        # the cache step already excluded the challenge set
+checkpoint:
+  every_steps: 1000
+  prune: true                            # keep the best and the last checkpoint of each candidate
+selection:
+  enabled: true                          # false: smoke rung, first candidate only, no validation pass
+  metric: ndcg@10                        # validation P-A nDCG@10 picks the candidate and the checkpoint

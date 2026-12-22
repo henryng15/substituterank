@@ -2,7 +2,8 @@
 
 One shared encoder ([CLS] pooled) feeds Head 1 (ESCI, 4 classes in `LABEL_ORDER`) and, when enabled, Head 3
 (one scalar rank score). Without Head 3 the score is Σₖ wₖ·pₖ (KDD Cup Task 1 winner). Head 2 (constraint state)
-is E04 story 3 and is refused here. `TeacherScorer` is what `SearchPipeline` calls in `rerank_teacher`.
+is E04 story 3 and is refused here. `TeacherScorer` is what `SearchPipeline` calls in `rerank_teacher`, and, for
+an E06 `student_ce` artifact (the same model on a smaller backbone), in `rerank_student`.
 """
 
 from __future__ import annotations
@@ -23,6 +24,8 @@ LABEL_ORDER = ["E", "S", "C", "I"]
 LABEL_INDEX = {label: i for i, label in enumerate(LABEL_ORDER)}
 DEFAULT_GAIN_WEIGHTS = (1.0, 0.1, 0.01, 0.0)
 ROLE = "teacher"
+STUDENT_ROLE = "student_ce"
+ROLES = (ROLE, STUDENT_ROLE)
 MODEL_FILE = "model.safetensors"
 BUILT_HEADS = ("esci", "rank")
 Key = tuple[str, str]  # (product_locale, product_id)
@@ -55,10 +58,10 @@ class MultiTaskRanker(nn.Module):
 
     @classmethod
     def load(cls, path: Path) -> MultiTaskRanker:
-        """A saved teacher; the manifest is read first, so an unknown schema stops before any model is built."""
+        """A saved teacher or student; the manifest is read first, so an unknown schema stops before any model."""
         manifest = read_manifest(path)
-        if manifest.get("role") != ROLE:
-            raise TeacherRefused("role", f"{path}: role {manifest.get('role')!r} is not {ROLE!r}")
+        if manifest.get("role") not in ROLES:
+            raise TeacherRefused("role", f"{path}: role {manifest.get('role')!r} is not one of {ROLES}")
         model = cls(AutoModel.from_config(AutoConfig.from_pretrained(str(path))), manifest["heads"])
         load_model(model, str(Path(path) / MODEL_FILE))
         return model
@@ -176,19 +179,21 @@ def query_batches(query_ids: list[str], batch_size: int, rng: np.random.Generato
 
 
 def write_teacher_manifest(directory: Path, model: MultiTaskRanker, fields: dict[str, Any]) -> dict[str, Any]:
-    """CT-09 manifest of a saved teacher: role, label order, heads and the SHA-256 of every file (E04-REQ-13)."""
+    """CT-09 manifest of a saved teacher (or `fields["role"]` student): role, label order, heads and the SHA-256
+    of every file (E04-REQ-13)."""
     directory = Path(directory)
     files = sorted(p for p in directory.rglob("*") if p.is_file() and p.name != "MANIFEST.json")
-    manifest = {**fields, "role": ROLE, "label_order": model.label_order, "heads": model.heads,
+    manifest = {**fields, "role": fields.get("role", ROLE), "label_order": model.label_order, "heads": model.heads,
                 "precision": "fp32", "backend": "pytorch",
                 "files": [{"name": str(p.relative_to(directory)), "sha256": sha256_file(p)} for p in files]}
     write_manifest(directory, manifest)
     return read_manifest(directory)
 
 
-def teacher_mismatch(directory: Path, manifest: dict[str, Any], serving_version: str) -> str | None:
-    """First CT-09 field that stops serving this teacher (AD-9), else None."""
-    if manifest.get("role") != ROLE:
+def teacher_mismatch(directory: Path, manifest: dict[str, Any], serving_version: str,
+                     role: str = ROLE) -> str | None:
+    """First CT-09 field that stops serving this artifact in the `role` slot (AD-9), else None."""
+    if manifest.get("role") != role:
         return "role"
     if manifest.get("label_order") != LABEL_ORDER:
         return "label_order"
@@ -211,14 +216,14 @@ class TeacherScorer:
 
     @classmethod
     def load(cls, directory: Path, *, catalog_version: str, processed: Path, batch_size: int,
-             device: torch.device) -> TeacherScorer:
+             device: torch.device, role: str = ROLE) -> TeacherScorer:
         """Manifest check first (ManifestError, TeacherRefused), then the model and the US product texts."""
         manifest = read_manifest(directory)
         fields = list(manifest.get("serialization_fields") or [])
         serving = f"{catalog_version}-{'+'.join(fields)}"
-        field = teacher_mismatch(directory, manifest, serving)
+        field = teacher_mismatch(directory, manifest, serving, role)
         if field:
-            raise TeacherRefused(field, f"{directory}: teacher {field} differs from serving ({serving})")
+            raise TeacherRefused(field, f"{directory}: {role} {field} differs from serving ({serving})")
         model = MultiTaskRanker.load(directory)
         tokenizer = AutoTokenizer.from_pretrained(str(directory))
         return cls(model, tokenizer, product_texts(processed, catalog_version, fields), manifest,

@@ -122,18 +122,26 @@ def check_config(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_split(cfg: dict[str, Any], split: str, ledger: Path,
-               select: Callable[[pd.DataFrame], pd.DataFrame] | None = None) -> tuple[pd.DataFrame, EvalData]:
+               select: Callable[[pd.DataFrame], pd.DataFrame] | None = None,
+               caller: str = CALLER) -> tuple[pd.DataFrame, EvalData]:
     """Teacher rows of one split; a frozen split raises `FrozenSplitError` before any label is read (AD-7)."""
     version = cfg["train"]["version_column"] if split == "train" else "small_version"  # validation reads P-A lists
-    return load_pairs(cfg, split, ledger, caller=CALLER, version_column=version, select=select)
+    return load_pairs(cfg, split, ledger, caller=caller, version_column=version, select=select)
+
+
+def challenge_pairs(freeze_manifest: Path | None) -> set[tuple[str, str]]:
+    """(normalized query, product_id) of every CT-16 item candidate; the freeze hash is checked."""
+    if freeze_manifest is None:
+        return set()
+    items, _ = load_challenge_gold(freeze_manifest)
+    return {(normalize_query(it["query"]), c["product_id"]) for it in items for c in it.get("candidates", [])}
 
 
 def exclude_challenge(rows: pd.DataFrame, freeze_manifest: Path | None) -> tuple[pd.DataFrame, int]:
     """Drop rows whose (normalized query, product_id) is a CT-16 item candidate (INV-10); returns the count."""
     if freeze_manifest is None:
         return rows.reset_index(drop=True), 0
-    items, _ = load_challenge_gold(freeze_manifest)  # checks the freeze hash
-    banned = {(normalize_query(it["query"]), c["product_id"]) for it in items for c in it.get("candidates", [])}
+    banned = challenge_pairs(freeze_manifest)
     hit = np.array([(normalize_query(q), p) in banned for q, p in zip(rows["query"], rows["product_id"])], dtype=bool)
     return rows[~hit].reset_index(drop=True), int(hit.sum())
 
@@ -172,6 +180,9 @@ def best_eval(evals: list[dict[str, Any]], metric: str) -> dict[str, Any] | None
     return best
 
 
+StepFn = Callable[[MultiTaskRanker, dict, np.ndarray, Any, Any, bool], float]
+
+
 @dataclass
 class FitResult:
     steps: int
@@ -186,8 +197,10 @@ class FitResult:
 
 def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, device: torch.device,
         manifest: dict[str, Any], validate: Callable[[MultiTaskRanker], dict[str, Any]] | None = None,
-        log: Callable[[str], None] | None = None) -> FitResult:
-    """Train; checkpoint every N steps, at each epoch end and at the last step; resume from the last checkpoint."""
+        log: Callable[[str], None] | None = None, step_fn: StepFn | None = None) -> FitResult:
+    """Train; checkpoint every N steps, at each epoch end and at the last step; resume from the last checkpoint.
+
+    `step_fn(model, inputs, idx, optimizer, scheduler, autocast)` replaces the teacher step (E06 distillation)."""
     t, ck = cfg["train"], cfg["checkpoint"]
     seed, bs = int(cfg["seed"]), int(t["batch_size"])
     root = Path(out_dir) / CHECKPOINTS_DIR
@@ -223,6 +236,10 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
         if log:
             log(f"resumed_from_step: {resumed}")
     every, times, metric = int(ck["every_steps"]), [], cfg["selection"]["metric"]
+    if step_fn is None:
+        def step_fn(model, inputs, idx, optimizer, scheduler, autocast):  # noqa: ANN001 - the teacher step
+            return train_step(model, inputs, [qids[i] for i in idx], [labels[i] for i in idx], cfg, optimizer,
+                              scheduler, class_w=class_w, autocast=autocast)
     try:
         for ep in range(epoch, int(t["epochs"])):
             if step >= total:
@@ -235,8 +252,7 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
                 t0 = time.perf_counter()
                 inputs = encode(tokenizer, [queries[i] for i in idx], [texts[i] for i in idx],
                                 int(cfg["model"]["max_seq_len"]), device)
-                losses.append(train_step(model, inputs, [qids[i] for i in idx], [labels[i] for i in idx], cfg,
-                                         optimizer, scheduler, class_w=class_w, autocast=amp))
+                losses.append(step_fn(model, inputs, idx, optimizer, scheduler, amp))
                 times.append(time.perf_counter() - t0)
                 step += 1
                 end, last = b == per_epoch - 1, step == total
@@ -271,7 +287,8 @@ def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, d
 
 
 def evaluate_teacher(model: MultiTaskRanker, tokenizer: Any, rows: pd.DataFrame, data: EvalData,
-                     cfg: dict[str, Any], eval_cfg: dict[str, Any], device: torch.device) -> tuple[dict, list[dict]]:
+                     cfg: dict[str, Any], eval_cfg: dict[str, Any], device: torch.device,
+                     system_id: str = SYSTEM_ID) -> tuple[dict, list[dict]]:
     """Validation P-A nDCG@10 and Macro-F1 over the same judged rows; CT-12 lines carry `esci_probs`."""
     amp = device.type == "cuda" and cfg["compute"]["precision"] == "bf16"
 
@@ -283,7 +300,7 @@ def evaluate_teacher(model: MultiTaskRanker, tokenizer: Any, rows: pd.DataFrame,
     out = batched(outputs, model, tokenizer, rows["query"].tolist(), rows["text"].tolist(),
                   int(cfg["model"]["max_seq_len"]), int(cfg["train"]["eval_batch_size"]), device)
     probs, rank = out[:, :4], (out[:, 4] if model.rank is not None else None)
-    lines, judged = pa_lines(rows, teacher_scores(probs, rank, cfg["gain_weights"]), data, SYSTEM_ID)
+    lines, judged = pa_lines(rows, teacher_scores(probs, rank, cfg["gain_weights"]), data, system_id)
     probs_of = {(q, p): [round(float(x), 6) for x in pr]
                 for q, p, pr in zip(rows["query_id"], rows["product_id"], probs)}
     for line in lines:

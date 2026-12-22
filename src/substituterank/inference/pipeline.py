@@ -1,9 +1,11 @@
 """CT-14 SearchPipeline: retrieval skeleton (E02-REQ-70 … REQ-77), the fused RRF pool (E03-REQ-65 … REQ-79)
-and the teacher rerank stage with its `no_rerank` fallback (E04-REQ-19 … REQ-26, FP-2).
+the teacher rerank stage with its `no_rerank` fallback (E04-REQ-19 … REQ-26, FP-2) and the E06 student in the
+`rerank_student` slot with the same fallback (B7).
 
 Usage: `SearchPipeline.from_config("configs/retrieval.yaml").search(SearchRequest(query=..., system="RRF"))`.
 Systems: B0 runs only BM25, B1 only the configured dense index (B1, B2 …), RRF runs both and fuses them,
-B4 reranks the top `rerank_k` of the RRF pool with the teacher (`rerank_teacher`).
+B4 reranks the top `rerank_k` of the RRF pool with the teacher (`rerank_teacher`), B7 with the student
+(`rerank_student`).
 """
 
 from __future__ import annotations
@@ -19,7 +21,7 @@ from pydantic import BaseModel, Field
 
 from substituterank.common.config import load_config
 from substituterank.models.cross_encoder import resolve_device
-from substituterank.models.multitask_ranker import TeacherRefused, TeacherScorer
+from substituterank.models.multitask_ranker import ROLE, STUDENT_ROLE, TeacherRefused, TeacherScorer
 from substituterank.retrieval.bm25 import BM25Index
 from substituterank.retrieval.dense import DenseIndex, Encoder, model_dir
 from substituterank.retrieval.fusion import Key, RetrievalUnavailable, rrf_fuse
@@ -30,14 +32,15 @@ STAGES = ["extract", "retrieve_bm25", "retrieve_dense", "fuse", "rerank_student"
 SYSTEM_STAGE = {"B0": "retrieve_bm25", "B1": "retrieve_dense"}
 BRANCHES = ("retrieve_bm25", "retrieve_dense")
 NO_RERANK = "no_rerank"
-Teacher = Callable[[str, list[Key]], dict[Key, float]]  # (query, pool keys) -> teacher score per key
+Teacher = Callable[[str, list[Key]], dict[Key, float]]  # (query, pool keys) -> teacher (or student) score per key
+RERANK_STAGE = {"B4": "rerank_teacher", "B7": "rerank_student"}
 
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1)
-    system: Literal["B0", "B1", "RRF", "B4"] = "B0"
+    system: Literal["B0", "B1", "RRF", "B4", "B7"] = "B0"
     top_k: int = Field(10, ge=1)
-    rerank_k: int | None = Field(None, ge=1)  # B4 only; None: the pipeline's configured rerank_k
+    rerank_k: int | None = Field(None, ge=1)  # B4 / B7 only; None: the pipeline's configured rerank_k
     # Evaluation only (P-A): score just these product IDs instead of the whole catalog.
     candidate_ids: list[str] | None = None
 
@@ -93,21 +96,24 @@ class SearchPipeline:
     def __init__(self, *, bm25: BM25Index | None = None, dense: DenseIndex | None = None,
                  encoder: Encoder | None = None, manifests: list[dict[str, Any]] | None = None,
                  refused: dict[str, str] | None = None, rrf_k: int = 60, branch_depth: int = 100,
-                 teacher: Teacher | None = None, rerank_k: int = 20, rerank_deadline_ms: float | None = None,
+                 teacher: Teacher | None = None, student: Teacher | None = None, rerank_k: int = 20,
+                 rerank_deadline_ms: float | None = None,
                  verify: Callable[[SearchRequest, list[SearchResult]], list[SearchResult]] | None = None,
                  clock: Callable[[], float] = time.perf_counter):
         self.bm25, self.dense, self.encoder = bm25, dense, encoder
         self.refused = dict(refused or {})
         self.rrf_k, self.branch_depth = rrf_k, branch_depth
-        self.teacher, self.rerank_k, self.rerank_deadline_ms = teacher, rerank_k, rerank_deadline_ms
+        self.teacher, self.student = teacher, student
+        self.rerank_k, self.rerank_deadline_ms = rerank_k, rerank_deadline_ms
         self.verify, self.clock = verify, clock
         self.fallback_counts = {NO_RERANK: 0}
         built = {"retrieve_bm25": bm25 is not None, "retrieve_dense": dense is not None and encoder is not None,
-                 "rerank_teacher": teacher is not None, "verify": verify is not None}
+                 "rerank_teacher": teacher is not None, "rerank_student": student is not None,
+                 "verify": verify is not None}
         built["fuse"] = built["retrieve_bm25"] and built["retrieve_dense"]  # RRF needs both branches
         degraded = degraded_modes([s for s in BRANCHES if built[s]])
-        if "rerank_teacher" in self.refused:  # FP-2 at startup: a configured teacher did not load (E04-REQ-25)
-            degraded.append(NO_RERANK)
+        if {"rerank_teacher", "rerank_student"} & set(self.refused):  # FP-2 at startup: a configured reranker
+            degraded.append(NO_RERANK)                                   # did not load (E04-REQ-25)
         self.health: dict[str, Any] = {
             "status": "degraded" if degraded else "healthy",
             "degraded": degraded,
@@ -154,22 +160,29 @@ class SearchPipeline:
                                   pooling=model_m["pooling"])
         fusion = cfg.get("fusion") or {}
         rr = cfg.get("rerank") or {}
-        teacher = None
-        if rr.get("teacher_dir"):  # configured: a teacher that does not load is refused, not fatal (E04-REQ-23)
-            try:
-                teacher = TeacherScorer.load(Path(rr["teacher_dir"]), catalog_version=catalog["serialization_version"],
-                                             processed=Path(data_cfg.get("processed_dir", "data/processed")),
-                                             batch_size=int(rr["batch_size"]), device=resolve_device(rr["device"]))
-                manifests.append(_entry("model", teacher.artifact_id, teacher.manifest))
+        scorers: dict[str, TeacherScorer | None] = {}
+        for stage, key, role in (("rerank_teacher", "teacher_dir", ROLE), ("rerank_student", "student_dir",
+                                                                         STUDENT_ROLE)):
+            scorers[stage] = None
+            if not rr.get(key):
+                continue
+            try:  # configured: a reranker that does not load is refused, not fatal (E04-REQ-23)
+                scorer = TeacherScorer.load(Path(rr[key]), catalog_version=catalog["serialization_version"],
+                                            processed=Path(data_cfg.get("processed_dir", "data/processed")),
+                                            batch_size=int(rr["batch_size"]), device=resolve_device(rr["device"]),
+                                            role=role)
+                manifests.append(_entry("model", scorer.artifact_id, scorer.manifest))
+                scorers[stage] = scorer
             except TeacherRefused as exc:
-                refused["rerank_teacher"] = exc.field
+                refused[stage] = exc.field
             except ManifestError:
-                refused["rerank_teacher"] = "manifest"
+                refused[stage] = "manifest"
             except Exception:  # noqa: BLE001 - a broken checkpoint folder degrades to the fused order (FP-2)
-                refused["rerank_teacher"] = "load_failed"
+                refused[stage] = "load_failed"
         return cls(bm25=bm25, dense=dense, encoder=encoder, manifests=manifests, refused=refused,
                    rrf_k=int(fusion.get("k", 60)), branch_depth=int(fusion.get("branch_depth", 100)),
-                   teacher=teacher, rerank_k=int(rr.get("rerank_k", 20)), rerank_deadline_ms=rr.get("deadline_ms"))
+                   teacher=scorers["rerank_teacher"], student=scorers["rerank_student"],
+                   rerank_k=int(rr.get("rerank_k", 20)), rerank_deadline_ms=rr.get("deadline_ms"))
 
     def available(self, system: str) -> None:
         """Evaluation guard: the system's branches (both for RRF) must be loaded, never degraded."""
@@ -200,12 +213,20 @@ class SearchPipeline:
     def rerank_teacher(self, query: str, pool: list[tuple[Key, float]], k: int) -> list[tuple[Key, float]] | None:
         """Top `k` of the pool by teacher score, the rest in fused order; None (FP-2) when the teacher is absent,
         raises, misses a pool key or passes the rerank deadline."""
-        if self.teacher is None:
+        return self._rerank(self.teacher, query, pool, k)
+
+    def rerank_student(self, query: str, pool: list[tuple[Key, float]], k: int) -> list[tuple[Key, float]] | None:
+        """The same contract with the E06 student (B7)."""
+        return self._rerank(self.student, query, pool, k)
+
+    def _rerank(self, scorer: Teacher | None, query: str, pool: list[tuple[Key, float]],
+                k: int) -> list[tuple[Key, float]] | None:
+        if scorer is None:
             return None
         head = [key for key, _ in pool[:k]]
         start = self.clock()
         try:
-            reranked = rerank(head, self.teacher(query, head))
+            reranked = rerank(head, scorer(query, head))
         except Exception:  # noqa: BLE001 - FP-2: any teacher failure serves the fused order
             return None
         if self.rerank_deadline_ms is not None and (self.clock() - start) * 1000 > self.rerank_deadline_ms:
@@ -215,7 +236,7 @@ class SearchPipeline:
     def fused(self, request: SearchRequest) -> SearchResponse:
         """Both branches at `branch_depth`, RRF, top `min(top_k, branch_depth)`; a failed branch degrades (FP-5 … 7).
 
-        B4 keeps `max(top_k, rerank_k)` fused candidates, reranks the top `rerank_k` and then cuts to `top_k`."""
+        B4 / B7 keep `max(top_k, rerank_k)` fused candidates, rerank the top `rerank_k` and then cut to `top_k`."""
         t0 = time.perf_counter_ns()
         depth = len(request.candidate_ids) if request.candidate_ids is not None else self.branch_depth
         branch_request = request.model_copy(update={"top_k": depth})
@@ -236,26 +257,27 @@ class SearchPipeline:
                 served.append(stage)
         if not served:
             raise RetrievalUnavailable("no retrieval branch returned results (FP-7)")
-        b4 = request.system == "B4"
+        stage = RERANK_STAGE.get(request.system)
         k = request.rerank_k or self.rerank_k
         start = time.perf_counter_ns()
-        pool = rrf_fuse(ranked, self.rrf_k)[:min(max(request.top_k, k) if b4 else request.top_k, depth)]
+        pool = rrf_fuse(ranked, self.rrf_k)[:min(max(request.top_k, k) if stage else request.top_k, depth)]
         timings["fuse"] = (time.perf_counter_ns() - start) / 1e6
         degraded = degraded_modes(served)
         artifacts = {"index_ids": [self._index(s).manifest["index_id"] for s in served],
                      "model_artifact_ids": [self.dense.manifest["model_artifact_id"]]  # type: ignore[union-attr]
                      if "retrieve_dense" in served else []}
-        if b4:
+        if stage:
+            scorer = self.teacher if stage == "rerank_teacher" else self.student
             start = self.clock()
-            reranked = self.rerank_teacher(request.query, pool, k)
-            if self.teacher is not None:
-                timings["rerank_teacher"] = (self.clock() - start) * 1000
+            reranked = getattr(self, stage)(request.query, pool, k)
+            if scorer is not None:
+                timings[stage] = (self.clock() - start) * 1000
             if reranked is None:
                 degraded.append(NO_RERANK)
                 self.fallback_counts[NO_RERANK] += 1
             else:
                 pool = reranked
-                artifacts["model_artifact_ids"].append(getattr(self.teacher, "artifact_id", "teacher"))
+                artifacts["model_artifact_ids"].append(getattr(scorer, "artifact_id", stage.removeprefix("rerank_")))
         results = [SearchResult(rank=i + 1, product_locale=key[0], product_id=key[1], score=score)
                    for i, (key, score) in enumerate(pool[:request.top_k])]
         if self.verify is not None:  # runs on the fused order too (E04-REQ-24)
@@ -267,7 +289,7 @@ class SearchPipeline:
                               degraded=degraded, artifacts=artifacts, timings_ms=timings)
 
     def search(self, request: SearchRequest) -> SearchResponse:
-        if request.system in ("RRF", "B4"):
+        if request.system in ("RRF", *RERANK_STAGE):
             return self.fused(request)
         self.available(request.system)
         stage = SYSTEM_STAGE[request.system]
