@@ -1,0 +1,51 @@
+# E01 Data foundation and splits: planned stories in build order (one shared code lane).
+# Table order is build order; `id` is permanent. Status lives in each story's plan file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "S0 note from an approved, hashed ESCI snapshot"
+description = "The owner starts S0 and gets a written S0 note with measured hardware, licenses, ESCI hashes, US counts, label distribution, source values, budgets and L, on a scaffold whose CPU test selection passes. A person starts S0, approves the ESCI download, confirms licenses and L, and approves the S1 scope."
+verify = "After approval, `uv sync` and the default test selection pass, `data/raw/MANIFEST.json` lists three SHA-256 hashes, and `tests/gates/test_s0_note.py` passes on `docs/environment/s0-feasibility.md`."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-11", "E01-REQ-12", "E01-REQ-13", "E01-REQ-14", "E01-REQ-15", "E01-REQ-16", "E01-REQ-17", "E01-REQ-18", "E01-REQ-19", "E01-REQ-20", "E01-REQ-21", "E01-REQ-22", "E01-REQ-23", "E01-REQ-24", "E01-REQ-25", "E01-REQ-26", "E01-REQ-27", "E01-REQ-28", "E01-REQ-29", "E01-REQ-30", "E01-REQ-31", "E01-REQ-32", "E01-REQ-33", "E01-REQ-34", "E01-REQ-35"]
+okrs = ["OKR-8", "OKR-11"]
+invariants = ["INV-22", "INV-23", "INV-24"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/plans/BUILD_PLAN.md", "docs/RESEARCH_FOUNDATION.md", "docs/DECISIONS.md"]
+after = []
+hitl = true
+risk = "medium"
+refine = true
+done_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Raw ESCI files rebuild into clean US examples and catalog"
+description = "The preprocessing command turns the hashed raw files into US-only examples, a hashed product catalog and query candidate groups, with numbers, units and negations kept and every contract failure caught. Splits (story 3) and every later epic read these tables."
+verify = "On the tiny fixture the preprocess command writes 13 example rows and 7 catalog products with a `catalog_sha256`, and the data contract check fails on each broken fixture variant."
+covers = ["E01-REQ-36", "E01-REQ-37", "E01-REQ-38", "E01-REQ-39", "E01-REQ-40", "E01-REQ-41", "E01-REQ-42", "E01-REQ-43", "E01-REQ-44", "E01-REQ-45", "E01-REQ-46", "E01-REQ-47", "E01-REQ-48", "E01-REQ-49", "E01-REQ-50", "E01-REQ-51", "E01-REQ-52", "E01-REQ-53", "E01-REQ-54", "E01-REQ-55", "E01-REQ-56", "E01-REQ-57"]
+okrs = ["OKR-2"]
+invariants = ["INV-5", "INV-6", "INV-7", "INV-22"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/plans/TRAINING_PLAN.md", "docs/ARCHITECTURE.md", "docs/RESEARCH_FOUNDATION.md"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Frozen split manifest rebuilds leakage-free from raw files"
+description = "The split command writes one frozen, hashed split manifest (official test, query-grouped validation, unseen-product test) that every trainer and evaluator reads, and a clean rerun from raw files reproduces its hashes. Leakage tests guard queries, near-duplicates and unseen products, including MAVE, MLM and TREC ID lists."
+verify = "Deleting `data/processed/` and rerunning preprocess and split from `data/raw/` with the same config gives the same `split_manifest_sha256` and `catalog_sha256`, and every leakage test passes."
+covers = ["E01-REQ-58", "E01-REQ-59", "E01-REQ-60", "E01-REQ-61", "E01-REQ-62", "E01-REQ-63", "E01-REQ-64", "E01-REQ-65", "E01-REQ-66", "E01-REQ-67", "E01-REQ-68", "E01-REQ-69", "E01-REQ-70", "E01-REQ-71", "E01-REQ-72"]
+okrs = ["OKR-1", "OKR-11"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-22"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/plans/TRAINING_PLAN.md", "docs/plans/BENCHMARK_PLAN.md"]
+after = [2]
+hitl = false
+risk = "high"
+refine = true
+plan_checkpoint = true
+unknown = "Is the unseen-product test a frozen subset of test_official (INV-1 vs CT-04), and which test queries does it hold: those whose every judged product is unseen, or every test query restricted to its unseen products?"

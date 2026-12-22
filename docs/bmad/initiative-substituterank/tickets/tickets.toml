@@ -1,0 +1,90 @@
+# SubstituteRank initiative epics, adopted verbatim from the PRD Epic Map (E01…E08).
+# Table order is build order; `id` is permanent. Epic N carries PRD id E0N.
+# `after` names what each epic needs; whole-epic gates live in the epic files' `after`.
+
+[[epic]]
+id = 1
+slug = "epic-data-foundation-and-splits"
+title = "Data foundation and splits"
+description = "A reproducible ESCI US data pipeline and frozen splits that every other epic reads."
+covers = ["CAP-1", "E01"]
+okrs = ["OKR-1", "OKR-2", "OKR-8", "OKR-11"]
+milestones = ["S0", "S1"]
+tier = "Core"
+
+[[epic]]
+id = 2
+slug = "epic-evaluation-harness-and-baselines"
+title = "Evaluation harness and baselines"
+description = "Trusted offline metrics and the baselines every model is judged against."
+covers = ["CAP-2", "CAP-3", "CAP-12", "E02"]
+okrs = ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-7", "OKR-11"]
+milestones = ["S1", "S2", "S3", "S4", "S5", "S6"]
+tier = "Core → Full"
+after = [{ epic = 1, needs = "the processed parquet, query → candidate groups and the frozen split manifest with hashes (S1) to run B0, B1, B-A0 and P-A…P-E" }]
+
+[[epic]]
+id = 3
+slug = "epic-neural-retrieval-hard-negatives"
+title = "Neural retrieval with constraint-aware hard negatives"
+description = "A fine-tuned BGE bi-encoder and fused candidate pool that separate \"semantically similar\" from \"functionally suitable\"."
+covers = ["CAP-3", "CAP-4", "E03"]
+okrs = ["OKR-1", "OKR-2"]
+milestones = ["S2", "S3 (fusion acceptance)"]
+tier = "Core"
+after = [{ epic = 1, needs = "the split manifest, product catalog and versioned serialization (CT-03, CT-04, CT-05) for training, encoding and the index manifest" }, { epic = 2, needs = "the evaluator (P-A, P-B, P-E), the B0 BM25 index for experiment B negatives and the B1 baseline the S2 exit gate compares against" }]
+
+[[epic]]
+id = 4
+slug = "epic-multi-task-neural-reranking"
+title = "Multi-task neural reranking"
+description = "The DeBERTa-v3-base teacher that reorders the candidate pool and outputs ESCI probabilities, constraint state and a rank score."
+covers = ["CAP-5", "E04"]
+okrs = ["OKR-1", "OKR-3", "OKR-5", "OKR-7"]
+milestones = ["S3", "S4"]
+tier = "Core → Full"
+after = [{ epic = 3, needs = "the fused top-100 candidate pool (B3 + BM25, RRF, deterministic dedupe) that the teacher reorders" }]
+
+[[epic]]
+id = 5
+slug = "epic-constraint-intelligence-and-challenge-set"
+title = "Constraint intelligence and challenge set"
+description = "Typed constraints from queries, attributes from product text, a deterministic three-state evaluator, and the human-reviewed benchmark that grades them."
+covers = ["CAP-6", "CAP-7", "E05"]
+okrs = ["OKR-5", "OKR-6", "OKR-7"]
+milestones = ["S3", "S4"]
+tier = "Core → Full"
+after = [{ epic = 1, needs = "processed products, serialization and the split manifest for attribute extraction and challenge-set construction" }, { epic = 2, needs = "the evaluator for P-D metrics and the per-query output format" }, { epic = 4, needs = "the B4 checkpoint that B6-rules (B4 + rules) verifies in S3" }]
+
+[[epic]]
+id = 6
+slug = "epic-efficient-inference"
+title = "Efficient inference — distillation, calibration and cascade"
+description = "Students and a calibrated student–teacher cascade that keep quality inside the p95 budget on the documented serving hardware."
+covers = ["CAP-8", "CAP-9", "CAP-10", "E06"]
+okrs = ["OKR-8", "OKR-9", "OKR-10"]
+milestones = ["S5", "S6 (final efficiency tables)"]
+tier = "Full"
+after = [{ epic = 4, needs = "the teacher checkpoint (B4/B5) to distill, cache scores from and route uncertain queries to" }, { epic = 5, needs = "the deterministic evaluator and the frozen challenge set that verify every cascade configuration" }, { epic = 1, needs = "the latency budget L fixed in S0 for the documented serving hardware" }]
+
+[[epic]]
+id = 7
+slug = "epic-serving-demo-and-report"
+title = "Serving, demo and research report"
+description = "A local inference API and demo built from frozen artifacts, and the report a reviewer reads."
+covers = ["CAP-11", "CAP-12", "E07"]
+okrs = ["OKR-8", "OKR-11"]
+milestones = ["S6"]
+tier = "Full"
+after = [{ epic = 6, needs = "the frozen chosen configuration (students, calibrated B8 cascade, violation policy) and the P-F harness results the API, demo and report present" }, { epic = 2, needs = "the S6 one-time test opening, final B0–B8, ablation and sensitivity tables and per-query outputs that the report, cards and demo step 1 (B0/B1 beside the final system) present" }]
+
+[[epic]]
+id = 8
+slug = "epic-stretch-extensions"
+title = "Stretch extensions"
+description = "Extensions picked by demonstrated need, each a separate measured question."
+covers = ["CAP-13", "E08"]
+okrs = ["OKR-1", "OKR-2", "OKR-6", "OKR-8", "OKR-10"]
+milestones = ["S7"]
+tier = "Stretch"
+after = [{ epic = 7, needs = "a completed S6: frozen final system, report and completion tracker, so each stretch item has a baseline to extend" }]

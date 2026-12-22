@@ -1,0 +1,53 @@
+# E07 Serving, demo and research report: planned stories in build order.
+# Table order is build order; `id` is permanent. Stories 1 and 2 share no code and run in parallel; story 3 waits on both.
+# Cross-epic `after` names only the epics the initiative tickets.toml declares for E07 (epic 6, epic 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Viewers search the local API"
+description = "A client posts a constrained query to the local FastAPI app and gets ranked results with verdicts, constraint states, calibrated confidence and provenance, and every failure path answers with its degraded code or error. It consumes the full SearchPipeline that E06 completes, and story 3's demo is its client."
+verify = "Run the api and integration markers on the fixture artifacts; then POST the cable query to the running app and see 10 results with states, and an empty query answered with 422."
+covers = ["E07-REQ-01", "E07-REQ-02", "E07-REQ-03", "E07-REQ-04", "E07-REQ-05", "E07-REQ-06", "E07-REQ-07", "E07-REQ-08", "E07-REQ-09", "E07-REQ-10", "E07-REQ-11", "E07-REQ-12", "E07-REQ-13", "E07-REQ-14", "E07-REQ-15", "E07-REQ-16", "E07-REQ-17", "E07-REQ-18", "E07-REQ-19", "E07-REQ-20", "E07-REQ-21", "E07-REQ-22", "E07-REQ-23", "E07-REQ-24", "E07-REQ-25"]
+okrs = ["OKR-8"]
+invariants = ["INV-12", "INV-13", "INV-14", "INV-15", "INV-16", "INV-18", "INV-19", "INV-20", "INV-21"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/spine-prd-crosswalk.md", "docs/ARCHITECTURE.md"]
+references = ["contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md, CT-14, CT-15, CT-18", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-2, AD-9, AD-11, AD-15, AD-20), Failure and degradation paths, Test architecture", "crosswalk — docs/bmad/initiative-substituterank/spine-prd-crosswalk.md, section 4", "plan — docs/ARCHITECTURE.md, sections 4, 5, 6"]
+after = ["epic-efficient-inference"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Reviewers trace every report number"
+description = "The technical report, model card, data card, environment snapshot, training instructions and evidence updates are built from E02's one S6 test opening and E06's P-F results, and every number links to an existing run record and per-query file. The owner reviews the report and approves evidence rows and label moves; story 3's demo step 5 reruns one of its rows."
+verify = "Build the report from the frozen runs; the build prints a linked-number count equal to the reported-number count, and deleting one per-query file makes the build fail naming it."
+covers = ["E07-REQ-26", "E07-REQ-27", "E07-REQ-28", "E07-REQ-29", "E07-REQ-30", "E07-REQ-31", "E07-REQ-32", "E07-REQ-33", "E07-REQ-34", "E07-REQ-35", "E07-REQ-36", "E07-REQ-37", "E07-REQ-38", "E07-REQ-39", "E07-REQ-40", "E07-REQ-41", "E07-REQ-42", "E07-REQ-43", "E07-REQ-44", "E07-REQ-45", "E07-REQ-46", "E07-REQ-47", "E07-REQ-48", "E07-REQ-49", "E07-REQ-50", "E07-REQ-51", "E07-REQ-52", "E07-REQ-53", "E07-REQ-54", "E07-REQ-55", "E07-REQ-56", "E07-REQ-57", "E07-REQ-58", "E07-REQ-59"]
+okrs = ["OKR-8", "OKR-11"]
+invariants = ["INV-3", "INV-22", "INV-24"]
+context = ["docs/plans/BENCHMARK_PLAN.md", "docs/plans/BUILD_PLAN.md", "docs/CLAIMS.md", "docs/DECISIONS.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md"]
+references = ["contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md, CT-11, CT-12, CT-13, CT-18", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-7, AD-16, AD-18, AD-22), Telemetry and provenance", "plan — docs/plans/BENCHMARK_PLAN.md, sections 5.5, 6, 7, 9", "plan — docs/plans/BUILD_PLAN.md, sections 3.1, 5", "evidence — docs/CLAIMS.md", "decisions — docs/DECISIONS.md, D-012"]
+after = ["epic-evaluation-harness-and-baselines", "epic-efficient-inference"]
+hitl = true
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "A clean environment runs the demo gate"
+description = "From a clean clone, the README quick-start starts the frozen system and the minimal demo runs the five demo-gate steps, then S6 closes with the 12-item completion tracker. It needs the API from story 1 and the report from story 2; the owner runs the clean-environment gate."
+verify = "In a fresh clone, run uv sync and the README quick-start, run demo steps 1-5, and see B0/B1 beside the final system, a Violated ring case, an Unknown, a teacher_timeout result and one report row reproduced."
+covers = ["E07-REQ-60", "E07-REQ-61", "E07-REQ-62", "E07-REQ-63", "E07-REQ-64", "E07-REQ-65", "E07-REQ-66", "E07-REQ-67", "E07-REQ-68", "E07-REQ-69", "E07-REQ-70", "E07-REQ-71", "E07-REQ-72", "E07-REQ-73", "E07-REQ-74", "E07-REQ-75", "E07-REQ-76", "E07-REQ-77"]
+okrs = ["OKR-11"]
+invariants = ["INV-13", "INV-18", "INV-21", "INV-23", "INV-24"]
+context = ["docs/plans/BUILD_PLAN.md", "docs/plans/IDEAL_EXPECTATIONS.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/DECISIONS.md"]
+references = ["plan — docs/plans/BUILD_PLAN.md, sections 2 (S6), 4 Demo gate, 5 Checklist", "plan — docs/plans/IDEAL_EXPECTATIONS.md, sections 2, 5, 8", "contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md, CT-15", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-11, AD-12, AD-18), Structural seed and operations, Test architecture", "decisions — docs/DECISIONS.md, O-08"]
+after = [1, 2]
+hitl = true
+risk = "medium"
+refine = true
+unknown = "O-08: should the demo be a minimal React page, a single server-rendered page, or CLI only?"

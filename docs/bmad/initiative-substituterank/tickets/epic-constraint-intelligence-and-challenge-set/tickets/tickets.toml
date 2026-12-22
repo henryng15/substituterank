@@ -1,0 +1,85 @@
+# E05 Constraint intelligence and challenge set: stories in build order.
+# Table order is build order; `id` is permanent. Story files carry full criteria.
+# Cross-epic prerequisites are pinned to exact entries (E01 1.2; E02 2.1, 2.2; E03 3.2; E04 4.2, 4.3); no entry waits on E02 2.4, which waits on 5.5 (epic Notes, Decision 2026-12-21).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Rule checks grade a product against a query"
+description = "Schema v0, the unit grammar, the rule query and product extractors and the deterministic evaluator turn a query and product text into Satisfied / Violated / Unknown states on CPU. It needs only E01's catalog (1.2), so E03's experiment C could pull it into S2 (OQ-10 option a)."
+verify = "Run the default CPU selection: the laptop query parses to the ARCHITECTURE §3 JSON, 1TB reads 1,000 GB, 6.6 ft reads 2.01 m, a missing wattage reads Unknown and a 65W cable fails at least 100W."
+covers = ["E05-REQ-01", "E05-REQ-02", "E05-REQ-03", "E05-REQ-04", "E05-REQ-05", "E05-REQ-06", "E05-REQ-07", "E05-REQ-08", "E05-REQ-09", "E05-REQ-10", "E05-REQ-11", "E05-REQ-12", "E05-REQ-13", "E05-REQ-14", "E05-REQ-15", "E05-REQ-16", "E05-REQ-17", "E05-REQ-18", "E05-REQ-19", "E05-REQ-20", "E05-REQ-21", "E05-REQ-22", "E05-REQ-23", "E05-REQ-24", "E05-REQ-25", "E05-REQ-26", "E05-REQ-27", "E05-REQ-28", "E05-REQ-29"]
+invariants = ["INV-6", "INV-12", "INV-13", "INV-22"]
+context = ["docs/ARCHITECTURE.md", "docs/plans/TRAINING_PLAN.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md"]
+references = ["design — docs/ARCHITECTURE.md, sections 3, 3.1, 3.2", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-3, AD-4)", "contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md (CT-06, CT-07, CT-08)"]
+after = ["1.2"]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "B6-rules lowers violations on the challenge slice"
+description = "SearchPipeline gains the extract, verify and rank_and_explain stages, the owner reviews and freezes a ~200-item challenge slice, and B6-rules is measured against B4 on it (S3 exit). The owner reviews items, annotates the held-out extraction set and records the O-07 policy decision."
+verify = "The P-D report for B4 and B6-rules on the frozen slice v0 shows violation rate, false eligibility and Unknown detection per constraint type with the freeze hash, and editing one byte of the slice fails the gate test."
+covers = ["E05-REQ-30", "E05-REQ-31", "E05-REQ-32", "E05-REQ-33", "E05-REQ-34", "E05-REQ-35", "E05-REQ-36", "E05-REQ-37", "E05-REQ-38", "E05-REQ-39", "E05-REQ-40", "E05-REQ-41", "E05-REQ-42", "E05-REQ-43", "E05-REQ-44", "E05-REQ-45", "E05-REQ-46", "E05-REQ-47", "E05-REQ-48", "E05-REQ-49", "E05-REQ-50", "E05-REQ-51", "E05-REQ-52", "E05-REQ-53", "E05-REQ-54", "E05-REQ-55", "E05-REQ-56", "E05-REQ-57", "E05-REQ-58", "E05-REQ-59"]
+okrs = ["OKR-5", "OKR-6", "OKR-7"]
+invariants = ["INV-2", "INV-3", "INV-10", "INV-11", "INV-12", "INV-13", "INV-14", "INV-15", "INV-22", "INV-24"]
+context = ["docs/plans/TRAINING_PLAN.md", "docs/plans/BENCHMARK_PLAN.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md"]
+references = ["contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md (CT-12, CT-13, CT-14, CT-16)", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-7, AD-20, FP-3, FP-4)", "plan — docs/plans/TRAINING_PLAN.md, section 6.5"]
+after = [1, "2.1", "2.2", "4.2"]
+hitl = true
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Frozen challenge set and constraint training set"
+description = "The challenge set grows to 500–1,000 reviewed items under the final schema and guidelines and is frozen with its hash and κ, while a disjoint weak-label and counterfactual training set goes to E04's constraint head. The owner reviews items and, if O-10 says so, a second annotator labels a sample."
+verify = "The S4 freeze manifest lists item count, item and guidelines hashes and κ (or null with its reason), and the gate test shows zero (query, product) pairs shared between the training set and any challenge version."
+covers = ["E05-REQ-60", "E05-REQ-61", "E05-REQ-62", "E05-REQ-63", "E05-REQ-64", "E05-REQ-65", "E05-REQ-66", "E05-REQ-67", "E05-REQ-68", "E05-REQ-69"]
+okrs = ["OKR-5"]
+invariants = ["INV-2", "INV-4", "INV-10", "INV-11", "INV-22"]
+context = ["docs/plans/TRAINING_PLAN.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md"]
+references = ["plan — docs/plans/TRAINING_PLAN.md, sections 5.3, 6.5", "contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md (CT-04, CT-16)"]
+after = [2]
+hitl = true
+risk = "high"
+refine = true
+unknown = "Which hand-off format and confidence cut-off does E04's constraint head accept for weak labels (OQ-6, Winston with E04/E05)?"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Neural extractor measured against the rule extractor"
+description = "A DeBERTa-v3 BIO tagger for queries and product text is trained on RunPod and compared with the rule extractor on held-out span F1, with the better one serving the extract stage. The owner decides O-06, approves each download and the pod cost estimate."
+verify = "The run report lists span F1 per attribute for both extractors on the same held-out set, names the selected extractor and its validation reason, and the run record holds GPU type, hours, price and shutdown flags."
+covers = ["E05-REQ-70", "E05-REQ-71", "E05-REQ-72", "E05-REQ-73", "E05-REQ-74", "E05-REQ-75", "E05-REQ-76", "E05-REQ-77", "E05-REQ-78", "E05-REQ-79", "E05-REQ-80", "E05-REQ-81", "E05-REQ-82", "E05-REQ-83"]
+okrs = ["OKR-6"]
+invariants = ["INV-2", "INV-4", "INV-6", "INV-22", "INV-24"]
+context = ["docs/plans/TRAINING_PLAN.md", "docs/RESEARCH_FOUNDATION.md", "docs/plans/BUILD_PLAN.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md"]
+references = ["plan — docs/plans/TRAINING_PLAN.md, sections 6.3, 6.4, 8.1", "research — docs/RESEARCH_FOUNDATION.md, sections 3, 4", "plan — docs/plans/BUILD_PLAN.md, section 3.1", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-21)"]
+after = [2, "3.2"]
+hitl = true
+risk = "medium"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "B6 measured against B4 on the frozen set"
+description = "B6 (E04's B5 plus deterministic verification with the selected extractor) is compared with B4 on the frozen S4 challenge set and on validation with paired CIs, and the evaluator-alone vs evaluator-plus-Head-2 ablation is reported (S4 exit). It reads E04's B5 checkpoint."
+verify = "The P-D report shows B6 vs B4 violation-rate and false-eligibility deltas with paired-bootstrap 95% CIs on the frozen S4 version, plus the Suitable@10 delta on validation and the Head 2 ablation rows."
+covers = ["E05-REQ-84", "E05-REQ-85", "E05-REQ-86"]
+okrs = ["OKR-5", "OKR-7"]
+invariants = ["INV-2", "INV-3", "INV-12", "INV-14", "INV-22"]
+context = ["docs/plans/BENCHMARK_PLAN.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md"]
+references = ["plan — docs/plans/BENCHMARK_PLAN.md, sections 5.4, 6, 9", "contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md (CT-13)"]
+after = [3, 4, "4.3"]
+hitl = false
+risk = "medium"
+refine = true

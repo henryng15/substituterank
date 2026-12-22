@@ -1,0 +1,85 @@
+# E03 Neural retrieval with constraint-aware hard negatives: stories in build order.
+# Table order is build order; `id` is permanent. Sliced by Sofia at epic inception on 2026-12-21 (no prd-epic slice map).
+# Cross-epic `after` uses "epic-<slug>"; repoint to "<epic id>.<entry id>" once the provider epic's stories exist (epic Notes).
+
+[[entry]]
+id = 1
+type = "story"
+title = "B2 bi-encoder trains on CPU and beats or explains B1"
+description = "The owner fine-tunes BGE-small with masked InfoNCE through the smoke and CPU pilot rungs, indexes the catalog with CT-09/CT-10 manifests, and reads B2 against B1 on validation P-B. It needs E02's evaluator, B1 index and pipeline skeleton."
+verify = "On local CPU the smoke and pilot commands write run records with rung, seconds/step and selection reason; the fine-tuned index loads healthy; the validation P-B report shows B2 vs B1 with paired 95% CIs or an error analysis."
+covers = ["E03-REQ-01", "E03-REQ-02", "E03-REQ-03", "E03-REQ-04", "E03-REQ-05", "E03-REQ-06", "E03-REQ-07", "E03-REQ-08", "E03-REQ-09", "E03-REQ-10", "E03-REQ-11", "E03-REQ-12", "E03-REQ-13", "E03-REQ-14", "E03-REQ-15", "E03-REQ-16", "E03-REQ-17", "E03-REQ-18", "E03-REQ-19", "E03-REQ-20", "E03-REQ-21", "E03-REQ-22", "E03-REQ-23", "E03-REQ-24", "E03-REQ-25", "E03-REQ-26", "E03-REQ-27", "E03-REQ-28"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-6", "INV-8", "INV-10", "INV-22", "INV-24"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/plans/TRAINING_PLAN.md", "docs/plans/BENCHMARK_PLAN.md"]
+after = ["epic-evaluation-harness-and-baselines"]
+hitl = false
+risk = "high"
+unknown = "O-04: which retrieval positive policy does the owner choose (E only / E + S equally / E + S with w_S chosen on validation)?"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "First RunPod run trains B2 at scale inside the spend guardrails"
+description = "A person confirms the RunPod account and spend caps, then runs the first pod job: GPU checks, a cost pre-estimate from measured seconds/step, the full-rung B2, pull-back, teardown and cost in the run record."
+verify = "The pod run record shows a pre-estimate under the caps, the actual cost, pod_terminated and volume_deleted true; the pulled-back B2 checkpoint repeats the B2 vs B1 comparison."
+covers = ["E03-REQ-29", "E03-REQ-30", "E03-REQ-31", "E03-REQ-32", "E03-REQ-33", "E03-REQ-34", "E03-REQ-35", "E03-REQ-36", "E03-REQ-37", "E03-REQ-38", "E03-REQ-39", "E03-REQ-40"]
+okrs = ["OKR-2"]
+invariants = ["INV-2", "INV-22", "INV-24"]
+context = ["docs/plans/BUILD_PLAN.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md"]
+after = [1]
+hitl = true
+risk = "high"
+unknown = "O-13 and O-14: which RunPod account and key, and which per-run and project USD caps, does the owner set?"
+refine = true
+plan_checkpoint = true
+done_checkpoint = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Experiment B trains on BM25 hard negatives that pass the false-negative filters"
+description = "The negative miner keeps judged C/I candidates from E02's B0 BM25 index, drops suitable and near-positive unjudged ones, and experiment B is compared with experiment A on validation with paired CIs."
+verify = "The experiment B mining record shows the negative-set hash and drop counts per reason, its config differs from A only in the negative source, and the P-B report shows B vs A with paired 95% CIs."
+covers = ["E03-REQ-41", "E03-REQ-42", "E03-REQ-43", "E03-REQ-44", "E03-REQ-45", "E03-REQ-46", "E03-REQ-47", "E03-REQ-48", "E03-REQ-49", "E03-REQ-50"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-2", "INV-9", "INV-10", "INV-22"]
+context = ["docs/plans/TRAINING_PLAN.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md"]
+after = [1, "epic-evaluation-harness-and-baselines"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Experiment C trains B3 on constraint-aware negatives and the A/B/C table answers the S2 question"
+description = "Dense mining rounds add verified constraint violations from E05's evaluator and drop Unknown-state candidates to train B3, and the A/B/C table with paired CIs answers whether constraint-aware mining helps beyond semantic closeness."
+verify = "The A/B/C report lists A, B and C on validation with paired 95% CIs for B-A, C-A and C-B, keeps every row, marks test and challenge columns pending, and shows a gain over B1 or an error analysis."
+covers = ["E03-REQ-51", "E03-REQ-52", "E03-REQ-53", "E03-REQ-54", "E03-REQ-55", "E03-REQ-56", "E03-REQ-57", "E03-REQ-58", "E03-REQ-59", "E03-REQ-60", "E03-REQ-61", "E03-REQ-62", "E03-REQ-63", "E03-REQ-64", "E03-REQ-80"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-2", "INV-3", "INV-9", "INV-10", "INV-22"]
+context = ["docs/plans/TRAINING_PLAN.md", "docs/plans/BENCHMARK_PLAN.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md"]
+after = [3, "5.1"]
+hitl = false
+risk = "high"
+unknown = "OQ-10 / SC-10: which option settles experiment C sequencing against E05's evaluator (owner, with Winston)?"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Fused top-100 candidate pool serves with deterministic dedupe and degraded paths"
+description = "SearchPipeline fuses BM25 and the fine-tuned dense branch with RRF into a deterministic, deduplicated top 100 for E04's reranker, and falls back to lexical_only, dense_only or retrieval_unavailable."
+verify = "With fixture artifacts the integration tests show the fused order and tie-breaks, a swapped index manifest starts lexical_only, a failed BM25 branch serves dense_only, and both failing raises retrieval_unavailable; on validation the fused Recall@100 sits beside each branch."
+covers = ["E03-REQ-65", "E03-REQ-66", "E03-REQ-67", "E03-REQ-68", "E03-REQ-69", "E03-REQ-70", "E03-REQ-71", "E03-REQ-72", "E03-REQ-73", "E03-REQ-74", "E03-REQ-75", "E03-REQ-76", "E03-REQ-77", "E03-REQ-78", "E03-REQ-79"]
+okrs = ["OKR-2"]
+invariants = ["INV-2", "INV-16", "INV-22"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/ARCHITECTURE.md"]
+after = [1, "epic-evaluation-harness-and-baselines"]
+hitl = false
+risk = "medium"
+refine = true

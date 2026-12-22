@@ -1,0 +1,58 @@
+direction: down
+
+offline: {
+  label: "OFFLINE · Data and training"
+  style.fill: "#f5f1ff"
+  sources: "Licensed corpus"
+  clean: "Clean and deduplicate"
+  labels: "Split groups into train / dev / test"
+  train: "Fine-tune and select on dev"
+  model: "Versioned model and tokenizer"
+  lex: "BM25 index"
+  emb: "Encode documents"
+  vec: "Vector index"
+  sources -> clean
+  clean -> labels
+  labels -> train: train / dev
+  train -> model
+  clean -> lex
+  model -> emb
+  clean -> emb
+  emb -> vec
+}
+online: {
+  label: "ONLINE · One query"
+  style.fill: "#ecf7fb"
+  q: "Developer"
+  api: "Search API / CLI"
+  qe: "Encode query"
+  bm: "Keyword lookup"
+  dv: "Vector lookup"
+  fusion: "Fuse lists and deduplicate IDs"
+  rank: "Rerank top K"
+  links: "Ranked source links"
+  q -> api
+  api -> bm
+  api -> qe
+  qe -> dv
+  bm -> fusion
+  dv -> fusion
+  fusion -> rank
+  rank -> links
+  fusion -> links: reranker timeout {
+    style.stroke-dash: 4
+  }
+}
+offline.lex -> online.bm
+offline.model -> online.qe
+offline.vec -> online.dv
+review: "Offline evaluation by split"
+offline.labels -> review: independent labels
+online.links -> review: rankings
+feedback: "Reviewed opt-in feedback"
+online.links -> feedback: optional {
+  style.stroke-dash: 4
+}
+feedback -> offline.train: future training round {
+  style.stroke-dash: 4
+}

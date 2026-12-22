@@ -1,0 +1,68 @@
+direction: down
+
+offline: {
+  label: "OFFLINE · Data, training, indexes"
+  style.fill: "#f5f1ff"
+  esci: "ESCI parquet (US locale)"
+  pre: "Preprocess\njoin on locale + id · dedupe · clean HTML\nkeep numbers, units, negations"
+  split: "Splits\nofficial test · query-grouped validation\nunseen-product test · challenge set"
+  pattr: "Model 1b · product attribute extraction"
+  store: "Product attribute store"
+  tbi: "Train bi-encoder\ncontrastive + hard negatives"
+  tce: "Train multi-task teacher\nESCI · constraint · rank heads"
+  kd: "Distill students\nMiniLM cross-encoder · MarginMSE bi-encoder"
+  enc: "Encode catalog"
+  vec: "Vector index\nexact → HNSW"
+  bm25: "BM25 index"
+  cal: "Calibrate on validation\ntemperature · cascade threshold"
+  esci -> pre
+  pre -> split
+  pre -> pattr
+  pattr -> store
+  pre -> bm25
+  split -> tbi: train / validation
+  split -> tce: train / validation
+  tce -> kd: soft labels, margins
+  tbi -> enc
+  enc -> vec
+  split -> cal
+}
+
+online: {
+  label: "ONLINE · One query"
+  style.fill: "#ecf7fb"
+  q: "Query or reference product"
+  qx: "Model 1a · query attribute extraction\nconstraints · preferences · exclusions"
+  lex: "BM25 lookup"
+  dense: "Model 2 · bi-encoder lookup"
+  fuse: "Fusion (RRF) + dedupe → top 100"
+  stu: "Student reranker + uncertainty"
+  tea: "Model 3 · teacher cross-encoder"
+  cr: "Constraint-aware ranking\nSatisfied / Violated / Unknown\ncalibrated confidence"
+  out: "Top 10 substitutes\nverdict · constraint status · confidence"
+  q -> qx
+  q -> lex
+  q -> dense
+  lex -> fuse
+  dense -> fuse
+  fuse -> stu
+  stu -> cr: confident
+  stu -> tea: uncertain
+  tea -> cr
+  qx -> cr
+  cr -> out
+  stu -> out: deadline missed (degraded) {
+    style.stroke-dash: 4
+  }
+}
+
+offline.bm25 -> online.lex
+offline.vec -> online.dense
+offline.store -> online.cr
+offline.kd -> online.stu
+offline.tce -> online.tea
+offline.cal -> online.stu
+
+eval: "Offline evaluation\nP-A … P-F · baselines B0–B8 · paired bootstrap"
+offline.split -> eval: frozen labels
+online.out -> eval: rankings + latency

@@ -1,0 +1,45 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Model weights
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.gguf
+/models/
+/checkpoints/
+
+# Vector indexes
+*.faiss
+*.index
+/indexes/
+
+# Datasets (raw and processed); challenge_sets/ stays tracked
+/data/raw/
+/data/processed/
+*.parquet
+*.jsonl.gz
+
+# Experiment tracking and run outputs
+mlruns/
+wandb/
+/experiments/**/checkpoints/
+
+# OS
+.DS_Store

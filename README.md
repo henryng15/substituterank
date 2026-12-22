@@ -1,0 +1,51 @@
+# SubstituteRank · Constraint-aware neural product substitution
+
+**NEW · P1 · Applied AI/ML · Planning only (December 21, 2026). Milestone S0 has yet to start. Nothing is implemented, downloaded, trained or measured.** SubstituteRank replaces DevSeek as the flagship for the. The DevSeek plan is kept in [archive/devseek-v0/](docs/archive/devseek-v0/ARCHIVE_NOTE.md). The folder and repository are still named `devseek` until the owner decides on a rename ([DECISIONS.md](docs/DECISIONS.md), O-01).
+
+A shopper wants a product that is out of stock, too expensive or discontinued. SubstituteRank finds products that can take its place **without dropping the requirements the shopper stated**. Take the query *"USB-C cable, at least 100W, 2 meters, braided"*. A 100W, 2 m braided cable from another brand is a suitable substitute. A 65W, 2 m cable reads almost the same but violates the power requirement. A 100W USB-C wall charger is related, but it is a complement and cannot replace a cable.
+
+> **Research question.** Can a specialized neural ranking model identify functionally substitutable products while respecting complex user constraints, and outperform general-purpose retrieval models under a strict inference latency budget?
+
+**Official scope:** *Constraint-Aware Neural Product Substitution with Knowledge Distillation and Adaptive Reranking.* The system has to handle semantic understanding, product substitutability, constraint satisfaction and efficient inference at the same time. It is a product-discovery and substitution utility. It is not a chatbot, a price-comparison site or a retrieval-augmented generation (RAG) app, and no generative LLM sits in the online path.
+
+## Three research contributions
+
+1. **Constraint-aware hard-negative learning.** Teach the retriever the difference between *semantically similar* and *functionally suitable*. Example: a 65W cable shown for a "100W" query is a hard negative.
+2. **Multi-task neural ranking.** One cross-encoder learns ESCI relevance, constraint status and ranking together. Each head has to earn its place in an ablation.
+3. **Latency-aware distillation and adaptive reranking.** Small student models keep most of the teacher's ranking quality, and an uncertainty-based cascade calls the teacher only when needed.
+
+## Reading order
+
+| Document | Answers | Source brief sections |
+|---|---|---|
+| 1. [Product expectations](docs/plans/IDEAL_EXPECTATIONS.md) | What the product does, its scope, the skills it shows and when the project counts as done | Parts I, IX, X and final position |
+| 2. [Research foundation](docs/RESEARCH_FOUNDATION.md) | Datasets, published baselines, the cited papers, and which claims in the brief were corrected | Part II, §16, references |
+| 3. [Architecture](docs/ARCHITECTURE.md) | The pipeline end to end, the data contracts, failure paths, the codebase layout and the tech stack | Parts III, VIII |
+| 4. [Training plan](docs/plans/TRAINING_PLAN.md) | Stages 0–6: data, domain-adaptive pretraining, bi-encoder, hard negatives, cross-encoder, attributes and constraints, distillation; plus hyperparameters | Part IV, §18 |
+| 5. [Benchmark plan](docs/plans/BENCHMARK_PLAN.md) | Protocols, baselines B0–B8, metrics, statistics, quality–latency trade-off, adaptive reranking, success criteria | Parts V, VI |
+| 6. [Build plan](docs/plans/BUILD_PLAN.md) | Milestones S0–S7 with dependencies, acceptance tests and exit gates; compute plan; timeline | Part VII |
+| 7. [Decisions](docs/DECISIONS.md) | Decisions already recorded, plus open questions for the owner with a recommendation for each | — |
+
+[Architecture diagram (SVG)](docs/diagrams/architecture.svg) · [Editable D2 source](docs/diagrams/architecture.d2)
+
+All documentation lives under [docs/](docs/README.md). BMAD Method planning artifacts (initiative PRD, architecture spine, epics, stories with acceptance tests) are in [docs/bmad/](docs/bmad/initiative-substituterank/).
+
+## Why this replaces DevSeek
+
+| Question | DevSeek (archived) | SubstituteRank |
+|---|---|---|
+| Labels | No large in-domain labelled set. CQADupStack was a candidate, with sparse duplicate labels. | 2.62M human ESCI judgments with four graded classes, Apache-2.0 |
+| Models trained | One bi-encoder; reranker fine-tuning optional | Bi-encoder, multi-task cross-encoder teacher, attribute extractor, distilled students, cascade router |
+| Public reference points | None directly comparable | Amazon baselines (nDCG 0.83; Macro-F1 0.23/0.44) and the KDD Cup 2022 Task 1 winner (nDCG 0.9043) |
+| Research angle beyond reproduction | Relevance by intent | Constraint satisfaction (numbers, units, negation, compatibility) and a self-built challenge set |
+| Roles it fits | Search / IR | Search, ranking, recommendations, NLP, applied ML |
+
+Weak spots, recorded so they are planned for rather than ignored: much heavier compute, no price or stock fields in ESCI, labels only for the 20–40 products judged per query, and a scope that is too large for a fixed 6–8 week window. [RESEARCH_FOUNDATION.md](docs/RESEARCH_FOUNDATION.md) §8 and [BUILD_PLAN.md](docs/plans/BUILD_PLAN.md) cover each one.
+
+## Boundaries
+
+- **Independent of TensorServe.** No shared code, data, models or gates (owner decision, December 4, 2026). Quantization and ONNX here are model-selection experiments, not serving infrastructure. Kubernetes, Kafka and microservices are out of scope.
+- **Evidence labels** follow the [workspace evidence register](../EVIDENCE_LOG.md): TARGET_ONLY, IMPLEMENTED_UNVERIFIED, MEASURED, VERIFIED, DEFERRED. Every figure in these documents is either a verified fact about a public source (with a link) or TARGET_ONLY.
+- Downloads, training runs, paid compute, commits and pushes each need the owner's go-ahead.
+
+[overview](../OVERVIEW.md) · [Build roadmap](../ROADMAP.md) · [Evidence register](../EVIDENCE_LOG.md)

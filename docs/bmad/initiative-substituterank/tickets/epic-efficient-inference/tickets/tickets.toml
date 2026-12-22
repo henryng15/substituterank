@@ -1,0 +1,53 @@
+# E06 Efficient inference: stories in build order (one ordered lane; see the epic's Notes).
+# Table order is build order; `id` is permanent. No status here: each plan carries it.
+# Whole-epic gates (E04, E05) live in the epic file's `after`; entries pin the exact sibling entries they consume (epic Notes, Decision 2026-12-21).
+# No entry waits on 2.4, 7.1 or 7.2: those wait on E06.
+# E02 (2.2) and E03 (3.4, 3.5) edges are undeclared at initiative level; 2.2 and 3.5 are reached through 4.3, 3.4 is not (epic Notes).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Owner replays a latency trace on the serving machine"
+description = "The owner replays a seeded validation query trace through SearchPipeline on the documented CPU serving machine and reads warm, cold, per-stage and resource figures for teacher-only inference, the rerank-K sweep, HNSW against exact search and reduced embedding sizes. This answers early whether CPU latency can meet L."
+verify = "On the serving machine, `pytest -m bench tests/bench/test_pf_replay.py` writes benchmarks/traces/<run_id>/trace.jsonl and experiments/<run_id>/run.json, and the P-F report shows teacher-only p50/p95/p99, per-stage times and the K 10/20/50/100 rows, each naming hardware, trace hash and seed."
+covers = ["E06-REQ-01", "E06-REQ-02", "E06-REQ-03", "E06-REQ-04", "E06-REQ-05", "E06-REQ-06", "E06-REQ-07", "E06-REQ-08", "E06-REQ-09", "E06-REQ-10", "E06-REQ-11", "E06-REQ-12", "E06-REQ-13", "E06-REQ-14", "E06-REQ-15", "E06-REQ-16", "E06-REQ-17", "E06-REQ-18", "E06-REQ-19", "E06-REQ-20"]
+okrs = ["OKR-8"]
+invariants = ["INV-2", "INV-3", "INV-16", "INV-22"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/plans/BENCHMARK_PLAN.md", "docs/plans/BUILD_PLAN.md", "docs/ARCHITECTURE.md"]
+after = ["1.1", "4.3"]
+hitl = false
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Owner distills the teacher into fast students"
+description = "The owner builds the hashed CT-17 teacher score cache from training rows, distills the MiniLM cross-encoder student (B7) and the B3-based bi-encoder student on RunPod, and reads retention, speed-up and the precision/backend table on validation and the serving machine. A person approves each pod run with its cost pre-estimate (O-13, O-14)."
+verify = "The CPU suite passes the KD, MSE and MarginMSE fixture values and the cache-refusal tests; after an approved pod run, the P-A validation report shows student nDCG@10 ÷ teacher nDCG@10 with a paired 95% CI and the P-F report shows teacher p95 ÷ student p95 on one hardware record."
+covers = ["E06-REQ-21", "E06-REQ-22", "E06-REQ-23", "E06-REQ-24", "E06-REQ-25", "E06-REQ-26", "E06-REQ-27", "E06-REQ-28", "E06-REQ-29", "E06-REQ-30", "E06-REQ-31", "E06-REQ-32", "E06-REQ-33", "E06-REQ-34", "E06-REQ-35", "E06-REQ-36", "E06-REQ-37", "E06-REQ-38", "E06-REQ-39", "E06-REQ-40", "E06-REQ-41", "E06-REQ-42", "E06-REQ-43", "E06-REQ-44", "E06-REQ-45"]
+okrs = ["OKR-9"]
+invariants = ["INV-2", "INV-3", "INV-10", "INV-22", "INV-23", "INV-24"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/plans/TRAINING_PLAN.md", "docs/plans/BENCHMARK_PLAN.md", "docs/plans/BUILD_PLAN.md", "docs/RESEARCH_FOUNDATION.md"]
+after = [1, "4.3", "5.3"]
+hitl = true
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Owner picks a calibrated cascade on the Pareto frontier"
+description = "The owner fits temperature scaling on validation, runs the threshold-routed student–teacher cascade (B8) with its timeout and fallback paths, and reads the nDCG@10-vs-p95 Pareto plot with the chosen configuration and the S5 exit verdict. A person confirms the verdict and freezes the configuration for S6."
+verify = "With a forced teacher timeout the fixture pipeline returns the student order with degraded=[\"teacher_timeout\"]; on validation the Pareto report marks one chosen configuration with p95 ≤ L, states the beats-teacher-only verdict with each criterion's value, and the frozen cascade config carries its SHA-256."
+covers = ["E06-REQ-46", "E06-REQ-47", "E06-REQ-48", "E06-REQ-49", "E06-REQ-50", "E06-REQ-51", "E06-REQ-52", "E06-REQ-53", "E06-REQ-54", "E06-REQ-55", "E06-REQ-56", "E06-REQ-57", "E06-REQ-58", "E06-REQ-59", "E06-REQ-60", "E06-REQ-61", "E06-REQ-62", "E06-REQ-63", "E06-REQ-64", "E06-REQ-65", "E06-REQ-66", "E06-REQ-67", "E06-REQ-68", "E06-REQ-69", "E06-REQ-70", "E06-REQ-71", "E06-REQ-72"]
+okrs = ["OKR-8", "OKR-10"]
+invariants = ["INV-2", "INV-3", "INV-17", "INV-18", "INV-19", "INV-21", "INV-22"]
+context = ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/plans/BENCHMARK_PLAN.md", "docs/plans/BUILD_PLAN.md", "docs/ARCHITECTURE.md"]
+after = [2, "5.1"]
+hitl = true
+risk = "high"
+refine = true
+plan_checkpoint = true

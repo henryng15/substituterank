@@ -1,0 +1,53 @@
+# E04 Multi-task neural reranking: planned stories in build order (Sofia's cut, 2026-12-21; no prd-epic slice map).
+# Table order is build order; `id` is permanent. Status lives in each story's plan file, never here.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Teacher reranks the fused pool with a no_rerank fallback"
+description = "The multi-task teacher code path (ESCI and ranking heads, losses, checkpoints, CT-09 manifest) reorders E03's fused pool inside SearchPipeline and falls back to the fused order with degraded=no_rerank. It needs E03's fused pool and fuse stage (E03 entry 5)."
+verify = "On the default CPU selection, a tiny random-init teacher reranks the fixture pool into a permutation of it, and a forced deadline or missing checkpoint returns the fused order with degraded=[\"no_rerank\"]."
+covers = ["E04-REQ-01", "E04-REQ-02", "E04-REQ-03", "E04-REQ-04", "E04-REQ-05", "E04-REQ-06", "E04-REQ-07", "E04-REQ-08", "E04-REQ-09", "E04-REQ-10", "E04-REQ-11", "E04-REQ-12", "E04-REQ-13", "E04-REQ-14", "E04-REQ-15", "E04-REQ-16", "E04-REQ-17", "E04-REQ-18", "E04-REQ-19", "E04-REQ-20", "E04-REQ-21", "E04-REQ-22", "E04-REQ-23", "E04-REQ-24", "E04-REQ-25", "E04-REQ-26"]
+invariants = ["INV-3", "INV-10", "INV-17", "INV-19", "INV-22"]
+context = ["docs/bmad/initiative-substituterank/tickets/epic-multi-task-neural-reranking/epic-multi-task-neural-reranking.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/plans/TRAINING_PLAN.md", "docs/ARCHITECTURE.md"]
+references = ["parent — docs/bmad/initiative-substituterank/tickets/epic-multi-task-neural-reranking/epic-multi-task-neural-reranking.md, section Requirements", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-3, AD-7, AD-14, AD-15, AD-17, AD-19, AD-21, FP-2, Test architecture)", "contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md (CT-09, CT-11, CT-14)"]
+after = ["3.5"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "B4 teacher compared with retrieval-only on validation"
+description = "Owner-approved RunPod runs train the teacher ESCI head alone, then with the ranking objective, pick the imbalance option, hyperparameters and rerank_k on validation, and report B4 against B0, B1 and fused retrieval; the frozen B4 feeds E05's B6-rules and E06. The owner approves each pod run, its cost estimate and the account (O-13, O-14); it reuses the RunPod tooling of E03 entry 2."
+verify = "The S3 run folders hold the ESCI-only and ESCI + ranking B4 runs with RunPod cost fields, and the validation report shows B4 vs B0, B1 and fused retrieval with paired CIs, the imbalance table and the P-C table."
+covers = ["E04-REQ-27", "E04-REQ-28", "E04-REQ-29", "E04-REQ-30", "E04-REQ-31", "E04-REQ-32", "E04-REQ-33", "E04-REQ-34", "E04-REQ-35", "E04-REQ-36", "E04-REQ-37", "E04-REQ-38", "E04-REQ-39", "E04-REQ-40", "E04-REQ-41", "E04-REQ-42", "E04-REQ-43", "E04-REQ-44", "E04-REQ-45", "E04-REQ-46", "E04-REQ-47", "E04-REQ-48", "E04-REQ-49"]
+okrs = ["OKR-1", "OKR-3", "OKR-7"]
+invariants = ["INV-2", "INV-3", "INV-22", "INV-24"]
+context = ["docs/bmad/initiative-substituterank/tickets/epic-multi-task-neural-reranking/epic-multi-task-neural-reranking.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/plans/TRAINING_PLAN.md", "docs/plans/BENCHMARK_PLAN.md", "docs/plans/BUILD_PLAN.md"]
+references = ["parent — docs/bmad/initiative-substituterank/tickets/epic-multi-task-neural-reranking/epic-multi-task-neural-reranking.md, section Requirements", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-7, AD-8, AD-16, AD-21, Test architecture)", "contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md (CT-09, CT-11, CT-12, CT-13)", "plan — docs/plans/BUILD_PLAN.md, section 3.1 RunPod guardrails"]
+after = [1, "3.2"]
+hitl = true
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Multi-task B5 shows what each head adds"
+description = "The teacher gains the constraint head on E05's training-portion weak labels, λ₁ and λ₂ are chosen on validation, and the single- vs multi-task and evaluator-alone vs evaluator + Head 2 ablations show what each head adds; the frozen B5 feeds E05's B6 and E06. It needs E05's constraint training set and frozen challenge set, and the owner approves each pod run."
+verify = "The S4 report shows B5 vs B4 and each single-task head with paired CIs, the λ sensitivity table, and evaluator alone vs evaluator + Head 2 per constraint type on the frozen challenge set."
+covers = ["E04-REQ-50", "E04-REQ-51", "E04-REQ-52", "E04-REQ-53", "E04-REQ-54", "E04-REQ-55", "E04-REQ-56", "E04-REQ-57", "E04-REQ-58", "E04-REQ-59", "E04-REQ-60", "E04-REQ-61", "E04-REQ-62", "E04-REQ-63", "E04-REQ-64", "E04-REQ-65", "E04-REQ-66"]
+okrs = ["OKR-3", "OKR-5", "OKR-7"]
+invariants = ["INV-2", "INV-10", "INV-12", "INV-22", "INV-24"]
+context = ["docs/bmad/initiative-substituterank/tickets/epic-multi-task-neural-reranking/epic-multi-task-neural-reranking.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/plans/TRAINING_PLAN.md", "docs/plans/BENCHMARK_PLAN.md"]
+references = ["parent — docs/bmad/initiative-substituterank/tickets/epic-multi-task-neural-reranking/epic-multi-task-neural-reranking.md, section Requirements", "architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-3, AD-4, AD-7, AD-8, AI and probabilistic boundaries)", "contract — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md (CT-08, CT-09, CT-16)"]
+after = [2, "5.3"]
+hitl = true
+risk = "high"
+refine = true
+plan_checkpoint = true
+unknown = "OQ-6: what contract (format, granularity, confidence cut-off) does E05 hand E04 for constraint weak labels and counterfactuals?"
+notes = ["Needs from E05 entry 3: the training-portion constraint set (weak labels + counterfactuals) under OQ-6 and the frozen 500–1,000-item challenge set (CT-16).", "This after on E05 is the initiative's open E04 <-> E05 ordering question; tickets.py reports it as undeclared_after and order_conflict until it is settled."]

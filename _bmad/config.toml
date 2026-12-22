@@ -1,0 +1,9 @@
+[core]
+project_name = "substituterank"
+output_folder = "{project-root}/docs/bmad"
+
+[modules.core-tools]
+design_system = ""
+
+[modules.method]
+repo_topology = "monorepo"
