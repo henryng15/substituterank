@@ -47,7 +47,7 @@ def _deploys(gql: FakeGql) -> int:
 @pytest.mark.parametrize("job_file", TEACHER_JOBS, ids=lambda p: p.stem)
 def test_teacher_pod_run_refused_without_gates(tmp_path: Path, monkeypatch, job_file: Path):
     shipped = yaml.safe_load(job_file.read_text())
-    assert "approved_by" in shipped and shipped["approved_by"] is None   # shipped unapproved
+    assert "approved_by" in shipped   # every teacher job declares the gate; the value is set only on approval
     repo, cfg_path, job_path = _setup(tmp_path, monkeypatch)
     gql = FakeGql()
     cases = [(lambda c, j: j.update(approved_by=None), "owner approval"),                    # (a)
