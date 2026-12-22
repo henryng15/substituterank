@@ -50,8 +50,16 @@ def test_train_split_only():
 
 
 def test_rows_match_handoff_contract():
-    pytest.skip("blocked on OQ-6: E04's Head 2 hand-off format and confidence cut-off are not settled "
-                "(Winston with E04/E05, by S4 start)")
+    """OQ-6 v1: every pair row carries the pair-level label E04's loader computes from the same CT-08 checks."""
+    from substituterank.training.constraint_labels import pair_state
+
+    rows, _ = _build()
+    pairs = [r for r in rows if r["kind"] == "pair"]
+    assert pairs and all("constraint_label" in r for r in pairs)
+    for r in pairs:
+        assert r["constraint_label"] == pair_state([c["state"] for c in r["result"]["constraints"]])
+    assert {r["constraint_label"] for r in pairs} >= {"satisfied", "violated"}
+    assert all("constraint_label" not in r for r in rows if r["kind"] == "counterfactual")
 
 
 # --- E04 story 3: the trainer's side of the hand-off (E04-REQ-54 … REQ-56); hand-made rows, tests/head2_fixture.py

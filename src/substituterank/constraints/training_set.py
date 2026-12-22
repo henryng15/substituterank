@@ -48,6 +48,17 @@ def _parsed(query: str, registry: dict[str, Any]) -> dict[str, Any] | None:
     return parsed if parsed["parse_status"] == "parsed" and hard_constraints(parsed) else None
 
 
+HANDOFF_SCHEMA_VERSION = 1  # OQ-6 v1: one pair-level weak label per (query, product) for E04's Head 2
+
+
+def pair_label(result: dict[str, Any]) -> str | None:
+    """Pair-level weak label of a CT-08 result: violated if any hard check is, else unknown if any is, else
+    satisfied; None without hard checks. No confidence cut-off (OQ-6 v1)."""
+    if not result["constraints"]:
+        return None
+    return "violated" if result["n_violated"] else "unknown" if result["n_unknown"] else "satisfied"
+
+
 def build_rows(examples: pd.DataFrame, rows_by_pid: dict[str, list[dict]], *, train_ids: Iterable,
                banned_pairs: set[tuple[str, str]], max_pairs: int = 3, registry: dict[str, Any] | None = None
                ) -> tuple[list[dict], dict[str, Any]]:
@@ -70,9 +81,10 @@ def build_rows(examples: pd.DataFrame, rows_by_pid: dict[str, list[dict]], *, tr
                 excluded += 1
                 continue
             attrs = rows_by_pid.get(pid, [])
+            result = evaluate(parsed, attrs, pid, registry=registry)
             kept.append({"row_id": f"ctr-{qid}-{pid}", "kind": "pair", "query_id": qid, "query": query,
-                         "product_id": pid, "parse": parsed, "attributes": attrs,
-                         "result": evaluate(parsed, attrs, pid, registry=registry)})
+                         "product_id": pid, "parse": parsed, "attributes": attrs, "result": result,
+                         "constraint_label": pair_label(result)})
         rows += kept
         hard = hard_constraints(parsed)
         states = {r["product_id"]: [str(c["state"]) for c in r["result"]["constraints"]] for r in kept}
@@ -162,7 +174,8 @@ def main(argv: list[str] | None = None) -> int:
                       n_train_queries_total=len(queries),
                       challenge_versions=sorted(p.parent.name for p in Path(cfg["challenge_root"]).glob("*/FREEZE.json")),
                       challenge_pointer=str(pointer) if pointer else None, output=str(out), output_sha256=sha,
-                      handoff_contract="OQ-6 open: no confidence cut-off applied")
+                      handoff_schema_version=HANDOFF_SCHEMA_VERSION,
+                      handoff_contract="OQ-6 v1 (provisional): pair-level constraint_label, no confidence cut-off")
     run_dir = ctx.finish(outcome="success", metrics=stats)
     print(f"constraint training set: {out} ({stats['n_pair_rows']} pair rows, {stats['n_counterfactual_rows']} "
           f"counterfactual rows, {stats['n_challenge_pairs_excluded']} challenge pairs excluded)\nrun record: {run_dir}")
