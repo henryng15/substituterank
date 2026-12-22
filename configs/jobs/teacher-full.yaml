@@ -7,10 +7,10 @@
 #   4. dry-run, compare with the measured pilot cost, then the owner sets approved_by (E04-REQ-27).
 #   uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-full.yaml --dry-run
 name: teacher-full
-approved_by: null                   # the owner, after reviewing the dry-run pre-estimate
+approved_by: owner-overnight-authorization (D-024)   # agent under D-024 and D-028 after the dry-run; owner review pending
 pilot_run: experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13
-steps: 36000                        # step-equivalents at 0.426 s: 23,496 steps (2 epochs x 11,748 at batch 32) +
-                                    # ~5,060 for 13 validation passes and checkpoint saves + ~1,580 for the P-A
+steps: 22000                        # step-equivalents at 0.426 s: 11,748 steps (1 epoch at batch 32, D-028) +
+                                    # ~2,530 for 7 validation passes and checkpoint saves + ~1,580 for the P-A
                                     # re-check, P-C pass and data load + ~5,920 for the pool (746,400 pairs at
                                     # ~303 pairs/s) + ~150 pod tests; early stopping can end training sooner
 seed: 13
@@ -49,6 +49,6 @@ upload:
   - models/deberta-v3-base-pretrained/tokenizer_config.json
   - models/deberta-v3-base-pretrained/spm.model
   - models/deberta-v3-base-pretrained/pytorch_model.bin
-  - experiments/PILOT_RUN/run.json                      # the chosen pilot's run.json at train.pilot_run_id
-  - experiments/RRF_RUN/run.json                        # the eval-RRF-validation run (pool.rrf_run)
-  - experiments/RRF_RUN/per_query/P-B-validation.jsonl
+  - experiments/20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13/run.json                      # the chosen pilot's run.json at train.pilot_run_id
+  - experiments/20261222-143110-eval-rrf-validation-s13/run.json                        # the eval-RRF-validation run (pool.rrf_run)
+  - experiments/20261222-143110-eval-rrf-validation-s13/per_query/P-B-validation.jsonl

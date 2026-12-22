@@ -14,23 +14,23 @@ runs:
   - name: full
     set:
       model: {artifact_id: teacher-b4-deberta-v3-base-full}   # new id: the pilot artifact E06 may read stays as is
-      heads: [esci]                      # from selections.heads
+      heads: [esci, rank]                # from selections.heads
       loss: {imbalance: ce, lambda_2: 1.0}   # from selections.imbalance and selections.lambda_2
       serialization: {fields: [title, brand, color, features, description]}   # from the input ablation
       train:
         rung: full
         max_pairs: null                  # every small_version US train pair (375,938 before the challenge exclusion)
-        epochs: 2                        # TRAINING_PLAN §8: 2-3 trial epochs; early stopping ends it sooner
-        pilot_run_id: null               # <runner run>/pod/experiments/<pilot run> of the chosen config (uploaded)
+        epochs: 1                        # D-028: one epoch inside the D-022 caps; early stopping still applies
+        pilot_run_id: 20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13
       checkpoint: {every_steps: 2000}    # ~64,000 pairs between validation passes, the pilot size
       selection: {metric: ndcg@10, patience: 3}   # E04-REQ-39
     choices:                             # E04-REQ-37: value = the config value above, reason cites validation
-      lr: {value: 2.0e-5, reason: null}
-      max_seq_len: {value: 256, reason: null}
-      batch_size: {value: 32, reason: null}
-      epochs: {value: 2, reason: null}
-      imbalance: {value: ce, reason: null}
-      lambda_1: {value: 0.0, reason: null}
-      lambda_2: {value: 1.0, reason: null}
-      heads: {value: [esci], reason: null}
-      serialization_fields: {value: [title, brand, color, features, description], reason: null}
+      lr: {value: 2.0e-5, reason: "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"}
+      max_seq_len: {value: 256, reason: "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"}
+      batch_size: {value: 32, reason: "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"}
+      epochs: {value: 1, reason: "D-028 budget cap; validation P-A ndcg@10 still rose at the pilot's last checkpoint (0.7949), early stopping on validation ndcg@10 ends it sooner"}
+      imbalance: {value: ce, reason: "plain cross-entropy kept: no paired 95% CI of validation P-C macro_f1 minus ce lies wholly above zero (balanced_sampling [-0.0299, -0.0168], inverse_frequency [-0.0374, -0.0253], sqrt_inverse_frequency [-0.0151, -0.0046])"}
+      lambda_1: {value: 0.0, reason: "0.0 (no constraint head in B4; B5 adds it): the chosen pilot B4-rank-l1.0 trained at 0.0 reached validation P-A ndcg@10 0.7949"}
+      lambda_2: {value: 1.0, reason: "max validation P-A ndcg@10 over ['B4-rank-l0.3', 'B4-rank-l1.0'] (B4-rank-l1.0, 0.794874)"}
+      heads: {value: [esci, rank], reason: "ranking head kept: validation P-A ndcg@10 B4-rank-l1.0 minus B4-esci paired 95% CI [0.0036, 0.0121] (E04-REQ-33)"}
+      serialization_fields: {value: [title, brand, color, features, description], reason: "full text kept: validation P-A ndcg@10 full text minus title only paired 95% CI [0.0094, 0.0205] (E04-REQ-47)"}
