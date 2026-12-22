@@ -1,0 +1,21 @@
+# RunPod pod guardrails (E03 story 3.2, BUILD_PLAN.md §3.1). The API key is NEVER stored here:
+# it comes only from the RUNPOD_API_KEY env var or the git-ignored .env (E03-REQ-31).
+runpod:
+  account_confirmed: D-022                 # O-13: owner's personal key in devseek/.env
+  endpoint: https://api.runpod.io/graphql
+  cloud_type: COMMUNITY
+  image: runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04
+  container_disk_gb: 40                    # container disk only: no network volume, so volume_deleted is trivially true
+  ssh_public_key: ~/.ssh/substituterank_runpod.pub
+  ssh_private_key: ~/.ssh/substituterank_runpod
+  ssh_wait_seconds: 900                    # give up (and terminate) if SSH is not reachable by then
+  remote_dir: /workspace/sr
+  gpus:                                    # E03-REQ-33: 16-24 GB, cheapest first; list prices read 2026-12-22
+    - {id: "NVIDIA RTX A5000", hourly_usd: 0.16}         # docs/environment/gpu-credentials-check.md
+    - {id: "NVIDIA GeForce RTX 3090", hourly_usd: 0.22}
+    - {id: "NVIDIA GeForce RTX 4090", hourly_usd: 0.34}
+caps:                                      # O-14 resolved by D-022
+  per_run_usd: 4
+  project_usd: 10
+  setup_overhead_usd: 0.25                 # pod start, uploads, pull-back
+ledger: experiments/runpod-spend.jsonl     # actual cost per pod run; tracked

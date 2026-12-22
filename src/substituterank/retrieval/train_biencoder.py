@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import time
@@ -30,6 +31,7 @@ from substituterank.common.config import load_config
 from substituterank.common.hardware import probe
 from substituterank.common.run_record import RunContext
 from substituterank.common.seeding import seed_everything
+from substituterank.compute.guard import check_ladder, check_manifest_hashes
 from substituterank.data_processing.split import normalize_query, read_split_manifest
 from substituterank.evaluation.eval_data import data_dirs, load_eval_data
 from substituterank.evaluation.gates import check_run_record
@@ -405,6 +407,11 @@ def _train_and_select(ctx: RunContext, cfg: dict[str, Any], t: dict[str, Any], b
     ctx.record.update(n_train_pairs=len(data.pairs), n_train_queries=len(data.queries))
     _log(ctx, f"{len(data.pairs)} pairs from {len(data.queries)} train queries; {ctx.record['challenge_check']}")
 
+    upload_manifest = os.environ.get("SR_UPLOAD_MANIFEST")
+    if upload_manifest:  # E03-REQ-34: on a pod, stop before step 1 if any uploaded file differs from its hash
+        check_manifest_hashes(Path(upload_manifest), root=Path.cwd())
+        ctx.record["upload_manifest_checked"] = upload_manifest
+
     result = train(base, data, t, ctx.run_dir, seed=seed, max_seq_length=dcfg["max_seq_length"],
                    query_prefix=dcfg["query_prefix"] or "", pooling=dcfg["pooling"], on_step=on_step,
                    log=lambda m: _log(ctx, m))
@@ -412,6 +419,11 @@ def _train_and_select(ctx: RunContext, cfg: dict[str, Any], t: dict[str, Any], b
                       steps=result.steps, curves_file=str(ctx.run_dir / "curves.jsonl"),
                       first_loss=result.losses[0], final_loss=result.losses[-1])
     del result.model, data
+    if sel["checkpoints"] == "none":  # smoke rung: plumbing and step time only, no full-catalog selection (§8.1)
+        ctx.record.update(selected_checkpoint=None, splits_read=["train"],
+                          selection_reason="selection.checkpoints: none (smoke rung, TRAINING_PLAN §8.1)")
+        return ctx.finish(outcome="success", metrics={"losses": result.losses,
+                                                      "seconds_per_step": result.seconds_per_step})
 
     val = load_eval_data(cfg, sel["split"], ledger)
     keys, texts, info = load_catalog(cfg)
@@ -456,6 +468,7 @@ def run(cfg_path: Path, experiments: Path, *, rung: str | None = None, device: s
     t = {**cfg["train"], **({"rung": rung} if rung else {}), **({"device": device} if device else {})}
     cfg = {**cfg, "train": t}  # the resolved config is hashed into the record
     validate_train_config(t)
+    check_ladder(t, experiments)  # E03-REQ-36: a full rung needs a pilot that improved or was explained
     dcfg = cfg["dense"]
     base = ensure_model({**dcfg, "artifact_id": t["base_artifact_id"], "model_dir": t.get("base_model_dir")},
                         Path(cfg.get("models_dir", "models")),
