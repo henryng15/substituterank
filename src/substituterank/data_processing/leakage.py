@@ -7,10 +7,11 @@ train / validation / test_official is checked for overlap.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from pathlib import Path
 
 import pandas as pd
 
-from substituterank.data_processing.split import normalize_query
+from substituterank.data_processing.split import normalize_query, read_split_manifest
 
 PARTITION = ("train", "validation", "test_official")
 
@@ -65,3 +66,27 @@ def check_trec_overlap(qrels: pd.DataFrame, test_official: pd.DataFrame) -> None
         key = normalize_query(query)
         if key in test_text:
             raise LeakageError(f"TREC training query {query!r} matches test_official query {test_text[key]}")
+
+
+SPLIT_BUILD_CHECKS = ["query_partition", "near_duplicate_clusters", "row_carving", "unseen_products",
+                      "unseen_within_test_official"]
+
+
+def check_split_build(splits_dir: Path, examples_path: Path) -> list[str]:
+    """INV-4 on a built CT-04 split: the checks of E01's real-split leakage test, on query IDs and product IDs only
+    (no label is read). Returns the names of the checks run; raises `LeakageError` on the first failure."""
+    splits_dir = Path(splits_dir)
+    manifest = read_split_manifest(splits_dir / "MANIFEST.json")
+    ids = {name: [int(x) for x in (splits_dir / manifest["splits"][name]["query_ids_file"]).read_text().split()]
+           for name in ("train", "validation", "test_official", "test_unseen_product")}
+    examples = pd.read_parquet(examples_path, columns=["query_id", "query", "product_id"])
+    queries = examples.drop_duplicates("query_id")
+    check_query_partition(ids, dict(zip(queries["query_id"], queries["query"].map(normalize_query))))
+    owner = {q: n for n in PARTITION for q in ids[n]}
+    check_row_carving(examples.assign(split=examples["query_id"].map(owner)).dropna(subset=["split"]))
+    train_val = set(ids["train"]) | set(ids["validation"])
+    unseen = (splits_dir / manifest["unseen_product_ids_file"]).read_text().split()
+    check_unseen_products(unseen, training_product_ids=examples.loc[examples["query_id"].isin(train_val), "product_id"])
+    if not set(ids["test_unseen_product"]) <= set(ids["test_official"]):
+        raise LeakageError("test_unseen_product holds queries outside test_official")
+    return list(SPLIT_BUILD_CHECKS)

@@ -128,12 +128,15 @@ def win_loss(values_a: dict[str, float], values_b: dict[str, float], n: int) -> 
 
 
 def build_comparison(row_a: dict[str, Any], row_b: dict[str, Any], values_a: dict[str, float],
-                     values_b: dict[str, float], fields: dict[str, Any], *, experiments_root: Path,
+                     values_b: dict[str, float], fields: dict[str, Any], *, experiments_root: Path | None,
                      metric: str, n_resamples: int, seed: int, n_examples: int) -> dict[str, Any]:
-    """One `comparisons[]` entry: same protocol only (AD-16), provenance checked, paired CI, wins and losses."""
+    """One `comparisons[]` entry: same protocol only (AD-16), provenance checked, paired CI, wins and losses.
+
+    `experiments_root` None skips the file check, for a run that writes its own record afterwards (the frozen
+    opening); its numbers are link-checked when the final tables are built (INV-22)."""
     if row_a["protocol"] != row_b["protocol"]:
         raise ReportError(f"cross-protocol comparison {row_a['protocol']} vs {row_b['protocol']} (AD-16)")
-    for row in (row_a, row_b):
+    for row in (row_a, row_b) if experiments_root is not None else ():
         check_row(row, experiments_root)
     entry = {**fields, "protocol": row_a["protocol"], "systems": [row_a["system_id"], row_b["system_id"]],
              "metric": metric,

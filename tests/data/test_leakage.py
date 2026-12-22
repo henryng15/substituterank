@@ -10,6 +10,7 @@ from substituterank.data_processing.leakage import (
     LeakageError,
     check_query_partition,
     check_row_carving,
+    check_split_build,
     check_trec_overlap,
     check_unseen_products,
 )
@@ -72,20 +73,7 @@ def test_real_splits_leakage_free():
     splits_dir = REPO_ROOT / "data" / "processed" / "splits"
     if not (splits_dir / "MANIFEST.json").exists():
         pytest.skip("run the split command on real ESCI first")
-    manifest = split.read_split_manifest(splits_dir / "MANIFEST.json")
-    ids = {name: [int(x) for x in (splits_dir / manifest["splits"][name]["query_ids_file"]).read_text().split()]
-           for name in ("train", "validation", "test_official", "test_unseen_product")}
-    examples = pd.read_parquet(REPO_ROOT / "data" / "processed" / "examples.parquet",
-                               columns=["query_id", "query", "product_id"])
-    queries = examples.drop_duplicates("query_id")
-    clusters = dict(zip(queries["query_id"], queries["query"].map(split.normalize_query)))
-    check_query_partition(ids, clusters)
-    owner = {q: n for n in ("train", "validation", "test_official") for q in ids[n]}
-    check_row_carving(examples.assign(split=examples["query_id"].map(owner)).dropna(subset=["split"]))
-    train_val = set(ids["train"]) | set(ids["validation"])
-    unseen = (splits_dir / manifest["unseen_product_ids_file"]).read_text().split()
-    check_unseen_products(unseen, training_product_ids=examples.loc[examples["query_id"].isin(train_val), "product_id"])
-    assert set(ids["test_unseen_product"]) <= set(ids["test_official"])
+    assert check_split_build(splits_dir, REPO_ROOT / "data" / "processed" / "examples.parquet")
 
 
 def test_constraint_training_set_has_no_unseen_product():

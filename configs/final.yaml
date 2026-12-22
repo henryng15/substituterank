@@ -1,0 +1,38 @@
+# E02 story 4: the S6 freeze and the single opening of the frozen tests (INV-3). Read by
+# `python -m substituterank.evaluation.final_eval leakage | freeze | open | tables` (see that module's docstring).
+# The owner completes this file at the S6 freeze; a system whose config is missing or changed refuses the freeze
+# or the opening. Each `config` is the system's frozen SearchPipeline config (bm25 / dense / rerank / constraints);
+# `request` is the SearchRequest system it serves as (B2, B3 and the experiments serve as B1: the dense branch;
+# B5 serves as B4 with the B5 teacher; B6 as B6-rules with the B5 teacher). B-A0 reads configs/b_a0.yaml.
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml   # frozen_ledger, n_resamples, bootstrap_seed, calibration_bins
+challenge_freeze: null                       # CT-16 FREEZE.json of the frozen challenge version (P-D), e.g. data/challenge_sets/v1/FREEZE.json
+top_k: 100                                   # P-B depth (Recall@100)
+b_a0_tolerance: null                         # OQ-4: owner sets the B-A0 agreement tolerance; null shows `pending OQ-4`
+systems:
+  - {system_id: B0, config: configs/retrieval.yaml, request: B0}
+  - {system_id: B1, config: configs/retrieval.yaml, request: B1}
+  - {system_id: B2, config: configs/b2.yaml, request: B1}          # experiment A
+  - {system_id: ExpB, config: configs/expb.yaml, request: B1}      # experiment B (intermediate ablation)
+  - {system_id: B3, config: configs/expc.yaml, request: B1}        # experiment C
+  # Owner, at the S6 freeze: the frozen pipeline configs of B4 … B7 and B6-rules do not exist yet.
+  # - {system_id: B4, config: configs/final/b4.yaml, request: B4}
+  # - {system_id: B5, config: configs/final/b5.yaml, request: B4}
+  # - {system_id: B6-rules, config: configs/final/b6_rules.yaml, request: B6-rules}
+  # - {system_id: B6, config: configs/final/b6.yaml, request: B6-rules}
+  # - {system_id: B7, config: configs/final/b7.yaml, request: B7}
+  - {system_id: B8, config: configs/cascade.frozen.yaml, request: B8}   # written by cascade_report freeze (E06)
+  - {system_id: B-A0, config: configs/b_a0.yaml, request: B-A0}   # or {system_id: B-A0, deferred: <b_a0 defer file>}
+error_analysis_systems: [B0, B1, B8]         # E02-REQ-119
+# Ablation rows (BENCHMARK_PLAN §6): step -> CT-13 report holding the `systems: [a, b]` comparison (delta a - b).
+# `run: opening` reads the frozen opening's own reports (test_official); any other run ID is a validation run.
+# A step left out is shown as missing, naming its owning epic (E02-REQ-117).
+ablation:
+  "B0→B1": {run: opening, key: P-A, systems: [B1, B0]}
+# Sensitivity rows: parameter -> validation run ID (CT-11); a run that read a test split is refused (INV-2).
+# Keys: lambda1, lambda2, alpha, T, cascade_threshold, rrf_k, rerank_k.
+sensitivity: {}
+# Calibration on test_official P-C (E02-REQ-118): the frozen teacher and student systems, and the validation
+# calibration run whose validation_metrics[temperature_model].temperature the student uses.
+calibration: null                            # e.g. {teacher: B4, student: B8, temperature_run: <run id>, temperature_model: <student artifact id>}

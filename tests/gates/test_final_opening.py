@@ -1,0 +1,144 @@
+"""E02-REQ-103 … REQ-107 (INV-3, INV-4, AD-7): the final freeze record, the pre-flight and the single opening,
+on the `final_tiny` fixture (tests/final_fixture.py). Fixture splits only; no real test split is read here."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+from substituterank.common.config import config_sha256
+from substituterank.evaluation import final_eval as fe
+from substituterank.evaluation import final_report as fr
+from substituterank.evaluation import final_tables as ft
+from substituterank.evaluation.guard import FrozenSplitError
+from tests.final_fixture import SYSTEMS, final_config, opening_workspace, stub_runners
+
+pytestmark = [pytest.mark.gate, pytest.mark.fixture]
+
+
+@pytest.fixture(scope="module")
+def ws(tmp_path_factory: pytest.TempPathFactory) -> dict:
+    return opening_workspace(tmp_path_factory.mktemp("final_tiny"))
+
+
+def _ready(ws: dict, tmp: Path) -> tuple[Path, Path, Path]:
+    cfg = final_config(ws, tmp)
+    exp = tmp / "experiments"
+    return cfg, fe.freeze(cfg, exp, approved_by="owner"), fe.leakage(cfg, exp)
+
+
+def _ledger(tmp: Path) -> list[dict]:
+    path = tmp / "frozen-openings.jsonl"
+    return [json.loads(x) for x in path.read_text().splitlines()] if path.is_file() else []
+
+
+def _no_labels(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(*_a, **_k):
+        raise AssertionError("a test split was loaded")
+    monkeypatch.setattr(fe, "load_eval_data", refuse)
+
+
+def _open(cfg: Path, freeze: Path, leakage: Path, ws: dict, tmp: Path) -> Path:
+    return fe.open_tests(cfg, freeze, leakage, tmp / "experiments", frozen_evaluation=True, approved_by="owner",
+                         runners=stub_runners(ws))
+
+
+def test_freeze_record_fields(ws, tmp_path):
+    cfg = final_config(ws, tmp_path)
+    with pytest.raises(fe.FinalRefused, match="approved-by"):
+        fe.freeze(cfg, tmp_path / "experiments", approved_by=None)
+    record = json.loads(fe.freeze(cfg, tmp_path / "experiments", approved_by="owner").read_text())
+    assert [s["system_id"] for s in record["systems"]] == SYSTEMS
+    split_hash = json.loads((Path(ws["base"]["data_config"]).parent / "processed" / "splits" / "MANIFEST.json")
+                            .read_text())["split_manifest_sha256"]
+    for s in record["systems"]:
+        assert len(s["config_sha256"]) == 64 and s["split_manifest_sha256"] == split_hash
+        assert s["model_artifact_ids"] or s["index_ids"]
+        for a in s["artifacts"]:
+            assert hashlib.sha256(Path(a["manifest"]).read_bytes()).hexdigest() == a["manifest_sha256"]
+    by = {s["system_id"]: s for s in record["systems"]}
+    assert by["B0"]["index_ids"] and not by["B0"]["model_artifact_ids"]
+    assert {"fx-student", "fx-teacher", "fx-calibrator"} <= set(by["B8"]["model_artifact_ids"])
+    body = {k: v for k, v in record.items() if k != "config_sha256"}
+    assert record["config_sha256"] == config_sha256(body) and record["frozen_by"] == "owner"
+
+
+def test_preflight_missing_artifact_stops(ws, tmp_path, monkeypatch):
+    cfg, freeze, leakage = _ready(ws, tmp_path)
+    manifest = ws["student_manifest"]
+    saved = manifest.read_bytes()
+    manifest.unlink()
+    try:
+        _no_labels(monkeypatch)
+        with pytest.raises(fe.FinalRefused, match=rf"B8: missing {manifest}"):
+            _open(cfg, freeze, leakage, ws, tmp_path)
+    finally:
+        manifest.write_bytes(saved)
+    assert _ledger(tmp_path) == []
+
+
+def test_preflight_leakage_must_pass(ws, tmp_path, monkeypatch):
+    cfg, freeze, leakage = _ready(ws, tmp_path)
+    assert json.loads(leakage.read_text())["status"] == "passed"
+    failed = tmp_path / "leakage-failed.json"
+    failed.write_text(json.dumps({**json.loads(leakage.read_text()), "status": "failed", "error": "query 5 in train"}))
+    _no_labels(monkeypatch)
+    for path, match in ((failed, "leakage check: status 'failed'"), (tmp_path / "absent.json", "leakage check: no status")):
+        with pytest.raises(fe.FinalRefused, match=match):
+            _open(cfg, freeze, path, ws, tmp_path)
+    assert _ledger(tmp_path) == []
+
+
+def test_opening_needs_flag_and_owner(ws, tmp_path):
+    cfg, freeze, leakage = _ready(ws, tmp_path)
+    for flag, owner in ((False, "owner"), (True, None)):
+        with pytest.raises(fe.FinalRefused, match="frozen-evaluation"):
+            fe.open_tests(cfg, freeze, leakage, tmp_path / "experiments", frozen_evaluation=flag, approved_by=owner)
+    assert _ledger(tmp_path) == []
+
+
+def test_opening_evaluates_every_frozen_system(ws, tmp_path):
+    cfg, freeze, leakage = _ready(ws, tmp_path)
+    run = _open(cfg, freeze, leakage, ws, tmp_path)
+    for sid in SYSTEMS:
+        splits = {p.stem.split("-", 2)[2] for p in (run / "per_query" / sid).glob("*.jsonl")}
+        assert {"test_official", "test_unseen_product"} <= splits, sid
+    frozen_hash = json.loads(freeze.read_text())["config_sha256"]
+    tests = [x for x in _ledger(tmp_path) if x["split"] in fe.TEST_SPLITS]
+    assert sorted(x["split"] for x in tests) == ["test_official", "test_unseen_product"]
+    assert {x["config_sha256"] for x in tests} == {frozen_hash} and not any(x["repeat"] for x in tests)
+    record = json.loads((run / "run.json").read_text())
+    assert record["frozen_evaluation"] is True and record["config_sha256"] == frozen_hash
+    assert {x["split"] for x in record["frozen_openings"]} == {*fe.TEST_SPLITS, "challenge"}
+    assert "fx-student" in record["model_artifact_ids"] and record["index_ids"]
+    line = json.loads((run / "per_query" / "B8" / "P-A-test_official.jsonl").read_text().splitlines()[0])
+    assert {"source_bucket", "category", "metrics"} <= set(line) and "ndcg@10" in line["metrics"]   # E07 Q3
+    refrozen = fe.freeze(cfg, tmp_path / "experiments2", approved_by="owner-2")   # a new freeze: a new hash
+    assert json.loads(refrozen.read_text())["config_sha256"] != frozen_hash
+    with pytest.raises(FrozenSplitError, match="already opened"):
+        _open(cfg, refrozen, leakage, ws, tmp_path)
+
+
+def test_protocols_at_opening(ws, tmp_path):
+    cfg, freeze, leakage = _ready(ws, tmp_path)
+    exp = tmp_path / "experiments"
+    before = {p: p.read_bytes() for p in exp.glob("*/metrics.json")}
+    run = _open(cfg, freeze, leakage, ws, tmp_path)
+    reports = json.loads((run / "metrics.json").read_text())
+    splits = {k: r["split"] for k, r in reports.items()}
+    assert splits == {"P-A": "test_official", "P-B": "test_official", "P-C": "test_official",
+                      "P-E": "test_unseen_product", "P-D": "challenge", "P-A/B-A0": "test_official"}
+    challenge = json.loads(ws["challenge"].read_text())["sha256"]
+    assert reports["P-D"]["challenge_freeze_sha256"] == challenge
+    assert sorted(reports["P-C"]["systems"]) == ["B4", "B8"] and reports["P-A/B-A0"]["comparable_to"]
+    for r in reports.values():
+        assert r["run_ids"] == [run.name] and r["evidence_label"] == "MEASURED"
+    assert {p: p.read_bytes() for p in before} == before   # no other report rewritten
+    ft.tables(cfg, run, exp)   # tables read files only: the ledger keeps its two test lines
+    assert len([x for x in _ledger(tmp_path) if x["split"] in fe.TEST_SPLITS]) == 2
+    e07 = fr.Build(Path("."), {"experiments": str(exp), "systems": [run.name]}, tmp_path)
+    assert e07.check_test_numbers()["run_id"] == run.name   # E07 story 2 reads it as the single opening
+    assert all(json.loads(p.read_text()).get("split") != "validation" for p in exp.glob("*/metrics.json"))
