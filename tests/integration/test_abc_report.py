@@ -131,3 +131,13 @@ def test_single_seed_limitation_stated(tmp_path: Path):
     rows = {r["system_id"]: r for r in _build(tmp_path, c_seeds=[13])["rows"]}
     assert any("single seed" in lim for lim in rows["exp-C"]["limitations"])
     assert not any("single seed" in lim for lim in rows["exp-A"]["limitations"])
+
+
+def test_rounds_run_resolves_pulled_back_train_run(tmp_path: Path):
+    pod = tmp_path / "job" / "pod" / "experiments"
+    (pod / "rounds").mkdir(parents=True)
+    (pod / "train-r3").mkdir()
+    (pod / "rounds" / "run.json").write_text(json.dumps({"selected_train_run": "experiments/train-r3"}))
+    (pod / "train-r3" / "run.json").write_text(json.dumps({"run_id": "train-r3"}))
+    run, record = abc._train_run(pod / "rounds")
+    assert run == (pod / "train-r3").resolve() and record["run_id"] == "train-r3"

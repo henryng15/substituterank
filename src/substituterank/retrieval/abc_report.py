@@ -154,10 +154,13 @@ def build_abc(rows: dict[str, dict[str, Any]], judged: dict[str, dict[str, str]]
 
 
 def _train_run(run: Path) -> tuple[Path, dict[str, Any]]:
-    """A training run folder and record; a rounds run resolves to its selected round's training run."""
+    """A training run folder and record; a rounds run resolves to its selected round's training run, looked up
+    beside the rounds run first (a pod run pulled back under `<pod job>/pod/experiments/`)."""
     record = json.loads((Path(run) / "run.json").read_text())
     if record.get("selected_train_run"):
-        run = Path(record["selected_train_run"])
+        selected = Path(record["selected_train_run"])
+        beside = Path(run).parent / selected.name
+        run = beside if (beside / "run.json").is_file() else selected
         record = json.loads((run / "run.json").read_text())
     return Path(run).resolve(), record
 
