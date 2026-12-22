@@ -9,7 +9,7 @@ The agent ran the plan under D-024 while the owner was away. This page lists wha
 | B0 BM25, B1 BGE-small, RRF (k = 30) | P-B nDCG@10 0.3272 / 0.3453 / 0.3740. B1 vs B0 Recall@100 +0.045 [0.040, 0.050] | `20261222-142341-eval-b0-…`, `…142513-eval-b1-…`, `…143110-eval-rrf-…` |
 | B2 pilot vs B1 (experiment A) | nDCG@10 +0.024 [0.020, 0.028], Recall@100 +0.037 [0.034, 0.040] | story 3.3 records |
 | Experiment B (BM25 hard negatives) vs A | **Negative:** Recall@100 −0.0030 [−0.0047, −0.0012]; MRR +0.0063 | story 3.3 records |
-| Experiment C round 1 | 94,812 mined negatives, 619 verified violations (0.65%); only 5.8% of train queries parse with a hard constraint (D-026) | `20261222-131240-compute-runpod-expc-pilot-s13` (still running) |
+| Experiment C (B3, 3 rounds) | Recall@100 per round 0.5690 / 0.5697 / 0.5708. C−A +0.0151 [0.0134, 0.0168], C−B +0.0181 [0.0164, 0.0198]. S2 gate passed (C−B1 +0.0520 [0.0488, 0.0554]). Verified violations are only 0.65% of the negatives (D-026) | `20261222-173816-eval-abc-validation-s13` |
 | Teacher pilots | Ranking head kept (λ₂ 1.0: +0.0076 [0.0036, 0.0121]); plain CE kept (all three imbalance options lower Macro-F1); full text kept | `20261222-145617-eval-b4-validation-report-s13` |
 | Full B4 (1 epoch, D-028) | P-A nDCG@10 0.8063; rerank_k = 100 gives P-B nDCG@10 0.4335. B4 vs RRF: P-A +0.0816 [0.0742, 0.0899], P-B +0.0595 [0.0550, 0.0640] | `20261222-165321-eval-b4-validation-report-s13` |
 | Distillation smokes (CPU) | Teacher cache 321 pairs, 8.77 s/step. Student 20 steps, loss 1.116 → 1.058, 8.46 s/step. These are plumbing checks only. | `20261222-165736-…`, `20261222-170233-…` |
@@ -18,7 +18,7 @@ Limitations to keep in every write-up: there is one seed. B4 trained for one epo
 
 ## Spend
 
-The ledger (`experiments/runpod-spend.jsonl`) records USD 2.74 of the USD 10 cap over 11 pod runs. The largest was the teacher pilots at USD 1.33. The experiment C pod is still running at USD 0.20/h and is not in the ledger yet. The RunPod balance read at 12:00 EST was USD 6.55. Please compare this with the RunPod console and billing page (D-024 point 5).
+The ledger (`experiments/runpod-spend.jsonl`) records USD 3.61 of the USD 10 cap over 12 pod runs. The largest were the teacher pilots at USD 1.33 and the experiment C rounds at USD 0.87. The RunPod balance read at 12:00 EST was USD 6.55. Please compare this with the RunPod console and billing page (D-024 point 5).
 
 ## Waiting on the owner
 
@@ -34,9 +34,10 @@ These are in the order that unblocks the most work.
    - `teacher-cache`: about USD 0.56 on an A5000.
    - `student-ce`: USD 3.79 as estimated. The estimate uses CPU seconds/step, so it is far too high for a GPU. It is still under the USD 4 per-run cap.
    - `teacher-b5`: estimated after step 1.
-4. **Review the agent decisions D-024 to D-028** in `docs/DECISIONS.md`. Each one is marked "owner review pending".
-5. **Kaggle phone verification** (D-023, D-024). Without it, every GPU run goes to RunPod.
-6. **Open questions** recorded in the story Notes:
+4. **Choose the dense branch of the fused pool.** RRF and the B4 pool use B0 + B1. B3 now beats B1 on validation Recall@100 by +0.052. Moving the pool to B0 + B3 means re-encoding the catalog with B3 and rescoring the B4 pool, about 7 h of local CPU or a small pod run. The agent recommends B3, and the A/B/C `decision` fields need your keep or drop as well.
+5. **Review the agent decisions D-024 to D-028** in `docs/DECISIONS.md`. Each one is marked "owner review pending".
+6. **Kaggle phone verification** (D-023, D-024). Without it, every GPU run goes to RunPod.
+7. **Open questions** recorded in the story Notes:
    - O-04, O-06, O-07, O-08 (the agent recommends a CLI-only demo), O-10.
    - OQ-6 and the REQ-63 combination rule (D-027 is provisional).
    - The latency budget L, the retention threshold, and the teacher deadline.
@@ -51,7 +52,6 @@ These are in the order that unblocks the most work.
 
 ## Still running
 
-- **Experiment C pilot pod.** When it finishes, the agent pulls the record back, commits it, and builds the A/B/C report against B1 (`20261222-142513-eval-b1-validation-s13`).
 - **S1 reproducibility gate (local CPU).** The B1 re-encoding has about 6–7 h left. When it finishes, the agent commits the record and proposes rows for the evidence register.
 
 ## Not started, by design
