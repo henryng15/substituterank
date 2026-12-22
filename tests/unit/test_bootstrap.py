@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from substituterank.evaluation.bootstrap import paired_bootstrap, resample_query_ids
+from substituterank.evaluation.bootstrap import paired_bootstrap, paired_ratio_bootstrap, resample_query_ids
 from tests import metrics_3q as fx
 
 pytestmark = pytest.mark.unit
@@ -55,3 +55,20 @@ def test_per_system_intervals_recorded():
     assert out["ci95_a"] == [approx(1.0), approx(1.0)]
     assert out["ci95_b"][0] <= out["mean_b"] <= out["ci95_b"][1]
     assert {"ci95_low", "ci95_high", "ci95_a", "ci95_b"} <= set(out)
+
+
+@pytest.mark.fixture
+def test_paired_ratio_bootstrap_known_inputs():
+    """E05 story 5: with one result per query the pooled rate is the per-query mean, so the ratio bootstrap gives
+    E02 2.1's known-input CI on the same draws; a zero denominator gives no CI."""
+    a, b = _ndcg("perfect"), _ndcg("reversed")
+    ratio = paired_ratio_bootstrap({q: (v, 1) for q, v in a.items()}, {q: (v, 1) for q, v in b.items()}, **_settings())
+    plain = paired_bootstrap(a, b, **_settings())
+    assert ratio["delta"] == approx(0.450211)
+    assert (ratio["ci95_low"], ratio["ci95_high"]) == (approx(plain["ci95_low"]), approx(plain["ci95_high"]))
+    pooled = paired_ratio_bootstrap({"q1": (1, 2), "q2": (2, 4)}, {"q1": (0, 2), "q2": (0, 4)}, n_resamples=100, seed=7)
+    assert (pooled["delta"], pooled["ci95_low"], pooled["ci95_high"]) == (0.5, 0.5, 0.5)
+    none = paired_ratio_bootstrap({"q1": (0, 0)}, {"q1": (1, 1)}, n_resamples=10, seed=7)
+    assert none["delta"] is None and none["ci95_low"] is None
+    with pytest.raises(ValueError, match="q2"):
+        paired_ratio_bootstrap({"q1": (1, 1), "q2": (1, 1)}, {"q1": (1, 1)}, n_resamples=10, seed=7)

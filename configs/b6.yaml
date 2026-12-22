@@ -1,0 +1,29 @@
+# E05 story 5: B6 (B5 + rules, story 4's selected query extractor) against B4, the S4 exit (evaluation/b6_report.py).
+#   run --split validation (CPU, no model): replay the stored B4 and B5 P-B top 100 (same RRF run) as B4 and B6
+#   run --split challenge  (CPU or GPU):    refuses until the CT-04 challenge pointer names a frozen version; the B4
+#                                           and B5 teachers score the candidates; B5's Head 2 fills neural_constraint_probs
+#   report:                                 S4 exit deltas with paired-bootstrap CIs, Suitable@10 delta, Head 2 ablation
+system: B6
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml   # n_resamples and bootstrap_seed of every paired CI
+attribute_store: data/processed/attributes/rules-v0.parquet   # CT-07 store (constraints.attribute_store)
+violation_policy: filter       # AD-20 default while O-07 is open; the owner's dated decision sets it (E05-REQ-54)
+soft_weight: 0.05              # as configs/b6_rules.yaml; placeholder, untuned
+rows_chunk: 1000
+compute:
+  device: auto
+  eval_batch_size: 32
+teacher:
+  artifact_dir: models/teacher-b4-deberta-v3-base-full   # the frozen B4 (E04-REQ-49): B4 on the challenge candidates
+b6_teacher:
+  artifact_dir: null           # the frozen B5 (E04 `teacher_report freeze --system B5`): B6 on the challenge candidates
+b4_pool_run: null              # the E04 `teacher_report pool` run of the frozen B4
+b6_pool_run: null              # the same `pool` run with the frozen B5 artifact, over the same RRF run
+extractor_compare_run: null    # the `constraints.extraction_eval compare` run (E05-REQ-79): selects the query extractor
+s4_version: null               # the frozen S4 challenge version (story 3, `freeze --version v1 --base v0`)
+extraction_annotations: data/audit/extraction/heldout.jsonl
+runs:                          # run folders (CT-11) the report reads; the default policy is required
+  validation: {filter: null, demote: null}
+  challenge: {filter: null, demote: null}
+  extraction: null

@@ -149,3 +149,17 @@ def test_s3_exit_reads_no_frozen_test(tmp_path: Path):
         assert "frozen_openings" not in record
     assert {json.loads((r / "run.json").read_text())["splits_read"][0] for r in runs[:-1]} == {"validation",
                                                                                                 "challenge"}
+
+
+def test_s4_exit_reads_no_frozen_test(tmp_path: Path):
+    """INV-3 (E05 story 5): the S4 exit runs (B6 vs B4) open no frozen test split; the ledger stays empty."""
+    from tests.b6_fixture import s4_exit
+
+    ws = s4_exit(tmp_path)
+    assert not ws["ledger"].exists()
+    runs = [Path(r) for d in ws["runs"].values() if isinstance(d, dict) for r in d.values() if r] + [ws["report"]]
+    assert len(runs) == 3
+    for run in runs:
+        record = json.loads((run / "run.json").read_text())
+        assert set(record["splits_read"]) <= {"validation", "challenge"}, run.name
+        assert "frozen_openings" not in record

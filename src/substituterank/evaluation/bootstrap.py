@@ -77,3 +77,36 @@ def paired_f1_bootstrap(gold: dict[str, list[str]], pred_a: dict[str, list[str]]
     return {"n_queries": len(qids), "mean_a": mean_a, "mean_b": mean_b, "delta": mean_a - mean_b,
             "ci95_low": low, "ci95_high": high, "ci95_a": _ci(fa), "ci95_b": _ci(fb),
             "ci_excludes_zero": bool(low > 0 or high < 0), "n_resamples": n_resamples, "seed": seed, "paired": True}
+
+
+def paired_ratio_bootstrap(a: dict[str, tuple[float, float]], b: dict[str, tuple[float, float]], *,
+                           n_resamples: int, seed: int) -> dict[str, Any]:
+    """Percentile 95% CI of the pooled-rate difference Σnum_a/Σden_a - Σnum_b/Σden_b over whole-query resamples.
+
+    `a`, `b`: {query: (numerator, denominator)}, e.g. a P-D rate pooled over results (violation rate, false
+    eligibility). Same draws as `paired_bootstrap` for the same seed and query IDs; keys as `paired_bootstrap`.
+    A resample with a zero denominator is left out (`n_resamples_used`); a system with none at all gives no CI."""
+    unmatched = sorted(set(a) ^ set(b))
+    if unmatched:
+        raise ValueError(f"systems are not paired; unmatched queries: {', '.join(map(str, unmatched[:5]))}")
+    qids = sorted(a)
+    draws = np.random.default_rng(seed).integers(0, len(qids), (n_resamples, len(qids)))
+    weights = np.stack([np.bincount(d, minlength=len(qids)) for d in draws]).astype(float)
+
+    def rates(x: dict[str, tuple[float, float]]) -> tuple[np.ndarray, float | None]:
+        num, den = np.asarray([x[q] for q in qids], dtype=float).reshape(-1, 2).T
+        wn, wd = weights @ num, weights @ den
+        return (np.divide(wn, wd, out=np.full(n_resamples, np.nan), where=wd > 0),
+                float(num.sum() / den.sum()) if den.sum() else None)
+
+    (ra, mean_a), (rb, mean_b) = rates(a), rates(b)
+    out: dict[str, Any] = {"n_queries": len(qids), "mean_a": mean_a, "mean_b": mean_b, "n_resamples": n_resamples,
+                           "seed": seed, "paired": True}
+    if mean_a is None or mean_b is None:
+        return {**out, "delta": None, "ci95_low": None, "ci95_high": None, "ci_excludes_zero": None,
+                "n_resamples_used": 0, "reason": "a system has a zero denominator on every query"}
+    keep = ~np.isnan(ra) & ~np.isnan(rb)
+    low, high = _ci(ra[keep] - rb[keep])
+    return {**out, "delta": mean_a - mean_b, "ci95_low": low, "ci95_high": high, "ci95_a": _ci(ra[keep]),
+            "ci95_b": _ci(rb[keep]), "ci_excludes_zero": bool(low > 0 or high < 0),
+            "n_resamples_used": int(keep.sum())}

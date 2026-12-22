@@ -1,5 +1,5 @@
 """E05-REQ-30 … REQ-38, REQ-57, REQ-59 (FP-3, AD-20, INV-12 … INV-15): the `extract`, `verify` and
-`rank_and_explain` stages of SearchPipeline (B6-rules = B4 + rules) and the evaluation run record.
+`rank_and_explain` stages of SearchPipeline (B6-rules = B4 + rules; B6 = B5 + rules) and the evaluation run record.
 
 Stub retrieval and a stub reranker (fixture scores, not measurements): for Q-CABLE the teacher scores
 P002 0.9, K-NOWATT 0.8, P001 0.7, K-100 0.6. Attribute rows come from the story 1 rule extractor.
@@ -220,3 +220,44 @@ def test_rule_fallback_on_neural_failure():
         "load_error"]
     failed_call = selected_pipeline({"rules": 0.6, "neural": 0.7}, lambda: StubNeural(fail=True))
     assert failed_call.constraints.extract(Q_CABLE)["fallback_from"] == "neural"
+
+
+# --- story 5: B6 with Head 2 (INV-12) and its tiers (INV-14) -------------------------------------------------------
+
+def _without_head2(lines: list[dict]) -> list[dict]:
+    return [{**ln, **{f: [{k: v for k, v in it.items() if k != "neural_constraint_probs"} for it in ln[f]]
+                      for f in ("ranked", "excluded") if f in ln}} for ln in lines]
+
+
+def test_head2_never_changes_state():
+    from tests.b6_fixture import StubB5
+
+    k = {q: 4 for q in QUERIES}
+    for policy in ("filter", "demote"):
+        p = pipeline(policy=policy)
+        alone = b6.run_lines(p, "B6", QUERIES, POOLS, protocol="P-D", policy=policy, rerank_k=k)
+        plus = b6.run_lines(p, "B6", QUERIES, POOLS, protocol="P-D", policy=policy, rerank_k=k,
+                            head2=StubB5().constraint_probs)   # P(violated) 0.7 on every candidate
+        assert _without_head2(plus) == alone   # every state, eligibility, order and exclusion is the evaluator's
+        items = [it for ln in plus for f in ("ranked", "excluded") for it in ln.get(f, [])]
+        assert items and all(it["neural_constraint_probs"] == {"satisfied": 0.2, "violated": 0.7, "unknown": 0.1}
+                             for it in items)
+        assert all(c["neural_constraint_probs"] is None for it in items for c in it["constraint_states"])
+
+
+def test_b6_unknown_below_satisfied(tmp_path: Path):
+    from tests.b6_fixture import s4_exit
+
+    ws = s4_exit(tmp_path)
+    outscored = 0
+    for split in ("validation", "challenge"):
+        record = json.loads((Path(ws["runs"][split]["filter"]) / "run.json").read_text())
+        for ln in map(json.loads, Path(record["per_query_outputs"]["B6"]).read_text().splitlines()):
+            if ln["parse_status"] != "parsed":
+                continue
+            shown = [it for it in ln["ranked"] if it["eligible"]]
+            sat = [it for it in shown if all(c["state"] == "satisfied" for c in it["constraint_states"])]
+            unk = [it for it in shown if any(c["state"] == "unknown" for c in it["constraint_states"])]
+            assert all(u["rank"] > s["rank"] for u in unk for s in sat), ln["query_id"]
+            outscored += sum(u["rerank_score"] > s["rerank_score"] for u in unk for s in sat)
+    assert outscored > 0  # an Unknown the B5 stub scored higher still ranks below the all-Satisfied product
