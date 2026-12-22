@@ -1,0 +1,21 @@
+# B4 on the B0 + B3 candidate pool (2026-12-22 owner request): the same frozen-candidate teacher and the same pool
+# procedure as configs/b4_eval.yaml `pool` (score the stored RRF validation P-B top 100 once, sweep rerank_k on
+# validation), with the RRF-B3 run as the pool. Only the pool differs from the B4 pool run of the teacher-full job.
+#   pool (pod job configs/jobs/b4-pool-b3.yaml, after the owner approves its estimate):
+#     python -m substituterank.evaluation.teacher_report pool --config configs/b4_pool_b3.yaml --device cuda --platform runpod
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+tracker: none
+compute:
+  approved_by: null                      # the owner, with the job's approved_by
+  platform: local                        # the pod job passes --platform runpod
+  device: auto
+  precision: bf16                        # bf16 autocast on CUDA only, as the B4 pool run
+  eval_batch_size: 128                   # as configs/b4_eval.yaml
+teacher:
+  artifact_dir: models/teacher-b4-deberta-v3-base-full   # unchanged B4 candidate (not frozen yet, REQ-49)
+pool:
+  rrf_run: null                          # the clean eval-RRF-B3-validation run of configs/retrieval_b3.yaml
+  rerank_k_grid: [10, 20, 50, 100]       # as configs/b4_eval.yaml; chosen by validation P-B nDCG@10, ties keep the smaller K
+label_sets: {es: [E, S], e: [E]}

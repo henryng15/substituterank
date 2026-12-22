@@ -1,0 +1,23 @@
+# B0 + B1 vs B0 + B3 candidate pools on validation P-B (D-029, D-030). Compares stored runs, nothing is re-ranked:
+#   uv run python -m substituterank.evaluation.pool_compare --config configs/pool_b3.yaml
+# Fill the null runs from the clean configs/retrieval_b3.yaml `rrf` run and the b4-pool-b3 pod job first.
+name: pool-b3-vs-b1
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+question: "Does the B0 + B3 candidate pool beat B0 + B1 for retrieval, RRF and B4 on validation P-B?"
+label_sets: {es: [E, S], e: [E]}         # as configs/retrieval.yaml benchmark.label_sets (O-04)
+runs:                                    # run folders holding per_query/P-B-validation.jsonl
+  B1: experiments/20261222-142513-eval-b1-validation-s13
+  B3: null                               # eval-b3-validation run of configs/retrieval_b3.yaml
+  RRF: experiments/20261222-143110-eval-rrf-validation-s13
+  RRF-B3: null                           # eval-rrf-b3-validation run of configs/retrieval_b3.yaml
+  B4: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-162408-eval-b4-pool-validation-s13
+  B4-B3: null                            # eval-b4-pool-validation run of the b4-pool-b3 pod job
+pairs: [[B3, B1], [RRF-B3, RRF], [B4-B3, B4]]
+limitations:
+  - "single seed (13); retrieval is deterministic for fixed artifacts"
+  - "RRF k and B4 rerank_k are each chosen on validation per pool, with the same grid and tie rule"
+  - "B3's round was chosen on the same validation split, so its pool numbers are slightly optimistic"
+  - "the B3 index was encoded on a pod GPU, B1's on the local CPU; the B4 pools may be scored on different GPU types"
+  - "validation only: no test effect is claimed (INV-3, D-029)"

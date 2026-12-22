@@ -1,0 +1,44 @@
+# Pod job (2026-12-22 owner request): B4 reranks the B0 + B3 validation pool (configs/b4_pool_b3.yaml). Pool scoring
+# only, no training. Run through the E03 story 3.2 guardrails. NOT launched until the owner approves the estimate.
+# Before launch: the clean eval-RRF-B3-validation run exists; replace RRF_B3_RUN below and set pool.rrf_run in
+# configs/b4_pool_b3.yaml; dry-run; the owner sets approved_by.
+#   uv run python -m substituterank.compute.runpod launch --job configs/jobs/b4-pool-b3.yaml --dry-run
+name: b4-pool-b3
+approved_by: null                   # the owner, after reading the dry-run pre-estimate
+pilot_run: experiments/20261222-091425-compute-runpod-teacher-pilot-s13/pod/experiments/20261222-091637-reranker-teacher-esci-pilot-s13
+steps: 4200                         # step-equivalents at the pilot's 0.426 s: the B4 pool of the teacher-full job took
+                                    # 1,573 s for 746,400 pairs on an RTX 3090 (~3,690) + ~300 for data load and the
+                                    # P-B sweep + ~200 for the pod tests; a slower card than the 3090 is covered by 1.5x timeout
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/pod checks start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider tests/training/test_teacher_gpu.py 2>&1 | tee experiments/teacher-checks.log;
+  date -u +%FT%TZ | sed 's/^/pool start /' | tee -a experiments/pod-timeline.log;
+  python -m substituterank.evaluation.teacher_report pool --config configs/b4_pool_b3.yaml --device cuda
+  --platform runpod 2>&1 | tee experiments/pool-stdout.log;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:
+  - experiments
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/teacher-b4-deberta-v3-base-full/MANIFEST.json
+  - models/teacher-b4-deberta-v3-base-full/config.json
+  - models/teacher-b4-deberta-v3-base-full/model.safetensors
+  - models/teacher-b4-deberta-v3-base-full/tokenizer.json
+  - models/teacher-b4-deberta-v3-base-full/tokenizer_config.json
+  - experiments/RRF_B3_RUN/run.json                       # the eval-RRF-B3-validation run (pool.rrf_run)
+  - experiments/RRF_B3_RUN/per_query/P-B-validation.jsonl

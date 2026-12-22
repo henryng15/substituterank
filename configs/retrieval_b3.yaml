@@ -1,0 +1,47 @@
+# B0 + B3 candidate pool (2026-12-22 owner request): configs/retrieval.yaml with the dense branch moved from
+# pretrained B1 to B3, experiment C round 3 (experiments/20261222-131240-compute-runpod-expc-pilot-s13). Everything
+# else is unchanged, so RRF-B3 - RRF differs only in the dense index. The `rrf` command re-chooses fusion.k on
+# validation over the same grid, as it did for B0 + B1. Run names and report rows say B3 and RRF-B3 (dense_label):
+#   uv run python -m substituterank.evaluation.run_baselines rrf --config configs/retrieval_b3.yaml
+seed: 13
+data_config: configs/data.yaml             # processed_dir and splits come from the E01 data config
+evaluation_config: configs/evaluation.yaml
+indexes_dir: indexes                       # git-ignored; one folder per index_id with MANIFEST.json (CT-10)
+models_dir: models                         # git-ignored; one folder per artifact_id with MANIFEST.json (CT-09)
+tracker: mlflow
+downloads:
+  approved_by: null                        # INV-24: owner name approves the BGE download (or pass --approved-by)
+bm25:                                      # tokenizer fixed in retrieval/bm25.py: lowercase, [^\W_]+, no stopwords, no stemming
+  index_id: b0-bm25
+  grid: {k1: [0.9, 1.2, 1.5], b: [0.4, 0.75]}
+  selection_protocol: P-B                  # INV-2: chosen on validation only
+  selection_metric: ndcg@10
+dense:                                     # B3: the experiment C round 3 artifact and its CT-10 index (pulled back from the pod)
+  index_id: b3-expc-r3-bge-small-ft-flatip
+  artifact_id: bi_encoder-b3-expc-r3-bge-small-ft
+  model_id: BAAI/bge-small-en-v1.5         # base checkpoint
+  revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  model_dir: null                          # null: models/<artifact_id>/
+  max_seq_length: 256
+  query_prefix: "Represent this sentence for searching relevant passages: "   # same as B1 and B2
+  pooling: cls
+  batch_size: 64
+  num_threads: 6                           # CPU threads for query encoding
+benchmark:
+  systems: [B0, B1]
+  split: validation
+  top_k: 100                               # P-B retrieves the top 100 from the full catalog
+  label_sets: {es: [E, S], e: [E]}         # O-04 open: Recall@K and MRR under E+S and E-only side by side
+  dense_label: B3                          # run names and report rows: B3 and RRF-B3, not B1 and RRF
+fusion:                                    # E03 story 3.5: system RRF fuses retrieve_bm25 and the dense index above
+  k: 30                                    # chosen on validation P-B Recall@100 (E+S) by run 20261222-135359-eval-rrf-k-validation-s13 (INV-2)
+  branch_depth: 100                        # candidates per branch and size of the fused pool (E03-REQ-66)
+  grid: [10, 30, 60, 100]                  # validation P-B grid for k; ties keep the earlier value
+  selection_metric: recall@100
+  selection_label_set: es                  # a key of benchmark.label_sets
+rerank:                                    # E04 story 1: system B4 = the RRF pool reranked by the teacher (rerank_teacher)
+  teacher_dir: null                        # CT-09 teacher folder, e.g. models/teacher-b4-deberta-v3-base-esci; null: stage absent
+  rerank_k: 20                             # top fused candidates reranked (CT-15: 10, 20, 50, 100); story 2 picks it on validation
+  deadline_ms: null                        # null: no deadline (evaluation); the served value is set in E07 (spine deferred)
+  batch_size: 32                           # teacher scoring batch
+  device: cpu                              # serving device
