@@ -1,0 +1,4 @@
+2026-12-22T07:27:06Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:27:07Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:27:07Z deploy NVIDIA GeForce RTX 4090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T07:27:08Z teardown: no pod left for this run

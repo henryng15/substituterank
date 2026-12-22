@@ -5,17 +5,22 @@ runpod:
   endpoint: https://api.runpod.io/graphql
   cloud_type: COMMUNITY
   image: runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04
-  min_vcpu: 8                              # tokenization and catalog loading run on the pod CPU
-  min_memory_gb: 32                        # selection holds the 1.2M-product catalog and its embeddings in RAM
+  min_vcpu: 4                              # tokenization and catalog loading run on the pod CPU
+  min_memory_gb: 24                        # selection holds the 1.2M-product catalog and its embeddings in RAM
   container_disk_gb: 40                    # container disk only: no network volume, so volume_deleted is trivially true
   ssh_public_key: ~/.ssh/substituterank_runpod.pub
   ssh_private_key: ~/.ssh/substituterank_runpod
   ssh_wait_seconds: 900                    # give up (and terminate) if SSH is not reachable by then
   remote_dir: /workspace/sr
-  gpus:                                    # E03-REQ-33: 16-24 GB, cheapest first; list prices read 2026-12-22
-    - {id: "NVIDIA RTX A5000", hourly_usd: 0.16}         # docs/environment/gpu-credentials-check.md
+  gpus:                                    # E03-REQ-33: 16-24 GB, cheapest first; prices and stock read from the API 2026-12-22
+    - {id: "NVIDIA RTX A5000", hourly_usd: 0.16}
+    - {id: "NVIDIA RTX A4000", hourly_usd: 0.17}
+    - {id: "NVIDIA RTX A4500", hourly_usd: 0.19}
+    - {id: "NVIDIA RTX 4000 Ada Generation", hourly_usd: 0.20}
     - {id: "NVIDIA GeForce RTX 3090", hourly_usd: 0.22}
+    - {id: "NVIDIA RTX A5000", hourly_usd: 0.27, cloud: SECURE}
     - {id: "NVIDIA GeForce RTX 4090", hourly_usd: 0.34}
+    - {id: "NVIDIA RTX PRO 4000 Blackwell", hourly_usd: 0.57, cloud: SECURE}   # stock High on 2026-12-22
 caps:                                      # O-14 resolved by D-022
   per_run_usd: 4
   project_usd: 10
