@@ -1,0 +1,20 @@
+# Attribute schema v0 (ARCHITECTURE.md §3.1, E05-REQ-01). Every CT-06 / CT-07 attribute
+# must be registered here. Numbers carry their canonical unit (decimal GB: 1 TB = 1,000 GB).
+schema_version: v0
+attributes:
+  power_w: {type: number, unit: W}
+  length_m: {type: number, unit: m}
+  ram_gb: {type: number, unit: GB}
+  storage_gb: {type: number, unit: GB}
+  capacity_l: {type: number, unit: L}
+  voltage_v: {type: number, unit: V}
+  # Parses from queries; never extracted from ESCI, so it always reads Unknown there (O-05).
+  price_usd: {type: number, unit: USD}
+  connector: {type: enum_set, values: [USB-C, Lightning, USB-A, Micro-USB]}
+  material: {type: enum, values: [braided, nylon, pvc]}
+  color: {type: enum}
+  compatible_with: {type: entity_list}
+  touchscreen: {type: boolean}
+  right_angle: {type: boolean}
+  # `feature:<term>` booleans (SC-E05-2). Products get rows only for these terms.
+  "feature:*": {type: boolean, terms: [ring, kickstand, magsafe]}

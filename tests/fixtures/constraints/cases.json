@@ -1,0 +1,29 @@
+{
+  "_note": "Hand-made E05 story 5.1 fixture (no real ESCI rows).",
+  "queries": {
+    "Q-LAPTOP": "Find a laptop with at least 16GB RAM, 512GB SSD, under $800, not touchscreen.",
+    "Q-CABLE": "usb-c cable at least 100W",
+    "Q-CASE": "phone case without ring",
+    "Q-COMPOUND": "usb-c cable at least 100W and at least 2m, preferably braided",
+    "Q-NONE": "gift ideas for dad"
+  },
+  "products": {
+    "K-NOWATT": {"product_id": "K-NOWATT", "product_locale": "us", "product_title": "Braided USB-C Cable 2m"},
+    "C-RING": {"product_id": "C-RING", "product_locale": "us", "product_title": "Phone Case with Ring Holder"},
+    "C-PLAIN": {"product_id": "C-PLAIN", "product_locale": "us", "product_title": "Slim Phone Case"},
+    "E-PRICE": {"product_id": "E-PRICE", "product_locale": "us", "product_title": "USB-C Cable $19.99"}
+  },
+  "rows": {
+    "L-699": [
+      {"attribute": "ram_gb", "value": 16.0, "unit": "GB", "raw_text": "16GB RAM", "evidence_field": "spec_sheet", "evidence_span": [0, 8]},
+      {"attribute": "storage_gb", "value": 512.0, "unit": "GB", "raw_text": "512GB SSD", "evidence_field": "spec_sheet", "evidence_span": [10, 19]},
+      {"attribute": "price_usd", "value": 699.0, "unit": "USD", "raw_text": "$699", "evidence_field": "price_feed", "evidence_span": [0, 4]},
+      {"attribute": "touchscreen", "value": false, "unit": null, "raw_text": "non-touch display", "evidence_field": "spec_sheet", "evidence_span": [21, 38]}
+    ],
+    "L-ESCI": [
+      {"attribute": "ram_gb", "value": 16.0, "unit": "GB", "raw_text": "16GB RAM", "evidence_field": "title", "evidence_span": [0, 8]},
+      {"attribute": "storage_gb", "value": 512.0, "unit": "GB", "raw_text": "512GB SSD", "evidence_field": "title", "evidence_span": [10, 19]},
+      {"attribute": "touchscreen", "value": false, "unit": null, "raw_text": "non-touch display", "evidence_field": "title", "evidence_span": [21, 38]}
+    ]
+  }
+}
