@@ -39,7 +39,7 @@ from substituterank.evaluation.guard import FrozenSplitError, check_access, load
 from substituterank.evaluation.protocols import judged_lists, per_query_path, write_per_query
 from substituterank.evaluation.ranking import evaluate_ranking
 from substituterank.evaluation.run_baselines import JUDGED_VERSION, load_catalog, run_protocol
-from substituterank.inference.pipeline import SearchPipeline
+from substituterank.inference.pipeline import SearchPipeline, catalog_info
 from substituterank.retrieval.dense import DenseIndex, DownloadNotApproved, Encoder, ensure_model, model_dir, pool
 from substituterank.retrieval.manifests import write_manifest
 
@@ -100,9 +100,9 @@ class TrainData:
     judged: dict[str, dict[str, str]]    # query_id -> {product_id: ESCI label}, for masking
 
 
-def build_train_data(rows: pd.DataFrame, keys: list[tuple[str, str]], texts: list[str], t: dict[str, Any],
+def build_train_data(rows: pd.DataFrame, product_texts: Callable[[set[str]], dict[str, str]], t: dict[str, Any],
                      seed: int) -> TrainData:
-    """`rows`: judged US train-split pairs; product text from the CT-05 catalog (AD-14)."""
+    """`rows`: judged US train-split pairs; `product_texts` returns CT-05 texts for the sampled products (AD-14)."""
     weights = label_weights(t)
     pairs = sorted((q, p, weights[label]) for q, p, label in
                    rows[["query_id", "product_id", "esci_label"]].itertuples(index=False)
@@ -117,8 +117,18 @@ def build_train_data(rows: pd.DataFrame, keys: list[tuple[str, str]], texts: lis
     used_q, used_p = {q for q, _, _ in pairs}, {p for _, p, _ in pairs}
     queries = {q: text for q, text in rows[["query_id", "query"]].drop_duplicates("query_id").itertuples(index=False)
                if q in used_q}
-    products = {pid: text for (loc, pid), text in zip(keys, texts) if loc == "us" and pid in used_p}
+    products = product_texts(used_p)
     return TrainData(pairs, queries, products, {q: judged[q] for q in used_q})
+
+
+def load_product_texts(cfg: dict[str, Any], ids: set[str]) -> dict[str, str]:
+    """CT-05 texts of the given US products only, so training does not hold the whole catalog in memory."""
+    processed, _ = data_dirs(cfg)
+    version = catalog_info(processed)["serialization_version"]
+    table = pd.read_parquet(processed / f"products_serialized_{version}.parquet",
+                            columns=["product_locale", "product_id", "text"],
+                            filters=[("product_locale", "==", "us"), ("product_id", "in", sorted(ids))])
+    return dict(zip(table["product_id"], table["text"]))
 
 
 def _split_ids(manifest_path: Path, entry: dict[str, Any]) -> set[str]:
@@ -398,9 +408,8 @@ def _train_and_select(ctx: RunContext, cfg: dict[str, Any], t: dict[str, Any], b
                            filters=[("split", "==", "train")])
     rows["query_id"] = rows["query_id"].astype(str)
     rows = rows[rows["query_id"].isin(train_ids) & (rows["product_locale"] == "us")]
-    keys, texts, _ = load_catalog(cfg)
-    data = build_train_data(rows, keys, texts, t, seed)
-    del rows, keys, texts  # about 8 GB on the real catalog; reloaded for selection after training
+    data = build_train_data(rows, lambda ids: load_product_texts(cfg, ids), t, seed)
+    del rows  # only the sampled products' texts are read; the full catalog is loaded for selection only
     check_train_only(sorted(data.queries), manifest_path)
     freeze = t.get("challenge_freeze_manifest") or split_m["splits"]["challenge"].get("freeze_manifest")
     ctx.record["challenge_check"] = check_challenge(data.queries, Path(freeze) if freeze else None)
