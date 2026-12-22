@@ -264,7 +264,7 @@ def list_checkpoints(root: Path) -> list[Checkpoint]:
                   key=lambda c: c.step)
 
 
-def _save(root: Path, step: int, epoch_end: bool, model, tokenizer, state: dict[str, Any]) -> None:
+def save_checkpoint(root: Path, step: int, epoch_end: bool, model, tokenizer, state: dict[str, Any]) -> None:
     """Write to a temp folder, then rename, so a crash never leaves a half checkpoint (AD-21)."""
     tmp, final = root / f".tmp-step-{step:06d}", root / f"step-{step:06d}"
     shutil.rmtree(tmp, ignore_errors=True)
@@ -348,7 +348,7 @@ def train(base_dir: Path, data: TrainData, t: dict[str, Any], out_dir: Path, *, 
                              "scaler": scaler.state_dict() if amp else {}, "rng": torch.get_rng_state()}
                     if device.type == "cuda":
                         state["cuda_rng"] = torch.cuda.get_rng_state_all()
-                    _save(root, step, end, model, tokenizer, state)
+                    save_checkpoint(root, step, end, model, tokenizer, state)
     finally:
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         (Path(out_dir) / "curves.jsonl").write_text(

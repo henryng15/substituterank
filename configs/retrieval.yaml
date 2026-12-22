@@ -34,3 +34,9 @@ fusion:                                    # E03 story 3.5: system RRF fuses ret
   grid: [10, 30, 60, 100]                  # validation P-B grid for k; ties keep the earlier value
   selection_metric: recall@100
   selection_label_set: es                  # a key of benchmark.label_sets
+rerank:                                    # E04 story 1: system B4 = the RRF pool reranked by the teacher (rerank_teacher)
+  teacher_dir: null                        # CT-09 teacher folder, e.g. models/teacher-b4-deberta-v3-base-esci; null: stage absent
+  rerank_k: 20                             # top fused candidates reranked (CT-15: 10, 20, 50, 100); story 2 picks it on validation
+  deadline_ms: null                        # null: no deadline (evaluation); the served value is set in E07 (spine deferred)
+  batch_size: 32                           # teacher scoring batch
+  device: cpu                              # serving device

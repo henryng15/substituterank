@@ -1,0 +1,436 @@
+"""E04 teacher trainer: config check, training set, train loop with checkpoints and resume, CT-09 / CT-11.
+
+Story 1 proves this path on fixtures; story 2 runs it as a RunPod pod job (configs/jobs/teacher-pilot.yaml).
+Labels come only from `train` (INV-3) through the split guard; checkpoints are chosen on validation only (INV-2).
+
+Usage (device-agnostic; on a pod: --device cuda):
+  python -m substituterank.training.train_reranker --config configs/reranker.yaml [--device cpu|cuda]
+      [--experiments experiments] [--resume experiments/<run_id>] [--approved-by <owner>] [--tracker none]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import sys
+import time
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import torch
+from transformers import AutoTokenizer
+
+from substituterank.common.config import load_config
+from substituterank.common.hardware import probe
+from substituterank.common.run_record import RunContext
+from substituterank.common.seeding import seed_everything
+from substituterank.compute.guard import check_manifest_hashes
+from substituterank.data_processing.split import normalize_query, read_split_manifest
+from substituterank.evaluation.classification import classification_metrics
+from substituterank.evaluation.eval_data import EvalData, data_dirs
+from substituterank.evaluation.protocols import load_challenge_gold, per_query_path, write_per_query
+from substituterank.evaluation.ranking import evaluate_ranking
+from substituterank.models.cross_encoder import (
+    base_model,
+    batched,
+    compute_record,
+    encode,
+    linear_schedule,
+    load_pairs,
+    optimizer_step,
+    pa_lines,
+    resolve_device,
+    serialization_version,
+)
+from substituterank.models.multitask_ranker import (
+    LABEL_INDEX,
+    LABEL_ORDER,
+    MultiTaskRanker,
+    balanced_batches,
+    class_weights,
+    esci_loss,
+    query_batches,
+    rank_loss,
+    teacher_scores,
+    total_loss,
+    write_teacher_manifest,
+)
+from substituterank.retrieval.train_biencoder import (
+    META_FILE,
+    STATE_FILE,
+    Checkpoint,
+    list_checkpoints,
+    save_checkpoint,
+)
+
+CALLER = "teacher_trainer"
+SYSTEM_ID = "B4"
+CHECKPOINTS_DIR = "checkpoints"
+IMBALANCE_OPTIONS = ("ce", "inverse_frequency", "sqrt_inverse_frequency", "balanced_sampling", "focal")
+HEAD_NAMES = ("esci", "rank", "constraint")
+SELECTION_METRICS = ("ndcg@10", "macro_f1")
+REQUIRED = ["seed", "data_config", "evaluation_config", "models_dir", "compute.device", "compute.precision",
+            "model.artifact_id", "model.base_artifact_id", "model.model_id", "model.revision", "model.max_seq_len",
+            "heads", "parent_run_id", "serialization.fields", "gain_weights", "loss.imbalance", "loss.focal_gamma",
+            "loss.lambda_1", "loss.lambda_2", "train.rung", "train.version_column", "train.max_pairs",
+            "train.batch_size", "train.epochs", "train.max_steps", "train.lr", "train.weight_decay",
+            "train.warmup_ratio", "train.max_grad_norm", "train.eval_batch_size", "train.challenge_freeze_manifest",
+            "checkpoint.every_steps", "checkpoint.prune", "selection.enabled", "selection.metric"]
+
+
+class TeacherConfigError(ValueError):
+    """The reranker config misses a tunable or holds an invalid value; raised before any data or step."""
+
+
+def check_config(cfg: dict[str, Any]) -> dict[str, Any]:
+    """Every tunable must be in the config (AD-17); returns the config unchanged."""
+    for dotted in REQUIRED:
+        node: Any = cfg
+        for part in dotted.split("."):
+            if not isinstance(node, dict) or part not in node:
+                raise TeacherConfigError(f"config key {dotted} is missing (AD-17: tunables have no code default)")
+            node = node[part]
+    w = cfg["gain_weights"]
+    if not (isinstance(w, list) and len(w) == len(LABEL_ORDER) and all(isinstance(x, int | float) for x in w)):
+        raise TeacherConfigError(f"gain_weights needs four numbers in label order E, S, C, I; got {w!r}")
+    heads = cfg["heads"]
+    if not heads or len(set(heads)) != len(heads) or set(heads) - set(HEAD_NAMES):
+        raise TeacherConfigError(f"heads {heads!r}: a non-empty, duplicate-free subset of {list(HEAD_NAMES)}")
+    if len(heads) == len(HEAD_NAMES) and not cfg["parent_run_id"]:
+        raise TeacherConfigError("heads [esci, rank, constraint] need parent_run_id: the missing parent stage is "
+                                 "esci + rank (E04-REQ-09, never three heads at once)")
+    option = cfg["loss"]["imbalance"]
+    if option not in IMBALANCE_OPTIONS:
+        raise TeacherConfigError(f"loss.imbalance {option!r} is not one of {', '.join(IMBALANCE_OPTIONS)}")
+    if option == "balanced_sampling" and int(cfg["train"]["batch_size"]) % len(LABEL_ORDER):
+        raise TeacherConfigError("train.batch_size must be a multiple of 4 for balanced_sampling")
+    checks = {"compute.precision": (cfg["compute"]["precision"], ("fp32", "bf16")),
+              "selection.metric": (cfg["selection"]["metric"], SELECTION_METRICS),
+              "train.rung": (cfg["train"]["rung"], ("smoke", "pilot", "full")),
+              "train.version_column": (cfg["train"]["version_column"], ("small_version", "large_version"))}
+    for key, (value, allowed) in checks.items():
+        if value not in allowed:
+            raise TeacherConfigError(f"{key} {value!r} is not one of {', '.join(allowed)}")
+    return cfg
+
+
+def load_split(cfg: dict[str, Any], split: str, ledger: Path,
+               select: Callable[[pd.DataFrame], pd.DataFrame] | None = None) -> tuple[pd.DataFrame, EvalData]:
+    """Teacher rows of one split; a frozen split raises `FrozenSplitError` before any label is read (AD-7)."""
+    version = cfg["train"]["version_column"] if split == "train" else "small_version"  # validation reads P-A lists
+    return load_pairs(cfg, split, ledger, caller=CALLER, version_column=version, select=select)
+
+
+def exclude_challenge(rows: pd.DataFrame, freeze_manifest: Path | None) -> tuple[pd.DataFrame, int]:
+    """Drop rows whose (normalized query, product_id) is a CT-16 item candidate (INV-10); returns the count."""
+    if freeze_manifest is None:
+        return rows.reset_index(drop=True), 0
+    items, _ = load_challenge_gold(freeze_manifest)  # checks the freeze hash
+    banned = {(normalize_query(it["query"]), c["product_id"]) for it in items for c in it.get("candidates", [])}
+    hit = np.array([(normalize_query(q), p) in banned for q, p in zip(rows["query"], rows["product_id"])], dtype=bool)
+    return rows[~hit].reset_index(drop=True), int(hit.sum())
+
+
+def subsample_queries(rows: pd.DataFrame, max_pairs: int | None, seed: int) -> pd.DataFrame:
+    """Whole queries in seeded random order until `max_pairs` rows are reached (pilot rung)."""
+    if not max_pairs or len(rows) <= max_pairs:
+        return rows
+    sizes = rows.groupby("query_id").size()
+    order = sizes.index.to_numpy()[np.random.default_rng(seed).permutation(len(sizes))]
+    keep = order[:int(np.searchsorted(np.cumsum(sizes[order].to_numpy()), max_pairs)) + 1]
+    return rows[rows["query_id"].isin(set(keep))].reset_index(drop=True)
+
+
+def train_step(model: MultiTaskRanker, inputs: dict, query_ids: list[str], labels: list[str], cfg: dict[str, Any],
+               optimizer: Any, scheduler: Any, *, class_w: torch.Tensor | None = None, autocast: bool = False) -> float:
+    """One optimizer step on L_total (E04-REQ-07); returns the loss."""
+    loss_cfg = cfg["loss"]
+    with torch.autocast("cuda", dtype=torch.bfloat16, enabled=autocast):
+        out = model(**inputs)
+    logits = out["esci_logits"].float()
+    target = torch.tensor([LABEL_INDEX[label] for label in labels], device=logits.device)
+    l_esci = esci_loss(logits, target, loss_cfg["imbalance"], weight=class_w, gamma=float(loss_cfg["focal_gamma"]))
+    l_rank = rank_loss(out["rank"].float(), query_ids, labels) if out["rank"] is not None else None
+    loss = total_loss(cfg["heads"], lambda_1=float(loss_cfg["lambda_1"]), lambda_2=float(loss_cfg["lambda_2"]),
+                      l_esci=l_esci, l_rank=l_rank)
+    return optimizer_step(loss, model, optimizer, scheduler, float(cfg["train"]["max_grad_norm"]))
+
+
+def best_eval(evals: list[dict[str, Any]], metric: str) -> dict[str, Any] | None:
+    """Highest validation value; ties keep the earlier checkpoint."""
+    best = None
+    for e in evals:
+        if best is None or (e[metric] or 0.0) > (best[metric] or 0.0):
+            best = e
+    return best
+
+
+@dataclass
+class FitResult:
+    steps: int
+    losses: list[float]
+    seconds_per_step: float | None
+    checkpoints: list[Checkpoint]
+    evals: list[dict[str, Any]]
+    resumed_from_step: int | None
+    model: MultiTaskRanker
+    tokenizer: Any
+
+
+def fit(base: Path, rows: pd.DataFrame, cfg: dict[str, Any], out_dir: Path, *, device: torch.device,
+        manifest: dict[str, Any], validate: Callable[[MultiTaskRanker], dict[str, Any]] | None = None,
+        log: Callable[[str], None] | None = None) -> FitResult:
+    """Train; checkpoint every N steps, at each epoch end and at the last step; resume from the last checkpoint."""
+    t, ck = cfg["train"], cfg["checkpoint"]
+    seed, bs = int(cfg["seed"]), int(t["batch_size"])
+    root = Path(out_dir) / CHECKPOINTS_DIR
+    done = list_checkpoints(root)
+    seed_everything(seed)
+    model = MultiTaskRanker.load(done[-1].path) if done else MultiTaskRanker.from_base(base, cfg["heads"])
+    model = model.to(device).train()
+    tokenizer = AutoTokenizer.from_pretrained(str(base))
+    per_epoch = len(rows) // bs
+    if per_epoch < 1:
+        raise ValueError(f"{len(rows)} train pairs give no full batch of {bs}")
+    total = per_epoch * int(t["epochs"])
+    if t["max_steps"]:
+        total = min(total, int(t["max_steps"]))
+    optimizer = torch.optim.AdamW(model.parameters(), lr=float(t["lr"]), weight_decay=float(t["weight_decay"]))
+    scheduler = linear_schedule(optimizer, int(total * float(t["warmup_ratio"])), total)
+    amp = device.type == "cuda" and cfg["compute"]["precision"] == "bf16"
+    qids, labels = rows["query_id"].astype(str).tolist(), rows["esci_label"].tolist()
+    queries, texts = rows["query"].tolist(), rows["text"].tolist()
+    weights = class_weights(Counter(labels), cfg["loss"]["imbalance"])
+    class_w = torch.tensor(weights, dtype=torch.float32, device=device) if weights else None
+    step, epoch, start, losses, evals, resumed = 0, 0, 0, [], [], None
+    if done:
+        state = torch.load(done[-1].path / STATE_FILE, map_location="cpu", weights_only=True)
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        torch.set_rng_state(state["rng"])
+        if device.type == "cuda" and "cuda_rng" in state:
+            torch.cuda.set_rng_state_all(state["cuda_rng"])
+        step, epoch, start, losses, evals = (state["step"], state["epoch"], state["batch"], list(state["losses"]),
+                                             list(state["evals"]))
+        resumed = step
+        if log:
+            log(f"resumed_from_step: {resumed}")
+    every, times, metric = int(ck["every_steps"]), [], cfg["selection"]["metric"]
+    try:
+        for ep in range(epoch, int(t["epochs"])):
+            if step >= total:
+                break
+            rng = np.random.default_rng([seed, ep])  # data position = (epoch, batch), so resume replays it
+            batches = (balanced_batches(labels, bs, rng, per_epoch) if cfg["loss"]["imbalance"] == "balanced_sampling"
+                       else query_batches(qids, bs, rng))
+            for b in range(start if ep == epoch else 0, per_epoch):
+                idx = batches[b]
+                t0 = time.perf_counter()
+                inputs = encode(tokenizer, [queries[i] for i in idx], [texts[i] for i in idx],
+                                int(cfg["model"]["max_seq_len"]), device)
+                losses.append(train_step(model, inputs, [qids[i] for i in idx], [labels[i] for i in idx], cfg,
+                                         optimizer, scheduler, class_w=class_w, autocast=amp))
+                times.append(time.perf_counter() - t0)
+                step += 1
+                end, last = b == per_epoch - 1, step == total
+                if log and (step % 50 == 0 or step <= 5):
+                    log(f"step {step}/{total} loss {losses[-1]:.4f} {np.mean(times):.3f} s/step")
+                if step % every == 0 or end or last:
+                    if validate is not None:
+                        evals.append({"step": step, **validate(model)})
+                        if log:
+                            log(f"step {step} validation {evals[-1]}")
+                    state = {"step": step, "epoch": ep + 1 if end else ep, "batch": 0 if end else b + 1,
+                             "losses": losses, "evals": evals, "optimizer": optimizer.state_dict(),
+                             "scheduler": scheduler.state_dict(), "rng": torch.get_rng_state()}
+                    if device.type == "cuda":
+                        state["cuda_rng"] = torch.cuda.get_rng_state_all()
+                    save_checkpoint(root, step, end, model, tokenizer, state)
+                    write_teacher_manifest(root / f"step-{step:06d}", model, {**manifest, "step": step})
+                    if ck["prune"]:
+                        best = best_eval(evals, metric)
+                        keep = {step, best["step"] if best else step}
+                        for c in list_checkpoints(root):
+                            if c.step not in keep:
+                                shutil.rmtree(c.path)
+                if last:
+                    break
+    finally:
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        curves = [{"step": i + 1, "loss": v} for i, v in enumerate(losses)]
+        (Path(out_dir) / "curves.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [*curves, *evals]))
+    return FitResult(step, losses, round(float(np.mean(times)), 6) if times else None, list_checkpoints(root), evals,
+                     resumed, model, tokenizer)
+
+
+def evaluate_teacher(model: MultiTaskRanker, tokenizer: Any, rows: pd.DataFrame, data: EvalData,
+                     cfg: dict[str, Any], eval_cfg: dict[str, Any], device: torch.device) -> tuple[dict, list[dict]]:
+    """Validation P-A nDCG@10 and Macro-F1 over the same judged rows; CT-12 lines carry `esci_probs`."""
+    amp = device.type == "cuda" and cfg["compute"]["precision"] == "bf16"
+
+    def outputs(inputs: dict) -> torch.Tensor:
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+            probs, rank = model.predict(inputs)
+        return probs if rank is None else torch.cat([probs, rank[:, None]], 1)
+
+    out = batched(outputs, model, tokenizer, rows["query"].tolist(), rows["text"].tolist(),
+                  int(cfg["model"]["max_seq_len"]), int(cfg["train"]["eval_batch_size"]), device)
+    probs, rank = out[:, :4], (out[:, 4] if model.rank is not None else None)
+    lines, judged = pa_lines(rows, teacher_scores(probs, rank, cfg["gain_weights"]), data, SYSTEM_ID)
+    probs_of = {(q, p): [round(float(x), 6) for x in pr]
+                for q, p, pr in zip(rows["query_id"], rows["product_id"], probs)}
+    for line in lines:
+        for item in line["ranked"]:
+            item["esci_probs"] = probs_of[(line["query_id"], item["product_id"])]
+    pred = [LABEL_ORDER[i] for i in probs.argmax(1)]
+    metrics = {"ndcg@10": evaluate_ranking(lines, judged, eval_cfg)["metrics"]["ndcg@10"],
+               "macro_f1": classification_metrics(rows["esci_label"].tolist(), pred)["macro_f1"]}
+    return metrics, lines
+
+
+def _log(ctx: RunContext, message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
+    ctx.log(message)
+
+
+def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platform: str | None = None,
+          approved_by: str | None = None, resume: Path | None = None, tracker: str | None = None,
+          argv: list[str] | None = None) -> Path:
+    """One teacher run end to end; a CT-11 record is written whatever the outcome (E04-REQ-18)."""
+    cfg = load_config(cfg_path)
+    for key, value in (("device", device), ("platform", platform)):
+        if value:
+            cfg["compute"][key] = value  # the resolved config is hashed into the record
+    check_config(cfg)
+    t, m, sel = cfg["train"], cfg["model"], cfg["selection"]
+    models_dir = Path(cfg["models_dir"])
+    base = base_model(cfg, models_dir, approved_by)
+    seed = int(cfg["seed"])
+    seed_everything(seed)
+    if cfg["compute"].get("num_threads"):
+        torch.set_num_threads(int(cfg["compute"]["num_threads"]))
+    dev = resolve_device(cfg["compute"]["device"])
+    eval_cfg = load_config(cfg["evaluation_config"])
+    ledger = Path(eval_cfg["frozen_ledger"])
+    ctx = RunContext.start(experiments_root=experiments, capability="reranker",
+                           name=f"teacher-{'-'.join(cfg['heads'])}-{t['rung']}", seed=seed, config=cfg,
+                           config_file=str(cfg_path), tracker=tracker or cfg.get("tracker", "none"), hardware=probe(),
+                           command=[sys.executable, "-m", __name__, *(argv or [])])
+    if resume:
+        ctx.run_dir = Path(resume)
+        ctx.record["run_id"] = ctx.run_dir.name
+    ctx.record.update(rung=t["rung"], heads=cfg["heads"], imbalance=cfg["loss"]["imbalance"],
+                      lambda_1=cfg["loss"]["lambda_1"], lambda_2=cfg["loss"]["lambda_2"],
+                      gain_weights=cfg["gain_weights"], base_checkpoint_revision=m["revision"],
+                      parent_run_id=cfg["parent_run_id"], splits_read=["train"], device=str(dev))
+    t0 = time.monotonic()
+    try:
+        freeze = (t["challenge_freeze_manifest"]
+                  or read_split_manifest(data_dirs(cfg)[1])["splits"]["challenge"].get("freeze_manifest"))
+        counted: dict[str, int] = {}
+
+        def select(labelled: pd.DataFrame) -> pd.DataFrame:  # before any product text is read
+            kept, counted["excluded"] = exclude_challenge(labelled, Path(freeze) if freeze else None)
+            return subsample_queries(kept, t["max_pairs"], seed)
+
+        rows, data = load_split(cfg, "train", ledger, select=select)
+        excluded = counted["excluded"]
+        ctx.record.update(split_manifest_sha256=data.split_manifest_sha256, n_train_pairs=len(rows),
+                          n_train_queries=int(rows["query_id"].nunique()), challenge_excluded_pairs=excluded,
+                          challenge_freeze_manifest=str(freeze) if freeze else None,
+                          class_counts=dict(Counter(rows["esci_label"])))
+        _log(ctx, f"{len(rows)} train pairs from {ctx.record['n_train_queries']} queries on {dev}; "
+                  f"{excluded} challenge pairs excluded")
+        upload_manifest = os.environ.get("SR_UPLOAD_MANIFEST")
+        if upload_manifest:  # on a pod, stop before step 1 if any uploaded file differs from its hash
+            check_manifest_hashes(Path(upload_manifest), root=Path.cwd())
+            ctx.record["upload_manifest_checked"] = upload_manifest
+        tokenizer = AutoTokenizer.from_pretrained(str(base))
+        validate = None
+        if sel["enabled"]:
+            val_rows, val_data = load_split(cfg, "validation", ledger)
+            ctx.record.update(splits_read=["train", "validation"], n_validation_pairs=len(val_rows),
+                              n_validation_queries=len(val_data.query_ids))
+            def validate(model: MultiTaskRanker) -> dict[str, Any]:
+                return evaluate_teacher(model, tokenizer, val_rows, val_data, cfg, eval_cfg, dev)[0]
+        manifest = {"artifact_id": m["artifact_id"], "base_checkpoint": {"model_id": m["model_id"],
+                                                                         "revision": m["revision"]},
+                    "run_id": ctx.record["run_id"], "split_manifest_sha256": data.split_manifest_sha256,
+                    "serialization_version": serialization_version(cfg),
+                    "serialization_fields": list(cfg["serialization"]["fields"]), "max_seq_len": int(m["max_seq_len"]),
+                    "gain_weights": cfg["gain_weights"], "imbalance": cfg["loss"]["imbalance"],
+                    "download_approved_by": approved_by or (cfg.get("downloads") or {}).get("approved_by")}
+        result = fit(base, rows, cfg, ctx.run_dir, device=dev, manifest=manifest, validate=validate,
+                     log=lambda msg: _log(ctx, msg))
+        ctx.record.update(seconds_per_step=result.seconds_per_step, n_steps=result.steps,
+                          resumed_from_step=result.resumed_from_step, curves_file=str(ctx.run_dir / "curves.jsonl"),
+                          first_loss=result.losses[0], final_loss=result.losses[-1])
+        if not sel["enabled"]:
+            ctx.record.update(selected_checkpoint=None,
+                              selection_reason="selection.enabled: false (smoke rung, TRAINING_PLAN §8.1)")
+            return _finish(ctx, cfg, dev, t0, "success", {"losses": result.losses})
+        best = best_eval(result.evals, sel["metric"])
+        assert best is not None
+        chosen = Path(ctx.run_dir) / CHECKPOINTS_DIR / f"step-{best['step']:06d}"
+        reason = (f"max validation P-A {sel['metric']} over {len(result.evals)} checkpoints "
+                  f"(step-{best['step']:06d}, {best[sel['metric']] or 0.0:.6f})")
+        art = models_dir / m["artifact_id"]
+        shutil.rmtree(art, ignore_errors=True)
+        art.mkdir(parents=True)
+        for f in chosen.iterdir():
+            if f.name not in (STATE_FILE, META_FILE, "MANIFEST.json"):
+                shutil.copy2(f, art / f.name)
+        model = MultiTaskRanker.load(chosen).to(dev)
+        metrics, lines = evaluate_teacher(model, tokenizer, val_rows, val_data, cfg, eval_cfg, dev)
+        art_manifest = write_teacher_manifest(art, model, {**manifest, "selected_step": best["step"],
+                                                           "selection_reason": reason})
+        pq = write_per_query(per_query_path(ctx.run_dir, "P-A", "validation"), lines)
+        first = result.evals[0][sel["metric"]] or 0.0
+        ctx.record.update(selected_checkpoint=f"{m['artifact_id']}@step-{best['step']:06d}", selection_reason=reason,
+                          validation_metrics={f"step-{e['step']:06d}": e for e in result.evals},
+                          per_query_outputs=str(pq), model_dir=str(art), model_artifact_id=m["artifact_id"])
+        outcome = "improved" if (best[sel["metric"]] or 0.0) > first else "flat"
+        return _finish(ctx, cfg, dev, t0, outcome, {"validation_pa": metrics, "model_manifest": art_manifest})
+    except BaseException as exc:  # a killed run still leaves a record
+        _log(ctx, f"failed: {exc!r}")
+        _finish(ctx, cfg, dev, t0, "failed")
+        raise
+
+
+def _finish(ctx: RunContext, cfg: dict[str, Any], dev: torch.device, t0: float, outcome: str,
+            metrics: dict | None = None) -> Path:
+    ctx.run_dir.mkdir(parents=True, exist_ok=True)
+    ctx.record["compute"] = compute_record(cfg, dev, time.monotonic() - t0, cfg["compute"].get("approved_by"))
+    return ctx.finish(outcome=outcome, metrics=metrics)
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--config", type=Path, default=Path("configs/reranker.yaml"))
+    parser.add_argument("--experiments", type=Path, default=Path("experiments"))
+    parser.add_argument("--device", default=None, help="cpu, cuda or auto (default: compute.device)")
+    parser.add_argument("--platform", default=None, help="local or runpod (default: compute.platform)")
+    parser.add_argument("--resume", type=Path, default=None, help="run folder whose last checkpoint to resume")
+    parser.add_argument("--approved-by", default=None, help="owner approval of the base download (INV-24)")
+    parser.add_argument("--tracker", default=None)
+    args = parser.parse_args(argv)
+    try:
+        path = train(args.config, args.experiments, device=args.device, platform=args.platform,
+                     approved_by=args.approved_by, resume=args.resume, tracker=args.tracker, argv=argv)
+    except (PermissionError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(f"run record: {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

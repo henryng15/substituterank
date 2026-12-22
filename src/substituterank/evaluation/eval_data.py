@@ -35,12 +35,15 @@ def data_dirs(cfg: dict[str, Any]) -> tuple[Path, Path]:
     return processed, Path(data_cfg.get("splits_dir", processed / "splits")) / "MANIFEST.json"
 
 
-def load_eval_data(cfg: dict[str, Any], split: str, ledger: Path) -> EvalData:
-    """Split IDs through the guard; labels from official-train rows only, so no test label is read."""
-    if split not in LABEL_LOADABLE:
+def load_eval_data(cfg: dict[str, Any], split: str, ledger: Path, *, caller: str = "evaluator") -> EvalData:
+    """Split IDs through the guard; labels from official-train rows only, so no test label is read.
+
+    A trainer passes its own `caller`, so a frozen split raises `FrozenSplitError` before any label is read.
+    """
+    if split not in LABEL_LOADABLE and caller == "evaluator":
         raise ValueError(f"S1 evaluates train/validation only, not {split} (INV-3)")
     processed, manifest_path = data_dirs(cfg)
-    qids = load_split_ids(manifest_path, split, caller="evaluator", ledger=ledger)
+    qids = load_split_ids(manifest_path, split, caller=caller, ledger=ledger)
     rows = pd.read_parquet(processed / "examples.parquet",
                            columns=["query_id", "query", "product_id", "product_locale", "esci_label",
                                     "small_version", "large_version", "split"],

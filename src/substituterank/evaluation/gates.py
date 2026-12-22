@@ -10,7 +10,7 @@ from typing import Any
 
 GATED_FIELDS = ["seed", "split_manifest_sha256"]
 NON_VALIDATION_SPLITS = {"train", "test", "test_official", "test_unseen_product", "challenge"}
-BOUNDARY_PACKAGES = ["evaluation", "retrieval", "inference"]
+BOUNDARY_PACKAGES = ["evaluation", "retrieval", "inference", "models", "training"]
 
 
 class RunRecordGateError(ValueError):

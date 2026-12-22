@@ -1,0 +1,41 @@
+# Pod job: E04 teacher pilot rung (story 2), ESCI head alone (TRAINING_PLAN §5.4 step 1), run through the
+# E03 story 3.2 guardrails (D-022, D-024). NOT launched by story 1.
+# Before launch: download the base under D-024, run the CPU smoke (configs/reranker_smoke.yaml) and set
+# pilot_run to its run folder; its measured seconds/step is the pre-estimate source (E04-REQ-29).
+# Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-pilot.yaml
+name: teacher-pilot
+pilot_run: null                     # experiments/<run_id> of the teacher CPU smoke (required by the launcher)
+steps: 2000                         # ~64,000 pairs (whole queries) / batch 32 x 1 epoch
+seed: 13
+timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+command: >-
+  set -euo pipefail; mkdir -p experiments;
+  export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+  date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+  bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+  . .venv-pod/bin/activate;
+  date -u +%FT%TZ | sed 's/^/cpu checks start /' | tee -a experiments/pod-timeline.log;
+  python -m pytest -q -p no:cacheprovider tests/training/test_teacher_smoke.py tests/unit/test_teacher_losses.py
+  2>&1 | tee experiments/teacher-checks.log;
+  date -u +%FT%TZ | sed 's/^/training start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.training.train_reranker --config configs/reranker.yaml
+  --device cuda --platform runpod --tracker none;
+  rm -rf experiments/*-reranker-teacher-*/checkpoints;
+  date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+outputs:                            # the selected checkpoint is copied to models/<artifact_id>; raw checkpoints stay on the pod
+  - experiments
+  - models/teacher-b4-deberta-v3-base-esci
+upload:
+  - data/processed/data_quality.json
+  - data/processed/products.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/deberta-v3-base-pretrained/config.json
+  - models/deberta-v3-base-pretrained/tokenizer_config.json
+  - models/deberta-v3-base-pretrained/spm.model
+  - models/deberta-v3-base-pretrained/pytorch_model.bin

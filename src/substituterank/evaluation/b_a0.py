@@ -33,11 +33,12 @@ from substituterank.common.config import load_config
 from substituterank.common.hardware import probe
 from substituterank.common.run_record import RunContext
 from substituterank.common.seeding import seed_everything
-from substituterank.data_processing.serialize import SERIALIZATION_VERSIONS, serialize_product
-from substituterank.evaluation.eval_data import EvalData, data_dirs, load_eval_data
-from substituterank.evaluation.protocols import judged_lists, per_query_path, run_pa, write_per_query
+from substituterank.evaluation.eval_data import EvalData
+from substituterank.evaluation.protocols import per_query_path, write_per_query
 from substituterank.evaluation.ranking import OFFICIAL_GAINS, evaluate_ranking
 from substituterank.evaluation.report import build_report
+from substituterank.models import cross_encoder as ce
+from substituterank.models.cross_encoder import base_model, encode, load_pairs, resolve_device, serialization_version
 from substituterank.retrieval.manifests import read_manifest, sha256_file, write_manifest
 
 SYSTEM_ID = "B-A0"
@@ -64,110 +65,21 @@ def check_compute(cfg: dict[str, Any], approved_by: str | None) -> str:
     return who
 
 
-def base_model(cfg: dict[str, Any], models_dir: Path, approved_by: str | None) -> Path:
-    """Local MiniLM checkpoint; a missing one is downloaded only with owner approval (INV-24)."""
-    m = cfg["model"]
-    target = Path(m["model_dir"]) if m.get("model_dir") else Path(models_dir) / m["base_artifact_id"]
-    if (target / "config.json").is_file():
-        return target
-    from substituterank.retrieval.dense import ensure_model  # imports faiss: only when a download is due
-
-    spec = {"model_id": m["model_id"], "revision": m["revision"], "model_dir": m.get("model_dir"),
-            "artifact_id": m["base_artifact_id"]}
-    return ensure_model(spec, Path(models_dir), approved_by or (cfg.get("downloads") or {}).get("approved_by"))
-
-
-def serialization_version(cfg: dict[str, Any]) -> str:
-    """CT-05 version of the title-only variant, e.g. `v1-title`."""
-    version = (load_config(cfg["data_config"]).get("serialization") or {}).get("version", "v1")
-    return f"{version}-{'+'.join(cfg['serialization']['fields'])}"
-
-
-def load_pairs(cfg: dict[str, Any], split: str, ledger: Path) -> tuple[pd.DataFrame, EvalData]:
-    """Reduced-version US pairs of one split with the gain target and the CT-05 title-only product text."""
-    data = load_eval_data(cfg, split, ledger)
-    rows = data.judgments
-    rows = rows[(rows["small_version"] == 1) & (rows["product_locale"] == "us")].reset_index(drop=True)
-    processed, _ = data_dirs(cfg)
-    version = (load_config(cfg["data_config"]).get("serialization") or {}).get("version", "v1")
-    fields = cfg["serialization"]["fields"]
-    columns = [SERIALIZATION_VERSIONS[version]["columns"][f][1] for f in fields]
-    products = pd.read_parquet(processed / "products.parquet", columns=["product_locale", "product_id", *columns])
-    products = products[(products["product_locale"] == "us") & products["product_id"].isin(set(rows["product_id"]))]
-    text = {p["product_id"]: serialize_product(p, version=version, fields=fields).text
-            for p in products.to_dict("records")}
-    rows = rows.assign(text=rows["product_id"].map(text), gain=rows["esci_label"].map(OFFICIAL_GAINS))
-    missing = rows.loc[rows["text"].isna(), "product_id"].unique().tolist()
-    if missing:
-        raise ValueError(f"{split}: no CT-03 product for {missing[:5]}")
-    return rows, data
-
-
-def resolve_device(name: str | None) -> torch.device:
-    if name in (None, "auto"):
-        name = "cuda" if torch.cuda.is_available() else "cpu"
-    if name.startswith("cuda") and not torch.cuda.is_available():
-        raise RuntimeError(f"device {name} requested but no CUDA device is visible")
-    return torch.device(name)
-
-
-def encode(tokenizer: Any, queries: list[str], texts: list[str], max_len: int, device: torch.device) -> dict:
-    batch = tokenizer(queries, texts, padding=True, truncation=True, max_length=max_len, return_tensors="pt")
-    return {k: v.to(device) for k, v in batch.items()}
-
-
 def train_step(model: Any, inputs: dict, labels: torch.Tensor, optimizer: Any, scheduler: Any,
                max_grad_norm: float) -> float:
     loss = torch.nn.functional.mse_loss(model(**inputs).logits.squeeze(-1), labels)
-    loss.backward()
-    torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm)
-    optimizer.step()
-    scheduler.step()
-    optimizer.zero_grad()
-    return float(loss.item())
+    return ce.optimizer_step(loss, model, optimizer, scheduler, max_grad_norm)
 
 
-@torch.inference_mode()
 def score_pairs(model: Any, tokenizer: Any, rows: pd.DataFrame, max_len: int, batch_size: int,
                 device: torch.device) -> np.ndarray:
     """One logit per row, batched by similar length."""
-    was_training = model.training
-    model.eval()
-    queries, texts = rows["query"].tolist(), rows["text"].tolist()
-    order = np.argsort([-(len(q) + len(t)) for q, t in zip(queries, texts)], kind="stable")
-    out = np.empty(len(rows), dtype=np.float64)
-    for start in range(0, len(rows), batch_size):
-        idx = order[start:start + batch_size]
-        inputs = encode(tokenizer, [queries[i] for i in idx], [texts[i] for i in idx], max_len, device)
-        out[idx] = model(**inputs).logits.squeeze(-1).float().cpu().numpy()
-    model.train(was_training)
-    return out
+    return ce.batched(lambda x: model(**x).logits.squeeze(-1), model, tokenizer, rows["query"].tolist(),
+                      rows["text"].tolist(), max_len, batch_size, device)
 
 
 def pa_lines(rows: pd.DataFrame, scores: np.ndarray, data: EvalData) -> tuple[list[dict], dict]:
-    """CT-12 P-A lines over the judged reduced lists, ranked by score (ties by product ID)."""
-    score_of = {(q, p): float(s) for q, p, s in zip(rows["query_id"], rows["product_id"], scores)}
-    judged = judged_lists(data.judgments, data.query_ids, "small_version")
-
-    def rank_fn(q: str, cands: list[str]) -> list[dict[str, Any]]:
-        items = [{"product_id": p, "product_locale": "us", "score": score_of[(q, p)]} for p in cands]
-        return sorted(items, key=lambda it: (-it["score"], it["product_id"]))
-
-    return run_pa(judged, SYSTEM_ID, rank_fn), judged
-
-
-def _compute_record(cfg: dict[str, Any], device: torch.device, seconds: float, approved_by: str) -> dict[str, Any]:
-    """Platform, GPU and cost fields (D-022, D-023); RunPod adds the BUILD_PLAN §3.1 cost fields."""
-    c = cfg.get("compute") or {}
-    gpu = torch.cuda.get_device_name(device) if device.type == "cuda" else None
-    hours = round(seconds / 3600, 4)
-    out: dict[str, Any] = {"provider": c.get("platform", "local"), "device": str(device), "gpu_type": gpu,
-                           "gpu_hours": hours if gpu else 0.0, "approved_by": approved_by}
-    if out["provider"] == "runpod":
-        price = c.get("hourly_price_usd")
-        out.update(pod_hours=hours, hourly_price_usd=price, cost_usd=round(hours * price, 4) if price else None,
-                   pre_estimate_usd=c.get("pre_estimate_usd"), pod_terminated=None, volume_deleted=None)
-    return out
+    return ce.pa_lines(rows, scores, data, SYSTEM_ID)
 
 
 def _model_manifest(cfg: dict[str, Any], out_dir: Path, run_id: str, split_hash: str, step: int,
@@ -226,8 +138,7 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, appro
         warmup = int(tcfg["warmup_steps"])
         optimizer = torch.optim.AdamW(model.parameters(), lr=float(tcfg["lr"]),
                                       weight_decay=float(tcfg["weight_decay"]))
-        scheduler = torch.optim.lr_scheduler.LambdaLR(  # WarmupLinear, as in sentence-transformers fit
-            optimizer, lambda s: s / max(1, warmup) if s < warmup else max(0.0, (total - s) / max(1, total - warmup)))
+        scheduler = ce.linear_schedule(optimizer, warmup, total)
         rng = np.random.default_rng(seed)
         queries, texts = rows["query"].tolist(), rows["text"].tolist()
         labels = torch.tensor(rows["gain"].to_numpy(), dtype=torch.float32)
@@ -286,7 +197,7 @@ def _finish(ctx: RunContext, cfg: dict[str, Any], dev: torch.device, t0: float, 
     curves_file = ctx.run_dir / "curves.jsonl"
     curves_file.write_text("".join(json.dumps(c) + "\n" for c in curves))
     ctx.record.update(curves_file=str(curves_file),
-                      compute=_compute_record(cfg, dev, time.monotonic() - t0, approved_by))
+                      compute=ce.compute_record(cfg, dev, time.monotonic() - t0, approved_by))
     return ctx.finish(outcome=outcome, metrics=metrics)
 
 

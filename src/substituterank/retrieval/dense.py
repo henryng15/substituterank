@@ -41,7 +41,7 @@ def ensure_model(dense: dict[str, Any], models_dir: Path, approved_by: str | Non
     from huggingface_hub import snapshot_download
 
     snapshot_download(repo_id=dense["model_id"], revision=dense["revision"], local_dir=str(target),
-                      allow_patterns=DOWNLOAD_PATTERNS)
+                      allow_patterns=dense.get("allow_patterns") or DOWNLOAD_PATTERNS)
     return target
 
 

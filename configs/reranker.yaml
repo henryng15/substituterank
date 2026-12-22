@@ -1,0 +1,55 @@
+# E04 teacher (multi-task cross-encoder, TRAINING_PLAN §5). Every tunable lives here (AD-17) and the resolved
+# config is hashed into the run record. Values are TRAINING_PLAN §8 pilot starts, not tuned values; story 2
+# chooses them on validation only (INV-2). This file is the pilot rung: ESCI head alone, the first training stage.
+seed: 13
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+models_dir: models                       # git-ignored; the selected checkpoint goes to models/<artifact_id>/
+tracker: none
+downloads:
+  approved_by: null                      # INV-24: owner approval of the base download (or --approved-by)
+compute:
+  approved_by: null                      # recorded in the run record; pod runs are gated by compute/runpod.py
+  platform: local                        # local | runpod
+  device: auto                           # auto | cpu | cuda (or --device)
+  precision: bf16                        # fp32 | bf16; bf16 autocast on CUDA only, CPU always runs fp32
+  num_threads: null                      # CPU threads; null = torch default
+  hourly_price_usd: null                 # RunPod only (D-022), for cost_usd in the run record
+  pre_estimate_usd: null                 # RunPod only: the estimate approved before renting
+model:
+  artifact_id: teacher-b4-deberta-v3-base-esci
+  base_artifact_id: deberta-v3-base-pretrained
+  model_id: microsoft/deberta-v3-base
+  revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3   # main (2022-09-22), read from the Hub API on 2026-12-22
+  model_dir: null                        # null: models/<base_artifact_id>/ (downloaded once with approval)
+  download_patterns: [config.json, tokenizer_config.json, spm.model, pytorch_model.bin]   # the repo has no safetensors
+  max_seq_len: 256                       # TRAINING_PLAN §8: 256-512
+heads: [esci]                            # esci | esci + rank | (story 3) + constraint; never three at once
+parent_run_id: null                      # required when three heads are enabled (E04-REQ-09)
+serialization:
+  fields: [title, brand, color, features, description]   # CT-05 full text; title-only is the story 2 ablation
+gain_weights: [1.0, 0.1, 0.01, 0.0]      # Σ wₖ·pₖ score when the ranking head is off (E, S, C, I)
+loss:
+  imbalance: ce                          # ce | inverse_frequency | sqrt_inverse_frequency | balanced_sampling | focal
+  focal_gamma: 2.0                       # used by focal only
+  lambda_1: 0.0                          # L_constraint weight (story 3)
+  lambda_2: 1.0                          # L_rank weight, used when the rank head is on
+train:
+  rung: pilot                            # smoke | pilot | full (TRAINING_PLAN §8.1)
+  version_column: small_version          # small_version (reduced, Task 1) | large_version
+  max_pairs: 64000                       # pilot range 50,000-100,000, whole queries kept; null = every train pair
+  batch_size: 32                         # effective batch 16-64 (TRAINING_PLAN §8)
+  epochs: 1
+  max_steps: null                        # null: the whole schedule
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  eval_batch_size: 128
+  challenge_freeze_manifest: null        # null: the CT-04 challenge pointer; INV-10 exclusion
+checkpoint:
+  every_steps: 500                       # N (AD-21); also at each epoch end and the last step
+  prune: true                            # keep only the best and the last checkpoint (~2.2 GB each)
+selection:
+  enabled: true                          # false: smoke rung, no validation pass (measures seconds/step)
+  metric: ndcg@10                        # ndcg@10 (validation P-A) | macro_f1 (same rows)
