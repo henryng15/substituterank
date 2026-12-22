@@ -1,0 +1,5 @@
+2026-12-22T14:01:35Z RRF k=10 validation P-B recall@100=0.5439138339399936
+2026-12-22T14:09:10Z RRF k=30 validation P-B recall@100=0.543922207466253
+2026-12-22T14:16:28Z RRF k=60 validation P-B recall@100=0.543922207466253
+2026-12-22T14:23:41Z RRF k=100 validation P-B recall@100=0.543922207466253
+WARNING tracker mirror failed: ModuleNotFoundError: No module named 'mlflow'

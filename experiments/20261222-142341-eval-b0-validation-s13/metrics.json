@@ -1,0 +1,88 @@
+{
+  "P-A/e": {
+    "duplicate_ids": 0,
+    "excluded_no_relevant": 5378,
+    "excluded_no_substitute": 5651,
+    "map": 0.640757425242621,
+    "mrr": 0.7550434491469966,
+    "n_failed": 0,
+    "n_queries": 7464,
+    "ndcg@10": 0.6968150360268339,
+    "ndcg@20": 0.7898782556583612,
+    "recall@10": 0.6659655036845137,
+    "recall@100": 1.0,
+    "recall@50": 0.9991070877384396,
+    "relevant_labels": [
+      "E"
+    ],
+    "substitute_precision@10": 0.09013933547695605,
+    "substitute_recall@10": 0.4975679367403614,
+    "suitable@10": 0.0,
+    "suitable_null": 2086
+  },
+  "P-A/es": {
+    "duplicate_ids": 0,
+    "excluded_no_relevant": 5378,
+    "excluded_no_substitute": 5651,
+    "map": 0.8560852536262552,
+    "mrr": 0.9098884855955806,
+    "n_failed": 0,
+    "n_queries": 7464,
+    "ndcg@10": 0.6968150360268339,
+    "ndcg@20": 0.7898782556583612,
+    "recall@10": 0.585589903223755,
+    "recall@100": 1.0,
+    "recall@50": 0.9990183180939153,
+    "relevant_labels": [
+      "E",
+      "S"
+    ],
+    "substitute_precision@10": 0.09013933547695605,
+    "substitute_recall@10": 0.4975679367403614,
+    "suitable@10": 0.0,
+    "suitable_null": 2086
+  },
+  "P-B/e": {
+    "duplicate_ids": 0,
+    "excluded_no_relevant": 0,
+    "excluded_no_substitute": 3108,
+    "map": 0.27074365878622586,
+    "mrr": 0.47343667593868555,
+    "n_failed": 0,
+    "n_queries": 7464,
+    "ndcg@10": 0.32715734413534087,
+    "ndcg@20": 0.3341620152400621,
+    "recall@10": 0.2594279822243738,
+    "recall@100": 0.5470327437472758,
+    "recall@50": 0.4669085897921616,
+    "relevant_labels": [
+      "E"
+    ],
+    "substitute_precision@10": 0.02916666666666667,
+    "substitute_recall@10": 0.07508784018698206,
+    "suitable@10": null,
+    "suitable_null": 7464
+  },
+  "P-B/es": {
+    "duplicate_ids": 0,
+    "excluded_no_relevant": 0,
+    "excluded_no_substitute": 3108,
+    "map": 0.2301258655511896,
+    "mrr": 0.5010391147348543,
+    "n_failed": 0,
+    "n_queries": 7464,
+    "ndcg@10": 0.32715734413534087,
+    "ndcg@20": 0.3341620152400621,
+    "recall@10": 0.19155828892852908,
+    "recall@100": 0.4738504460394247,
+    "recall@50": 0.39243320471123405,
+    "relevant_labels": [
+      "E",
+      "S"
+    ],
+    "substitute_precision@10": 0.02916666666666667,
+    "substitute_recall@10": 0.07508784018698206,
+    "suitable@10": null,
+    "suitable_null": 7464
+  }
+}

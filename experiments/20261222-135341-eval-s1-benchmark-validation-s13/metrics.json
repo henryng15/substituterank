@@ -1,0 +1,3200 @@
+{
+  "P-A/e": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.044109722652048294,
+        "ci95_low": 0.028215643997134127,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.036139171387342385,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.7868064578072158,
+              "query_id": "2190"
+            },
+            {
+              "delta": -0.6797388716831465,
+              "query_id": "58971"
+            },
+            {
+              "delta": -0.5964855246185464,
+              "query_id": "53801"
+            },
+            {
+              "delta": -0.5784152106161786,
+              "query_id": "71240"
+            },
+            {
+              "delta": -0.5651884323391756,
+              "query_id": "105415"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "114019"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "5626"
+            },
+            {
+              "delta": 0.9130773846744922,
+              "query_id": "70859"
+            },
+            {
+              "delta": 0.7675804679843039,
+              "query_id": "104713"
+            },
+            {
+              "delta": 0.6814618877628441,
+              "query_id": "35618"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.6968150360268339,
+            "B1": 0.7329542074141763
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.724671170473849,
+            0.7417465219378977
+          ],
+          "ci95_b": [
+            0.6874252045695454,
+            0.7061847891893888
+          ],
+          "ci95_high": 0.044109722652048294,
+          "ci95_low": 0.028215643997134127,
+          "ci_excludes_zero": true,
+          "delta": 0.036139171387342385,
+          "mean_a": 0.7329542074141763,
+          "mean_b": 0.6968150360268339,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.029809081400506976,
+        "ci95_low": 0.018214893501869438,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.023991640268473936,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.6696343041511119,
+              "query_id": "58971"
+            },
+            {
+              "delta": -0.6104543968593198,
+              "query_id": "2190"
+            },
+            {
+              "delta": -0.488812879889754,
+              "query_id": "11627"
+            },
+            {
+              "delta": -0.4721807976388863,
+              "query_id": "53801"
+            },
+            {
+              "delta": -0.4704997498697349,
+              "query_id": "50322"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "5626"
+            },
+            {
+              "delta": 0.7440419751901846,
+              "query_id": "114019"
+            },
+            {
+              "delta": 0.6378682063524987,
+              "query_id": "70859"
+            },
+            {
+              "delta": 0.5634854708301711,
+              "query_id": "34749"
+            },
+            {
+              "delta": 0.5562526415711905,
+              "query_id": "104713"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B0": 0.7898782556583612,
+            "B1": 0.813869895926835
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.806964440321543,
+            0.820708261835034
+          ],
+          "ci95_b": [
+            0.7820425062693671,
+            0.7973556988316964
+          ],
+          "ci95_high": 0.029809081400506976,
+          "ci95_low": 0.018214893501869438,
+          "ci_excludes_zero": true,
+          "delta": 0.023991640268473936,
+          "mean_a": 0.813869895926835,
+          "mean_b": 0.7898782556583612,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.03965406615054013,
+        "ci95_low": 0.022898616259497025,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.031186025318142307,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.9333333333333333,
+              "query_id": "2190"
+            },
+            {
+              "delta": -0.9,
+              "query_id": "58971"
+            },
+            {
+              "delta": -0.875,
+              "query_id": "67404"
+            },
+            {
+              "delta": -0.875,
+              "query_id": "62389"
+            },
+            {
+              "delta": -0.8571428571428572,
+              "query_id": "69679"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.9565217391304348,
+              "query_id": "5626"
+            },
+            {
+              "delta": 0.9285714285714286,
+              "query_id": "114019"
+            },
+            {
+              "delta": 0.9166666666666666,
+              "query_id": "70859"
+            },
+            {
+              "delta": 0.9090909090909091,
+              "query_id": "104713"
+            },
+            {
+              "delta": 0.8571428571428572,
+              "query_id": "14790"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B0": 0.640757425242621,
+            "B1": 0.6719434505607633
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.661821012435062,
+            0.6818730062617802
+          ],
+          "ci95_b": [
+            0.6307244014992652,
+            0.6507253679697967
+          ],
+          "ci95_high": 0.03965406615054013,
+          "ci95_low": 0.022898616259497025,
+          "ci_excludes_zero": true,
+          "delta": 0.031186025318142307,
+          "mean_a": 0.6719434505607633,
+          "mean_b": 0.640757425242621,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T13:53:42+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.2,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [
+      "b0-bm25",
+      "b1-bge-small-flatip"
+    ],
+    "judgment_version": "small_version",
+    "limitations": [
+      "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "B0": 0,
+        "B1": 0
+      },
+      "excluded_no_relevant": {
+        "B0": 5378,
+        "B1": 5378
+      },
+      "excluded_no_substitute": {
+        "B0": 5651,
+        "B1": 5651
+      },
+      "map": {
+        "B0": 0.640757425242621,
+        "B1": 0.6719434505607633
+      },
+      "mrr": {
+        "B0": 0.7550434491469966,
+        "B1": 0.7958599659103014
+      },
+      "n_failed": {
+        "B0": 0,
+        "B1": 0
+      },
+      "n_queries": {
+        "B0": 7464,
+        "B1": 7464
+      },
+      "ndcg@10": {
+        "B0": 0.6968150360268339,
+        "B1": 0.7329542074141763
+      },
+      "ndcg@20": {
+        "B0": 0.7898782556583612,
+        "B1": 0.813869895926835
+      },
+      "recall@10": {
+        "B0": 0.6659655036845137,
+        "B1": 0.6951298652329803
+      },
+      "recall@100": {
+        "B0": 1.0,
+        "B1": 1.0
+      },
+      "recall@50": {
+        "B0": 0.9991070877384396,
+        "B1": 0.9992519718838032
+      },
+      "relevant_labels": [
+        "E"
+      ],
+      "substitute_precision@10": {
+        "B0": 0.09013933547695605,
+        "B1": 0.09025991425509111
+      },
+      "substitute_recall@10": {
+        "B0": 0.4975679367403614,
+        "B1": 0.4971461377258537
+      },
+      "suitable@10": {
+        "B0": 0.0,
+        "B1": 0.0
+      },
+      "suitable_null": {
+        "B0": 2086,
+        "B1": 2086
+      }
+    },
+    "model_artifact_ids": [
+      "bi_encoder-bge-small-en-v1.5-pretrained"
+    ],
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B0": "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-A-validation.jsonl",
+      "B1": "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-A-validation.jsonl"
+    },
+    "protocol": "P-A",
+    "question": "How do B0, B1 compare on validation?",
+    "relevant_labels": [
+      "E"
+    ],
+    "run_ids": [
+      "20261222-134559-eval-b0-validation-s13",
+      "20261222-134734-eval-b1-validation-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B0",
+      "B1"
+    ]
+  },
+  "P-A/es": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.044109722652048294,
+        "ci95_low": 0.028215643997134127,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.036139171387342385,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.7868064578072158,
+              "query_id": "2190"
+            },
+            {
+              "delta": -0.6797388716831465,
+              "query_id": "58971"
+            },
+            {
+              "delta": -0.5964855246185464,
+              "query_id": "53801"
+            },
+            {
+              "delta": -0.5784152106161786,
+              "query_id": "71240"
+            },
+            {
+              "delta": -0.5651884323391756,
+              "query_id": "105415"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "114019"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "5626"
+            },
+            {
+              "delta": 0.9130773846744922,
+              "query_id": "70859"
+            },
+            {
+              "delta": 0.7675804679843039,
+              "query_id": "104713"
+            },
+            {
+              "delta": 0.6814618877628441,
+              "query_id": "35618"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.6968150360268339,
+            "B1": 0.7329542074141763
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.724671170473849,
+            0.7417465219378977
+          ],
+          "ci95_b": [
+            0.6874252045695454,
+            0.7061847891893888
+          ],
+          "ci95_high": 0.044109722652048294,
+          "ci95_low": 0.028215643997134127,
+          "ci_excludes_zero": true,
+          "delta": 0.036139171387342385,
+          "mean_a": 0.7329542074141763,
+          "mean_b": 0.6968150360268339,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.029809081400506976,
+        "ci95_low": 0.018214893501869438,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.023991640268473936,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.6696343041511119,
+              "query_id": "58971"
+            },
+            {
+              "delta": -0.6104543968593198,
+              "query_id": "2190"
+            },
+            {
+              "delta": -0.488812879889754,
+              "query_id": "11627"
+            },
+            {
+              "delta": -0.4721807976388863,
+              "query_id": "53801"
+            },
+            {
+              "delta": -0.4704997498697349,
+              "query_id": "50322"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "5626"
+            },
+            {
+              "delta": 0.7440419751901846,
+              "query_id": "114019"
+            },
+            {
+              "delta": 0.6378682063524987,
+              "query_id": "70859"
+            },
+            {
+              "delta": 0.5634854708301711,
+              "query_id": "34749"
+            },
+            {
+              "delta": 0.5562526415711905,
+              "query_id": "104713"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B0": 0.7898782556583612,
+            "B1": 0.813869895926835
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.806964440321543,
+            0.820708261835034
+          ],
+          "ci95_b": [
+            0.7820425062693671,
+            0.7973556988316964
+          ],
+          "ci95_high": 0.029809081400506976,
+          "ci95_low": 0.018214893501869438,
+          "ci_excludes_zero": true,
+          "delta": 0.023991640268473936,
+          "mean_a": 0.813869895926835,
+          "mean_b": 0.7898782556583612,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.026240620271981683,
+        "ci95_low": 0.01762391888463242,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.02186750906807526,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.9,
+              "query_id": "58971"
+            },
+            {
+              "delta": -0.5199245199245199,
+              "query_id": "105415"
+            },
+            {
+              "delta": -0.4803571428571428,
+              "query_id": "46"
+            },
+            {
+              "delta": -0.43968253968253973,
+              "query_id": "96084"
+            },
+            {
+              "delta": -0.4263888888888888,
+              "query_id": "53801"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 0.9565217391304348,
+              "query_id": "5626"
+            },
+            {
+              "delta": 0.9285714285714286,
+              "query_id": "114019"
+            },
+            {
+              "delta": 0.5833333333333333,
+              "query_id": "110717"
+            },
+            {
+              "delta": 0.5571428571428572,
+              "query_id": "107581"
+            },
+            {
+              "delta": 0.54813579277865,
+              "query_id": "89416"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B0": 0.8560852536262552,
+            "B1": 0.8779527626943304
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.8700526286637035,
+            0.8854668085910168
+          ],
+          "ci95_b": [
+            0.8473575166311303,
+            0.8638514181267252
+          ],
+          "ci95_high": 0.026240620271981683,
+          "ci95_low": 0.01762391888463242,
+          "ci_excludes_zero": true,
+          "delta": 0.02186750906807526,
+          "mean_a": 0.8779527626943305,
+          "mean_b": 0.8560852536262552,
+          "n_queries": 2086,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-A-validation.jsonl"
+        ],
+        "protocol": "P-A",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T13:53:42+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.2,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [
+      "b0-bm25",
+      "b1-bge-small-flatip"
+    ],
+    "judgment_version": "small_version",
+    "limitations": [
+      "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "B0": 0,
+        "B1": 0
+      },
+      "excluded_no_relevant": {
+        "B0": 5378,
+        "B1": 5378
+      },
+      "excluded_no_substitute": {
+        "B0": 5651,
+        "B1": 5651
+      },
+      "map": {
+        "B0": 0.8560852536262552,
+        "B1": 0.8779527626943304
+      },
+      "mrr": {
+        "B0": 0.9098884855955806,
+        "B1": 0.9327932627189579
+      },
+      "n_failed": {
+        "B0": 0,
+        "B1": 0
+      },
+      "n_queries": {
+        "B0": 7464,
+        "B1": 7464
+      },
+      "ndcg@10": {
+        "B0": 0.6968150360268339,
+        "B1": 0.7329542074141763
+      },
+      "ndcg@20": {
+        "B0": 0.7898782556583612,
+        "B1": 0.813869895926835
+      },
+      "recall@10": {
+        "B0": 0.585589903223755,
+        "B1": 0.6060923571026513
+      },
+      "recall@100": {
+        "B0": 1.0,
+        "B1": 1.0
+      },
+      "recall@50": {
+        "B0": 0.9990183180939153,
+        "B1": 0.9991006895970125
+      },
+      "relevant_labels": [
+        "E",
+        "S"
+      ],
+      "substitute_precision@10": {
+        "B0": 0.09013933547695605,
+        "B1": 0.09025991425509111
+      },
+      "substitute_recall@10": {
+        "B0": 0.4975679367403614,
+        "B1": 0.4971461377258537
+      },
+      "suitable@10": {
+        "B0": 0.0,
+        "B1": 0.0
+      },
+      "suitable_null": {
+        "B0": 2086,
+        "B1": 2086
+      }
+    },
+    "model_artifact_ids": [
+      "bi_encoder-bge-small-en-v1.5-pretrained"
+    ],
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B0": "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-A-validation.jsonl",
+      "B1": "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-A-validation.jsonl"
+    },
+    "protocol": "P-A",
+    "question": "How do B0, B1 compare on validation?",
+    "relevant_labels": [
+      "E",
+      "S"
+    ],
+    "run_ids": [
+      "20261222-134559-eval-b0-validation-s13",
+      "20261222-134734-eval-b1-validation-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B0",
+      "B1"
+    ]
+  },
+  "P-B/e": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.02309464688684294,
+        "ci95_low": 0.013225332592666398,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.018173046157000602,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "6861"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "115328"
+            },
+            {
+              "delta": -0.9757128552264639,
+              "query_id": "78186"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "45176"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "65346"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "8465"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "97899"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.32715734413534087,
+            "B1": 0.34533039029234147
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.33811779000242964,
+            0.35246506135557076
+          ],
+          "ci95_b": [
+            0.3200773298256058,
+            0.33460519382848125
+          ],
+          "ci95_high": 0.02309464688684294,
+          "ci95_low": 0.013225332592666398,
+          "ci_excludes_zero": true,
+          "delta": 0.018173046157000602,
+          "mean_a": 0.3453303902923415,
+          "mean_b": 0.32715734413534087,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.02490817806404302,
+        "ci95_low": 0.01605577635858873,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.0205453334891349,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "6861"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "115328"
+            },
+            {
+              "delta": -0.9703534007697077,
+              "query_id": "71822"
+            },
+            {
+              "delta": -0.9438983188576077,
+              "query_id": "101916"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "8465"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": 0.9893680305498126,
+              "query_id": "45176"
+            },
+            {
+              "delta": 0.9829732422411659,
+              "query_id": "97899"
+            },
+            {
+              "delta": 0.9777491264116889,
+              "query_id": "115083"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B0": 0.3341620152400621,
+            "B1": 0.354707348729197
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.3475783601990536,
+            0.3615117200705123
+          ],
+          "ci95_b": [
+            0.3271608813756443,
+            0.34114968601530493
+          ],
+          "ci95_high": 0.02490817806404302,
+          "ci95_low": 0.01605577635858873,
+          "ci_excludes_zero": true,
+          "delta": 0.0205453334891349,
+          "mean_a": 0.35470734872919696,
+          "mean_b": 0.33416201524006206,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.016873359690360478,
+        "ci95_low": 0.00805888098151571,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.012431464717048875,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "40199"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "29840"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "11787"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "110854"
+            },
+            {
+              "delta": -0.9944444444444445,
+              "query_id": "101916"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "100329"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104360"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "115323"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "11605"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "38700"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B0": 0.27074365878622586,
+            "B1": 0.28317512350327473
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.2762206662168599,
+            0.28968894804913975
+          ],
+          "ci95_b": [
+            0.26393709431143797,
+            0.2774277159386088
+          ],
+          "ci95_high": 0.016873359690360478,
+          "ci95_low": 0.00805888098151571,
+          "ci_excludes_zero": true,
+          "delta": 0.012431464717048875,
+          "mean_a": 0.28317512350327473,
+          "mean_b": 0.2707436587862258,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.018791268421702485,
+        "ci95_low": 0.00948315012841766,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.014315478010577245,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "99596"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "90736"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "8637"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "8635"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "100329"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "102205"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104241"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104360"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104713"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "recall@10",
+        "metrics": {
+          "recall@10": {
+            "B0": 0.2594279822243738,
+            "B1": 0.27374346023495105
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.26731503212983,
+            0.2811232984901057
+          ],
+          "ci95_b": [
+            0.2530997331395424,
+            0.2662648769696142
+          ],
+          "ci95_high": 0.018791268421702485,
+          "ci95_low": 0.00948315012841766,
+          "ci_excludes_zero": true,
+          "delta": 0.014315478010577245,
+          "mean_a": 0.273743460234951,
+          "mean_b": 0.25942798222437374,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.04240618926228717,
+        "ci95_low": 0.031010817182748486,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.03666569714775902,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "95479"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "94950"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "90736"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "8637"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "85517"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "100329"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "102450"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104241"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104360"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104713"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "recall@50",
+        "metrics": {
+          "recall@50": {
+            "B0": 0.4669085897921616,
+            "B1": 0.5035742869399207
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.49599316420836764,
+            0.5118138731151636
+          ],
+          "ci95_b": [
+            0.4585538580465473,
+            0.4755611744674728
+          ],
+          "ci95_high": 0.04240618926228717,
+          "ci95_low": 0.031010817182748486,
+          "ci_excludes_zero": true,
+          "delta": 0.03666569714775902,
+          "mean_a": 0.5035742869399206,
+          "mean_b": 0.46690858979216154,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.05348492055880985,
+        "ci95_low": 0.04209040969282503,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.04757731990635514,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "95479"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "90377"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "83673"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "83486"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "73804"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "100329"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "102667"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104241"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104360"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "104713"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "recall@100",
+        "metrics": {
+          "recall@100": {
+            "B0": 0.5470327437472758,
+            "B1": 0.594610063653631
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5869520967586783,
+            0.6029342943483991
+          ],
+          "ci95_b": [
+            0.5386325397108196,
+            0.5556191389394081
+          ],
+          "ci95_high": 0.05348492055880985,
+          "ci95_low": 0.04209040969282503,
+          "ci_excludes_zero": true,
+          "delta": 0.04757731990635514,
+          "mean_a": 0.594610063653631,
+          "mean_b": 0.5470327437472758,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.04183949226126672,
+        "ci95_low": 0.023867588233042376,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.03351462682250464,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "98732"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "9867"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "98301"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "98106"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "98027"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "100024"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "100074"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "100329"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "100485"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "100543"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "e",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "mrr",
+        "metrics": {
+          "mrr": {
+            "B0": 0.47343667593868555,
+            "B1": 0.5069513027611902
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.49734254713630727,
+            0.5161911208190851
+          ],
+          "ci95_b": [
+            0.4642890291388081,
+            0.4825878927848381
+          ],
+          "ci95_high": 0.04183949226126672,
+          "ci95_low": 0.023867588233042376,
+          "ci_excludes_zero": true,
+          "delta": 0.03351462682250464,
+          "mean_a": 0.5069513027611902,
+          "mean_b": 0.4734366759386856,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T13:53:51+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.2,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [
+      "b0-bm25",
+      "b1-bge-small-flatip"
+    ],
+    "judgment_version": "large_version",
+    "limitations": [
+      "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "B0": 0,
+        "B1": 0
+      },
+      "excluded_no_relevant": {
+        "B0": 0,
+        "B1": 0
+      },
+      "excluded_no_substitute": {
+        "B0": 3108,
+        "B1": 3108
+      },
+      "map": {
+        "B0": 0.27074365878622586,
+        "B1": 0.28317512350327473
+      },
+      "mrr": {
+        "B0": 0.47343667593868555,
+        "B1": 0.5069513027611902
+      },
+      "n_failed": {
+        "B0": 0,
+        "B1": 0
+      },
+      "n_queries": {
+        "B0": 7464,
+        "B1": 7464
+      },
+      "ndcg@10": {
+        "B0": 0.32715734413534087,
+        "B1": 0.34533039029234147
+      },
+      "ndcg@20": {
+        "B0": 0.3341620152400621,
+        "B1": 0.354707348729197
+      },
+      "recall@10": {
+        "B0": 0.2594279822243738,
+        "B1": 0.27374346023495105
+      },
+      "recall@100": {
+        "B0": 0.5470327437472758,
+        "B1": 0.594610063653631
+      },
+      "recall@50": {
+        "B0": 0.4669085897921616,
+        "B1": 0.5035742869399207
+      },
+      "relevant_labels": [
+        "E"
+      ],
+      "substitute_precision@10": {
+        "B0": 0.02916666666666667,
+        "B1": 0.02916666666666667
+      },
+      "substitute_recall@10": {
+        "B0": 0.07508784018698206,
+        "B1": 0.07296384660365723
+      },
+      "suitable@10": {
+        "B0": null,
+        "B1": null
+      },
+      "suitable_null": {
+        "B0": 7464,
+        "B1": 7464
+      }
+    },
+    "model_artifact_ids": [
+      "bi_encoder-bge-small-en-v1.5-pretrained"
+    ],
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B0": "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl",
+      "B1": "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+    },
+    "protocol": "P-B",
+    "question": "How do B0, B1 compare on validation?",
+    "recall_is_lower_bound": true,
+    "relevant_labels": [
+      "E"
+    ],
+    "run_ids": [
+      "20261222-134559-eval-b0-validation-s13",
+      "20261222-134734-eval-b1-validation-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B0",
+      "B1"
+    ]
+  },
+  "P-B/es": {
+    "comparable_to": null,
+    "comparisons": [
+      {
+        "ci95_high": 0.02309464688684294,
+        "ci95_low": 0.013225332592666398,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.018173046157000602,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "6861"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "115328"
+            },
+            {
+              "delta": -0.9757128552264639,
+              "query_id": "78186"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "45176"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "65346"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "8465"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "97899"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "ndcg@10",
+        "metrics": {
+          "ndcg@10": {
+            "B0": 0.32715734413534087,
+            "B1": 0.34533039029234147
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.33811779000242964,
+            0.35246506135557076
+          ],
+          "ci95_b": [
+            0.3200773298256058,
+            0.33460519382848125
+          ],
+          "ci95_high": 0.02309464688684294,
+          "ci95_low": 0.013225332592666398,
+          "ci_excludes_zero": true,
+          "delta": 0.018173046157000602,
+          "mean_a": 0.3453303902923415,
+          "mean_b": 0.32715734413534087,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.02490817806404302,
+        "ci95_low": 0.01605577635858873,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.0205453334891349,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "6861"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "13682"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "115328"
+            },
+            {
+              "delta": -0.9703534007697077,
+              "query_id": "71822"
+            },
+            {
+              "delta": -0.9438983188576077,
+              "query_id": "101916"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "8465"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": 0.9893680305498126,
+              "query_id": "45176"
+            },
+            {
+              "delta": 0.9829732422411659,
+              "query_id": "97899"
+            },
+            {
+              "delta": 0.9777491264116889,
+              "query_id": "115083"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "ndcg@20",
+        "metrics": {
+          "ndcg@20": {
+            "B0": 0.3341620152400621,
+            "B1": 0.354707348729197
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.3475783601990536,
+            0.3615117200705123
+          ],
+          "ci95_b": [
+            0.3271608813756443,
+            0.34114968601530493
+          ],
+          "ci95_high": 0.02490817806404302,
+          "ci95_low": 0.01605577635858873,
+          "ci_excludes_zero": true,
+          "delta": 0.0205453334891349,
+          "mean_a": 0.35470734872919696,
+          "mean_b": 0.33416201524006206,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.013784326600032955,
+        "ci95_low": 0.006562907360622566,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.010227404117513359,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -0.990586686850284,
+              "query_id": "115328"
+            },
+            {
+              "delta": -0.9839015151515151,
+              "query_id": "13682"
+            },
+            {
+              "delta": -0.9583333333333334,
+              "query_id": "109088"
+            },
+            {
+              "delta": -0.956442831215971,
+              "query_id": "92184"
+            },
+            {
+              "delta": -0.9285714285714286,
+              "query_id": "50759"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "96269"
+            },
+            {
+              "delta": 0.9367277895769783,
+              "query_id": "8465"
+            },
+            {
+              "delta": 0.8874570387365472,
+              "query_id": "97899"
+            },
+            {
+              "delta": 0.875,
+              "query_id": "79064"
+            },
+            {
+              "delta": 0.8498373868778282,
+              "query_id": "65346"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "map",
+        "metrics": {
+          "map": {
+            "B0": 0.2301258655511896,
+            "B1": 0.24035326966870296
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.2342463239888842,
+            0.24614025095452313
+          ],
+          "ci95_b": [
+            0.22442668175446326,
+            0.2360412557100716
+          ],
+          "ci95_high": 0.013784326600032955,
+          "ci95_low": 0.006562907360622566,
+          "ci_excludes_zero": true,
+          "delta": 0.010227404117513359,
+          "mean_a": 0.24035326966870296,
+          "mean_b": 0.2301258655511896,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.012473089027596735,
+        "ci95_low": 0.005660420261380521,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.009081003474148377,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "92184"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "8635"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "74801"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "58971"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "38546"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "104241"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "109681"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "114019"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "14742"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "54105"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "recall@10",
+        "metrics": {
+          "recall@10": {
+            "B0": 0.19155828892852908,
+            "B1": 0.20063929240267747
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.19604003775265053,
+            0.2051289121807269
+          ],
+          "ci95_b": [
+            0.1869940923458916,
+            0.19650464764052342
+          ],
+          "ci95_high": 0.012473089027596735,
+          "ci95_low": 0.005660420261380521,
+          "ci_excludes_zero": true,
+          "delta": 0.009081003474148377,
+          "mean_a": 0.20063929240267747,
+          "mean_b": 0.19155828892852908,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.03721101343335479,
+        "ci95_low": 0.028194884473026552,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.03271784690728552,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "83673"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "63949"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "56546"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "22727"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "13682"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "104241"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "114019"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "14407"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "14742"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "42344"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "recall@50",
+        "metrics": {
+          "recall@50": {
+            "B0": 0.39243320471123405,
+            "B1": 0.4251510516185196
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.41793377315633473,
+            0.43231679958063424
+          ],
+          "ci95_b": [
+            0.3857958480299951,
+            0.3999864971009308
+          ],
+          "ci95_high": 0.03721101343335479,
+          "ci95_low": 0.028194884473026552,
+          "ci_excludes_zero": true,
+          "delta": 0.03271784690728552,
+          "mean_a": 0.4251510516185196,
+          "mean_b": 0.3924332047112341,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.04981044568611934,
+        "ci95_low": 0.04022162081734897,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.04488850134122992,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "83673"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "63949"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "59143"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "56546"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "22727"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "104241"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "114019"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "14742"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "32511"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "37208"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "recall@100",
+        "metrics": {
+          "recall@100": {
+            "B0": 0.4738504460394247,
+            "B1": 0.5187389473806546
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5112169396712652,
+            0.526517875960283
+          ],
+          "ci95_b": [
+            0.46632717013065805,
+            0.48136244056392047
+          ],
+          "ci95_high": 0.04981044568611934,
+          "ci95_low": 0.04022162081734897,
+          "ci_excludes_zero": true,
+          "delta": 0.04488850134122992,
+          "mean_a": 0.5187389473806546,
+          "mean_b": 0.4738504460394248,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      },
+      {
+        "ci95_high": 0.037986471305653455,
+        "ci95_low": 0.02072377969810644,
+        "command_and_config": {
+          "command": [
+            "/tmp/claude-1000/s/760419606139/scratchpad/wt-eval/.venv/bin/python3",
+            "-m",
+            "__main__",
+            "benchmark",
+            "--config",
+            "configs/retrieval.yaml"
+          ],
+          "config_sha256": "bf4d7bf1a070690a1e5392669a8981a213d2192ca52d1f797e00316b898dbb4d"
+        },
+        "decision": "keep",
+        "delta": 0.030023211946443456,
+        "error_examples": {
+          "losses": [
+            {
+              "delta": -1.0,
+              "query_id": "98732"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "9867"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "98449"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "98301"
+            },
+            {
+              "delta": -1.0,
+              "query_id": "98106"
+            }
+          ],
+          "wins": [
+            {
+              "delta": 1.0,
+              "query_id": "100024"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "100074"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "100329"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "100485"
+            },
+            {
+              "delta": 1.0,
+              "query_id": "100543"
+            }
+          ]
+        },
+        "hardware": {
+          "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+          "free_disk_gb": 796.2,
+          "gpu": null,
+          "gpu_passthrough": "no GPU visible",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "logical_cpus": 16,
+          "os": "Linux",
+          "python_version": "3.12.3",
+          "ram_gb": 19.5,
+          "wsl": true
+        },
+        "label_set": "es",
+        "limitations": [
+          "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+        ],
+        "metric": "mrr",
+        "metrics": {
+          "mrr": {
+            "B0": 0.5010391147348543,
+            "B1": 0.5310623266812977
+          }
+        },
+        "n_resamples": 1000,
+        "paired": true,
+        "paired_ci": {
+          "ci95_a": [
+            0.5217812789750591,
+            0.5404520042766123
+          ],
+          "ci95_b": [
+            0.49177162416636894,
+            0.5101138772988653
+          ],
+          "ci95_high": 0.037986471305653455,
+          "ci95_low": 0.02072377969810644,
+          "ci_excludes_zero": true,
+          "delta": 0.030023211946443456,
+          "mean_a": 0.5310623266812977,
+          "mean_b": 0.5010391147348543,
+          "n_queries": 7464,
+          "n_resamples": 1000,
+          "paired": true,
+          "seed": 7
+        },
+        "per_query_paths": [
+          "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl",
+          "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+        ],
+        "protocol": "P-B",
+        "question": "How do B0, B1 compare on validation?",
+        "revisions": {
+          "B0": {
+            "b": 0.75,
+            "index_type": "bm25s-0.3.17",
+            "k1": 0.9
+          },
+          "B1": {
+            "index_type": "flat_ip",
+            "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+          }
+        },
+        "seeds": [
+          13
+        ],
+        "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+        "system_a": "B1",
+        "system_b": "B0",
+        "systems": [
+          "B1",
+          "B0"
+        ]
+      }
+    ],
+    "created_at": "2026-12-22T13:53:47+00:00",
+    "evidence_label": "MEASURED",
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.2,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "index_ids": [
+      "b0-bm25",
+      "b1-bge-small-flatip"
+    ],
+    "judgment_version": "large_version",
+    "limitations": [
+      "single run: retrieval is deterministic for fixed artifacts, no seed variance"
+    ],
+    "metrics": {
+      "duplicate_ids": {
+        "B0": 0,
+        "B1": 0
+      },
+      "excluded_no_relevant": {
+        "B0": 0,
+        "B1": 0
+      },
+      "excluded_no_substitute": {
+        "B0": 3108,
+        "B1": 3108
+      },
+      "map": {
+        "B0": 0.2301258655511896,
+        "B1": 0.24035326966870296
+      },
+      "mrr": {
+        "B0": 0.5010391147348543,
+        "B1": 0.5310623266812977
+      },
+      "n_failed": {
+        "B0": 0,
+        "B1": 0
+      },
+      "n_queries": {
+        "B0": 7464,
+        "B1": 7464
+      },
+      "ndcg@10": {
+        "B0": 0.32715734413534087,
+        "B1": 0.34533039029234147
+      },
+      "ndcg@20": {
+        "B0": 0.3341620152400621,
+        "B1": 0.354707348729197
+      },
+      "recall@10": {
+        "B0": 0.19155828892852908,
+        "B1": 0.20063929240267747
+      },
+      "recall@100": {
+        "B0": 0.4738504460394247,
+        "B1": 0.5187389473806546
+      },
+      "recall@50": {
+        "B0": 0.39243320471123405,
+        "B1": 0.4251510516185196
+      },
+      "relevant_labels": [
+        "E",
+        "S"
+      ],
+      "substitute_precision@10": {
+        "B0": 0.02916666666666667,
+        "B1": 0.02916666666666667
+      },
+      "substitute_recall@10": {
+        "B0": 0.07508784018698206,
+        "B1": 0.07296384660365723
+      },
+      "suitable@10": {
+        "B0": null,
+        "B1": null
+      },
+      "suitable_null": {
+        "B0": 7464,
+        "B1": 7464
+      }
+    },
+    "model_artifact_ids": [
+      "bi_encoder-bge-small-en-v1.5-pretrained"
+    ],
+    "n_queries": 7464,
+    "per_query_paths": {
+      "B0": "experiments/20261222-134559-eval-b0-validation-s13/per_query/P-B-validation.jsonl",
+      "B1": "experiments/20261222-134734-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+    },
+    "protocol": "P-B",
+    "question": "How do B0, B1 compare on validation?",
+    "recall_is_lower_bound": true,
+    "relevant_labels": [
+      "E",
+      "S"
+    ],
+    "run_ids": [
+      "20261222-134559-eval-b0-validation-s13",
+      "20261222-134734-eval-b1-validation-s13"
+    ],
+    "schema_version": 1,
+    "seeds": [
+      13
+    ],
+    "split": "validation",
+    "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+    "systems": [
+      "B0",
+      "B1"
+    ]
+  }
+}
