@@ -1,8 +1,9 @@
 """E07 story 1: `POST /search` and `GET /health` over one SearchPipeline (CT-14, CT-15, AD-2, AD-15).
 
 Run locally: `uv run python -m api.app --config configs/serving.yaml` (binds 127.0.0.1:8000).
-The API adds request bounds, the error envelope and serialization only. Ranking, degraded modes and timings
-come from the pipeline; CT-15 fields of stages not built yet (E05, E06) appear when the pipeline adds them.
+The API adds request bounds, the error envelope and serialization only. Ranking, verdicts, constraint states,
+confidence, explanations, degraded modes and timings come from the pipeline. `excluded` is served only with
+`include_excluded`; `timings_ms` only with `debug_timings`, as every CT-18 key (a stage that did not run: 0.0).
 """
 
 # No `from __future__ import annotations`: FastAPI must see the config-built request model in `search`.
@@ -18,7 +19,14 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, create_model
 from starlette.exceptions import HTTPException
 
-from substituterank.inference.pipeline import RetrievalUnavailable, SearchPipeline, SearchRequest, SearchResponse
+from substituterank.inference.pipeline import (
+    STAGES,
+    RetrievalUnavailable,
+    SearchPipeline,
+    SearchRequest,
+    SearchResponse,
+    SearchResult,
+)
 
 
 class Error(BaseModel):
@@ -49,8 +57,10 @@ class Health(BaseModel):
 
 
 class SearchReply(SearchResponse):
-    """The pipeline's response as served; `timings_ms` only when `debug_timings` is true."""
+    """The pipeline's response as served; `excluded` only with `include_excluded`, `timings_ms` only with
+    `debug_timings`."""
 
+    excluded: list[SearchResult] | None = None
     timings_ms: dict[str, float] | None = None
 
 
@@ -62,6 +72,8 @@ def request_model(cfg: dict[str, Any]) -> type[BaseModel]:
         query=(str, Field(min_length=1, max_length=int(cfg["max_query_chars"]), pattern=r"\S")),
         top_k=(int, Field(top_k_max, ge=1, le=top_k_max)),
         rerank_k=(Literal[tuple(cfg["rerank_k_choices"])] | None, None),  # type: ignore[valid-type]
+        violation_policy=(Literal["filter", "demote"] | None, None),  # None: the pipeline's configured policy
+        include_excluded=(bool, False),
         debug_timings=(bool, False))
 
 
@@ -104,8 +116,15 @@ def create_app(config_path: str | Path) -> FastAPI:
     @app.post("/search", response_model=SearchReply, responses=errors)
     def search(body: body_model) -> JSONResponse:  # type: ignore[valid-type]
         response = app.state.pipeline.search(SearchRequest(query=body.query, system=system, top_k=body.top_k,
-                                                           rerank_k=body.rerank_k))
-        return JSONResponse(response.model_dump(mode="json", exclude=None if body.debug_timings else {"timings_ms"}))
+                                                           rerank_k=body.rerank_k,
+                                                           violation_policy=body.violation_policy))
+        reply = response.model_dump(mode="json")
+        timings = reply.pop("timings_ms")
+        if not body.include_excluded:
+            del reply["excluded"]
+        if body.debug_timings:
+            reply["timings_ms"] = {**dict.fromkeys([*STAGES, "total"], 0.0), **timings}
+        return JSONResponse(reply)
 
     @app.get("/health", response_model=Health)
     def health() -> Health:

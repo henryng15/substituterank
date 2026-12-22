@@ -4,7 +4,8 @@
 INV-12, INV-13) and the `soft_score_adjustment` to each candidate. `rank_and_explain` orders eligible
 all-Satisfied candidates first, then eligible ones with an Unknown (INV-14), then, under `demote`, the Violated
 ones; `filter` moves those to the excluded list. Preferences only adjust scores (INV-15). An unparsed query
-keeps the reranked order (FP-3). Explanation templates are not built here (SC-E05-3).
+keeps the reranked order (FP-3). `explain` fills each candidate's `explanation` from its CT-08 checks with fixed
+templates (AD-11; built by E07 story 1, SC-E05-3).
 
 `select_extractor` picks the query extractor with the higher validation span F1 (E05-REQ-79); a neural extractor
 that fails to load, or whose parse fails, gives way to the rule extractor (`fallback`, E05-REQ-80).
@@ -17,10 +18,43 @@ from typing import Any
 
 from substituterank.constraints.evaluator import S, U, V, check_constraint, evaluate
 from substituterank.constraints.query_rules import extract_query_rules, parse_query
-from substituterank.constraints.schema import load_registry
+from substituterank.constraints.schema import FEATURE_PREFIX, attribute_spec, load_registry
 
 POLICIES = ("filter", "demote")
 QUERY_UNPARSED = "query_unparsed"
+BOUND = {">=": "minimum", ">": "minimum", "<=": "maximum", "<": "maximum"}
+HOLDS = {">=": "≥", ">": ">", "<=": "≤", "<": "<", "=": "=", "!=": "≠", "in": "in", "compatible_with": "fits"}
+FAILS = {">=": "<", ">": "≤", "<=": ">", "<": "≥", "=": "≠", "!=": "=", "in": "not in"}
+
+
+def _text(value: Any, unit: str) -> str:
+    if isinstance(value, list):
+        return "/".join(_text(v, unit) for v in value)
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    return f"{value:g}{unit}" if isinstance(value, int | float) else str(value)
+
+
+def explain(checks: list[dict[str, Any]], registry: dict[str, Any] | None = None) -> str:
+    """Template text from CT-08 checks: the Violated ones when any (why it fails), else every check in query order,
+    e.g. "Fails the minimum-power requirement (65W < 100W)"; no free text and no model output (AD-11)."""
+    registry = registry or load_registry()
+    if not checks:
+        return "No hard constraints to check"
+
+    def line(c: dict[str, Any]) -> str:
+        spec, op = attribute_spec(registry, c["attribute"]), c["operator"]
+        noun = c["attribute"].removeprefix(FEATURE_PREFIX)
+        noun = (noun.rsplit("_", 1)[0] if spec["type"] == "number" else noun).replace("_", " ")
+        name = (f"{BOUND[op]}-{noun}" if op in BOUND else f"no-{noun}" if c["target_value"] is False else noun)
+        if c["state"] == U:
+            return f"No evidence for the {name} requirement"
+        unit = spec.get("unit", "")
+        verb, sign = ("Fails", FAILS.get(op, "fails")) if c["state"] == V else ("Meets", HOLDS[op])
+        values = f"{_text(c['product_value'], unit)} {sign} {_text(c['target_value'], unit)}"
+        return f"{verb} the {name} requirement ({values})"
+
+    return "; ".join(line(c) for c in ([c for c in checks if c["state"] == V] or checks))
 
 
 class ConstraintStage:
@@ -64,6 +98,7 @@ class ConstraintStage:
         policy = policy or self.policy
         if policy not in POLICIES:
             raise ValueError(f"violation_policy {policy!r} is not one of {', '.join(POLICIES)}")
+        items = [{**it, "explanation": explain(it["constraints"], self.registry)} for it in items]
         if parsed["parse_status"] != "parsed":
             return list(items), []
         head = len(items) if head is None else head

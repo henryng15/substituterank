@@ -432,10 +432,11 @@ def read_parquet(path: Path, columns: list[str] | None, key: str | None = None, 
     return pa.Table.from_batches(batches).to_pandas()
 
 
-def store_rows(store_path: Path, product_ids: list[str]) -> dict[str, list[dict]]:
-    """CT-07 rows of the given products from the attribute store (JSON `value` decoded)."""
+def store_rows(store_path: Path, product_ids: list[str] | None = None) -> dict[str, list[dict]]:
+    """CT-07 rows of the given products (None: every product) from the attribute store (JSON `value` decoded)."""
     frame = read_parquet(store_path, ["product_id", "attribute", "value", "unit", "raw_text", "evidence_field",
-                               "evidence_span", "extractor_version", "schema_version"], "product_id", product_ids)
+                               "evidence_span", "extractor_version", "schema_version"],
+                         None if product_ids is None else "product_id", product_ids)
     out: dict[str, list[dict]] = {}
     for r in frame.to_dict("records"):
         r["value"] = json.loads(r["value"])

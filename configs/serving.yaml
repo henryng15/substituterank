@@ -1,4 +1,7 @@
 # E07 story 1: the local FastAPI app (api/app.py) over one SearchPipeline (CT-14, CT-15, AD-2).
+# Request fields: query, top_k, rerank_k, violation_policy (filter | demote; null: the pipeline config's
+# constraints.violation_policy), include_excluded, debug_timings. Verdict, confidence and explanation need B8 with a
+# `constraints` section in the pipeline config (tests/api_fixture.py builds one on the serving-mini fixture).
 pipeline_config: configs/retrieval.yaml    # SearchPipeline.from_config runs the AD-9 manifest check at startup
 system: B4                                 # served system; E06 swaps in the frozen cascade. No teacher: no_rerank (FP-2)
 max_query_chars: 256                       # CT-15 N [ASSUMPTION until OQ-5]; longer queries get 422 (FP-8)

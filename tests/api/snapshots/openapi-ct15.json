@@ -141,6 +141,11 @@
             "title": "Debug Timings",
             "type": "boolean"
           },
+          "include_excluded": {
+            "default": false,
+            "title": "Include Excluded",
+            "type": "boolean"
+          },
           "query": {
             "maxLength": 256,
             "minLength": 1,
@@ -171,6 +176,21 @@
             "minimum": 1.0,
             "title": "Top K",
             "type": "integer"
+          },
+          "violation_policy": {
+            "anyOf": [
+              {
+                "enum": [
+                  "filter",
+                  "demote"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Violation Policy"
           }
         },
         "required": [
@@ -180,7 +200,7 @@
         "type": "object"
       },
       "SearchReply": {
-        "description": "The pipeline's response as served; `timings_ms` only when `debug_timings` is true.",
+        "description": "The pipeline's response as served; `excluded` only with `include_excluded`, `timings_ms` only with\n`debug_timings`.",
         "properties": {
           "artifacts": {
             "additionalProperties": {
@@ -201,12 +221,18 @@
             "type": "array"
           },
           "excluded": {
-            "default": [],
-            "items": {
-              "$ref": "#/components/schemas/SearchResult"
-            },
-            "title": "Excluded",
-            "type": "array"
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SearchResult"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excluded"
           },
           "parsed": {
             "anyOf": [
@@ -261,6 +287,17 @@
       },
       "SearchResult": {
         "properties": {
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
           "constraints": {
             "anyOf": [
               {
@@ -286,6 +323,17 @@
               }
             ],
             "title": "Eligible"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
           },
           "product_id": {
             "title": "Product Id",
@@ -313,6 +361,34 @@
               }
             ],
             "title": "Soft Score Adjustment"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "enum": [
+                  "E",
+                  "S",
+                  "C",
+                  "I"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict"
           }
         },
         "required": [

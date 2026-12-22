@@ -3,15 +3,17 @@ the teacher rerank stage with its `no_rerank` fallback (E04-REQ-19 … REQ-26, F
 `rerank_student` slot with the same fallback (B7), and the E05 constraint stages `extract`, `verify` and
 `rank_and_explain` for B6-rules (B4 + rules; E05-REQ-30 … REQ-37, FP-3, AD-20), and the E06 B8 cascade: the
 calibrated student in `rerank_student`, the router, and teacher escalation in `rerank_teacher` with FP-1
-`teacher_timeout` (E06-REQ-52 … REQ-61).
+`teacher_timeout` (E06-REQ-52 … REQ-61). Results carry the CT-15 fields (E07 story 1): `title` from the catalog,
+`verdict` and `confidence` from the calibrated student distribution (B8 head only), `explanation` from the templates.
 
 Usage: `SearchPipeline.from_config("configs/retrieval.yaml").search(SearchRequest(query=..., system="RRF"))`.
 Systems: B0 runs only BM25, B1 only the configured dense index (B1, B2 …), RRF runs both and fuses them,
 B4 reranks the top `rerank_k` of the RRF pool with the teacher (`rerank_teacher`), B7 with the student
 (`rerank_student`), B6-rules is B4 plus the constraint stages. B8 orders the top `rerank_k` by the student at the
 calibrator's temperature and sends the query to the teacher when the configured signal is past its threshold; it runs
-the constraint stages when the pipeline has them. `rank_pool` runs the stages after `fuse` on a given
-pool (evaluation only: a stored B4 list or a challenge item's candidates).
+the constraint stages when the pipeline has them (`from_config`: an optional `constraints` section names the CT-07
+attribute store, `violation_policy` and `soft_weight`; rule extractor). `rank_pool` runs the stages after `fuse` on a
+given pool (evaluation only: a stored B4 list or a challenge item's candidates).
 """
 
 from __future__ import annotations
@@ -24,12 +26,14 @@ from pathlib import Path
 from typing import Any, Literal
 
 import numpy as np
+import pandas as pd
 from pydantic import BaseModel, Field
 
 from substituterank.common.config import load_config
+from substituterank.constraints.challenge import store_rows
 from substituterank.constraints.stage import QUERY_UNPARSED, ConstraintStage
 from substituterank.models.cross_encoder import resolve_device
-from substituterank.models.multitask_ranker import ROLE, STUDENT_ROLE, TeacherRefused, TeacherScorer
+from substituterank.models.multitask_ranker import LABEL_ORDER, ROLE, STUDENT_ROLE, TeacherRefused, TeacherScorer
 from substituterank.ranking.router import ENTROPY_TOP, check_router, routes, signals, softmax
 from substituterank.retrieval.bm25 import BM25Index
 from substituterank.retrieval.dense import DenseIndex, Encoder, model_dir
@@ -62,9 +66,13 @@ class SearchResult(BaseModel):
     rank: int
     product_id: str
     product_locale: str
+    title: str | None = None         # CT-03 title, when the pipeline loaded the catalog (`from_config`)
+    verdict: Literal["E", "S", "C", "I"] | None = None   # argmax of the calibrated student distribution (B8 head)
     score: float
     constraints: list[dict[str, Any]] | None = None  # CT-08 states from the `verify` stage (E05), when built
     eligible: bool | None = None
+    confidence: float | None = None  # calibrated probability of `verdict` (B8 head), 0 to 1
+    explanation: str | None = None   # template text from `constraints` (AD-11), when the constraint stages ran
     soft_score_adjustment: float | None = None
 
 
@@ -115,13 +123,14 @@ class SearchPipeline:
                  refused: dict[str, str] | None = None, rrf_k: int = 60, branch_depth: int = 100,
                  teacher: Teacher | None = None, student: Teacher | None = None, rerank_k: int = 20,
                  rerank_deadline_ms: float | None = None, constraints: ConstraintStage | None = None,
-                 cascade: dict[str, Any] | None = None, clock: Callable[[], float] = time.perf_counter):
+                 cascade: dict[str, Any] | None = None, titles: dict[Key, str] | None = None,
+                 clock: Callable[[], float] = time.perf_counter):
         self.bm25, self.dense, self.encoder = bm25, dense, encoder
         self.refused = dict(refused or {})
         self.rrf_k, self.branch_depth = rrf_k, branch_depth
         self.teacher, self.student = teacher, student
         self.rerank_k, self.rerank_deadline_ms = rerank_k, rerank_deadline_ms
-        self.constraints, self.clock = constraints, clock
+        self.constraints, self.clock, self.titles = constraints, clock, titles or {}
         self.cascade = cascade  # B8: signal, threshold, temperature, teacher_deadline_ms (see `cascade_settings`)
         self.fallback_counts = {NO_RERANK: 0}
         built = {"retrieve_bm25": bm25 is not None, "retrieve_dense": dense is not None and encoder is not None,
@@ -150,7 +159,11 @@ class SearchPipeline:
         """Load CT-09 / CT-10 manifests, run the AD-9 check, record health (CT-14)."""
         cfg = load_config(config_path)
         data_cfg = load_config(cfg["data_config"])
-        catalog = catalog_info(data_cfg.get("processed_dir", "data/processed"))
+        processed = Path(data_cfg.get("processed_dir", "data/processed"))
+        catalog = catalog_info(processed)
+        products = pd.read_parquet(processed / "products.parquet", columns=["product_locale", "product_id",
+                                                                             "product_title"])
+        titles = dict(zip(zip(products["product_locale"], products["product_id"]), products["product_title"]))
         indexes = Path(cfg.get("indexes_dir", "indexes"))
         manifests: list[dict[str, Any]] = []
         refused: dict[str, str] = {}
@@ -192,7 +205,7 @@ class SearchPipeline:
                 continue
             try:  # configured: a reranker that does not load is refused, not fatal (E04-REQ-23)
                 scorer = TeacherScorer.load(Path(rr[key]), catalog_version=catalog["serialization_version"],
-                                            processed=Path(data_cfg.get("processed_dir", "data/processed")),
+                                            processed=processed,
                                             batch_size=int(rr["batch_size"]), device=resolve_device(rr["device"]),
                                             role=role)
                 manifests.append(_entry("model", scorer.artifact_id, scorer.manifest))
@@ -204,10 +217,14 @@ class SearchPipeline:
             except Exception:  # noqa: BLE001 - a broken checkpoint folder degrades to the fused order (FP-2)
                 refused[stage] = "load_failed"
         cascade = cascade_settings(rr["cascade"], scorers["rerank_student"]) if rr.get("cascade") else None
+        cc = cfg.get("constraints")  # B6-rules / B8 constraint stages over the CT-07 store (all rows in memory)
+        constraints = ConstraintStage(store_rows(Path(cc["attribute_store"])), policy=cc.get("violation_policy",
+                                      "filter"), soft_weight=float(cc.get("soft_weight", 0.05))) if cc else None
         return cls(bm25=bm25, dense=dense, encoder=encoder, manifests=manifests, refused=refused,
                    rrf_k=int(fusion.get("k", 60)), branch_depth=int(fusion.get("branch_depth", 100)),
                    teacher=scorers["rerank_teacher"], student=scorers["rerank_student"],
-                   rerank_k=int(rr.get("rerank_k", 20)), rerank_deadline_ms=rr.get("deadline_ms"), cascade=cascade)
+                   rerank_k=int(rr.get("rerank_k", 20)), rerank_deadline_ms=rr.get("deadline_ms"), cascade=cascade,
+                   constraints=constraints, titles=titles)
 
     def available(self, system: str) -> None:
         """Evaluation guard: the system's branches (both for RRF) must be loaded, never degraded."""
@@ -244,15 +261,17 @@ class SearchPipeline:
         """The same contract with the E06 student (B7)."""
         return self._rerank(self.student, query, pool, k, self.rerank_deadline_ms)
 
-    def rerank_cascade(self, query: str, pool: list[tuple[Key, float]],
-                       k: int) -> tuple[list[tuple[Key, float]], dict[str, float]] | None:
+    def rerank_cascade(self, query: str, pool: list[tuple[Key, float]], k: int,
+                       probs: dict[Key, np.ndarray] | None = None
+                       ) -> tuple[list[tuple[Key, float]], dict[str, float]] | None:
         """B8 first half: the top `k` by the calibrated student, Σₖ wₖ·softmax(z/T)ₖ (E06-REQ-54), and the router
-        signals (REQ-52); None (FP-2) like `rerank_student`. Offline sweeps call it too (AD-2)."""
+        signals (REQ-52); None (FP-2) like `rerank_student`. `probs`, when given, receives the calibrated
+        distribution per head key. Offline sweeps call it too (AD-2)."""
         student = self.student
         if student is None:
             return None
         weights = np.asarray(student.gain_weights, dtype=np.float64)
-        probs: dict[Key, np.ndarray] = {}
+        probs = {} if probs is None else probs
 
         def calibrated(q: str, keys: list[Key]) -> dict[Key, float]:
             logits = student.esci_logits(q, keys)
@@ -282,15 +301,17 @@ class SearchPipeline:
         return reranked + pool[k:]
 
     def _cascade(self, query: str, pool: list[tuple[Key, float]], k: int, timings: dict[str, float],
-                 degraded: list[str], artifacts: dict[str, list[str]]) -> tuple[list[tuple[Key, float]], int]:
+                 degraded: list[str], artifacts: dict[str, list[str]],
+                 probs: dict[Key, np.ndarray]) -> tuple[list[tuple[Key, float]], int]:
         """B8: calibrated student, then the teacher on a routed query; (served pool, leading same-scale items)."""
         if self.cascade is None:  # never served as B7 under the B8 name (CT-14: not faked)
             raise RuntimeError("B8 needs the cascade settings (rerank.cascade: signal, threshold, calibrator_dir)")
         start = self.clock()
-        out = self.rerank_cascade(query, pool, k)
+        out = self.rerank_cascade(query, pool, k, probs)
         if self.student is not None:
             timings["rerank_student"] = (self.clock() - start) * 1000
-        if out is None:  # FP-2: the fused order (with constraint evaluation when built)
+        if out is None:  # FP-2: the fused order (with constraint evaluation when built), no verdicts
+            probs.clear()
             degraded.append(NO_RERANK)
             self.fallback_counts[NO_RERANK] += 1
             return pool, len(pool)
@@ -372,8 +393,9 @@ class SearchPipeline:
         stage = RERANK_STAGE.get(request.system)
         k = request.rerank_k or self.rerank_k
         head = len(pool)  # the leading items that share one score scale
+        probs: dict[Key, np.ndarray] = {}  # calibrated student distribution per head key (B8): verdict, confidence
         if request.system == CASCADE:
-            pool, head = self._cascade(request.query, pool, k, timings, degraded, artifacts)
+            pool, head = self._cascade(request.query, pool, k, timings, degraded, artifacts, probs)
         elif stage:
             scorer = self.teacher if stage == "rerank_teacher" else self.student
             start = self.clock()
@@ -386,26 +408,29 @@ class SearchPipeline:
             else:
                 pool, head = reranked, k
                 artifacts["model_artifact_ids"].append(getattr(scorer, "artifact_id", stage.removeprefix("rerank_")))
-        excluded: list[SearchResult] = []
-        if parsed is None:
-            results = [SearchResult(rank=i + 1, product_locale=key[0], product_id=key[1], score=score)
-                       for i, (key, score) in enumerate(pool[:request.top_k])]
-        else:  # B6-rules; also on the fused order after `no_rerank` (E04-REQ-24)
+        items = [{"product_locale": key[0], "product_id": key[1], "score": score} for key, score in pool]
+        kept, out = items, []
+        if parsed is not None:  # B6-rules / B8; also on the fused order after `no_rerank` (E04-REQ-24)
             assert self.constraints is not None
             start = time.perf_counter_ns()
-            items = self.constraints.verify(parsed, [{"product_locale": key[0], "product_id": key[1], "score": score}
-                                                     for key, score in pool])
+            items = self.constraints.verify(parsed, items)
             timings["verify"] = (time.perf_counter_ns() - start) / 1e6
             start = time.perf_counter_ns()
             kept, out = self.constraints.rank_and_explain(parsed, items, request.violation_policy, head)
             timings["rank_and_explain"] = (time.perf_counter_ns() - start) / 1e6
             if parsed["parse_status"] != "parsed":
                 degraded.append(QUERY_UNPARSED)  # FP-3
-            results = [SearchResult(rank=i + 1, **it) for i, it in enumerate(kept[:request.top_k])]
-            excluded = [SearchResult(rank=i + 1, **it) for i, it in enumerate(out)]
+        results = [self._result(i + 1, it, probs) for i, it in enumerate(kept[:request.top_k])]
+        excluded = [self._result(i + 1, it, probs) for i, it in enumerate(out)]
         timings["total"] = (time.perf_counter_ns() - t0) / 1e6
         return SearchResponse(request_id=uuid.uuid4().hex, system_id=request.system, results=results, parsed=parsed,
                               excluded=excluded, degraded=degraded, artifacts=artifacts, timings_ms=timings)
+
+    def _result(self, rank: int, item: dict[str, Any], probs: dict[Key, np.ndarray]) -> SearchResult:
+        key = (item["product_locale"], item["product_id"])
+        p = probs.get(key)
+        return SearchResult(rank=rank, title=self.titles.get(key), **item, **({} if p is None else {
+            "verdict": LABEL_ORDER[int(np.argmax(p))], "confidence": float(np.max(p))}))
 
     def search(self, request: SearchRequest) -> SearchResponse:
         if request.system in ("RRF", *RERANK_STAGE):

@@ -115,3 +115,11 @@ def s1_bench(s1_workspace: Path) -> Path:
     from substituterank.evaluation.run_baselines import benchmark
 
     return benchmark(s1_workspace, s1_workspace.parent / "experiments")
+
+
+@pytest.fixture(scope="session")
+def serving_mini(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """E07 story 1: the `serving-mini` workspace; its pipeline config. Read-only (use `api_fixture.variant`)."""
+    from tests.api_fixture import build_workspace
+
+    return build_workspace(tmp_path_factory.mktemp("serving-mini"))

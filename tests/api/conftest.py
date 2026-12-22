@@ -1,4 +1,4 @@
-"""API layer fixtures: one healthy app (RRF over the s1 workspace) per test module."""
+"""API layer fixtures: one healthy app (B8 over `serving-mini`) per test module."""
 
 from __future__ import annotations
 
@@ -11,5 +11,5 @@ from tests.api_fixture import client
 
 
 @pytest.fixture(scope="module")
-def api(s1_workspace: Path, tmp_path_factory: pytest.TempPathFactory) -> TestClient:
-    return client(s1_workspace, tmp_path_factory.mktemp("serving"))
+def api(serving_mini: Path, tmp_path_factory: pytest.TempPathFactory) -> TestClient:
+    return client(serving_mini, tmp_path_factory.mktemp("serving"))

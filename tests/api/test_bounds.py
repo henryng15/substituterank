@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests.api_fixture import QUERY, SERVING, assert_envelope, spy_on
+from tests.api_fixture import Q1, SERVING, assert_envelope, spy_on
 
 pytestmark = [pytest.mark.api, pytest.mark.fixture]
 
@@ -33,31 +33,31 @@ def test_query_over_n_chars_returns_422(api, monkeypatch):
 @pytest.mark.parametrize("top_k", [0, TOP_K_MAX + 1, -1, "ten", 2.5])
 def test_top_k_out_of_range_returns_422(api, monkeypatch, top_k):
     calls = spy_on(api, monkeypatch)
-    assert_envelope(api.post("/search", json={"query": QUERY, "top_k": top_k}), 422)
+    assert_envelope(api.post("/search", json={"query": Q1, "top_k": top_k}), 422)
     assert calls == []
 
 
 def test_top_k_in_range_is_served(api):
-    assert len(api.post("/search", json={"query": QUERY, "top_k": 1}).json()["results"]) == 1
-    assert api.post("/search", json={"query": QUERY, "top_k": TOP_K_MAX}).status_code == 200
+    assert len(api.post("/search", json={"query": Q1, "top_k": 1}).json()["results"]) == 1
+    assert api.post("/search", json={"query": Q1, "top_k": TOP_K_MAX}).status_code == 200
 
 
 @pytest.mark.parametrize("rerank_k", [5, 30, 101, 0])
 def test_rerank_k_outside_set_returns_422(api, monkeypatch, rerank_k):
     assert rerank_k not in RERANK_K
     calls = spy_on(api, monkeypatch)
-    assert_envelope(api.post("/search", json={"query": QUERY, "rerank_k": rerank_k}), 422)
+    assert_envelope(api.post("/search", json={"query": Q1, "rerank_k": rerank_k}), 422)
     assert calls == []
 
 
 @pytest.mark.parametrize("rerank_k", RERANK_K)
 def test_rerank_k_in_set_is_served(api, rerank_k):
-    assert api.post("/search", json={"query": QUERY, "rerank_k": rerank_k}).status_code == 200
+    assert api.post("/search", json={"query": Q1, "rerank_k": rerank_k}).status_code == 200
 
 
 def test_unknown_field_returns_422(api, monkeypatch):
     """`candidate_ids` and `system` are evaluation-side pipeline inputs, not CT-15 request fields."""
     calls = spy_on(api, monkeypatch)
     for extra in ({"candidate_ids": ["P001"]}, {"system": "B0"}):
-        assert_envelope(api.post("/search", json={"query": QUERY, **extra}), 422)
+        assert_envelope(api.post("/search", json={"query": Q1, **extra}), 422)
     assert calls == []

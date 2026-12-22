@@ -6,15 +6,15 @@ from pathlib import Path
 
 import pytest
 
-from tests.api_fixture import QUERY, client
+from tests.api_fixture import Q1, client
 
 pytestmark = [pytest.mark.integration, pytest.mark.fixture]
 
 
-def test_identical_requests_return_identical_order(s1_workspace: Path, tmp_path: Path):
-    api = client(s1_workspace, tmp_path)
-    request = {"query": QUERY, "top_k": 10, "debug_timings": True}
+def test_identical_requests_return_identical_order(serving_mini: Path, tmp_path: Path):
+    api = client(serving_mini, tmp_path)
+    request = {"query": Q1, "top_k": 10, "debug_timings": True, "include_excluded": True}
     bodies = [api.post("/search", json=request).json() for _ in range(5)]
     for body in bodies:
         del body["request_id"], body["timings_ms"]
-    assert len(bodies[0]["results"]) > 1 and all(b == bodies[0] for b in bodies)
+    assert len(bodies[0]["results"]) == 8 and all(b == bodies[0] for b in bodies)

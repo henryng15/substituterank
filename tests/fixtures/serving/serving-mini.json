@@ -1,0 +1,20 @@
+{
+  "_about": "E07 story 1 fixture serving-mini: hand-made US products (no ESCI rows), their CT-07 attributes and the stub student's calibrated ESCI distribution per product (E, S, C, I). The stub gain is [1, 1, 1, 0], so score = 1 - P(I); verdict = argmax. Fixture values, not measurements.",
+  "queries": {
+    "Q1": "USB-C cable at least 100W 2m braided",
+    "Q2": "phone case without ring",
+    "Q4": "USB-C cable at least 100W, braided preferred"
+  },
+  "products": [
+    {"product_id": "FX-001", "title": "100W 2m braided USB-C to USB-C cable", "attributes": {"power_w": 100, "length_m": 2, "material": "braided"}, "verdict": "E", "score": 0.95, "probs": [0.93, 0.01, 0.01, 0.05]},
+    {"product_id": "FX-002", "title": "65W 2m braided USB-C cable", "attributes": {"power_w": 65, "length_m": 2, "material": "braided"}, "verdict": "S", "score": 0.97, "probs": [0.01, 0.95, 0.01, 0.03]},
+    {"product_id": "FX-003", "title": "100W USB-C GaN wall charger", "attributes": {"power_w": 100}, "verdict": "C", "score": 0.60, "probs": [0.01, 0.01, 0.58, 0.40]},
+    {"product_id": "FX-004", "title": "2m braided USB-C cable", "attributes": {"length_m": 2, "material": "braided"}, "verdict": "E", "score": 0.92, "probs": [0.90, 0.01, 0.01, 0.08]},
+    {"product_id": "FX-005", "title": "Phone case with ring holder", "attributes": {"feature:ring": true}, "verdict": "I", "score": 0.05, "probs": [0.03, 0.01, 0.01, 0.95]},
+    {"product_id": "FX-006", "title": "Slim phone case", "attributes": {"feature:ring": false}, "verdict": "I", "score": 0.04, "probs": [0.02, 0.01, 0.01, 0.96]},
+    {"product_id": "FX-007", "title": "240W 2m braided USB-C cable", "attributes": {"power_w": 240, "length_m": 2, "material": "braided"}, "verdict": "E", "score": 0.90, "probs": [0.88, 0.01, 0.01, 0.10]},
+    {"product_id": "FX-008", "title": "140W 2m braided USB-C cable", "attributes": {"power_w": 140, "length_m": 2, "material": "braided"}, "verdict": "E", "score": 0.88, "probs": [0.86, 0.01, 0.01, 0.12]},
+    {"product_id": "FX-009", "title": "100W 2m braided USB-C cable, black", "attributes": {"power_w": 100, "length_m": 2, "material": "braided"}, "verdict": "E", "score": 0.86, "probs": [0.84, 0.01, 0.01, 0.14]},
+    {"product_id": "FX-010", "title": "100W 1m USB-C cable", "attributes": {"power_w": 100, "length_m": 1}, "verdict": "S", "score": 0.70, "probs": [0.01, 0.68, 0.01, 0.30]}
+  ]
+}
