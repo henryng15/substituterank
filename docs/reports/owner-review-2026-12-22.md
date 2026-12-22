@@ -34,7 +34,7 @@ These are in the order that unblocks the most work.
    - `teacher-cache`: about USD 0.56 on an A5000.
    - `student-ce`: USD 3.79 as estimated. The estimate uses CPU seconds/step, so it is far too high for a GPU. It is still under the USD 4 per-run cap.
    - `teacher-b5`: estimated after step 1.
-4. **Choose the dense branch of the fused pool.** RRF and the B4 pool use B0 + B1. B3 now beats B1 on validation Recall@100 by +0.052. Moving the pool to B0 + B3 means re-encoding the catalog with B3 and rescoring the B4 pool, about 7 h of local CPU or a small pod run. The agent recommends B3, and the A/B/C `decision` fields need your keep or drop as well.
+4. **Choose the dense branch of the fused pool.** RRF and the B4 pool use B0 + B1. B3 now beats B1 on validation Recall@100 by +0.052. The B3 index is already local (pulled back from the pod), so moving the pool to B0 + B3 means a B3 and RRF validation run on CPU and rescoring the B4 pool, which is a small pod run. The agent recommends B3, and the A/B/C `decision` fields need your keep or drop as well.
 5. **Review the agent decisions D-024 to D-028** in `docs/DECISIONS.md`. Each one is marked "owner review pending".
 6. **Kaggle phone verification** (D-023, D-024). Without it, every GPU run goes to RunPod.
 7. **Open questions** recorded in the story Notes:
