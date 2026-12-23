@@ -1,0 +1,289 @@
+candidate kd-a0.3-t1: 50008 train pairs on cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7850.36it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: models/ce-ms-marco-minilm-l12-v2-pretrained
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/1562 loss 1.1835 0.915 s/step
+step 2/1562 loss 1.1589 0.489 s/step
+step 3/1562 loss 1.1933 0.347 s/step
+step 4/1562 loss 1.2039 0.276 s/step
+step 5/1562 loss 1.1661 0.233 s/step
+step 50/1562 loss 1.1033 0.150 s/step
+step 100/1562 loss 0.9991 0.106 s/step
+step 150/1562 loss 0.8589 0.115 s/step
+step 200/1562 loss 1.1292 0.107 s/step
+step 250/1562 loss 0.7553 0.098 s/step
+step 300/1562 loss 0.8124 0.104 s/step
+step 350/1562 loss 0.7879 0.108 s/step
+step 400/1562 loss 0.7821 0.103 s/step
+step 450/1562 loss 0.5468 0.101 s/step
+step 500/1562 loss 0.4692 0.104 s/step
+step 550/1562 loss 0.7030 0.103 s/step
+step 600/1562 loss 0.9281 0.101 s/step
+step 650/1562 loss 0.6281 0.099 s/step
+step 700/1562 loss 1.0582 0.102 s/step
+step 750/1562 loss 0.8892 0.102 s/step
+step 800/1562 loss 0.8813 0.102 s/step
+step 850/1562 loss 0.7111 0.102 s/step
+step 900/1562 loss 1.1162 0.102 s/step
+step 950/1562 loss 0.8535 0.103 s/step
+step 1000/1562 loss 0.9934 0.103 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7543431658134541, 'macro_f1': 0.38559559872212695}
+step 1050/1562 loss 0.6610 0.103 s/step
+step 1100/1562 loss 1.2028 0.101 s/step
+step 1150/1562 loss 0.5891 0.101 s/step
+step 1200/1562 loss 1.0654 0.101 s/step
+step 1250/1562 loss 0.9151 0.100 s/step
+step 1300/1562 loss 0.4854 0.100 s/step
+step 1350/1562 loss 1.0182 0.100 s/step
+step 1400/1562 loss 1.0675 0.099 s/step
+step 1450/1562 loss 0.6779 0.099 s/step
+step 1500/1562 loss 0.9167 0.099 s/step
+step 1550/1562 loss 0.8624 0.098 s/step
+step 1562 validation {'step': 1562, 'ndcg@10': 0.7586468434190908, 'macro_f1': 0.40239511958796575}
+candidate kd-a0.3-t2: 50008 train pairs on cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7225.86it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: models/ce-ms-marco-minilm-l12-v2-pretrained
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/1562 loss 1.3082 0.347 s/step
+step 2/1562 loss 1.2872 0.210 s/step
+step 3/1562 loss 1.3634 0.163 s/step
+step 4/1562 loss 1.3262 0.140 s/step
+step 5/1562 loss 1.3441 0.126 s/step
+step 50/1562 loss 1.3039 0.080 s/step
+step 100/1562 loss 1.1067 0.095 s/step
+step 150/1562 loss 0.9271 0.094 s/step
+step 200/1562 loss 1.2117 0.098 s/step
+step 250/1562 loss 0.7812 0.100 s/step
+step 300/1562 loss 0.8004 0.099 s/step
+step 350/1562 loss 0.7888 0.101 s/step
+step 400/1562 loss 0.8372 0.105 s/step
+step 450/1562 loss 0.5674 0.104 s/step
+step 500/1562 loss 0.4787 0.105 s/step
+step 550/1562 loss 0.7189 0.105 s/step
+step 600/1562 loss 0.9953 0.104 s/step
+step 650/1562 loss 0.6753 0.102 s/step
+step 700/1562 loss 1.1101 0.105 s/step
+step 750/1562 loss 0.9195 0.106 s/step
+step 800/1562 loss 0.9068 0.108 s/step
+step 850/1562 loss 0.7237 0.106 s/step
+step 900/1562 loss 1.1693 0.109 s/step
+step 950/1562 loss 0.8622 0.107 s/step
+step 1000/1562 loss 1.0516 0.109 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7546446958963684, 'macro_f1': 0.38458310778595084}
+step 1050/1562 loss 0.6590 0.107 s/step
+step 1100/1562 loss 1.1266 0.109 s/step
+step 1150/1562 loss 0.5814 0.107 s/step
+step 1200/1562 loss 1.1631 0.109 s/step
+step 1250/1562 loss 0.9495 0.107 s/step
+step 1300/1562 loss 0.5029 0.109 s/step
+step 1350/1562 loss 1.0383 0.109 s/step
+step 1400/1562 loss 1.1049 0.108 s/step
+step 1450/1562 loss 0.6768 0.108 s/step
+step 1500/1562 loss 0.9314 0.108 s/step
+step 1550/1562 loss 0.8936 0.107 s/step
+step 1562 validation {'step': 1562, 'ndcg@10': 0.760368609706626, 'macro_f1': 0.400951131991911}
+candidate kd-a0.7-t1: 50008 train pairs on cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7766.80it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: models/ce-ms-marco-minilm-l12-v2-pretrained
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/1562 loss 0.8670 0.071 s/step
+step 2/1562 loss 0.8177 0.072 s/step
+step 3/1562 loss 0.9614 0.071 s/step
+step 4/1562 loss 0.9273 0.072 s/step
+step 5/1562 loss 0.8760 0.072 s/step
+step 50/1562 loss 0.8693 0.140 s/step
+step 100/1562 loss 0.6892 0.106 s/step
+step 150/1562 loss 0.5800 0.095 s/step
+step 200/1562 loss 0.6609 0.094 s/step
+step 250/1562 loss 0.4968 0.090 s/step
+step 300/1562 loss 0.4496 0.091 s/step
+step 350/1562 loss 0.4480 0.089 s/step
+step 400/1562 loss 0.4826 0.095 s/step
+step 450/1562 loss 0.3406 0.094 s/step
+step 500/1562 loss 0.2280 0.099 s/step
+step 550/1562 loss 0.4150 0.098 s/step
+step 600/1562 loss 0.5311 0.097 s/step
+step 650/1562 loss 0.3728 0.096 s/step
+step 700/1562 loss 0.8995 0.099 s/step
+step 750/1562 loss 0.5286 0.098 s/step
+step 800/1562 loss 0.4162 0.097 s/step
+step 850/1562 loss 0.3759 0.096 s/step
+step 900/1562 loss 0.7889 0.099 s/step
+step 950/1562 loss 0.4326 0.099 s/step
+step 1000/1562 loss 0.6195 0.100 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7597925180577627, 'macro_f1': 0.3927482793072113}
+step 1050/1562 loss 0.3426 0.102 s/step
+step 1100/1562 loss 0.6205 0.101 s/step
+step 1150/1562 loss 0.2956 0.102 s/step
+step 1200/1562 loss 0.5483 0.101 s/step
+step 1250/1562 loss 0.5225 0.103 s/step
+step 1300/1562 loss 0.2298 0.102 s/step
+step 1350/1562 loss 0.5396 0.104 s/step
+step 1400/1562 loss 0.5425 0.105 s/step
+step 1450/1562 loss 0.3556 0.104 s/step
+step 1500/1562 loss 0.5897 0.105 s/step
+step 1550/1562 loss 0.4357 0.107 s/step
+step 1562 validation {'step': 1562, 'ndcg@10': 0.7630837694537654, 'macro_f1': 0.40731309856333914}
+candidate kd-a0.7-t2: 50008 train pairs on cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5006.01it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: models/ce-ms-marco-minilm-l12-v2-pretrained
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/1562 loss 1.1581 0.096 s/step
+step 2/1562 loss 1.1173 0.084 s/step
+step 3/1562 loss 1.3588 0.078 s/step
+step 4/1562 loss 1.2129 0.076 s/step
+step 5/1562 loss 1.2908 0.075 s/step
+step 50/1562 loss 1.3345 0.076 s/step
+step 100/1562 loss 0.7947 0.109 s/step
+step 150/1562 loss 0.8458 0.121 s/step
+step 200/1562 loss 0.8237 0.111 s/step
+step 250/1562 loss 0.5759 0.117 s/step
+step 300/1562 loss 0.4926 0.121 s/step
+step 350/1562 loss 0.4335 0.124 s/step
+step 400/1562 loss 0.5891 0.118 s/step
+step 450/1562 loss 0.3762 0.121 s/step
+step 500/1562 loss 0.2603 0.118 s/step
+step 550/1562 loss 0.5020 0.116 s/step
+step 600/1562 loss 0.6347 0.117 s/step
+step 650/1562 loss 0.4300 0.115 s/step
+step 700/1562 loss 1.0303 0.117 s/step
+step 750/1562 loss 0.5878 0.114 s/step
+step 800/1562 loss 0.4922 0.113 s/step
+step 850/1562 loss 0.4371 0.115 s/step
+step 900/1562 loss 0.8902 0.114 s/step
+step 950/1562 loss 0.4889 0.113 s/step
+step 1000/1562 loss 0.7047 0.112 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7568545595410004, 'macro_f1': 0.38823827862291416}
+step 1050/1562 loss 0.3734 0.111 s/step
+step 1100/1562 loss 0.6988 0.111 s/step
+step 1150/1562 loss 0.3060 0.110 s/step
+step 1200/1562 loss 0.6196 0.109 s/step
+step 1250/1562 loss 0.5595 0.111 s/step
+step 1300/1562 loss 0.2384 0.110 s/step
+step 1350/1562 loss 0.5874 0.109 s/step
+step 1400/1562 loss 0.5922 0.109 s/step
+step 1450/1562 loss 0.4263 0.109 s/step
+step 1500/1562 loss 0.6339 0.108 s/step
+step 1550/1562 loss 0.4896 0.108 s/step
+step 1562 validation {'step': 1562, 'ndcg@10': 0.7601983453569029, 'macro_f1': 0.40732274408453684}
+candidate mse: 50008 train pairs on cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7012.53it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: models/ce-ms-marco-minilm-l12-v2-pretrained
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/1562 loss 2.9085 0.104 s/step
+step 2/1562 loss 3.0997 0.088 s/step
+step 3/1562 loss 3.3398 0.082 s/step
+step 4/1562 loss 2.8592 0.080 s/step
+step 5/1562 loss 4.2903 0.079 s/step
+step 50/1562 loss 3.9826 0.129 s/step
+step 100/1562 loss 1.3904 0.110 s/step
+step 150/1562 loss 1.7836 0.104 s/step
+step 200/1562 loss 1.2069 0.106 s/step
+step 250/1562 loss 0.9634 0.104 s/step
+step 300/1562 loss 0.5017 0.102 s/step
+step 350/1562 loss 0.3240 0.101 s/step
+step 400/1562 loss 0.8209 0.099 s/step
+step 450/1562 loss 0.4660 0.099 s/step
+step 500/1562 loss 0.2623 0.100 s/step
+step 550/1562 loss 0.7653 0.100 s/step
+step 600/1562 loss 0.7675 0.099 s/step
+step 650/1562 loss 0.4887 0.100 s/step
+step 700/1562 loss 1.4631 0.099 s/step
+step 750/1562 loss 0.5995 0.100 s/step
+step 800/1562 loss 0.6296 0.100 s/step
+step 850/1562 loss 0.4487 0.099 s/step
+step 900/1562 loss 1.3461 0.100 s/step
+step 950/1562 loss 0.5082 0.100 s/step
+step 1000/1562 loss 0.9190 0.099 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7515536727894946, 'macro_f1': 0.37845854318092703}
+step 1050/1562 loss 0.3291 0.100 s/step
+step 1100/1562 loss 0.5342 0.099 s/step
+step 1150/1562 loss 0.1960 0.099 s/step
+step 1200/1562 loss 0.4105 0.099 s/step
+step 1250/1562 loss 0.7765 0.100 s/step
+step 1300/1562 loss 0.2290 0.101 s/step
+step 1350/1562 loss 0.6362 0.100 s/step
+step 1400/1562 loss 0.4354 0.101 s/step
+step 1450/1562 loss 0.3399 0.100 s/step
+step 1500/1562 loss 0.7091 0.102 s/step
+step 1550/1562 loss 0.2858 0.101 s/step
+step 1562 validation {'step': 1562, 'ndcg@10': 0.7597290984252825, 'macro_f1': 0.4323279296128635}
+candidate margin_mse: 50008 train pairs on cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8441.80it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: models/ce-ms-marco-minilm-l12-v2-pretrained
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/1562 loss 3.9948 2.730 s/step
+step 2/1562 loss 4.8385 1.600 s/step
+step 3/1562 loss 16.3807 1.093 s/step
+step 4/1562 loss 6.8362 0.839 s/step
+step 5/1562 loss 2.7306 0.686 s/step
+step 50/1562 loss 5.2957 0.137 s/step
+step 100/1562 loss 2.7004 0.106 s/step
+step 150/1562 loss 4.9899 0.119 s/step
+step 200/1562 loss 7.5006 0.109 s/step
+step 250/1562 loss 1.7925 0.116 s/step
+step 300/1562 loss 1.7977 0.109 s/step
+step 350/1562 loss 0.0430 0.105 s/step
+step 400/1562 loss 2.7326 0.109 s/step
+step 450/1562 loss 1.2268 0.114 s/step
+step 500/1562 loss 1.1257 0.110 s/step
+step 550/1562 loss 3.4973 0.113 s/step
+step 600/1562 loss 1.8216 0.111 s/step
+step 650/1562 loss 2.7785 0.113 s/step
+step 700/1562 loss 1.2312 0.115 s/step
+step 750/1562 loss 0.5398 0.113 s/step
+step 800/1562 loss 2.6235 0.115 s/step
+step 850/1562 loss 3.2502 0.113 s/step
+step 900/1562 loss 2.5351 0.114 s/step
+step 950/1562 loss 2.4997 0.112 s/step
+step 1000/1562 loss 1.9574 0.114 s/step
+step 1000 validation {'step': 1000, 'ndcg@10': 0.7503486819683234, 'macro_f1': 0.2518536687066959}
+step 1050/1562 loss 1.9483 0.112 s/step
+step 1100/1562 loss 2.6456 0.112 s/step
+step 1150/1562 loss 1.1788 0.112 s/step
+step 1200/1562 loss 3.2779 0.110 s/step
+step 1250/1562 loss 1.4479 0.112 s/step
+step 1300/1562 loss 2.5672 0.110 s/step
+step 1350/1562 loss 0.8944 0.110 s/step
+step 1400/1562 loss 1.0294 0.109 s/step
+step 1450/1562 loss 1.0553 0.110 s/step
+step 1500/1562 loss 3.7788 0.109 s/step
+step 1550/1562 loss 0.8569 0.110 s/step
+step 1562 validation {'step': 1562, 'ndcg@10': 0.7520809750674071, 'macro_f1': 0.24224280663803763}
+run record: experiments/20261223-163816-distill-student-ce-pilot-s13

@@ -14,3 +14,4 @@
 {"cost_usd": 0.1265, "gpu_type": "NVIDIA GeForce RTX 3090", "hourly_price_usd": 0.22, "pod_hours": 0.575, "pod_id": "gx067yp58s76hr", "run_id": "20261222-234319-compute-runpod-b4-pool-b3-s13"}
 {"cost_usd": 0.0173, "gpu_type": "NVIDIA RTX 4000 Ada Generation", "hourly_price_usd": 0.2, "pod_hours": 0.0865, "pod_id": "ga13sqmvo72r30", "run_id": "20261223-151151-compute-runpod-teacher-cache-s13"}
 {"cost_usd": 0.0404, "gpu_type": "NVIDIA RTX A4000", "hourly_price_usd": 0.17, "pod_hours": 0.2376, "pod_id": "b8nxv0d3hbhr4p", "run_id": "20261223-151742-compute-runpod-teacher-cache-s13"}
+{"cost_usd": 0.122, "gpu_type": "NVIDIA RTX A5000", "hourly_price_usd": 0.27, "pod_hours": 0.4519, "pod_id": "jf0f90bi1hvbow", "run_id": "20261223-162549-compute-runpod-student-ce-s13"}

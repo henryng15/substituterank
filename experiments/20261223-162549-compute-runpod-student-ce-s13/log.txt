@@ -1,0 +1,19 @@
+2026-12-23T16:25:50Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:25:51Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:25:51Z deploy NVIDIA RTX 4000 Ada Generation refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:25:51Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:25:52Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:25:52Z deploy NVIDIA GeForce RTX 4090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:25:52Z no listed GPU in stock, retry 1/6 in 600 s
+2026-12-23T16:35:52Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:35:53Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:35:53Z deploy NVIDIA RTX 4000 Ada Generation refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:35:53Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T16:35:54Z pod jf0f90bi1hvbow on NVIDIA RTX A5000 at $0.27/h; pre-estimate $0.3435
+2026-12-23T16:36:07Z ssh reachable
+2026-12-23T16:36:07Z self-destruct armed: container stops itself after 3333 s
+2026-12-23T16:36:50Z uploads verified
+2026-12-23T17:02:43Z job finished: returncode 0
+2026-12-23T17:02:54Z pulled back 22 files, hashes verified
+2026-12-23T17:02:55Z terminated pod jf0f90bi1hvbow
+2026-12-23T17:03:01Z teardown: no pod left for this run
