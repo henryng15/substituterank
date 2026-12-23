@@ -10,6 +10,8 @@
 # recompute its SHA-256, compare it with the cache run record and experiments/cache-sha256.txt, then write it into
 # configs/distill.yaml cache.sha256 (story Risk).
 name: teacher-cache
+approved_by: "owner, 2026-12-23 chat: teacher-cache pod with a hard cap of USD 1.00"
+max_usd: 1.00                       # owner cap; expected ~USD 0.05-0.10 (GPU scoring ~2 min + setup)
 pilot_run: experiments/20261223-145821-distill-teacher-cache-s13   # CPU smoke on the frozen B4, quiet machine
 steps: 800                          # ~50,000 pairs (cache.max_pairs, whole queries) / teacher.batch_size 64
 seed: 13
