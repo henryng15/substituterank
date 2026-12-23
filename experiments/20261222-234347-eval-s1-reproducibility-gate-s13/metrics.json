@@ -1,0 +1,9 @@
+{
+  "b1_tolerance": 1e-06,
+  "diffs": {
+    "b0": [],
+    "b1": []
+  },
+  "evidence_proposal": "experiments/20261222-234347-eval-s1-reproducibility-gate-s13/evidence_proposal.json",
+  "passed": true
+}
