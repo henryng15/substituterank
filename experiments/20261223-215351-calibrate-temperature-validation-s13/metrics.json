@@ -1,0 +1,320 @@
+{
+  "models": {
+    "student": {
+      "artifact_id": "student_ce-b7-minilm-l12-esci",
+      "ece_after": 0.023430670366564328,
+      "ece_before": 0.049709542709936556,
+      "n_bins": 10,
+      "n_pairs": 42452,
+      "nll_after": 0.9897777246186465,
+      "nll_before": 0.9932357624060906,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261223-162549-compute-runpod-student-ce-s13/pod/experiments/20261223-163816-distill-student-ce-pilot-s13/per_query/P-A-validation.jsonl",
+      "reliability_after": [
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.0,
+          "n": 0,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.1,
+          "n": 0,
+          "upper": 0.2
+        },
+        {
+          "accuracy": 0.3055555555555556,
+          "confidence": 0.2887629872083073,
+          "lower": 0.2,
+          "n": 468,
+          "upper": 0.30000000000000004
+        },
+        {
+          "accuracy": 0.36329280315478146,
+          "confidence": 0.3583107466714065,
+          "lower": 0.30000000000000004,
+          "n": 6086,
+          "upper": 0.4
+        },
+        {
+          "accuracy": 0.4369700395703787,
+          "confidence": 0.4507461978635138,
+          "lower": 0.4,
+          "n": 8845,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.5112623181604881,
+          "confidence": 0.5492702212586544,
+          "lower": 0.5,
+          "n": 8524,
+          "upper": 0.6000000000000001
+        },
+        {
+          "accuracy": 0.6107602623269371,
+          "confidence": 0.650587178977747,
+          "lower": 0.6000000000000001,
+          "n": 8234,
+          "upper": 0.7000000000000001
+        },
+        {
+          "accuracy": 0.7230843840931135,
+          "confidence": 0.7473832398117574,
+          "lower": 0.7000000000000001,
+          "n": 6186,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.8213677293745437,
+          "confidence": 0.8292582286121216,
+          "lower": 0.8,
+          "n": 4109,
+          "upper": 0.9
+        },
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.9,
+          "n": 0,
+          "upper": 1.0
+        }
+      ],
+      "reliability_before": [
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.0,
+          "n": 0,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.1,
+          "n": 0,
+          "upper": 0.2
+        },
+        {
+          "accuracy": 0.2875,
+          "confidence": 0.28894844945850606,
+          "lower": 0.2,
+          "n": 320,
+          "upper": 0.30000000000000004
+        },
+        {
+          "accuracy": 0.35855460171690956,
+          "confidence": 0.3586431500244627,
+          "lower": 0.30000000000000004,
+          "n": 5009,
+          "upper": 0.4
+        },
+        {
+          "accuracy": 0.4197713021025452,
+          "confidence": 0.4511166196552371,
+          "lower": 0.4,
+          "n": 8133,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.4916307380167385,
+          "confidence": 0.5489538864088864,
+          "lower": 0.5,
+          "n": 7886,
+          "upper": 0.6000000000000001
+        },
+        {
+          "accuracy": 0.572804163955758,
+          "confidence": 0.6501331044315783,
+          "lower": 0.6000000000000001,
+          "n": 7685,
+          "upper": 0.7000000000000001
+        },
+        {
+          "accuracy": 0.6813520150223892,
+          "confidence": 0.7455184100135851,
+          "lower": 0.7000000000000001,
+          "n": 6923,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.7906533142584645,
+          "confidence": 0.8477512163032883,
+          "lower": 0.8,
+          "n": 6291,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 0.8878048780487805,
+          "confidence": 0.910638473666996,
+          "lower": 0.9,
+          "n": 205,
+          "upper": 1.0
+        }
+      ],
+      "source_run_id": "20261223-163816-distill-student-ce-pilot-s13",
+      "temperature": 1.124971
+    },
+    "teacher": {
+      "artifact_id": "teacher-b4-deberta-v3-base-full",
+      "ece_after": 0.01185769903335477,
+      "ece_before": 0.046060286773018294,
+      "n_bins": 10,
+      "n_pairs": 42452,
+      "nll_after": 0.8674704291927491,
+      "nll_before": 0.8731613303127389,
+      "outcome": "improved",
+      "per_query_path": "experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl",
+      "reliability_after": [
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.0,
+          "n": 0,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.1,
+          "n": 0,
+          "upper": 0.2
+        },
+        {
+          "accuracy": 0.39361702127659576,
+          "confidence": 0.28697945277197495,
+          "lower": 0.2,
+          "n": 94,
+          "upper": 0.30000000000000004
+        },
+        {
+          "accuracy": 0.3623924941360438,
+          "confidence": 0.3664756517716872,
+          "lower": 0.30000000000000004,
+          "n": 2558,
+          "upper": 0.4
+        },
+        {
+          "accuracy": 0.44547622035387124,
+          "confidence": 0.455751802985863,
+          "lower": 0.4,
+          "n": 7969,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.5441451346893897,
+          "confidence": 0.5482375368998207,
+          "lower": 0.5,
+          "n": 9095,
+          "upper": 0.6000000000000001
+        },
+        {
+          "accuracy": 0.6336873235649952,
+          "confidence": 0.6484610897069516,
+          "lower": 0.6000000000000001,
+          "n": 7439,
+          "upper": 0.7000000000000001
+        },
+        {
+          "accuracy": 0.7283636877029507,
+          "confidence": 0.7511028751271774,
+          "lower": 0.7000000000000001,
+          "n": 7083,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.8311606722161143,
+          "confidence": 0.8455458351269677,
+          "lower": 0.8,
+          "n": 6367,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 0.9209528965890633,
+          "confidence": 0.9216317441717055,
+          "lower": 0.9,
+          "n": 1847,
+          "upper": 1.0
+        }
+      ],
+      "reliability_before": [
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.0,
+          "n": 0,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.1,
+          "n": 0,
+          "upper": 0.2
+        },
+        {
+          "accuracy": 0.43333333333333335,
+          "confidence": 0.2860794249240927,
+          "lower": 0.2,
+          "n": 60,
+          "upper": 0.30000000000000004
+        },
+        {
+          "accuracy": 0.34877384196185285,
+          "confidence": 0.36680206269397686,
+          "lower": 0.30000000000000004,
+          "n": 1835,
+          "upper": 0.4
+        },
+        {
+          "accuracy": 0.4253880436453051,
+          "confidence": 0.45735700520135514,
+          "lower": 0.4,
+          "n": 6507,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.518991835285765,
+          "confidence": 0.5486643352365461,
+          "lower": 0.5,
+          "n": 8451,
+          "upper": 0.6000000000000001
+        },
+        {
+          "accuracy": 0.6026261230131306,
+          "confidence": 0.6491974970801966,
+          "lower": 0.6000000000000001,
+          "n": 7235,
+          "upper": 0.7000000000000001
+        },
+        {
+          "accuracy": 0.6786998202516477,
+          "confidence": 0.7502911612200096,
+          "lower": 0.7000000000000001,
+          "n": 6676,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.7861457396221565,
+          "confidence": 0.850305120676184,
+          "lower": 0.8,
+          "n": 7781,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 0.8960839518812388,
+          "confidence": 0.9320548034168177,
+          "lower": 0.9,
+          "n": 3907,
+          "upper": 1.0
+        }
+      ],
+      "source_run_id": "20261222-151619-reranker-teacher-esci-rank-full-full-s13",
+      "temperature": 1.155352
+    }
+  },
+  "protocol": "P-A",
+  "split": "validation"
+}
