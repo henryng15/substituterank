@@ -204,10 +204,15 @@ class SearchPipeline:
             if not rr.get(key):
                 continue
             try:  # configured: a reranker that does not load is refused, not fatal (E04-REQ-23)
-                scorer = TeacherScorer.load(Path(rr[key]), catalog_version=catalog["serialization_version"],
-                                            processed=processed,
-                                            batch_size=int(rr["batch_size"]), device=resolve_device(rr["device"]),
-                                            role=role)
+                if read_manifest(Path(rr[key])).get("backend") == "onnxruntime":  # E06-REQ-41: an exported student
+                    from substituterank.models.onnx_scorer import OnnxScorer
+
+                    scorer = OnnxScorer.load(Path(rr[key]), catalog_version=catalog["serialization_version"],
+                                             processed=processed, batch_size=int(rr["batch_size"]), role=role)
+                else:
+                    scorer = TeacherScorer.load(Path(rr[key]), catalog_version=catalog["serialization_version"],
+                                                processed=processed, batch_size=int(rr["batch_size"]),
+                                                device=resolve_device(rr["device"]), role=role)
                 manifests.append(_entry("model", scorer.artifact_id, scorer.manifest))
                 scorers[stage] = scorer
             except TeacherRefused as exc:

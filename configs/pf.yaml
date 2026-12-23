@@ -71,3 +71,26 @@ experiments:
         pipeline: {dense: {index_id: b3-expc-r3-bge-small-ft-flatip, artifact_id: bi_encoder-b3-expc-r3-bge-small-ft},
                    fusion: {k: 10}, rerank: {teacher_dir: null, student_dir: models/student_ce-b7-minilm-l12-esci}}
         quality: null                           # no B7 pool run yet: its P-A retention is in the student run (0.946)
+  precision:                                    # E06-REQ-41 (D-034): the B7 student per backend and precision vs the frozen B4,
+    reference: teacher_b4                       # one trace and one machine; quality per variant: configs/precision.yaml
+    variants:
+      teacher_b4:
+        replay: {system: B4, rerank_k: 50}
+        pipeline: {dense: {index_id: b3-expc-r3-bge-small-ft-flatip, artifact_id: bi_encoder-b3-expc-r3-bge-small-ft},
+                   fusion: {k: 10}, rerank: {teacher_dir: models/teacher-b4-deberta-v3-base-full}}
+        quality: null
+      student_pytorch_fp32:
+        replay: {system: B7, rerank_k: 50}
+        pipeline: {dense: {index_id: b3-expc-r3-bge-small-ft-flatip, artifact_id: bi_encoder-b3-expc-r3-bge-small-ft},
+                   fusion: {k: 10}, rerank: {teacher_dir: null, student_dir: models/student_ce-b7-minilm-l12-esci}}
+        quality: null
+      student_onnx_fp32:
+        replay: {system: B7, rerank_k: 50}
+        pipeline: {dense: {index_id: b3-expc-r3-bge-small-ft-flatip, artifact_id: bi_encoder-b3-expc-r3-bge-small-ft},
+                   fusion: {k: 10}, rerank: {teacher_dir: null, student_dir: models/student_ce-b7-minilm-l12-esci-onnx-fp32}}
+        quality: null
+      student_onnx_int8:
+        replay: {system: B7, rerank_k: 50}
+        pipeline: {dense: {index_id: b3-expc-r3-bge-small-ft-flatip, artifact_id: bi_encoder-b3-expc-r3-bge-small-ft},
+                   fusion: {k: 10}, rerank: {teacher_dir: null, student_dir: models/student_ce-b7-minilm-l12-esci-onnx-int8}}
+        quality: null

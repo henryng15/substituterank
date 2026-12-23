@@ -1,0 +1,13 @@
+# E06-REQ-41 … 43: precision and backend table of the B7 student on fixed weights (D-034). Local CPU only.
+#   1. uv run python -m substituterank.evaluation.precision_table export  --config configs/precision.yaml
+#   2. uv run python -m substituterank.evaluation.precision_table quality --config configs/precision.yaml
+#   3. latency: uv run python -m benchmarks.pf run --config configs/pf.yaml --experiment precision
+seed: 13
+distill_config: configs/distill.yaml        # data, evaluation, gain weights and the validation P-A rows of the student run
+student_dir: models/student_ce-b7-minilm-l12-esci   # selected in run 20261223-163816-distill-student-ce-pilot-s13
+num_threads: 6                              # as configs/pf.yaml replay.num_threads
+batch_size: 32                              # as the serving rerank batch (configs/retrieval.yaml rerank.batch_size)
+variants:                                   # the first measured pytorch/fp32 row is the delta reference (REQ-43)
+  - {backend: pytorch, precision: fp32, dir: models/student_ce-b7-minilm-l12-esci}
+  - {backend: onnxruntime, precision: fp32, dir: models/student_ce-b7-minilm-l12-esci-onnx-fp32}
+  - {backend: onnxruntime, precision: int8, dir: models/student_ce-b7-minilm-l12-esci-onnx-int8}
