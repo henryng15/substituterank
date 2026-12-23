@@ -101,6 +101,19 @@ def test_fixture_s1_gate_reproduces_and_proposes(s1_workspace: Path, s1_bench: P
     check_proposal(gate_run / "evidence_proposal.json")
 
 
+def test_partial_gate_does_not_shadow_the_full_gate(s1_workspace: Path, s1_bench: Path, tmp_path: Path):
+    """A B0-only rerun is recorded under its own name and proposes no evidence rows."""
+    from substituterank.evaluation import run_baselines as rb
+
+    exp = tmp_path / "experiments"
+    shutil.copytree(s1_bench.parent, exp)
+    assert rb.gate(s1_workspace, tmp_path / "gate", exp, only=["b0"]) == 0
+    assert not list(exp.glob("*-eval-s1-reproducibility-gate-s13"))
+    (run,) = exp.glob("*-eval-s1-reproducibility-gate-b0-s13")
+    metrics = json.loads((run / "metrics.json").read_text())
+    assert metrics["only"] == ["b0"] and metrics["evidence_proposal"] is None
+
+
 @pytest.mark.needs_data
 @pytest.mark.slow
 def test_b0_rerun_exact(tmp_path: Path, monkeypatch):

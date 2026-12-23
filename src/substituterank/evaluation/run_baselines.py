@@ -426,7 +426,9 @@ def gate(cfg_path: Path, workdir: Path, experiments: Path, tracker: str | None =
     new_path = workdir / "retrieval.yaml"
     new_path.write_text(yaml.safe_dump(new_cfg))
     new_exp = workdir / "experiments"
-    ctx = _start(cfg_path, cfg, experiments, "eval", "s1-reproducibility-gate", tracker, argv)
+    full = {"b0", "b1"} <= set(only)  # a partial rerun gets its own name, so it never shadows the full gate
+    name = "s1-reproducibility-gate" + ("" if full else "-" + "-".join(only))
+    ctx = _start(cfg_path, cfg, experiments, "eval", name, tracker, argv)
     diffs: dict[str, list[str]] = {}
     if "b0" in only:
         rebuilt = reproduce.rebuild(data_cfg, workdir)
@@ -451,11 +453,12 @@ def gate(cfg_path: Path, workdir: Path, experiments: Path, tracker: str | None =
         diffs["b1"] = metric_diffs(old, new, tol)
     passed = not any(diffs.values())
     proposal = None
-    if passed and {"b0", "b1"} <= set(only):
+    if passed and full:
         proposal = str(propose_evidence(experiments, ctx.run_dir, seed, split))
     ctx.record.update(evidence_label="IMPLEMENTED_UNVERIFIED")
     ctx.finish(outcome="success" if passed else "failed",
-               metrics={"passed": passed, "diffs": diffs, "b1_tolerance": tol, "evidence_proposal": proposal})
+               metrics={"passed": passed, "only": sorted(only), "diffs": diffs, "b1_tolerance": tol,
+                        "evidence_proposal": proposal})
     for part, found in diffs.items():
         _log(None, f"{part}: {'reproduced' if not found else 'DIFFERS: ' + '; '.join(found[:20])}")
     return 0 if passed else 1
