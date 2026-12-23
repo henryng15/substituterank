@@ -19,21 +19,21 @@ pf_config: configs/pf.yaml                   # base of the generated pf_cascade.
 calibration:                                 # step 1: one temperature per model, fit by NLL on validation P-A
   student:
     artifact_id: student_ce-b7-minilm-l12-esci
-    per_query_validation: null               # <distill run>/per_query/P-A-validation.jsonl (B7 not trained yet)
+    per_query_validation: experiments/20261223-162549-compute-runpod-student-ce-s13/pod/experiments/20261223-163816-distill-student-ce-pilot-s13/per_query/P-A-validation.jsonl   # B7 pilot, kd a0.7 T1 step 1562 (D-035)
   teacher:
-    artifact_id: teacher-b4-deberta-v3-base-esci
-    per_query_validation: null               # <final B4 run>/per_query/P-A-validation.jsonl (training on a pod)
+    artifact_id: teacher-b4-deberta-v3-base-full   # frozen B4 (D-033, 20261223-145513-reranker-b4-freeze-s13)
+    per_query_validation: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl
 cascade:
   student_dir: models/student_ce-b7-minilm-l12-esci
-  teacher_dir: models/teacher-b4-deberta-v3-base-esci
+  teacher_dir: models/teacher-b4-deberta-v3-base-full
   calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
   teacher_deadline_ms: null                  # FP-1 deadline of the routed teacher; null: no deadline (measure it)
   latency_budget_ms: null                    # L for p95 (OQ-3 open; working value 200, TARGET_ONLY); select stops
   batch_size: 32                             # student scoring batch in the sweep
   device: cpu
 sweep:                                       # step 2
-  rrf_run: null                              # eval-RRF-validation run whose P-B top 100 B4 reranked
-  b4_run: null                               # b4-pool-validation run of the frozen teacher (its rerank_k is used)
+  rrf_run: experiments/20261222-220501-eval-rrf-b3-validation-s13   # B0 + B3 fused P-B pool (D-032), the one B4 reranked
+  b4_run: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13   # frozen B4, rerank_k 50
   signals: [entropy, margin, disagreement]   # ranking/router.py; entropy and disagreement route above, margin below
   routed_fractions: [0.1, 0.2, 0.3, 0.5]     # threshold = the validation quantile routing about this fraction
 okr9:                                        # S5 verdict retention threshold (OQ-2, TARGET_ONLY; = configs/distill.yaml)
