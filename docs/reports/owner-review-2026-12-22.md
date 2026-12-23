@@ -59,3 +59,7 @@ These are in the order that unblocks the most work.
 - P-F latency. It needs a quiet machine and the student, and it is never measured on a pod.
 - Calibration and the cascade sweep. They need the student.
 - The final test opening (E02 story 4). It runs once, last, and only with the owner's approval.
+
+## Update, 2026-12-23
+
+The B0 + B3 pool experiment the owner asked for (D-029) is done: see [pool-b3-vs-b1-validation.md](pool-b3-vs-b1-validation.md). The next configuration is the B0 + B3 pool (D-032). The launcher fixes for the problems found along the way are in D-031. The ledger stands at USD 3.75 of 10.
