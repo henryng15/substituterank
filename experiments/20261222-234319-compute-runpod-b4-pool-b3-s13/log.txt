@@ -1,0 +1,18 @@
+2026-12-22T23:43:21Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T23:43:21Z no listed GPU in stock, retry 1/12 in 600 s
+2026-12-22T23:53:22Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-22T23:53:22Z no listed GPU in stock, retry 2/12 in 600 s
+2026-12-23T00:03:22Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T00:03:22Z no listed GPU in stock, retry 3/12 in 600 s
+2026-12-23T00:13:23Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T00:13:23Z no listed GPU in stock, retry 4/12 in 600 s
+2026-12-23T00:23:24Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T00:23:24Z no listed GPU in stock, retry 5/12 in 600 s
+2026-12-23T00:33:25Z pod gx067yp58s76hr on NVIDIA GeForce RTX 3090 at $0.22/h; pre-estimate $0.3593
+2026-12-23T00:33:36Z ssh reachable
+2026-12-23T00:33:36Z self-destruct armed: container stops itself after 2454 s
+2026-12-23T00:37:51Z uploads verified
+2026-12-23T01:07:35Z job finished: returncode 0
+2026-12-23T01:07:48Z pulled back 11 files, hashes verified
+2026-12-23T01:07:49Z terminated pod gx067yp58s76hr
+2026-12-23T01:07:54Z teardown: no pod left for this run
