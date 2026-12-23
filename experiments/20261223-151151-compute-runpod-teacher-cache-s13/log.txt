@@ -1,0 +1,5 @@
+2026-12-23T15:11:54Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:11:55Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:11:55Z pod ga13sqmvo72r30 on NVIDIA RTX 4000 Ada Generation at $0.2/h; pre-estimate $0.6819
+2026-12-23T15:17:02Z terminated pod ga13sqmvo72r30
+2026-12-23T15:17:07Z teardown: no pod left for this run

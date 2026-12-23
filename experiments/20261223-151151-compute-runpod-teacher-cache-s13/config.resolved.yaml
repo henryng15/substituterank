@@ -1,0 +1,84 @@
+job:
+  approved_by: 'owner, 2026-12-23 chat: teacher-cache pod with a hard cap of USD 1.00'
+  command: set -euo pipefail; mkdir -p experiments; export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
+    date -u +%FT%TZ | sed 's/^/bootstrap start /' | tee experiments/pod-timeline.log;
+    bash src/substituterank/compute/pod_bootstrap.sh 2>&1 | tee experiments/pod-bootstrap.log;
+    . .venv-pod/bin/activate; date -u +%FT%TZ | sed 's/^/cpu checks start /' | tee
+    -a experiments/pod-timeline.log; python -m pytest -q -p no:cacheprovider tests/training/test_teacher_cache.py
+    tests/gates/test_teacher_cache_guard.py tests/unit/test_teacher_cache.py 2>&1
+    | tee experiments/cache-checks.log; date -u +%FT%TZ | sed 's/^/cache start /'
+    | tee -a experiments/pod-timeline.log; python -m substituterank.training.teacher_cache
+    --config configs/distill.yaml --device cuda --platform runpod --tracker none 2>&1
+    | tee experiments/cache-stdout.log; sha256sum data/processed/teacher_cache/ct17-teacher-b4-full/scores.parquet
+    | tee experiments/cache-sha256.txt; date -u +%FT%TZ | sed 's/^/student smoke start
+    /' | tee -a experiments/pod-timeline.log; MLFLOW_DISABLE_AGENT_HINT=1 python -m
+    substituterank.training.distill --config configs/distill_smoke.yaml --device cuda
+    --platform runpod --tracker none 2>&1 | tee experiments/student-smoke-stdout.log;
+    date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
+  max_usd: 1.0
+  name: teacher-cache
+  outputs:
+  - experiments
+  - data/processed/teacher_cache/ct17-teacher-b4-full
+  pilot_run: experiments/20261223-145821-distill-teacher-cache-s13
+  seed: 13
+  steps: 800
+  timeout_hours: null
+  upload:
+  - data/processed/data_quality.json
+  - data/processed/products.parquet
+  - data/processed/examples.parquet
+  - data/processed/splits/MANIFEST.json
+  - data/processed/splits/test_official.txt
+  - data/processed/splits/test_unseen_product.txt
+  - data/processed/splits/train.txt
+  - data/processed/splits/unseen_product_ids.txt
+  - data/processed/splits/validation.txt
+  - models/teacher-b4-deberta-v3-base-full/MANIFEST.json
+  - models/teacher-b4-deberta-v3-base-full/config.json
+  - models/teacher-b4-deberta-v3-base-full/model.safetensors
+  - models/teacher-b4-deberta-v3-base-full/tokenizer.json
+  - models/teacher-b4-deberta-v3-base-full/tokenizer_config.json
+  - data/processed/teacher_cache/ct17-teacher-b4-full-smoke/MANIFEST.json
+  - data/processed/teacher_cache/ct17-teacher-b4-full-smoke/scores.parquet
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/config.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer_config.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/special_tokens_map.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/vocab.txt
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/model.safetensors
+runpod:
+  caps:
+    per_run_usd: 1.0
+    project_usd: 10
+    setup_overhead_usd: 0.25
+  ledger: experiments/runpod-spend.jsonl
+  runpod:
+    account_confirmed: D-022
+    cloud_type: COMMUNITY
+    container_disk_gb: 40
+    endpoint: https://api.runpod.io/graphql
+    gpus:
+    - hourly_usd: 0.16
+      id: NVIDIA RTX A5000
+    - hourly_usd: 0.17
+      id: NVIDIA RTX A4000
+    - hourly_usd: 0.2
+      id: NVIDIA RTX 4000 Ada Generation
+    - hourly_usd: 0.22
+      id: NVIDIA GeForce RTX 3090
+    - cloud: SECURE
+      hourly_usd: 0.27
+      id: NVIDIA RTX A5000
+    - hourly_usd: 0.34
+      id: NVIDIA GeForce RTX 4090
+    - cloud: SECURE
+      hourly_usd: 0.57
+      id: NVIDIA RTX PRO 4000 Blackwell
+    image: runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04
+    min_memory_gb: 24
+    min_vcpu: 4
+    remote_dir: /workspace/sr
+    ssh_private_key: ~/.ssh/substituterank_runpod
+    ssh_public_key: ~/.ssh/substituterank_runpod.pub
+    ssh_wait_seconds: 300

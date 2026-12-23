@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "run_id": "20261223-151151-compute-runpod-teacher-cache-s13",
+  "capability": "compute",
+  "command": [
+    "<repo>/src/substituterank/compute/runpod.py",
+    "launch",
+    "--job",
+    "configs/jobs/teacher-cache.yaml",
+    "--retries",
+    "6",
+    "--retry-wait",
+    "600"
+  ],
+  "git_commit": "d534c719ccac9218f2b2aae483d55a3d488135eb",
+  "git_dirty": false,
+  "config_file": "configs/jobs/teacher-cache.yaml",
+  "config_sha256": "94f7c60b32551ebd9d459f1dd0dc6c023bd911313f276f7251adfdfb5a113e2b",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": null,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-23T15:11:51Z",
+  "ended_at": "2026-12-23T15:17:07Z",
+  "wall_seconds": 316.347,
+  "seconds_per_step": 9.717377,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "failed",
+  "uploads": [
+    {
+      "name": "code.tar.gz",
+      "sha256": "b28cd424a9cfa930c93b717c02d4911ac57de6b686510fe28b6b90a7194d2657"
+    },
+    {
+      "name": "data/processed/data_quality.json",
+      "sha256": "4abc5880492017f0fc78f978a09de6736d30bad8b5de9fe12a56cf3e321b6bcb"
+    },
+    {
+      "name": "data/processed/products.parquet",
+      "sha256": "00719fe6fc2501164766bab5042174a9c245ee0dc4b94fae26328719402593f0"
+    },
+    {
+      "name": "data/processed/examples.parquet",
+      "sha256": "8e9a13598443abe20032df4c1120c25ac603c65c877d816fff1e325e550b7aac"
+    },
+    {
+      "name": "data/processed/splits/MANIFEST.json",
+      "sha256": "13f20fc8343ec5bcafbafe831e653e0194a318d9de1425751c040f7d4577f357"
+    },
+    {
+      "name": "data/processed/splits/test_official.txt",
+      "sha256": "af5d031a004d4e0233d45b976a345197d491a01f1253eb992b74f098fada8d45"
+    },
+    {
+      "name": "data/processed/splits/test_unseen_product.txt",
+      "sha256": "714d9069f8cd9e78e053b11971821f76e493dd8046fb7695dc2219caa653dd9a"
+    },
+    {
+      "name": "data/processed/splits/train.txt",
+      "sha256": "aa472caccb26fc90b2b8946078c65f416e89c2ed78cf91cf404068de15c9b3f8"
+    },
+    {
+      "name": "data/processed/splits/unseen_product_ids.txt",
+      "sha256": "aaecd3fc04d0cc948162cd8b70bc1319aecc4a9e7932541f14bba183b5e299d2"
+    },
+    {
+      "name": "data/processed/splits/validation.txt",
+      "sha256": "676cac70f6a304bde053c8b9c3e2c8d286ba87c5835f4d63dcfcfdd0ab4cc994"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/MANIFEST.json",
+      "sha256": "e47a1ba1f19e57f7f990100e06dcfb07efab415726435573ebb3b363d7a77fe9"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/config.json",
+      "sha256": "39d4e1e6bbf464acd0264572f2d27b29b2e57e43d59573f8d513382c32d74ce9"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/model.safetensors",
+      "sha256": "a8643919773737bbfc696df5c77fa1350638bd1dbe577b9dd747e1b95ed1430f"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/tokenizer.json",
+      "sha256": "a560d65b61341f82d15ad7ad99896cd23a2b1db0be502952ceb3ca972f1437e1"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/tokenizer_config.json",
+      "sha256": "1121ad33ecd98a97b2db184ce896546feb7555bebddf33a2dfe1b1a1077dc847"
+    },
+    {
+      "name": "data/processed/teacher_cache/ct17-teacher-b4-full-smoke/MANIFEST.json",
+      "sha256": "95a4e157d3697b46762d7b271c7ce46a2848cce41e702c54701a7d54bc69c68d"
+    },
+    {
+      "name": "data/processed/teacher_cache/ct17-teacher-b4-full-smoke/scores.parquet",
+      "sha256": "1f5446ed46d3239750fa4e64491c1990b026bb755b44ab7fc27ec4d1021b0979"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/config.json",
+      "sha256": "69a745055b0307584d2903ea5cf4e1899254e511834f358be80d049918b144d8"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer_config.json",
+      "sha256": "a5c2e5a7b1a29a0702cd28c08a399b5ecc110c263009d17f7e3b415f25905fd8"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/special_tokens_map.json",
+      "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/model.safetensors",
+      "sha256": "1ed84b90cdf3518f76ec9bb93a16f97887eea7c4e7ee5dfb03cc297e394fbbc3"
+    }
+  ],
+  "pulled_files": [],
+  "job_returncode": null,
+  "failure": "RunPodError: SSH not reachable within 300 s",
+  "pilot_run": "experiments/20261223-145821-distill-teacher-cache-s13",
+  "timeout_hours": 3.2391,
+  "compute": {
+    "provider": "runpod",
+    "pod_id": "ga13sqmvo72r30",
+    "gpu_type": "NVIDIA RTX 4000 Ada Generation",
+    "pod_hours": 0.0865,
+    "hourly_price_usd": 0.2,
+    "cost_usd": 0.0173,
+    "pre_estimate_usd": 0.68,
+    "pod_terminated": true,
+    "volume_deleted": true,
+    "network_volume": null,
+    "note": "container disk only; no network volume is created, so volume_deleted is true by construction"
+  }
+}
