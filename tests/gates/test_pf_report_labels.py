@@ -26,3 +26,16 @@ def test_pf_report_requires_labels(tmp_path: Path):
     assert err.value.code == "report_labels"
     with pytest.raises(PFRefused, match="P-F"):
         build_pf_report({**header, "protocol": "P-B"}, report["rows"])
+
+
+def test_pf_report_speedup_against_the_reference(tmp_path: Path):
+    """E06-REQ-38/39: each row gets reference p95 / its p95; a row on other hardware gets none."""
+    cfg = workspace(tmp_path)
+    report = report_of(run_experiment(cfg, "teacher_only", experiments_root=tmp_path / "exp", hardware=HARDWARE,
+                                      env={}, make_pipeline=factory(FakeClock(), [10.0])))
+    header = {k: report[k] for k in PF_LABELS}
+    rows = [{"label": "teacher", "reference": True, "hardware": "hw-a", "p95_ms": 400.0},
+            {"label": "student", "reference": False, "hardware": "hw-a", "p95_ms": 100.0},
+            {"label": "elsewhere", "reference": False, "hardware": "hw-b", "p95_ms": 50.0}]
+    out = {r["label"]: r["p95_speedup_vs_reference"] for r in build_pf_report(header, rows)["rows"]}
+    assert out == {"teacher": 1.0, "student": 4.0, "elsewhere": None}

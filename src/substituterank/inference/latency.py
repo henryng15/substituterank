@@ -263,6 +263,10 @@ def build_pf_report(header: dict[str, Any], rows: list[dict[str, Any]]) -> dict[
         raise PFRefused("report_labels", f"P-F report lacks label(s): {', '.join(missing)}")
     if header["protocol"] != "P-F":
         raise PFRefused("report_labels", f"protocol {header['protocol']!r} is not P-F")
+    ref = [r for r in rows if r.get("reference")]
+    for r in rows:  # E06-REQ-38/39: reference p95 / row p95, only on the reference's hardware record
+        same = len(ref) == 1 and r.get("hardware") == ref[0].get("hardware") and r.get("p95_ms")
+        r["p95_speedup_vs_reference"] = round(ref[0]["p95_ms"] / r["p95_ms"], 3) if same else None
     report = {"schema_version": 1, "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
               "evidence_label": "MEASURED", "limitations": [], **header, "rows": rows}
     report["limitations"] = list(report["limitations"]) + [
@@ -273,7 +277,7 @@ def build_pf_report(header: dict[str, Any], rows: list[dict[str, Any]]) -> dict[
 
 def render_table(report: dict[str, Any]) -> str:
     cols = ["label", "system", "rerank_k", "embedding_dim", "ndcg@10", "recall@100", "p50", "p95", "p99",
-            "cold_start_ms", "qps", "peak_rss_mb", "model_mb", "index_size_mb", "reference"]
+            "cold_start_ms", "qps", "peak_rss_mb", "model_mb", "index_size_mb", "reference", "p95_speedup_vs_reference"]
     title = (f"P-F `{report['experiment']}` on {report['hardware'].get('cpu_model')} · trace "
              f"{report['trace_sha256'][:12]} · seed {report['seed']} · split {report['split_manifest_sha256'][:12]}")
     lines = [title, "", "| " + " | ".join(cols) + " |", "|" + " --- |" * len(cols)]
