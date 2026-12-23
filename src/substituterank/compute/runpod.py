@@ -247,6 +247,8 @@ def job_bounds(config: dict[str, Any], job: dict[str, Any]) -> dict[str, Any]:
     `gpus` keeps only the named GPU ids of configs/runpod.yaml, so an approval lives in the committed job file."""
     config = copy.deepcopy(config)
     if job.get("max_usd") is not None:
+        if config["caps"].get("per_run_usd") is None:
+            raise GuardError("caps.per_run_usd is unset: the owner sets the caps first (O-14)")
         bound, cap = float(job["max_usd"]), float(config["caps"]["per_run_usd"])
         if bound > cap:
             raise GuardError(f"job max_usd ${bound:.2f} is above the per-run cap ${cap:.2f} (O-14)")
