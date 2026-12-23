@@ -1,0 +1,15 @@
+batch_size: 32
+distill_config: configs/distill.yaml
+num_threads: 6
+seed: 13
+student_dir: models/student_ce-b7-minilm-l12-esci
+variants:
+- backend: pytorch
+  dir: models/student_ce-b7-minilm-l12-esci
+  precision: fp32
+- backend: onnxruntime
+  dir: models/student_ce-b7-minilm-l12-esci-onnx-fp32
+  precision: fp32
+- backend: onnxruntime
+  dir: models/student_ce-b7-minilm-l12-esci-onnx-int8
+  precision: int8

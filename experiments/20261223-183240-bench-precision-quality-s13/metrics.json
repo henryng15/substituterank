@@ -1,0 +1,39 @@
+{
+  "protocol": "P-A",
+  "rows": [
+    {
+      "backend": "pytorch",
+      "delta_ndcg@10": 0.0,
+      "dir": "models/student_ce-b7-minilm-l12-esci",
+      "macro_f1": 0.40718589824023566,
+      "ndcg@10": 0.7633085945285633,
+      "precision": "fp32",
+      "scoring_seconds": 1006.053,
+      "source_model_sha256": "a64bc37e432dcc57a602d22c7d4f5061d1bd40ff0a816c71ad95683d46977ab3",
+      "status": "measured"
+    },
+    {
+      "backend": "onnxruntime",
+      "delta_ndcg@10": 0.0,
+      "dir": "models/student_ce-b7-minilm-l12-esci-onnx-fp32",
+      "macro_f1": 0.40718589824023566,
+      "ndcg@10": 0.7633085945285633,
+      "precision": "fp32",
+      "scoring_seconds": 1299.223,
+      "source_model_sha256": "a64bc37e432dcc57a602d22c7d4f5061d1bd40ff0a816c71ad95683d46977ab3",
+      "status": "measured"
+    },
+    {
+      "backend": "onnxruntime",
+      "delta_ndcg@10": -0.002157,
+      "dir": "models/student_ce-b7-minilm-l12-esci-onnx-int8",
+      "macro_f1": 0.4040755883403279,
+      "ndcg@10": 0.7611517317207629,
+      "precision": "int8",
+      "scoring_seconds": 948.169,
+      "source_model_sha256": "a64bc37e432dcc57a602d22c7d4f5061d1bd40ff0a816c71ad95683d46977ab3",
+      "status": "measured"
+    }
+  ],
+  "split": "validation"
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "run_id": "20261223-183240-bench-precision-quality-s13",
+  "capability": "bench",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "substituterank.evaluation.precision_table",
+    "quality",
+    "--config",
+    "configs/precision.yaml"
+  ],
+  "git_commit": "4c925c7aee348290cb55f2ea4087c4e272beaa82",
+  "git_dirty": false,
+  "config_file": "configs/precision.yaml",
+  "config_sha256": "e5e27866a2df9b9c387b5d09e22b48b5fc028f8d8d058575e7918124191bbe41",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 788.5,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-23T18:32:40Z",
+  "ended_at": "2026-12-23T19:26:58Z",
+  "wall_seconds": 3258.638,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": "no selection: precision table on fixed student weights",
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "splits_read": [
+    "validation"
+  ],
+  "n_validation_pairs": 42452,
+  "n_validation_queries": 7464,
+  "protocol": "P-A",
+  "num_threads": 6
+}
