@@ -57,3 +57,17 @@ experiments:
              pipeline: {rerank: {teacher_dir: null}, dense: {index_id: b2-bge-small-ft-flatip-d128, embedding_dim: 128}}}
   final:                                        # E06-REQ-70 (S6): the frozen cascade config, replayed unchanged; its
     frozen: configs/cascade.frozen.yaml         # SHA-256 stamps every CT-18 row; quality comes from its `frozen` block
+  distill_speedup:                              # E06-REQ-38 (OKR-9, D-033): frozen B4 vs the B7 student, one trace, one machine;
+    reference: teacher_b4                       # B0 + B3 pool, rerank_k 50 (D-032); `p95_speedup_vs_reference` = B4 p95 / B7 p95
+    variants:
+      teacher_b4:
+        replay: {system: B4, rerank_k: 50}
+        pipeline: {dense: {index_id: b3-expc-r3-bge-small-ft-flatip, artifact_id: bi_encoder-b3-expc-r3-bge-small-ft},
+                   fusion: {k: 10}, rerank: {teacher_dir: models/teacher-b4-deberta-v3-base-full}}
+        quality: {file: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13/metrics.json,
+                  ndcg@10: "grid.rerank_k=50"}   # validation P-B (E+S) nDCG@10 of B4 at rerank_k 50 on this pool
+      student_b7:
+        replay: {system: B7, rerank_k: 50}
+        pipeline: {dense: {index_id: b3-expc-r3-bge-small-ft-flatip, artifact_id: bi_encoder-b3-expc-r3-bge-small-ft},
+                   fusion: {k: 10}, rerank: {teacher_dir: null, student_dir: models/student_ce-b7-minilm-l12-esci}}
+        quality: null                           # no B7 pool run yet: its P-A retention is in the student run (0.946)
