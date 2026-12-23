@@ -1,0 +1,210 @@
+{
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "benchmarks.pf",
+    "run",
+    "--config",
+    "configs/pf.yaml",
+    "--experiment",
+    "distill_speedup"
+  ],
+  "config_sha256": "c469ab97dcb7bb38e525998af864f64cf8792ed6cd3d0ca71332f169eb63d246",
+  "created_at": "2026-12-23T18:25:58+00:00",
+  "evidence_label": "MEASURED",
+  "experiment": "distill_speedup",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "free_disk_gb": 789.0,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "logical_cpus": 16,
+    "os": "Linux",
+    "python_version": "3.12.3",
+    "ram_gb": 19.5,
+    "wsl": true
+  },
+  "limitations": [
+    "concurrency 1 only (sequential in-process replay, client-observed = around SearchPipeline.search)",
+    "student_b7: validation quality not linked yet (set its `quality` source, then run `report`)"
+  ],
+  "load_1m": 0.94189453125,
+  "n_queries": 300,
+  "protocol": "P-F",
+  "question": "P-F latency of the `distill_speedup` configurations on the serving machine",
+  "raw_trace_paths": {
+    "student_b7": "benchmarks/traces/20261223-181846-bench-pf-distill-speedup-student-b7-s13/trace.jsonl",
+    "teacher_b4": "benchmarks/traces/20261223-175146-bench-pf-distill-speedup-teacher-b4-s13/trace.jsonl"
+  },
+  "rows": [
+    {
+      "cold_start_ms": 5773.583,
+      "concurrency": 1,
+      "config_sha256": "ef998c4188903da270008b927a3616535a91a8cf92043f5b3ae9724ebfb70749",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "teacher_b4",
+      "mean_ms": 5247.9596,
+      "model_mb": 878.203,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4387072623635364,
+      "p95_ms": 6325.8812,
+      "p95_speedup_vs_reference": 1.0,
+      "peak_rss_mb": 14787.584,
+      "qps": 0.1905,
+      "quality_source": "experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261223-175146-bench-pf-distill-speedup-teacher-b4-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": true,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 1.0,
+      "run_id": "20261223-175146-bench-pf-distill-speedup-teacher-b4-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 0.9345,
+          "p95": 1.8218,
+          "p99": 3.6115
+        },
+        "rerank_teacher": {
+          "p50": 5221.569,
+          "p95": 6257.8892,
+          "p99": 6498.7623
+        },
+        "retrieve_bm25": {
+          "p50": 15.6695,
+          "p95": 24.7645,
+          "p99": 28.6864
+        },
+        "retrieve_dense": {
+          "p50": 59.5402,
+          "p95": 75.7922,
+          "p99": 89.8814
+        }
+      },
+      "startup_s": 35.402,
+      "system": "B4",
+      "total_ms": {
+        "p50": 5308.355,
+        "p95": 6325.8812,
+        "p99": 6579.8282
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1486.2868,
+      "concurrency": 1,
+      "config_sha256": "fa37c82003e168286270b743c7a94c6cdd0df363637bddb22692a20c25909916",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "student_b7",
+      "mean_ms": 1346.1627,
+      "model_mb": 268.362,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": null,
+      "p95_ms": 1745.2016,
+      "p95_speedup_vs_reference": 3.625,
+      "peak_rss_mb": 15362.109,
+      "qps": 0.7428,
+      "quality_source": null,
+      "raw_trace_path": "benchmarks/traces/20261223-181846-bench-pf-distill-speedup-student-b7-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0,
+      "run_id": "20261223-181846-bench-pf-distill-speedup-student-b7-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 0.2452,
+          "p95": 0.3576,
+          "p99": 0.4944
+        },
+        "rerank_student": {
+          "p50": 1282.2228,
+          "p95": 1670.736,
+          "p99": 1744.4361
+        },
+        "retrieve_bm25": {
+          "p50": 14.2077,
+          "p95": 23.7781,
+          "p99": 27.2731
+        },
+        "retrieve_dense": {
+          "p50": 52.6985,
+          "p95": 65.1254,
+          "p99": 87.3491
+        }
+      },
+      "startup_s": 27.902,
+      "system": "B7",
+      "total_ms": {
+        "p50": 1350.5944,
+        "p95": 1745.2016,
+        "p99": 1825.0379
+      },
+      "warmup_requests": 20
+    }
+  ],
+  "run_ids": [
+    "20261223-175146-bench-pf-distill-speedup-teacher-b4-s13",
+    "20261223-181846-bench-pf-distill-speedup-student-b7-s13"
+  ],
+  "schema_version": 1,
+  "seed": 13,
+  "split": "validation",
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "systems": [
+    "B4",
+    "B7"
+  ],
+  "trace_path": "benchmarks/query_traces/validation-s13-n300.jsonl",
+  "trace_sha256": "2229d0899854be099fb0cc75a10151700272d0aa1f4f3626197a722c3b69ff27"
+}

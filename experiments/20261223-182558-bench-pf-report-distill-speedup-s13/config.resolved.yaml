@@ -1,0 +1,134 @@
+data_config: configs/data.yaml
+experiments:
+  ann:
+    variants:
+      exact:
+        pipeline:
+          rerank:
+            teacher_dir: null
+        quality: null
+        replay:
+          system: B1
+      hnsw:
+        pipeline:
+          dense:
+            index_id: b2-bge-small-ft-hnsw-m32
+          rerank:
+            teacher_dir: null
+        quality: null
+        replay:
+          system: B1
+  distill_speedup:
+    reference: teacher_b4
+    variants:
+      student_b7:
+        pipeline:
+          dense:
+            artifact_id: bi_encoder-b3-expc-r3-bge-small-ft
+            index_id: b3-expc-r3-bge-small-ft-flatip
+          fusion:
+            k: 10
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: null
+        quality: null
+        replay:
+          rerank_k: 50
+          system: B7
+      teacher_b4:
+        pipeline:
+          dense:
+            artifact_id: bi_encoder-b3-expc-r3-bge-small-ft
+            index_id: b3-expc-r3-bge-small-ft-flatip
+          fusion:
+            k: 10
+          rerank:
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+        quality:
+          file: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13/metrics.json
+          ndcg@10: grid.rerank_k=50
+        replay:
+          rerank_k: 50
+          system: B4
+  embedding_dim:
+    variants:
+      d128:
+        pipeline:
+          dense:
+            embedding_dim: 128
+            index_id: b2-bge-small-ft-flatip-d128
+          rerank:
+            teacher_dir: null
+        quality: null
+        replay:
+          system: B1
+      d256:
+        pipeline:
+          dense:
+            embedding_dim: 256
+            index_id: b2-bge-small-ft-flatip-d256
+          rerank:
+            teacher_dir: null
+        quality: null
+        replay:
+          system: B1
+      d384:
+        pipeline:
+          rerank:
+            teacher_dir: null
+        quality: null
+        replay:
+          system: B1
+  final:
+    frozen: configs/cascade.frozen.yaml
+  rerank_k:
+    quality: null
+    rerank_k:
+    - 10
+    - 20
+    - 50
+    - 100
+  teacher_only:
+    reference: teacher_only
+    variants:
+      teacher_only:
+        quality: null
+indexes:
+  hnsw:
+    ef_construction: 200
+    ef_search: 128
+    index_id: b2-bge-small-ft-hnsw-m32
+    m: 32
+    recall_k: 100
+    recall_queries: 1000
+    source_index_id: b2-bge-small-ft-flatip
+  reduced:
+  - embedding_dim: 256
+    index_id: b2-bge-small-ft-flatip-d256
+    source_index_id: b2-bge-small-ft-flatip
+  - embedding_dim: 128
+    index_id: b2-bge-small-ft-flatip-d128
+    source_index_id: b2-bge-small-ft-flatip
+pipeline:
+  dense:
+    artifact_id: bi_encoder-b2-bge-small-ft
+    index_id: b2-bge-small-ft-flatip
+  rerank:
+    deadline_ms: null
+    teacher_dir: models/teacher-b4-deberta-v3-base-esci
+pipeline_config: configs/retrieval.yaml
+replay:
+  concurrency: 1
+  max_load_1m: 1.0
+  num_threads: 6
+  rerank_k: 20
+  system: B4
+  top_k: 10
+  warmup_requests: 20
+seed: 13
+serving_hardware_run: experiments/20261222-035248-data-hardware-probe-s13
+trace:
+  file: benchmarks/query_traces/validation-s13-n300.jsonl
+  n_queries: 300
+  seed: 13
+traces_dir: benchmarks/traces

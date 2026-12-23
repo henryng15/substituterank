@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "run_id": "20261223-182558-bench-pf-report-distill-speedup-s13",
+  "capability": "bench",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "benchmarks.pf",
+    "run",
+    "--config",
+    "configs/pf.yaml",
+    "--experiment",
+    "distill_speedup"
+  ],
+  "git_commit": "13b0a6c042411f6ab8087925bc94dbad95d3e9d6",
+  "git_dirty": false,
+  "config_file": "configs/pf.yaml",
+  "config_sha256": "c469ab97dcb7bb38e525998af864f64cf8792ed6cd3d0ca71332f169eb63d246",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 789.0,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-23T18:25:58Z",
+  "ended_at": "2026-12-23T18:25:58Z",
+  "wall_seconds": 0.002,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": {
+    "teacher_b4": "benchmarks/traces/20261223-175146-bench-pf-distill-speedup-teacher-b4-s13/trace.jsonl",
+    "student_b7": "benchmarks/traces/20261223-181846-bench-pf-distill-speedup-student-b7-s13/trace.jsonl"
+  },
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "protocol": "P-F",
+  "experiment": "distill_speedup",
+  "trace_sha256": "2229d0899854be099fb0cc75a10151700272d0aa1f4f3626197a722c3b69ff27"
+}
