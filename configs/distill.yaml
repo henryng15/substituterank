@@ -35,7 +35,7 @@ model:                                   # B7 student: ESCI head on the B-A0 Min
   base_artifact_id: ce-ms-marco-minilm-l12-v2-pretrained   # the same folder B-A0 downloads
   model_id: cross-encoder/ms-marco-MiniLM-L-12-v2          # the Hub redirects to cross-encoder/ms-marco-MiniLM-L12-v2
   revision: 7b0235231ca2674cb8ca8f022859a6eba2b1c968       # main on 2025-08-29, read from the Hub API on 2026-12-22
-  # Fallback if L-12 misses the 5x speed-up (owner decision): cross-encoder/ms-marco-MiniLM-L6-v2 at
+  # Fallback planned for an L-12 miss of the original 5x speed-up, not used (D-035): ms-marco-MiniLM-L6-v2 at
   # 233902d25c440f23af6f7d6e94d2946bac0bee0a (main on 2026-08-09, read from the Hub API on 2026-12-22).
   model_dir: null                        # null: models/<base_artifact_id>/ (downloaded once with approval)
   download_patterns: [config.json, tokenizer_config.json, tokenizer.json, special_tokens_map.json, vocab.txt,
@@ -57,7 +57,7 @@ distill:                                 # one candidate per (objective, alpha, 
   temperature: [1.0, 2.0]
 okr9:                                    # D-019 thresholds, TARGET_ONLY; absent -> verdict threshold_unset
   retention_threshold: 0.95              # student nDCG@10 / teacher nDCG@10 on validation P-A
-  speedup_threshold: 5.0                 # teacher p95 / student p95 on one hardware record (P-F, story 1 harness)
+  speedup_threshold: 3.0                 # teacher p95 / student p95 on one hardware record (P-F); D-035: was 5.0 (D-019)
   n_resamples: 1000
   bootstrap_seed: 0
 train:
