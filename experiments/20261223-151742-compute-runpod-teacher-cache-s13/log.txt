@@ -1,0 +1,19 @@
+2026-12-23T15:17:44Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:17:44Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:17:44Z deploy NVIDIA RTX 4000 Ada Generation refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:17:45Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:17:45Z no listed GPU in stock, retry 1/6 in 600 s
+2026-12-23T15:27:45Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:27:45Z deploy NVIDIA RTX A4000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:27:46Z deploy NVIDIA RTX 4000 Ada Generation refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:27:46Z deploy NVIDIA GeForce RTX 3090 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:27:46Z no listed GPU in stock, retry 2/6 in 600 s
+2026-12-23T15:37:46Z deploy NVIDIA RTX A5000 refused: There are no longer any instances available with the requested specifications. Please refresh and try again.
+2026-12-23T15:37:47Z pod b8nxv0d3hbhr4p on NVIDIA RTX A4000 at $0.17/h; pre-estimate $0.6171
+2026-12-23T15:38:00Z ssh reachable
+2026-12-23T15:38:00Z self-destruct armed: container stops itself after 15458 s
+2026-12-23T15:43:20Z uploads verified
+2026-12-23T15:51:09Z job finished: returncode 0
+2026-12-23T15:51:56Z pulled back 24 files, hashes verified
+2026-12-23T15:51:57Z terminated pod b8nxv0d3hbhr4p
+2026-12-23T15:52:02Z teardown: no pod left for this run

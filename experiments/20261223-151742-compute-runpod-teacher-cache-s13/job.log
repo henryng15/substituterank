@@ -1,0 +1,35 @@
+bootstrap start 2026-12-23T15:43:19Z
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+host CUDA 13.2 -> torch 2.16.0+cu132
+torch 2.16.0+cu132 NVIDIA RTX A4000
+cpu checks start 2026-12-23T15:44:01Z
+......                                                                   [100%]
+6 passed in 12.03s
+cache start 2026-12-23T15:44:16Z
+cache data/processed/teacher_cache/ct17-teacher-b4-full: 50008 pairs, sha256 4895c622d758de1d528a235b8e500f7c493df907552d63ccaf7c09864d0cd301
+run record: experiments/20261223-154420-distill-teacher-cache-s13
+4895c622d758de1d528a235b8e500f7c493df907552d63ccaf7c09864d0cd301  data/processed/teacher_cache/ct17-teacher-b4-full/scores.parquet
+student smoke start 2026-12-23T15:50:53Z
+candidate kd-a0.3-t1: 321 train pairs on cuda
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4529.34it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: models/ce-ms-marco-minilm-l12-v2-pretrained
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.weight | UNEXPECTED |  | 
+classifier.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 1/20 loss 1.1601 0.834 s/step
+step 2/20 loss 1.1320 0.464 s/step
+step 3/20 loss 1.0302 0.340 s/step
+step 4/20 loss 1.0517 0.278 s/step
+step 5/20 loss 1.1866 0.242 s/step
+run record: experiments/20261223-155057-distill-student-ce-smoke-s13
+job end 2026-12-23T15:51:08Z

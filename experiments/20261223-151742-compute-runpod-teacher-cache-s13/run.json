@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "run_id": "20261223-151742-compute-runpod-teacher-cache-s13",
+  "capability": "compute",
+  "command": [
+    "<repo>/src/substituterank/compute/runpod.py",
+    "launch",
+    "--job",
+    "configs/jobs/teacher-cache.yaml",
+    "--retries",
+    "6",
+    "--retry-wait",
+    "600"
+  ],
+  "git_commit": "b2c39dcbc7db69e39beb180d2d3f350f477c41f8",
+  "git_dirty": false,
+  "config_file": "configs/jobs/teacher-cache.yaml",
+  "config_sha256": "0046542862d632f1c1f3fe7bac4c79e6344cbe3d72f8355771d9c96475a9ec30",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": null,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-23T15:17:42Z",
+  "ended_at": "2026-12-23T15:52:02Z",
+  "wall_seconds": 2060.238,
+  "seconds_per_step": 9.717377,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "uploads": [
+    {
+      "name": "code.tar.gz",
+      "sha256": "31d1d936f0580a41a127b5e47661bcad873255d1334f7c8ee68b6932b02c9f85"
+    },
+    {
+      "name": "data/processed/data_quality.json",
+      "sha256": "4abc5880492017f0fc78f978a09de6736d30bad8b5de9fe12a56cf3e321b6bcb"
+    },
+    {
+      "name": "data/processed/products.parquet",
+      "sha256": "00719fe6fc2501164766bab5042174a9c245ee0dc4b94fae26328719402593f0"
+    },
+    {
+      "name": "data/processed/examples.parquet",
+      "sha256": "8e9a13598443abe20032df4c1120c25ac603c65c877d816fff1e325e550b7aac"
+    },
+    {
+      "name": "data/processed/splits/MANIFEST.json",
+      "sha256": "13f20fc8343ec5bcafbafe831e653e0194a318d9de1425751c040f7d4577f357"
+    },
+    {
+      "name": "data/processed/splits/test_official.txt",
+      "sha256": "af5d031a004d4e0233d45b976a345197d491a01f1253eb992b74f098fada8d45"
+    },
+    {
+      "name": "data/processed/splits/test_unseen_product.txt",
+      "sha256": "714d9069f8cd9e78e053b11971821f76e493dd8046fb7695dc2219caa653dd9a"
+    },
+    {
+      "name": "data/processed/splits/train.txt",
+      "sha256": "aa472caccb26fc90b2b8946078c65f416e89c2ed78cf91cf404068de15c9b3f8"
+    },
+    {
+      "name": "data/processed/splits/unseen_product_ids.txt",
+      "sha256": "aaecd3fc04d0cc948162cd8b70bc1319aecc4a9e7932541f14bba183b5e299d2"
+    },
+    {
+      "name": "data/processed/splits/validation.txt",
+      "sha256": "676cac70f6a304bde053c8b9c3e2c8d286ba87c5835f4d63dcfcfdd0ab4cc994"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/MANIFEST.json",
+      "sha256": "e47a1ba1f19e57f7f990100e06dcfb07efab415726435573ebb3b363d7a77fe9"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/config.json",
+      "sha256": "39d4e1e6bbf464acd0264572f2d27b29b2e57e43d59573f8d513382c32d74ce9"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/model.safetensors",
+      "sha256": "a8643919773737bbfc696df5c77fa1350638bd1dbe577b9dd747e1b95ed1430f"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/tokenizer.json",
+      "sha256": "a560d65b61341f82d15ad7ad99896cd23a2b1db0be502952ceb3ca972f1437e1"
+    },
+    {
+      "name": "models/teacher-b4-deberta-v3-base-full/tokenizer_config.json",
+      "sha256": "1121ad33ecd98a97b2db184ce896546feb7555bebddf33a2dfe1b1a1077dc847"
+    },
+    {
+      "name": "data/processed/teacher_cache/ct17-teacher-b4-full-smoke/MANIFEST.json",
+      "sha256": "95a4e157d3697b46762d7b271c7ce46a2848cce41e702c54701a7d54bc69c68d"
+    },
+    {
+      "name": "data/processed/teacher_cache/ct17-teacher-b4-full-smoke/scores.parquet",
+      "sha256": "1f5446ed46d3239750fa4e64491c1990b026bb755b44ab7fc27ec4d1021b0979"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/config.json",
+      "sha256": "69a745055b0307584d2903ea5cf4e1899254e511834f358be80d049918b144d8"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer_config.json",
+      "sha256": "a5c2e5a7b1a29a0702cd28c08a399b5ecc110c263009d17f7e3b415f25905fd8"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/special_tokens_map.json",
+      "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    {
+      "name": "models/ce-ms-marco-minilm-l12-v2-pretrained/model.safetensors",
+      "sha256": "1ed84b90cdf3518f76ec9bb93a16f97887eea7c4e7ee5dfb03cc297e394fbbc3"
+    }
+  ],
+  "pulled_files": [
+    {
+      "name": "experiments/pod-timeline.log",
+      "sha256": "d4c77449fbd9ee32000d6df39deee78f68558f36807e6a1b5f8b21ef8589f142"
+    },
+    {
+      "name": "experiments/pod-bootstrap.log",
+      "sha256": "05af3a9b1ccdabbf773296a6ef3585f7b345a86b73e4b104c4bfe78603874461"
+    },
+    {
+      "name": "experiments/cache-checks.log",
+      "sha256": "5d1e2ff5ad8f808e3780a1e61638d08bfb525b50b72a542e97254867d7ad6ba7"
+    },
+    {
+      "name": "experiments/cache-stdout.log",
+      "sha256": "ed5a2a86e858590e0aa6e68230efff1f6bff7a4b44ba0afa18574f304916c852"
+    },
+    {
+      "name": "experiments/20261223-154420-distill-teacher-cache-s13/config.resolved.yaml",
+      "sha256": "418a0a1a2c238f76ec2030ecd25aee534eee1db116ae7cd60b2b681944eca627"
+    },
+    {
+      "name": "experiments/20261223-154420-distill-teacher-cache-s13/log.txt",
+      "sha256": "e835eec361220d0d3b197182109ffc758e7433349332a61afa83b91e792addcd"
+    },
+    {
+      "name": "experiments/20261223-154420-distill-teacher-cache-s13/metrics.json",
+      "sha256": "75f5e868ef02c5b5627c19aa7143a54fdbb6ae878879fb3ca069a62903b4ba5a"
+    },
+    {
+      "name": "experiments/20261223-154420-distill-teacher-cache-s13/run.json",
+      "sha256": "0969175682df012909a6fd59d2b5b5ad4fe311be3952425fbeed3aca6b778425"
+    },
+    {
+      "name": "experiments/cache-sha256.txt",
+      "sha256": "65a9c9e1bc4a0142f2aee57dd691829a850a40582c14101444084b2f9d11a73c"
+    },
+    {
+      "name": "experiments/student-smoke-stdout.log",
+      "sha256": "782542785b734f8d2b61d4c1f2ff1984bf6dc43939ea52915a6dd1c4306e4c86"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/candidates/kd-a0.3-t1/checkpoints/step-000020/config.json",
+      "sha256": "69f2f98de2744502a6b9aacf11bb4feffe159d314bc1452d03c1fd3d6efe1440"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/candidates/kd-a0.3-t1/checkpoints/step-000020/model.safetensors",
+      "sha256": "d34a75bc13dd95d388b59260f9a257c15d22f6f5b36379beff6d6d4ee1e0c315"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/candidates/kd-a0.3-t1/checkpoints/step-000020/tokenizer_config.json",
+      "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/candidates/kd-a0.3-t1/checkpoints/step-000020/tokenizer.json",
+      "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/candidates/kd-a0.3-t1/checkpoints/step-000020/trainer_state.pt",
+      "sha256": "31732ea77ea30d2e540b2180423441f0c148609c611e40994a10f19ded634a88"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/candidates/kd-a0.3-t1/checkpoints/step-000020/checkpoint.json",
+      "sha256": "1a20879715ea4434286cc928b5d2de5705f8037c40b4fbe1fd2035c3f42cb20a"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/candidates/kd-a0.3-t1/checkpoints/step-000020/MANIFEST.json",
+      "sha256": "24f1767f46c43766815a68e0b3c5dc64e2209fec349d0490e858fc2c89e5cc1d"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/candidates/kd-a0.3-t1/curves.jsonl",
+      "sha256": "263ee39dc68c1099501bb4de6ef2d2618780674ca6ee45ae5bf64cfe6087cf2c"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/config.resolved.yaml",
+      "sha256": "2763beeeb29c31d59a8a9b841e8185cb831ca262edab2392771de8edef8d3663"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/log.txt",
+      "sha256": "d0b51a8fb5d1f67e5ec0b94a2b65bff691843ad3d4bda673027f2a500530f453"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/metrics.json",
+      "sha256": "1213dd76b69b3c39bb7973c74e3fe5b19663a375e00bebf5affbbdae7d726b45"
+    },
+    {
+      "name": "experiments/20261223-155057-distill-student-ce-smoke-s13/run.json",
+      "sha256": "ad81939197ea8ee50b78eb18b39cf2f471d3931e619c646851ba618001d83e7a"
+    },
+    {
+      "name": "data/processed/teacher_cache/ct17-teacher-b4-full/scores.parquet",
+      "sha256": "4895c622d758de1d528a235b8e500f7c493df907552d63ccaf7c09864d0cd301"
+    },
+    {
+      "name": "data/processed/teacher_cache/ct17-teacher-b4-full/MANIFEST.json",
+      "sha256": "074661938a84dea86e9c6b3e9e6b86c5eade308001bd6d4dad220e23690263d8"
+    }
+  ],
+  "job_returncode": 0,
+  "failure": null,
+  "pilot_run": "experiments/20261223-145821-distill-teacher-cache-s13",
+  "timeout_hours": 3.2391,
+  "self_destruct_seconds": 15458,
+  "compute": {
+    "provider": "runpod",
+    "pod_id": "b8nxv0d3hbhr4p",
+    "gpu_type": "NVIDIA RTX A4000",
+    "pod_hours": 0.2376,
+    "hourly_price_usd": 0.17,
+    "cost_usd": 0.0404,
+    "pre_estimate_usd": 0.62,
+    "pod_terminated": true,
+    "volume_deleted": true,
+    "network_volume": null,
+    "note": "container disk only; no network volume is created, so volume_deleted is true by construction"
+  }
+}

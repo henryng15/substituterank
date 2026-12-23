@@ -1,0 +1,6 @@
+2026-12-23T15:51:01Z candidate kd-a0.3-t1: 321 train pairs on cuda
+2026-12-23T15:51:04Z step 1/20 loss 1.1601 0.834 s/step
+2026-12-23T15:51:04Z step 2/20 loss 1.1320 0.464 s/step
+2026-12-23T15:51:04Z step 3/20 loss 1.0302 0.340 s/step
+2026-12-23T15:51:04Z step 4/20 loss 1.0517 0.278 s/step
+2026-12-23T15:51:04Z step 5/20 loss 1.1866 0.242 s/step

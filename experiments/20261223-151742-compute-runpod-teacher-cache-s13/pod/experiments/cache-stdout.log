@@ -1,0 +1,2 @@
+cache data/processed/teacher_cache/ct17-teacher-b4-full: 50008 pairs, sha256 4895c622d758de1d528a235b8e500f7c493df907552d63ccaf7c09864d0cd301
+run record: experiments/20261223-154420-distill-teacher-cache-s13
