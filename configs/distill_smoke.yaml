@@ -26,7 +26,7 @@ teacher:                                 # the frozen E04 checkpoint (CT-09); ne
   per_query_validation: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl   # the teacher run's per_query/P-A-validation.jsonl, for retention (REQ-37)
 cache:                                   # CT-17 teacher score cache (training split rows only)
   dir: data/processed/teacher_cache/ct17-teacher-b4-full-smoke    # git-ignored: scores.parquet + MANIFEST.json
-  sha256: null #  SHA-256 of scores.parquet, copied from the cache step's output
+  sha256: 1f5446ed46d3239750fa4e64491c1990b026bb755b44ab7fc27ec4d1021b0979 # SHA-256 of scores.parquet, copied from the cache step's output
   max_pairs: 320                         # smoke: a few hundred pairs, whole queries kept
   challenge_freeze_manifest: null        # null: the CT-04 challenge pointer; INV-10 exclusion
 model:                                   # B7 student: ESCI head on the B-A0 MiniLM-L-12 pin (configs/b_a0.yaml)
