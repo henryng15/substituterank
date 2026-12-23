@@ -35,7 +35,9 @@ sweep:                                       # step 2
   rrf_run: experiments/20261222-220501-eval-rrf-b3-validation-s13   # B0 + B3 fused P-B pool (D-032), the one B4 reranked
   b4_run: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13   # frozen B4, rerank_k 50
   signals: [entropy, margin, disagreement]   # ranking/router.py; entropy and disagreement route above, margin below
-  routed_fractions: [0.1, 0.2, 0.3, 0.5]     # threshold = the validation quantile routing about this fraction
+  routed_fractions: [0.02, 0.04, 0.1, 0.2, 0.3, 0.5]   # threshold = the validation quantile routing about this fraction;
+                                             # 0.02 and 0.04 keep the p95 query on the student path (D-035 note: above 5% routed,
+                                             # the p95 query pays student + teacher, about 6.3 s against B4-only 6.0 s)
 okr9:                                        # S5 verdict retention threshold (OQ-2, TARGET_ONLY; = configs/distill.yaml)
   retention_threshold: 0.95                  # absent -> the retention criterion reads threshold_unset
   n_resamples: 1000
