@@ -34,7 +34,8 @@ benchmark:
   label_sets: {es: [E, S], e: [E]}         # O-04 open: Recall@K and MRR under E+S and E-only side by side
   dense_label: B3                          # run names and report rows: B3 and RRF-B3, not B1 and RRF
 fusion:                                    # E03 story 3.5: system RRF fuses retrieve_bm25 and the dense index above
-  k: 30                                    # chosen on validation P-B Recall@100 (E+S) by run 20261222-135359-eval-rrf-k-validation-s13 (INV-2)
+  k: 10                                    # chosen for B0 + B3 by run 20261222-212452-eval-rrf-b3-k-validation-s13 (Recall@100 flat over
+                                           # the grid; the tie rule keeps the smallest k; D-032). B0 + B1 keeps k = 30 (configs/retrieval.yaml)
   branch_depth: 100                        # candidates per branch and size of the fused pool (E03-REQ-66)
   grid: [10, 30, 60, 100]                  # validation P-B grid for k; ties keep the earlier value
   selection_metric: recall@100
