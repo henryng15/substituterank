@@ -28,7 +28,7 @@ cascade:
   teacher_dir: models/teacher-b4-deberta-v3-base-full
   calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
   teacher_deadline_ms: null                  # FP-1 deadline of the routed teacher; null: no deadline (measure it)
-  latency_budget_ms: null                    # L for p95 (OQ-3 open; working value 200, TARGET_ONLY); select stops
+  latency_budget_ms: 2000                    # L for p95 (D-036: was 200 ms, D-019; TARGET_ONLY); select stops when unset
   batch_size: 32                             # student scoring batch in the sweep
   device: cpu
 sweep:                                       # step 2
