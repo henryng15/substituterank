@@ -1,0 +1,371 @@
+{
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "benchmarks.pf",
+    "run",
+    "--config",
+    "configs/pf.yaml",
+    "--experiment",
+    "precision"
+  ],
+  "config_sha256": "fcbf172bdc05a97d86624a56c989a9f015840129f2064bc3589b1d6b81d52996",
+  "created_at": "2026-12-23T20:17:38+00:00",
+  "evidence_label": "MEASURED",
+  "experiment": "precision",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "free_disk_gb": 788.1,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "logical_cpus": 16,
+    "os": "Linux",
+    "python_version": "3.12.3",
+    "ram_gb": 19.5,
+    "wsl": true
+  },
+  "limitations": [
+    "concurrency 1 only (sequential in-process replay, client-observed = around SearchPipeline.search)",
+    "teacher_b4: validation quality not linked yet (set its `quality` source, then run `report`)",
+    "student_pytorch_fp32: validation quality not linked yet (set its `quality` source, then run `report`)",
+    "student_onnx_fp32: validation quality not linked yet (set its `quality` source, then run `report`)",
+    "student_onnx_int8: validation quality not linked yet (set its `quality` source, then run `report`)"
+  ],
+  "load_1m": 0.73388671875,
+  "n_queries": 300,
+  "protocol": "P-F",
+  "question": "P-F latency of the `precision` configurations on the serving machine",
+  "raw_trace_paths": {
+    "student_onnx_fp32": "benchmarks/traces/20261223-200156-bench-pf-precision-student-onnx-fp32-s13/trace.jsonl",
+    "student_onnx_int8": "benchmarks/traces/20261223-201105-bench-pf-precision-student-onnx-int8-s13/trace.jsonl",
+    "student_pytorch_fp32": "benchmarks/traces/20261223-195509-bench-pf-precision-student-pytorch-fp32-s13/trace.jsonl",
+    "teacher_b4": "benchmarks/traces/20261223-192925-bench-pf-precision-teacher-b4-s13/trace.jsonl"
+  },
+  "rows": [
+    {
+      "cold_start_ms": 6857.8287,
+      "concurrency": 1,
+      "config_sha256": "ef998c4188903da270008b927a3616535a91a8cf92043f5b3ae9724ebfb70749",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "teacher_b4",
+      "mean_ms": 4912.9958,
+      "model_mb": 878.203,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": null,
+      "p95_ms": 6009.3074,
+      "p95_speedup_vs_reference": 1.0,
+      "peak_rss_mb": 15167.746,
+      "qps": 0.2035,
+      "quality_source": null,
+      "raw_trace_path": "benchmarks/traces/20261223-192925-bench-pf-precision-teacher-b4-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": true,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 1.0,
+      "run_id": "20261223-192925-bench-pf-precision-teacher-b4-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 2.4879,
+          "p95": 6.2019,
+          "p99": 7.0052
+        },
+        "rerank_teacher": {
+          "p50": 4845.6208,
+          "p95": 5938.5745,
+          "p99": 6324.4989
+        },
+        "retrieve_bm25": {
+          "p50": 15.4839,
+          "p95": 24.9904,
+          "p99": 29.6361
+        },
+        "retrieve_dense": {
+          "p50": 49.2013,
+          "p95": 56.054,
+          "p99": 61.9367
+        }
+      },
+      "startup_s": 61.792,
+      "system": "B4",
+      "total_ms": {
+        "p50": 4928.6381,
+        "p95": 6009.3074,
+        "p99": 6411.8991
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1732.0572,
+      "concurrency": 1,
+      "config_sha256": "fa37c82003e168286270b743c7a94c6cdd0df363637bddb22692a20c25909916",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "student_pytorch_fp32",
+      "mean_ms": 1230.9355,
+      "model_mb": 268.362,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": null,
+      "p95_ms": 1420.6811,
+      "p95_speedup_vs_reference": 4.23,
+      "peak_rss_mb": 16006.091,
+      "qps": 0.8123,
+      "quality_source": null,
+      "raw_trace_path": "benchmarks/traces/20261223-195509-bench-pf-precision-student-pytorch-fp32-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0,
+      "run_id": "20261223-195509-bench-pf-precision-student-pytorch-fp32-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 0.2948,
+          "p95": 0.4493,
+          "p99": 0.5731
+        },
+        "rerank_student": {
+          "p50": 1183.6649,
+          "p95": 1363.4394,
+          "p99": 1578.097
+        },
+        "retrieve_bm25": {
+          "p50": 13.9903,
+          "p95": 22.7774,
+          "p99": 27.2432
+        },
+        "retrieve_dense": {
+          "p50": 49.0887,
+          "p95": 55.5072,
+          "p99": 59.9391
+        }
+      },
+      "startup_s": 35.431,
+      "system": "B7",
+      "total_ms": {
+        "p50": 1237.3164,
+        "p95": 1420.6811,
+        "p99": 1652.679
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 3616.6266,
+      "concurrency": 1,
+      "config_sha256": "3a8e0810acc934aa56aa847ad6d1ff7e557cf666a0bd74fd6ca7cb90f2ef0790",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "student_onnx_fp32",
+      "mean_ms": 1761.1925,
+      "model_mb": 268.035,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/student_ce-b7-minilm-l12-esci-onnx-fp32"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": null,
+      "p95_ms": 2050.1524,
+      "p95_speedup_vs_reference": 2.931,
+      "peak_rss_mb": 15779.738,
+      "qps": 0.5678,
+      "quality_source": null,
+      "raw_trace_path": "benchmarks/traces/20261223-200156-bench-pf-precision-student-onnx-fp32-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0,
+      "run_id": "20261223-200156-bench-pf-precision-student-onnx-fp32-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 0.2088,
+          "p95": 0.2505,
+          "p99": 0.2982
+        },
+        "rerank_student": {
+          "p50": 1704.4386,
+          "p95": 1985.9868,
+          "p99": 2004.7604
+        },
+        "retrieve_bm25": {
+          "p50": 14.1398,
+          "p95": 22.8089,
+          "p99": 26.3911
+        },
+        "retrieve_dense": {
+          "p50": 53.5176,
+          "p95": 59.6081,
+          "p99": 62.949
+        }
+      },
+      "startup_s": 18.892,
+      "system": "B7",
+      "total_ms": {
+        "p50": 1764.0185,
+        "p95": 2050.1524,
+        "p99": 2069.2614
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1687.9231,
+      "concurrency": 1,
+      "config_sha256": "42a997ad7917c7e9b300d3199b962f536a3e73c4b1f5f61f49ead8af3c360dd8",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "student_onnx_int8",
+      "mean_ms": 1244.9017,
+      "model_mb": 168.793,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/student_ce-b7-minilm-l12-esci-onnx-int8"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": null,
+      "p95_ms": 1466.3778,
+      "p95_speedup_vs_reference": 4.098,
+      "peak_rss_mb": 16159.515,
+      "qps": 0.8032,
+      "quality_source": null,
+      "raw_trace_path": "benchmarks/traces/20261223-201105-bench-pf-precision-student-onnx-int8-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0,
+      "run_id": "20261223-201105-bench-pf-precision-student-onnx-int8-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 0.2097,
+          "p95": 0.2744,
+          "p99": 0.3114
+        },
+        "rerank_student": {
+          "p50": 1192.5136,
+          "p95": 1396.1488,
+          "p99": 1404.8316
+        },
+        "retrieve_bm25": {
+          "p50": 14.0067,
+          "p95": 22.8096,
+          "p99": 26.0426
+        },
+        "retrieve_dense": {
+          "p50": 53.6812,
+          "p95": 60.5324,
+          "p99": 65.3364
+        }
+      },
+      "startup_s": 17.399,
+      "system": "B7",
+      "total_ms": {
+        "p50": 1264.2734,
+        "p95": 1466.3778,
+        "p99": 1479.777
+      },
+      "warmup_requests": 20
+    }
+  ],
+  "run_ids": [
+    "20261223-192925-bench-pf-precision-teacher-b4-s13",
+    "20261223-195509-bench-pf-precision-student-pytorch-fp32-s13",
+    "20261223-200156-bench-pf-precision-student-onnx-fp32-s13",
+    "20261223-201105-bench-pf-precision-student-onnx-int8-s13"
+  ],
+  "schema_version": 1,
+  "seed": 13,
+  "split": "validation",
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "systems": [
+    "B4",
+    "B7"
+  ],
+  "trace_path": "benchmarks/query_traces/validation-s13-n300.jsonl",
+  "trace_sha256": "2229d0899854be099fb0cc75a10151700272d0aa1f4f3626197a722c3b69ff27"
+}

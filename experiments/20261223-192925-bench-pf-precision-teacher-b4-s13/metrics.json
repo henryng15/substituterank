@@ -1,0 +1,76 @@
+{
+  "cold_start_ms": 6857.8287,
+  "concurrency": 1,
+  "config_sha256": "ef998c4188903da270008b927a3616535a91a8cf92043f5b3ae9724ebfb70749",
+  "degraded_counts": {},
+  "embedding_dim": 384,
+  "hardware": "20261222-035248-data-hardware-probe-s13",
+  "health": [],
+  "index_size_mb": 2960.691,
+  "indexes": {
+    "b0-bm25": {
+      "ann_recall": null,
+      "build_seconds": 102.052,
+      "embedding_dim": null,
+      "index_type": "bm25s-0.3.17",
+      "size_mb": 1076.117
+    },
+    "b3-expc-r3-bge-small-ft-flatip": {
+      "ann_recall": null,
+      "build_seconds": 1045.148,
+      "embedding_dim": 384,
+      "index_type": "flat_ip",
+      "size_mb": 1884.574
+    }
+  },
+  "label": "teacher_b4",
+  "mean_ms": 4912.9958,
+  "model_mb": 878.203,
+  "model_paths": [
+    "models/bi_encoder-b3-expc-r3-bge-small-ft",
+    "models/teacher-b4-deberta-v3-base-full"
+  ],
+  "n_requests": 300,
+  "n_warm": 279,
+  "ndcg@10": null,
+  "p95_ms": 6009.3074,
+  "peak_rss_mb": 15167.746,
+  "qps": 0.2035,
+  "quality_source": null,
+  "raw_trace_path": "benchmarks/traces/20261223-192925-bench-pf-precision-teacher-b4-s13/trace.jsonl",
+  "recall@100": null,
+  "reference": true,
+  "rerank_k": 50,
+  "routed_to_teacher_fraction": 1.0,
+  "run_id": "20261223-192925-bench-pf-precision-teacher-b4-s13",
+  "stage_ms": {
+    "fuse": {
+      "p50": 2.4879,
+      "p95": 6.2019,
+      "p99": 7.0052
+    },
+    "rerank_teacher": {
+      "p50": 4845.6208,
+      "p95": 5938.5745,
+      "p99": 6324.4989
+    },
+    "retrieve_bm25": {
+      "p50": 15.4839,
+      "p95": 24.9904,
+      "p99": 29.6361
+    },
+    "retrieve_dense": {
+      "p50": 49.2013,
+      "p95": 56.054,
+      "p99": 61.9367
+    }
+  },
+  "startup_s": 61.792,
+  "system": "B4",
+  "total_ms": {
+    "p50": 4928.6381,
+    "p95": 6009.3074,
+    "p99": 6411.8991
+  },
+  "warmup_requests": 20
+}
