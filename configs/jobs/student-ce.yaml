@@ -10,10 +10,13 @@
 # Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/student-ce.yaml
 # The trainer recomputes the cache SHA-256 on the pod and refuses a mismatch before step 1 (E06-REQ-23).
 name: student-ce
+approved_by: "owner, 2026-12-23 chat: student-ce pod with a hard cap of USD 0.50"
 pilot_run: experiments/20261223-151742-compute-runpod-teacher-cache-s13/pod/experiments/20261223-155057-distill-student-ce-smoke-s13   # GPU smoke, RTX A4000, bf16, 0.133 s/step
 steps: 9400                         # 6 candidates (kd x alpha {0.3, 0.7} x T {1, 2}, mse, margin_mse) x 50,000 / 32
 seed: 13
-timeout_hours: null                 # 1.5 x estimate, clamped to the per-run cap
+max_usd: 0.50                       # owner cap: USD 0.25 setup reserve + about 1 h of pod time
+timeout_hours: 1.0                  # training ~21 min (9,400 x 0.133 s) + 12 validation passes ~9 min (42,452 pairs each)
+                                    # + bootstrap, checks and copy-back; the 1.5 x default (~0.52 h) leaves no margin
 command: >-
   set -euo pipefail; mkdir -p experiments;
   export USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1;
