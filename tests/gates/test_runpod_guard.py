@@ -314,6 +314,21 @@ def test_refusals_make_no_api_call(tmp_path: Path, monkeypatch):
     assert gql.calls == []
 
 
+def test_dry_run_worst_case_never_exceeds_the_cap(tmp_path: Path, monkeypatch, capsys):
+    """The printed worst case is clamped to the per-run cap, as the launch clamps the pod's timeout."""
+    import re
+
+    _, cfg_path, job_path = _setup(tmp_path, monkeypatch)
+    job = yaml.safe_load(job_path.read_text())
+    job["timeout_hours"] = 50.0
+    job_path.write_text(yaml.safe_dump(job))
+    assert runpod.main(["--config", str(cfg_path), "launch", "--job", str(job_path), "--dry-run"],
+                       api=runpod.RunPodApi(FakeGql())) == 0
+    worst = [float(x) for x in re.findall(r"worst case \$([0-9.]+)", capsys.readouterr().out)]
+    cap = float(yaml.safe_load(cfg_path.read_text())["caps"]["per_run_usd"])
+    assert worst and max(worst) == pytest.approx(cap)
+
+
 def test_cli_status_and_terminate_all(tmp_path: Path, monkeypatch, capsys):
     _, cfg_path, job_path = _setup(tmp_path, monkeypatch)
     gql = FakeGql()

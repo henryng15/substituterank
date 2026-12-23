@@ -476,7 +476,8 @@ def main(argv: list[str] | None = None, api: RunPodApi | None = None) -> int:
         sps = seconds_per_step_from(job.get("pilot_run"))
         setup = float(bounded["caps"].get("setup_overhead_usd") or 0)
         for gpu, estimate in plan(config, job, ledger_path(config)):
-            worst = worst_case_usd(sps, int(job["steps"]), float(gpu["hourly_usd"]), setup, job.get("timeout_hours"))
+            worst = min(worst_case_usd(sps, int(job["steps"]), float(gpu["hourly_usd"]), setup, job.get("timeout_hours")),
+                        float(bounded["caps"]["per_run_usd"]))   # the launch clamps the timeout to the per-run cap
             print(f"allowed: {gpu['id']} at ${gpu['hourly_usd']}/h, pre-estimate ${estimate:.4f}, "
                   f"worst case ${worst:.4f} at the timeout")
         if "approved_by" in job and not job["approved_by"]:
