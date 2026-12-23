@@ -89,6 +89,9 @@ def test_untracked_run_folders_do_not_dirty_the_tree(tmp_path: Path):
     (tmp_path / "experiments" / "run-1").mkdir(parents=True)
     (tmp_path / "experiments" / "run-1" / "run.json").write_text("{}")
     assert git_state(tmp_path)[1] is False  # a concurrent run's output folder
+    (tmp_path / "benchmarks" / "traces" / "run-1").mkdir(parents=True)
+    (tmp_path / "benchmarks" / "traces" / "run-1" / "trace.jsonl").write_text("{}\n")
+    assert git_state(tmp_path)[1] is False  # an earlier P-F variant's CT-18 trace folder
     (tmp_path / "code.py").write_text("x = 2\n")
     assert git_state(tmp_path)[1] is True   # a code change still counts
 

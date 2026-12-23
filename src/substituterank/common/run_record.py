@@ -59,8 +59,10 @@ def git_state(repo: Path) -> tuple[str | None, bool]:
                           capture_output=True, text=True, check=False)
     if head.returncode != 0:
         return None, True
-    # Run folders of concurrent runs under experiments/ are outputs, not code: they do not make the tree dirty.
-    status = subprocess.run(["git", "status", "--porcelain", "--", ".", ":(exclude)experiments"], cwd=repo,
+    # Run folders under experiments/ and CT-18 trace folders under benchmarks/traces/ are outputs of earlier or
+    # concurrent runs, not code: they do not make the tree dirty.
+    status = subprocess.run(["git", "status", "--porcelain", "--", ".", ":(exclude)experiments",
+                             ":(exclude)benchmarks/traces"], cwd=repo,
                             capture_output=True, text=True, check=False)
     return head.stdout.strip(), bool(status.stdout.strip())
 
