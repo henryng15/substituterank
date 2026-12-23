@@ -3,7 +3,7 @@
 #   1. teacher_cache --config configs/distill_smoke.yaml  -> pilot_run of configs/jobs/teacher-cache.yaml
 #   2. copy the smoke cache's sha256 into cache.sha256 below, then
 #      distill --config configs/distill_smoke.yaml        -> pilot_run of configs/jobs/student-ce.yaml
-# Both need the teacher (models/teacher-b4-deberta-v3-base-esci) and the MiniLM base downloaded under D-024.
+# Both need the teacher (models/teacher-b4-deberta-v3-base-full, the frozen B4) and the MiniLM base downloaded under D-024.
 seed: 13
 data_config: configs/data.yaml
 evaluation_config: configs/evaluation.yaml
@@ -20,13 +20,13 @@ compute:
   hourly_price_usd: null                 # RunPod only (D-022), for cost_usd in the run record
   pre_estimate_usd: null                 # RunPod only: the estimate approved before renting
 teacher:                                 # the frozen E04 checkpoint (CT-09); never changed by this story
-  artifact_dir: models/teacher-b4-deberta-v3-base-esci
-  artifact_id: teacher-b4-deberta-v3-base-esci   # the cache and the trainer refuse any other teacher (E06-REQ-23)
+  artifact_dir: models/teacher-b4-deberta-v3-base-full   # frozen B4 (experiments/20261223-145513-reranker-b4-freeze-s13)
+  artifact_id: teacher-b4-deberta-v3-base-full   # the cache and the trainer refuse any other teacher (E06-REQ-23)
   batch_size: 64                         # scoring batch of the cache step; one "step" of its pre-estimate
-  per_query_validation: null             # the teacher run's per_query/P-A-validation.jsonl, for retention (REQ-37)
+  per_query_validation: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl   # the teacher run's per_query/P-A-validation.jsonl, for retention (REQ-37)
 cache:                                   # CT-17 teacher score cache (training split rows only)
-  dir: data/processed/teacher_cache/ct17-teacher-b4-smoke    # git-ignored: scores.parquet + MANIFEST.json
-  sha256: e1c51733710dfbf5e363a1cf2cd4d64db6d6c2246365bedf9aa5fda0de21cc74 # SHA-256 of scores.parquet, copied from the cache step's output
+  dir: data/processed/teacher_cache/ct17-teacher-b4-full-smoke    # git-ignored: scores.parquet + MANIFEST.json
+  sha256: null #  SHA-256 of scores.parquet, copied from the cache step's output
   max_pairs: 320                         # smoke: a few hundred pairs, whole queries kept
   challenge_freeze_manifest: null        # null: the CT-04 challenge pointer; INV-10 exclusion
 model:                                   # B7 student: ESCI head on the B-A0 MiniLM-L-12 pin (configs/b_a0.yaml)

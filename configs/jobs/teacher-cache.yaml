@@ -1,12 +1,12 @@
-# Pod job 1 of 2, E06 story 2: the CT-17 teacher score cache from the frozen E04 teacher, run through the
-# E03 story 3.2 guardrails (D-022, D-024). NOT launched by story 2 part 1.
-# Before launch: the teacher pilot has landed in models/teacher-b4-deberta-v3-base-esci (check the upload names
-# below against its MANIFEST.json files[]); run the CPU smoke
-#   uv run python -m substituterank.training.teacher_cache --config configs/distill_smoke.yaml
-# and set pilot_run to its run folder: its seconds_per_step (one scoring batch of teacher.batch_size = 64 on the
-# local CPU) is the pre-estimate source and errs high for a GPU (~3.4 s/step -> ~USD 0.4 with setup).
+# Pod job 1 of 2, E06 story 2: the CT-17 teacher score cache from the frozen B4 teacher
+# (models/teacher-b4-deberta-v3-base-full, freeze record experiments/20261223-145513-reranker-b4-freeze-s13), run
+# through the E03 story 3.2 guardrails (D-022, D-024). After the cache, the same pod runs the student smoke
+# (configs/distill_smoke.yaml, 20 steps) on the GPU: its seconds_per_step is the pre-estimate source of
+# configs/jobs/student-ce.yaml, which a CPU smoke cannot give under the D-031 timeout margin.
+# pilot_run is the local CPU cache smoke of configs/distill_smoke.yaml (one scoring batch of 64 pairs); it errs high
+# for a GPU.
 # Launch: uv run python -m substituterank.compute.runpod launch --job configs/jobs/teacher-cache.yaml
-# After: copy experiments/<run>/pod/data/processed/teacher_cache/ct17-teacher-b4-pilot to data/processed/teacher_cache/,
+# After: copy experiments/<run>/pod/data/processed/teacher_cache/ct17-teacher-b4-full to data/processed/teacher_cache/,
 # recompute its SHA-256, compare it with the cache run record and experiments/cache-sha256.txt, then write it into
 # configs/distill.yaml cache.sha256 (story Risk).
 name: teacher-cache
@@ -26,11 +26,14 @@ command: >-
   date -u +%FT%TZ | sed 's/^/cache start /' | tee -a experiments/pod-timeline.log;
   python -m substituterank.training.teacher_cache --config configs/distill.yaml --device cuda --platform runpod
   --tracker none 2>&1 | tee experiments/cache-stdout.log;
-  sha256sum data/processed/teacher_cache/ct17-teacher-b4-pilot/scores.parquet | tee experiments/cache-sha256.txt;
+  sha256sum data/processed/teacher_cache/ct17-teacher-b4-full/scores.parquet | tee experiments/cache-sha256.txt;
+  date -u +%FT%TZ | sed 's/^/student smoke start /' | tee -a experiments/pod-timeline.log;
+  MLFLOW_DISABLE_AGENT_HINT=1 python -m substituterank.training.distill --config configs/distill_smoke.yaml
+  --device cuda --platform runpod --tracker none 2>&1 | tee experiments/student-smoke-stdout.log;
   date -u +%FT%TZ | sed 's/^/job end /' | tee -a experiments/pod-timeline.log
 outputs:
   - experiments
-  - data/processed/teacher_cache/ct17-teacher-b4-pilot
+  - data/processed/teacher_cache/ct17-teacher-b4-full
 upload:
   - data/processed/data_quality.json
   - data/processed/products.parquet
@@ -41,8 +44,16 @@ upload:
   - data/processed/splits/train.txt
   - data/processed/splits/unseen_product_ids.txt
   - data/processed/splits/validation.txt
-  - models/teacher-b4-deberta-v3-base-esci/MANIFEST.json
-  - models/teacher-b4-deberta-v3-base-esci/config.json
-  - models/teacher-b4-deberta-v3-base-esci/model.safetensors
-  - models/teacher-b4-deberta-v3-base-esci/tokenizer.json
-  - models/teacher-b4-deberta-v3-base-esci/tokenizer_config.json
+  - models/teacher-b4-deberta-v3-base-full/MANIFEST.json
+  - models/teacher-b4-deberta-v3-base-full/config.json
+  - models/teacher-b4-deberta-v3-base-full/model.safetensors
+  - models/teacher-b4-deberta-v3-base-full/tokenizer.json
+  - models/teacher-b4-deberta-v3-base-full/tokenizer_config.json
+  - data/processed/teacher_cache/ct17-teacher-b4-full-smoke/MANIFEST.json   # the student smoke's cache
+  - data/processed/teacher_cache/ct17-teacher-b4-full-smoke/scores.parquet
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/config.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer_config.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/tokenizer.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/special_tokens_map.json
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/vocab.txt
+  - models/ce-ms-marco-minilm-l12-v2-pretrained/model.safetensors
