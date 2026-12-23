@@ -1,0 +1,28 @@
+compute:
+  approved_by: null
+  device: auto
+  eval_batch_size: 128
+  platform: local
+  precision: bf16
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+label_sets:
+  e:
+  - E
+  es:
+  - E
+  - S
+pool:
+  rerank_k_grid:
+  - 10
+  - 20
+  - 50
+  - 100
+  rrf_run: experiments/20261222-220501-eval-rrf-b3-validation-s13
+runs:
+  B4: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13
+  B4_pool: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13
+seed: 13
+teacher:
+  artifact_dir: models/teacher-b4-deberta-v3-base-full
+tracker: none

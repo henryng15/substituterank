@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "run_id": "20261223-145513-reranker-b4-freeze-s13",
+  "capability": "reranker",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "substituterank.evaluation.teacher_report",
+    "freeze",
+    "--config",
+    "configs/b4_pool_b3.yaml",
+    "--approved-by",
+    "owner, 2026-12-23 chat"
+  ],
+  "git_commit": "f0390b4d154841ac0e983be58b29b6293c13cc43",
+  "git_dirty": false,
+  "config_file": "configs/b4_pool_b3.yaml",
+  "config_sha256": "be49cf7269c077b26c87f7c75fb8fc4eb591d3dcfa5092c29dee0488761ff3c4",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 784.2,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-23T14:55:13Z",
+  "ended_at": "2026-12-23T14:55:13Z",
+  "wall_seconds": 0.0,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": "teacher-b4-deberta-v3-base-full@step-011748",
+  "selection_reason": "max validation P-A ndcg@10 over 6 checkpoints (step-011748, 0.806327)",
+  "validation_metrics": {
+    "P-A": {
+      "step-002000": {
+        "step": 2000,
+        "ndcg@10": 0.7952411222672471,
+        "macro_f1": 0.5090966526520343
+      },
+      "step-004000": {
+        "step": 4000,
+        "ndcg@10": 0.7988063496202001,
+        "macro_f1": 0.5387042532690197
+      },
+      "step-006000": {
+        "step": 6000,
+        "ndcg@10": 0.7998028644994163,
+        "macro_f1": 0.5648284543996114
+      },
+      "step-008000": {
+        "step": 8000,
+        "ndcg@10": 0.8037166282347483,
+        "macro_f1": 0.5740563570575582
+      },
+      "step-010000": {
+        "step": 10000,
+        "ndcg@10": 0.8058632176517693,
+        "macro_f1": 0.5768822895297868
+      },
+      "step-011748": {
+        "step": 11748,
+        "ndcg@10": 0.806326516236352,
+        "macro_f1": 0.580723587191109
+      }
+    },
+    "P-B rerank_k": {
+      "rerank_k=10": 0.41418808074294944,
+      "rerank_k=20": 0.4346962035704821,
+      "rerank_k=50": 0.4387072623635364,
+      "rerank_k=100": 0.43707878725423854
+    }
+  },
+  "per_query_outputs": "experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl",
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "artifact_id": "teacher-b4-deberta-v3-base-full",
+  "manifest_sha256": "e47a1ba1f19e57f7f990100e06dcfb07efab415726435573ebb3b363d7a77fe9",
+  "model_dir": "models/teacher-b4-deberta-v3-base-full",
+  "train_run_id": "20261222-151619-reranker-teacher-esci-rank-full-full-s13",
+  "serialization_version": "v1-title+brand+color+features+description",
+  "heads": [
+    "esci",
+    "rank"
+  ],
+  "frozen_by": "owner, 2026-12-23 chat",
+  "rerank_k": 50,
+  "rerank_k_reason": "max validation P-B ndcg@10 over rerank_k [10, 20, 50, 100] (rerank_k=50, 0.438707)",
+  "pool_run_id": "20261223-004014-eval-b4-pool-validation-s13"
+}
