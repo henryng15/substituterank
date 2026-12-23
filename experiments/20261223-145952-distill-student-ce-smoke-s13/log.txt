@@ -1,0 +1,6 @@
+2026-12-23T15:00:00Z candidate kd-a0.3-t1: 321 train pairs on cpu
+2026-12-23T15:00:23Z step 1/20 loss 1.1511 20.199 s/step
+2026-12-23T15:00:28Z step 2/20 loss 1.1220 12.770 s/step
+2026-12-23T15:00:33Z step 3/20 loss 1.0478 10.236 s/step
+2026-12-23T15:00:39Z step 4/20 loss 1.0847 9.015 s/step
+2026-12-23T15:00:44Z step 5/20 loss 1.1765 8.333 s/step
