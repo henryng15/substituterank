@@ -3,6 +3,8 @@
 # validation), with the RRF-B3 run as the pool. Only the pool differs from the B4 pool run of the teacher-full job.
 #   pool (pod job configs/jobs/b4-pool-b3.yaml, after the owner approves its estimate):
 #     python -m substituterank.evaluation.teacher_report pool --config configs/b4_pool_b3.yaml --device cuda --platform runpod
+#   freeze (owner approval, D-032):
+#     python -m substituterank.evaluation.teacher_report freeze --config configs/b4_pool_b3.yaml --approved-by <owner>
 seed: 13
 data_config: configs/data.yaml
 evaluation_config: configs/evaluation.yaml
@@ -19,3 +21,6 @@ pool:
   rrf_run: experiments/20261222-220501-eval-rrf-b3-validation-s13   # eval-RRF-B3-validation run of configs/retrieval_b3.yaml (k = 10)
   rerank_k_grid: [10, 20, 50, 100]       # as configs/b4_eval.yaml; chosen by validation P-B nDCG@10, ties keep the smaller K
 label_sets: {es: [E, S], e: [E]}
+runs:                                    # read by `teacher_report freeze` (D-032: B4 is frozen on the B0 + B3 pool)
+  B4: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13   # the full teacher run, as configs/b4_eval.yaml
+  B4_pool: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13             # the b4-pool-b3 pool run (rerank_k = 50)
