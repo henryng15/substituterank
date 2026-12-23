@@ -52,7 +52,7 @@ These are in the order that unblocks the most work.
 
 ## Still running
 
-- **S1 reproducibility gate (local CPU).** The B1 re-encoding has about 6–7 h left. When it finishes, the agent commits the record and proposes rows for the evidence register.
+- Nothing. The S1 reproducibility gate passed (see the update below).
 
 ## Not started, by design
 
@@ -63,3 +63,7 @@ These are in the order that unblocks the most work.
 ## Update, 2026-12-23
 
 The B0 + B3 pool experiment the owner asked for (D-029) is done: see [pool-b3-vs-b1-validation.md](pool-b3-vs-b1-validation.md). The next configuration is the B0 + B3 pool (D-032). The launcher fixes for the problems found along the way are in D-031. The ledger stands at USD 3.75 of 10.
+
+The S1 reproducibility gate passed on 2026-12-23: run `20261222-234347-eval-s1-reproducibility-gate-s13` (B0 byte for byte, B1 within 1e-6, clean tree, 6 h 43 min). Its `evidence_proposal.json` holds 8 rows marked "proposed: awaiting owner approval". None is in the evidence register until the owner approves.
+
+The data-backed tests also pass: `OMP_NUM_THREADS=6 uv run pytest -q -m "(needs_data or slow) and not gpu and not bench" -p no:cacheprovider` gave 26 passed and 11 skipped in 7 h 13 min. Every skip waits on an owner step (B-A0, the B4 or B5 freeze, the S6 report, the final opening). The two tests that rerun the gate also wrote records to `experiments/`. Both passed: B0 in 1490 s, B1 in 23828 s. They had used the full gate's name, so a later lookup would have taken them for the full gate. They are now named `…-gate-b0-s13` and `…-gate-b1-s13`, with `run_id` set to match, and `gate` names partial reruns that way from now on.
