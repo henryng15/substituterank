@@ -1,0 +1,40 @@
+calibration:
+  student:
+    artifact_id: student_ce-b7-minilm-l12-esci
+    per_query_validation: experiments/20261223-162549-compute-runpod-student-ce-s13/pod/experiments/20261223-163816-distill-student-ce-pilot-s13/per_query/P-A-validation.jsonl
+  teacher:
+    artifact_id: teacher-b4-deberta-v3-base-full
+    per_query_validation: experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13/per_query/P-A-validation.jsonl
+cascade:
+  batch_size: 32
+  calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+  device: cpu
+  latency_budget_ms: 2000
+  student_dir: models/student_ce-b7-minilm-l12-esci
+  teacher_deadline_ms: null
+  teacher_dir: models/teacher-b4-deberta-v3-base-full
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+freeze:
+  output: configs/cascade.frozen.yaml
+models_dir: models
+okr9:
+  bootstrap_seed: 0
+  n_resamples: 1000
+  retention_threshold: 0.95
+pf_config: configs/pf.yaml
+seed: 13
+sweep:
+  b4_run: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13
+  routed_fractions:
+  - 0.02
+  - 0.04
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.5
+  rrf_run: experiments/20261222-220501-eval-rrf-b3-validation-s13
+  signals:
+  - entropy
+  - margin
+  - disagreement
