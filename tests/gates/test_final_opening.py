@@ -214,3 +214,19 @@ def test_opening_holds_one_system_at_a_time(ws, tmp_path, monkeypatch):
     assert built == expected * 2                                  # a load check, then the evaluation load
     assert [e[1] for e in events[:first_open]] == expected       # every check before any test read
     assert all(n == 0 for kind, _, n in events if kind == "load")  # nothing else alive when one loads
+
+
+def test_kept_lines_give_the_same_reports(ws, tmp_path):
+    """The opening keeps only report fields in memory; on the fixture opening the reports rebuilt from the full
+    CT-12 files equal the ones it wrote."""
+    run = _open(*_ready(ws, tmp_path), ws, tmp_path)
+    for path in sorted((run / "per_query").glob("*/*.jsonl")):
+        protocol = path.name.split("-test")[0].split("-challenge")[0]
+        full = [json.loads(x) for x in path.read_text().splitlines()]
+        small = fe.kept(protocol, full)
+        if protocol == "P-C":
+            assert ft.pc_metrics(small) == ft.pc_metrics(full)
+        else:
+            names = {n for ln in full for n in ln.get("metrics", {})}
+            assert {n: ft._mean(small, n) for n in names} == {n: ft._mean(full, n) for n in names}
+            assert [ln["query_id"] for ln in small] == [ln["query_id"] for ln in full]

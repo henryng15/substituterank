@@ -343,6 +343,15 @@ def evaluate(sid: str, runner: Any, data: dict[str, Any], *, unseen_ids: set[str
     return out
 
 
+def kept(protocol: str, lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """What the CT-13 reports read once a CT-12 file is on disk: per-query metrics, or for P-C the gold and
+    predicted label of each pair. The full lists stay in the file, so eight systems' lists are not all in RAM."""
+    if protocol == "P-C":
+        return [{"query_id": ln["query_id"], "ranked": [{"esci_label": it["esci_label"], "predicted": it["predicted"]}
+                                                       for it in ln["ranked"]]} for ln in lines]
+    return [{"query_id": ln["query_id"], **({"metrics": ln["metrics"]} if "metrics" in ln else {})} for ln in lines]
+
+
 def split_of(protocol: str) -> str:
     return {"P-E": "test_unseen_product", "P-D": "challenge"}.get(protocol, "test_official")
 
@@ -393,7 +402,8 @@ def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiment
         gc.collect()
         for protocol, lines in out.items():
             path = ctx.run_dir / "per_query" / sid / f"{protocol}-{split_of(protocol)}.jsonl"
-            files.setdefault(protocol, {})[sid] = {"path": str(write_per_query(path, lines)), "lines": lines}
+            files.setdefault(protocol, {})[sid] = {"path": str(write_per_query(path, lines)),
+                                                   "lines": kept(protocol, lines)}
         if "P-D" in out:
             pd_metrics[sid] = run_pd(Path(record["challenge_freeze"]), pd_system(items, out["P-D"]),
                                      int(eval_cfg["suitable_k"]))[0]
