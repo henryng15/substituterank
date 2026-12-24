@@ -43,3 +43,22 @@ def test_frozen_cascade_config_hash(tmp_path: Path):
     out.write_text(out.read_text().replace("rerank_k: 10", "rerank_k: 20", 1))   # edited after the freeze
     with pytest.raises(PFRefused, match="config_sha256"):
         variants(pf, "final")
+
+
+def test_owner_choice_freezes_student_only(tmp_path: Path):
+    """D-037: the owner picks student-only within L over the rule's choice; the freeze loads no teacher."""
+    cfg_path, exp = chain_config(tmp_path), tmp_path / "experiments"
+    report = pf_report(cr.sweep(cfg_path, exp, student=StubStudent(SWEEP_STUDENT)), exp)
+    for label, reason in (("student_only", None), ("teacher_only", "fewer resources")):   # no reason; over L
+        with pytest.raises(cr.CascadeRefused, match="owner choice"):
+            cr.select(cfg_path, report, exp, owner_choice=label, reason=reason)
+    select = cr.select(cfg_path, report, exp, owner_choice="student_only", reason="fewer resources")
+    sel = json.loads((select / "metrics.json").read_text())
+    assert sel["pareto"]["chosen"] == sel["s5_verdict"]["chosen"] == "student_only"
+    assert sel["owner_choice"] == {"label": "student_only", "reason": "fewer resources"} and sel["rule_choice"]
+    assert "owner choice" in json.loads((select / "run.json").read_text())["selection_reason"]
+    cr.freeze(cfg_path, select, exp, approved_by="owner")
+    doc = yaml.safe_load(Path(yaml.safe_load(cfg_path.read_text())["freeze"]["output"]).read_text())
+    f = doc["frozen"]
+    assert doc["rerank"]["teacher_dir"] is None and f["artifact_ids"]["teacher"] is None
+    assert f["signal"] is None and f["threshold"] is None and f["quality"]["ndcg@10"] == "student.ndcg@10"

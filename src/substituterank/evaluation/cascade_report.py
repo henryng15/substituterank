@@ -145,10 +145,10 @@ def threshold_choice(rows: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[st
             "threshold": best and best.get("threshold")}
 
 
-def pareto(points: list[dict[str, Any]], budget_ms: float) -> list[dict[str, Any]]:
+def pareto(points: list[dict[str, Any]], budget_ms: float, label: str | None = None) -> list[dict[str, Any]]:
     """E06-REQ-66/67: every point flagged `non_dominated` (no other point is at least as good on both nDCG@10 and p95
-    and better on one) and `chosen` (best nDCG@10 within L)."""
-    best = choose(points, budget_ms)
+    and better on one) and `chosen` (best nDCG@10 within L, or the owner's `label`)."""
+    best = choose(points, budget_ms) if label is None else next(p for p in points if p["label"] == label)
 
     def dominated(p: dict[str, Any]) -> bool:
         return any(q is not p and q["ndcg@10"] >= p["ndcg@10"] and q["p95_ms"] <= p["p95_ms"]
@@ -337,7 +337,10 @@ def md_table(rows: list[dict[str, Any]], cols: list[str]) -> str:
                       *("| " + " | ".join(cell(r.get(c)) for c in cols) + " |" for r in rows)]) + "\n"
 
 
-def select(cfg_path: Path, pf_report: Path, experiments: Path, argv: list[str] | None = None) -> Path:
+def select(cfg_path: Path, pf_report: Path, experiments: Path, argv: list[str] | None = None, *,
+           owner_choice: str | None = None, reason: str | None = None) -> Path:
+    """The Pareto choice is the best nDCG@10 within L, unless the owner names a configuration within L
+    (`owner_choice`, with the `reason` the decision record gives)."""
     cfg = load_config(cfg_path)
     budget = latency_budget(cfg)
     report = json.loads((Path(pf_report) / "metrics.json").read_text())
@@ -357,10 +360,15 @@ def select(cfg_path: Path, pf_report: Path, experiments: Path, argv: list[str] |
     if unmeasured or len(references) != 1:
         raise CascadeRefused("config", f"rows without nDCG@10 or p95: {unmeasured}; references: {len(references)}")
     reference = references[0]
+    if owner_choice is not None:
+        mine = next((p for p in points if p["label"] == owner_choice), None)
+        if mine is None or mine["p95_ms"] > budget or not reason:
+            raise CascadeRefused("config", f"owner choice {owner_choice!r} needs a measured configuration with "
+                                           f"p95 <= L = {budget} ms and a reason")
     rows = [{**swept["points"][p["label"]], **{k: p[k] for k in ("mean_ms", "p95_ms", "p99_ms", "pf_run_id")}}
             for p in points if p["label"] in swept["points"]]
     cascade = cascade_report(rows, reference, cfg)
-    frontier = pareto(points, budget)
+    frontier = pareto(points, budget, owner_choice)
     chosen = next((p for p in frontier if p["chosen"]), None)
     v = s5_verdict(chosen, reference, budget, okr9_thresholds(cfg)[0])
     if chosen is not None and chosen["label"] != REFERENCE:  # paired-bootstrap CI of the chosen retention
@@ -387,12 +395,14 @@ def select(cfg_path: Path, pf_report: Path, experiments: Path, argv: list[str] |
     ctx.record.update(split_manifest_sha256=_record(sweep_dir)["split_manifest_sha256"], protocol="P-F",
                       sweep_run_id=sweep_dir.name, pf_report_run_id=Path(pf_report).name,
                       selected_checkpoint=chosen and chosen["label"],
-                      selection_reason=f"max validation nDCG@10 among configurations with p95 <= L = {budget} ms")
+                      selection_reason=f"owner choice on validation, within L = {budget} ms: {reason}"
+                      if owner_choice else f"max validation nDCG@10 among configurations with p95 <= L = {budget} ms")
     return ctx.finish(outcome="success", metrics={
         "split": SPLIT, "latency_budget_ms": budget, "cascade_report": cascade,
         "threshold_shortfall": cascade["threshold_shortfall"], "pareto": {"points": frontier, "chosen": chosen and
                                                                           chosen["label"]},
-        "s5_verdict": v, "sweep_run": str(sweep_dir), "pf_report_run": str(pf_report), "hardware": report["hardware"],
+        "s5_verdict": v, "owner_choice": owner_choice and {"label": owner_choice, "reason": reason},
+        "rule_choice": (choose(points, budget) or {}).get("label"), "sweep_run": str(sweep_dir), "pf_report_run": str(pf_report), "hardware": report["hardware"],
         "trace_sha256": report["trace_sha256"]})
 
 
@@ -416,6 +426,8 @@ def freeze(cfg_path: Path, select_run: Path, experiments: Path, *, approved_by: 
     rr = pipeline["rerank"]
     rr["rerank_k"] = int(point["rerank_k"])
     routed = rr.get("cascade") if point["system"] == CASCADE else None
+    if label == STUDENT_ONLY:  # no teacher is loaded and nothing is routed; the calibrator only feeds the signal
+        routed = {**routed, "signal": None, "threshold": None}
     cal = read_manifest(Path(routed["calibrator_dir"])) if routed and routed.get("calibrator_dir") else None
     art = lambda key: read_manifest(Path(rr[key]))["artifact_id"] if rr.get(key) else None  # noqa: E731
     frozen = {"system": point["system"], "label": label, "rerank_k": int(point["rerank_k"]),
@@ -453,6 +465,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--experiments", type=Path, default=Path("experiments"))
     parser.add_argument("--pf-report", type=Path, default=None, help="P-F report run of pf_cascade.yaml (select)")
     parser.add_argument("--select-run", type=Path, default=None, help="select run to freeze (freeze)")
+    parser.add_argument("--choose", default=None, help="owner's configuration label within L, overriding the rule (select)")
+    parser.add_argument("--reason", default=None, help="the owner's reason for --choose (select)")
     parser.add_argument("--approved-by", default=None, help="the person who confirms the S5 verdict (freeze)")
     args = parser.parse_args(argv)
     try:
@@ -461,7 +475,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "select":
             if args.pf_report is None:
                 parser.error("select needs --pf-report")
-            path = select(args.config, args.pf_report, args.experiments, argv=argv[1:])
+            path = select(args.config, args.pf_report, args.experiments, argv=argv[1:], owner_choice=args.choose,
+                          reason=args.reason)
         else:
             if args.select_run is None:
                 parser.error("freeze needs --select-run")
