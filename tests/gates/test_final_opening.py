@@ -181,3 +181,36 @@ def test_attribute_store_pinned_in_freeze(ws, tmp_path):
     store.unlink()
     with pytest.raises(fe.FinalRefused, match="missing or changed"):
         fe.preflight(cfg, freeze, leakage)
+
+
+def test_opening_holds_one_system_at_a_time(ws, tmp_path, monkeypatch):
+    """A 19 GB host fits one real pipeline: every system loads once before the first test read and is freed
+    before the next loads; after the opening each system loads again, is evaluated and is freed."""
+    import gc
+    import weakref
+
+    events, alive = [], weakref.WeakSet()
+    real_make, real_load = fe.make_runner, fe.load_eval_data
+
+    def make(entry):
+        gc.collect()
+        events.append(("load", entry["system_id"], len(alive)))
+        runner = real_make(entry)
+        alive.add(runner)
+        return runner
+
+    def load(*a, **k):
+        events.append(("open", None, None))
+        return real_load(*a, **k)
+
+    monkeypatch.setattr(fe, "make_runner", make)
+    monkeypatch.setattr(fe, "load_eval_data", load)
+    cfg, freeze, leakage = _ready(ws, tmp_path)
+    _open(cfg, freeze, leakage, ws, tmp_path)
+    first_open = next(i for i, e in enumerate(events) if e[0] == "open")
+    built = [e[1] for e in events if e[0] == "load"]
+    stubbed = set(stub_runners(ws))
+    expected = [s for s in SYSTEMS if s not in stubbed]
+    assert built == expected * 2                                  # a load check, then the evaluation load
+    assert [e[1] for e in events[:first_open]] == expected       # every check before any test read
+    assert all(n == 0 for kind, _, n in events if kind == "load")  # nothing else alive when one loads

@@ -19,6 +19,7 @@ B-A0, which scores its judged lists with its own cross-encoder. The CT-13 report
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import sys
 from datetime import UTC, datetime
@@ -364,7 +365,11 @@ def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiment
                            command=_command(argv))
     assert ctx.record["config_sha256"] == frozen_hash  # the run's config is the freeze record (AD-7)
     served = [s for s in record["systems"] if s.get("evidence_label") != "DEFERRED"]
-    runners = {s["system_id"]: (runners or {}).get(s["system_id"]) or make_runner(s) for s in served}  # before any read
+    given = runners or {}
+    for s in served:  # every system must load before any test read; each is released at once (one fits in RAM)
+        if s["system_id"] not in given:
+            make_runner(s)  # discarded: nothing keeps it, and the collection frees its indexes and models
+            gc.collect()
     access = {"frozen_evaluation": True, "config_hash": frozen_hash, "run_id": ctx.record["run_id"],
               "freeze_record": Path(freeze_path), "run_record": ctx.record}
     ledger = Path(eval_cfg["frozen_ledger"])
@@ -379,9 +384,13 @@ def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiment
     sources, categories = breakdown_inputs(cfg, data["test_official"])
     files: dict[str, dict[str, dict[str, Any]]] = {}
     pd_metrics = {}
-    for sid, runner in runners.items():
+    for s in served:  # one system in memory at a time
+        sid = s["system_id"]
+        runner = given.get(sid) or make_runner(s)
         out = evaluate(sid, runner, data, unseen_ids=unseen_ids, items=items, eval_cfg=eval_cfg,
                        top_k=int(cfg["top_k"]), sources=sources, categories=categories)
+        del runner  # before the next system loads
+        gc.collect()
         for protocol, lines in out.items():
             path = ctx.run_dir / "per_query" / sid / f"{protocol}-{split_of(protocol)}.jsonl"
             files.setdefault(protocol, {})[sid] = {"path": str(write_per_query(path, lines)), "lines": lines}
