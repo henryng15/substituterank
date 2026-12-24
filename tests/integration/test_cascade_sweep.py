@@ -14,7 +14,8 @@ import yaml
 from substituterank.evaluation import cascade_report as cr
 from substituterank.evaluation.protocols import per_query_path, read_per_query
 from substituterank.inference.pipeline import SearchPipeline, SearchRequest
-from tests.cascade_fixture import B4_LISTS, RRF_POOLS, SWEEP_STUDENT, StubStudent, chain_config, pf_report
+from tests.cascade_fixture import (B4_LISTS, RRF_POOL_RETRIEVAL, RRF_POOLS, SWEEP_STUDENT, StubStudent, chain_config,
+                                   pf_report)
 
 pytestmark = [pytest.mark.integration, pytest.mark.fixture]
 
@@ -52,7 +53,11 @@ def test_sweep_and_select_on_validation(tmp_path: Path):
         served = pipe.rank_pool(SearchRequest(query=queries[q], system="B8", top_k=10),
                                 [(("us", p), 1.0 / (i + 1)) for i, p in enumerate(RRF_POOLS[q])])
         assert [r.product_id for r in served.results] == want
-    pf = yaml.safe_load((run / "pf_cascade.yaml").read_text())["experiments"]["cascade"]["variants"]
+    pf_doc = yaml.safe_load((run / "pf_cascade.yaml").read_text())
+    pf = pf_doc["experiments"]["cascade"]["variants"]
+    # every variant replays the sweep's pool: the RRF run's indexes and its chosen k, not configs/pf.yaml's base
+    assert pf_doc["pipeline"]["dense"] == RRF_POOL_RETRIEVAL["dense"] and pf_doc["pipeline"]["fusion"] == {"k": 7}
+    assert pf_doc["pipeline"]["bm25"] == RRF_POOL_RETRIEVAL["bm25"]
     assert set(pf) == {"teacher_only", "student_only", "entropy-r50", "disagreement-r50"}
     assert pf["entropy-r50"]["pipeline"]["rerank"]["cascade"]["threshold"] == point["threshold"]
 
@@ -75,3 +80,11 @@ def _with(cfg_path: Path, **cascade) -> Path:
     out = cfg_path.with_name("variant.yaml")
     out.write_text(yaml.safe_dump(cfg))
     return out
+
+
+def test_sweep_refuses_a_pool_it_cannot_match(tmp_path: Path):
+    cfg_path = chain_config(tmp_path)
+    exp = tmp_path / "experiments"
+    (exp / "rrf" / "config.resolved.yaml").unlink()         # the pool's retrieval is unknown: refuse before scoring
+    with pytest.raises(cr.CascadeRefused, match="rrf_k"):
+        cr.sweep(cfg_path, exp, student=StubStudent(SWEEP_STUDENT))

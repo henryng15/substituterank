@@ -94,6 +94,10 @@ SWEEP_STUDENT = {"P002": CONFIDENT, "P001": [0.01, 0.97, 0.01, 0.01], "P003": [0
 P95 = {"teacher_only": 400.0, "student_only": 60.0}   # fixture P-F latencies; every threshold point 150 ms
 
 
+RRF_POOL_RETRIEVAL = {"bm25": {"index_id": "b0-bm25"},
+                      "dense": {"index_id": "b3-fixture-flatip", "artifact_id": "bi_encoder-b3-fixture"}}
+
+
 def _run(root: Path, name: str, record: dict, lines: list[dict]) -> Path:
     (root / name).mkdir(parents=True)
     (root / name / "run.json").write_text(json.dumps({"run_id": name, **record}))
@@ -116,8 +120,9 @@ def chain_config(root: Path) -> Path:
     cfg = yaml.safe_load(path.read_text())
     split_hash = json.loads((root / "exp" / "b7" / "run.json").read_text())["split_manifest_sha256"]
     exp = root / "experiments"
-    rrf = _run(exp, "rrf", {"split_manifest_sha256": split_hash},
+    rrf = _run(exp, "rrf", {"split_manifest_sha256": split_hash, "rrf_k": 7},
                [_line(q, [(p, 1.0 / (i + 1)) for i, p in enumerate(ps)], "RRF") for q, ps in RRF_POOLS.items()])
+    (rrf / "config.resolved.yaml").write_text(yaml.safe_dump(RRF_POOL_RETRIEVAL))
     b4 = _run(exp, "b4pool", {"split_manifest_sha256": split_hash, "rerank_k": 10, "model_artifact_id": "teacher-stub"},
               [_line(q, r, "B4") for q, r in B4_LISTS.items()])
     for name, ident in (("student", "student-stub"), ("teacher", "teacher-stub")):

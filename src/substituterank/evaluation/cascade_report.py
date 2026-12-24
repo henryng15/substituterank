@@ -47,7 +47,7 @@ from substituterank.evaluation.protocols import (
     write_per_query,
 )
 from substituterank.evaluation.run_baselines import JUDGED_VERSION
-from substituterank.inference.latency import frozen_sha256
+from substituterank.inference.latency import frozen_sha256, merge
 from substituterank.inference.pipeline import (
     CASCADE,
     NO_RERANK,
@@ -219,9 +219,26 @@ def served_line(line: dict[str, Any], ordered: list[tuple[tuple[str, str], float
                         "rerank_score": float(s)} for i, ((loc, p), s) in enumerate(ordered)]}
 
 
-def pf_config(cfg: dict[str, Any], k: int, points: dict[str, dict[str, Any]], metrics_file: Path) -> dict[str, Any]:
-    """configs/pf.yaml with one `cascade` experiment: teacher-only (reference), student-only and each threshold."""
+def pool_pipeline(rrf_dir: Path) -> dict[str, Any]:
+    """The retrieval that built the sweep's fused pool, read from the RRF run itself: its BM25 and dense indexes
+    (`config.resolved.yaml`) and the fusion k it chose on validation (`rrf_k`). P-F must replay that pool, not the
+    base pipeline of configs/pf.yaml (the 2026-12-24 replay ran B2 at the base k against B3-pool quality)."""
+    resolved, run = Path(rrf_dir) / "config.resolved.yaml", _record(rrf_dir)
+    if not resolved.is_file() or run.get("rrf_k") is None:
+        raise CascadeRefused("config", f"{rrf_dir} holds no config.resolved.yaml or rrf_k: the replayed pool "
+                                       "cannot be matched to the sweep's pool")
+    r = load_config(resolved)
+    return {"bm25": {"index_id": r["bm25"]["index_id"]},
+            "dense": {"index_id": r["dense"]["index_id"], "artifact_id": r["dense"]["artifact_id"]},
+            "fusion": {"k": int(run["rrf_k"])}}
+
+
+def pf_config(cfg: dict[str, Any], k: int, points: dict[str, dict[str, Any]], metrics_file: Path,
+              retrieval: dict[str, Any]) -> dict[str, Any]:
+    """configs/pf.yaml with one `cascade` experiment: teacher-only (reference), student-only and each threshold,
+    every variant on the sweep's retrieval pool (`pool_pipeline`)."""
     c, pf = cfg["cascade"], load_config(cfg["pf_config"])
+    pf["pipeline"] = merge(pf.get("pipeline") or {}, retrieval)
 
     def variant(system: str, label: str, **rerank: Any) -> dict[str, Any]:
         return {"replay": {"system": system, "rerank_k": k}, "quality": {"file": str(metrics_file),
@@ -258,6 +275,7 @@ def sweep(cfg_path: Path, experiments: Path, *, student: Any = None, argv: list[
     eval_cfg = load_config(cfg["evaluation_config"])
     data = load_split(cfg, SPLIT, Path(eval_cfg["frozen_ledger"]))
     rrf_dir, b4_dir = Path(sw["rrf_run"]), Path(sw["b4_run"])
+    retrieval = pool_pipeline(rrf_dir)                                # fail before the student scores anything
     for d in (rrf_dir, b4_dir):
         if _record(d)["split_manifest_sha256"] != data.split_manifest_sha256:
             raise CascadeRefused("config", f"run {d.name} used another split manifest")
@@ -298,7 +316,7 @@ def sweep(cfg_path: Path, experiments: Path, *, student: Any = None, argv: list[
                            command=[sys.executable, "-m", __spec__.name, "sweep", *(argv or [])])
     pq = write_per_query(per_query_path(ctx.run_dir, "P-B", SPLIT), lines)
     pf_path = ctx.run_dir / "pf_cascade.yaml"
-    pf_path.write_text(yaml.safe_dump(pf_config(cfg, k, points, ctx.run_dir / "metrics.json"), sort_keys=False))
+    pf_path.write_text(yaml.safe_dump(pf_config(cfg, k, points, ctx.run_dir / "metrics.json", retrieval), sort_keys=False))
     ctx.record.update(split_manifest_sha256=data.split_manifest_sha256, splits_read=data.splits_read, protocol="P-B",
                       per_query_outputs=str(pq), rrf_run_id=rrf_dir.name, b4_run_id=b4_dir.name,
                       model_artifact_id=student.artifact_id, calibrator_id=calibrator_id, pf_config=str(pf_path))
