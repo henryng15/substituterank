@@ -1,0 +1,35 @@
+{
+  "config_sha256": "28836c10fba57a3d8b7c91728551f4940b9eae56ac86969feae3457dccc404e4",
+  "frozen": {
+    "approved_by": "owner, 2026-12-24 chat: freeze B7 alone (student_only, D-037)",
+    "artifact_ids": {
+      "bm25_index": "b0-bm25",
+      "calibrator": "calibrator-student_ce-b7-minilm-l12-esci",
+      "dense_index": "b3-expc-r3-bge-small-ft-flatip",
+      "dense_model": "bi_encoder-b3-expc-r3-bge-small-ft",
+      "student": "student_ce-b7-minilm-l12-esci",
+      "teacher": null
+    },
+    "beats_teacher_only": true,
+    "frozen_at": "2026-12-24T15:13:03+00:00",
+    "label": "student_only",
+    "pf_run_id": "20261224-084049-bench-pf-cascade-student-only-s13",
+    "quality": {
+      "file": "experiments/20261224-081251-eval-cascade-sweep-validation-s13/metrics.json",
+      "ndcg@10": "student.ndcg@10"
+    },
+    "rerank_k": 50,
+    "select_run": "experiments/20261224-151107-eval-cascade-select-validation-s13",
+    "signal": null,
+    "system": "B8",
+    "temperature": 1.124971,
+    "threshold": null,
+    "validation": {
+      "mean_ms": 1239.3184,
+      "ndcg@10": 0.4174472919930936,
+      "p95_ms": 1526.7981,
+      "p99_ms": 1734.2919
+    }
+  },
+  "frozen_config": "configs/cascade.frozen.yaml"
+}
