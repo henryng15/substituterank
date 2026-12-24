@@ -1,0 +1,82 @@
+{
+  "cold_start_ms": 1828.8514,
+  "concurrency": 1,
+  "config_sha256": "3f126311cc02a9b1528e9f7e2906ac3d25071162798bd868d5519879a98cf5fa",
+  "degraded_counts": {},
+  "embedding_dim": 384,
+  "hardware": "20261222-035248-data-hardware-probe-s13",
+  "health": [],
+  "index_size_mb": 2960.691,
+  "indexes": {
+    "b0-bm25": {
+      "ann_recall": null,
+      "build_seconds": 102.052,
+      "embedding_dim": null,
+      "index_type": "bm25s-0.3.17",
+      "size_mb": 1076.117
+    },
+    "b2-bge-small-ft-flatip": {
+      "ann_recall": null,
+      "build_seconds": 928.24,
+      "embedding_dim": 384,
+      "index_type": "flat_ip",
+      "size_mb": 1884.574
+    }
+  },
+  "label": "disagreement-r30",
+  "mean_ms": 3429.0209,
+  "model_mb": 1012.388,
+  "model_paths": [
+    "models/bi_encoder-b2-bge-small-ft",
+    "models/teacher-b4-deberta-v3-base-full",
+    "models/student_ce-b7-minilm-l12-esci"
+  ],
+  "n_requests": 300,
+  "n_warm": 279,
+  "ndcg@10": 0.4225571555956408,
+  "p95_ms": 9320.773,
+  "peak_rss_mb": 18515.12,
+  "qps": 0.2916,
+  "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+  "raw_trace_path": "benchmarks/traces/20261224-045250-bench-pf-cascade-disagreement-r30-s13/trace.jsonl",
+  "recall@100": null,
+  "reference": false,
+  "rerank_k": 50,
+  "routed_to_teacher_fraction": 0.3082,
+  "run_id": "20261224-045250-bench-pf-cascade-disagreement-r30-s13",
+  "stage_ms": {
+    "fuse": {
+      "p50": 7.005,
+      "p95": 13.7624,
+      "p99": 21.7911
+    },
+    "rerank_student": {
+      "p50": 1232.2463,
+      "p95": 1524.519,
+      "p99": 1721.2983
+    },
+    "rerank_teacher": {
+      "p50": 7019.6771,
+      "p95": 8323.4833,
+      "p99": 9295.3584
+    },
+    "retrieve_bm25": {
+      "p50": 15.7802,
+      "p95": 28.9179,
+      "p99": 40.9908
+    },
+    "retrieve_dense": {
+      "p50": 54.535,
+      "p95": 68.8895,
+      "p99": 90.6334
+    }
+  },
+  "startup_s": 66.095,
+  "system": "B8",
+  "total_ms": {
+    "p50": 1439.4366,
+    "p95": 9320.773,
+    "p99": 10192.4304
+  },
+  "warmup_requests": 20
+}

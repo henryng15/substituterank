@@ -1,0 +1,82 @@
+{
+  "cold_start_ms": 1928.6025,
+  "concurrency": 1,
+  "config_sha256": "5b104a7f0875a125f1439bd0d165998c0015965eaa99a8cd8710047747edaf3f",
+  "degraded_counts": {},
+  "embedding_dim": 384,
+  "hardware": "20261222-035248-data-hardware-probe-s13",
+  "health": [],
+  "index_size_mb": 2960.691,
+  "indexes": {
+    "b0-bm25": {
+      "ann_recall": null,
+      "build_seconds": 102.052,
+      "embedding_dim": null,
+      "index_type": "bm25s-0.3.17",
+      "size_mb": 1076.117
+    },
+    "b2-bge-small-ft-flatip": {
+      "ann_recall": null,
+      "build_seconds": 928.24,
+      "embedding_dim": 384,
+      "index_type": "flat_ip",
+      "size_mb": 1884.574
+    }
+  },
+  "label": "margin-r10",
+  "mean_ms": 1931.2537,
+  "model_mb": 1012.388,
+  "model_paths": [
+    "models/bi_encoder-b2-bge-small-ft",
+    "models/teacher-b4-deberta-v3-base-full",
+    "models/student_ce-b7-minilm-l12-esci"
+  ],
+  "n_requests": 300,
+  "n_warm": 279,
+  "ndcg@10": 0.4198329469544949,
+  "p95_ms": 8086.318,
+  "peak_rss_mb": 18099.429,
+  "qps": 0.5178,
+  "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+  "raw_trace_path": "benchmarks/traces/20261224-025117-bench-pf-cascade-margin-r10-s13/trace.jsonl",
+  "recall@100": null,
+  "reference": false,
+  "rerank_k": 50,
+  "routed_to_teacher_fraction": 0.1111,
+  "run_id": "20261224-025117-bench-pf-cascade-margin-r10-s13",
+  "stage_ms": {
+    "fuse": {
+      "p50": 5.174,
+      "p95": 8.8519,
+      "p99": 9.5792
+    },
+    "rerank_student": {
+      "p50": 1158.5328,
+      "p95": 1521.2476,
+      "p99": 1648.0168
+    },
+    "rerank_teacher": {
+      "p50": 6498.7185,
+      "p95": 7602.9037,
+      "p99": 7706.8151
+    },
+    "retrieve_bm25": {
+      "p50": 14.6983,
+      "p95": 24.7666,
+      "p99": 27.6731
+    },
+    "retrieve_dense": {
+      "p50": 50.1942,
+      "p95": 57.037,
+      "p99": 60.8478
+    }
+  },
+  "startup_s": 48.838,
+  "system": "B8",
+  "total_ms": {
+    "p50": 1283.4039,
+    "p95": 8086.318,
+    "p99": 8908.4626
+  },
+  "warmup_requests": 20
+}

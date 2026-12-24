@@ -1,0 +1,76 @@
+{
+  "cold_start_ms": 6057.4778,
+  "concurrency": 1,
+  "config_sha256": "d9502df1671f5f832e2453361192a5b61bb63ab798464341cb4e421c149f3468",
+  "degraded_counts": {},
+  "embedding_dim": 384,
+  "hardware": "20261222-035248-data-hardware-probe-s13",
+  "health": [],
+  "index_size_mb": 2960.691,
+  "indexes": {
+    "b0-bm25": {
+      "ann_recall": null,
+      "build_seconds": 102.052,
+      "embedding_dim": null,
+      "index_type": "bm25s-0.3.17",
+      "size_mb": 1076.117
+    },
+    "b2-bge-small-ft-flatip": {
+      "ann_recall": null,
+      "build_seconds": 928.24,
+      "embedding_dim": 384,
+      "index_type": "flat_ip",
+      "size_mb": 1884.574
+    }
+  },
+  "label": "teacher_only",
+  "mean_ms": 5064.1143,
+  "model_mb": 878.203,
+  "model_paths": [
+    "models/bi_encoder-b2-bge-small-ft",
+    "models/teacher-b4-deberta-v3-base-full"
+  ],
+  "n_requests": 300,
+  "n_warm": 279,
+  "ndcg@10": 0.4387072623635364,
+  "p95_ms": 6249.8902,
+  "peak_rss_mb": 14755.967,
+  "qps": 0.1975,
+  "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+  "raw_trace_path": "benchmarks/traces/20261224-002408-bench-pf-cascade-teacher-only-s13/trace.jsonl",
+  "recall@100": null,
+  "reference": true,
+  "rerank_k": 50,
+  "routed_to_teacher_fraction": 1.0,
+  "run_id": "20261224-002408-bench-pf-cascade-teacher-only-s13",
+  "stage_ms": {
+    "fuse": {
+      "p50": 0.6307,
+      "p95": 1.4306,
+      "p99": 1.7864
+    },
+    "rerank_teacher": {
+      "p50": 5000.6577,
+      "p95": 6188.3864,
+      "p99": 6409.5386
+    },
+    "retrieve_bm25": {
+      "p50": 14.3631,
+      "p95": 23.241,
+      "p99": 27.1904
+    },
+    "retrieve_dense": {
+      "p50": 50.2329,
+      "p95": 60.3537,
+      "p99": 74.3131
+    }
+  },
+  "startup_s": 56.206,
+  "system": "B4",
+  "total_ms": {
+    "p50": 5072.8122,
+    "p95": 6249.8902,
+    "p99": 6483.0058
+  },
+  "warmup_requests": 20
+}

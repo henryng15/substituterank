@@ -1,0 +1,1739 @@
+{
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "benchmarks.pf",
+    "run",
+    "--config",
+    "experiments/20261224-002152-eval-cascade-sweep-validation-s13/pf_cascade.yaml",
+    "--experiment",
+    "cascade"
+  ],
+  "config_sha256": "16f3a6f60115798c2a4ba2127cfc8f361598a6b69d1c1bb3a27db397079cd356",
+  "created_at": "2026-12-24T05:38:08+00:00",
+  "evidence_label": "MEASURED",
+  "experiment": "cascade",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "free_disk_gb": 788.0,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "logical_cpus": 16,
+    "os": "Linux",
+    "python_version": "3.12.3",
+    "ram_gb": 19.5,
+    "wsl": true
+  },
+  "limitations": [
+    "concurrency 1 only (sequential in-process replay, client-observed = around SearchPipeline.search)"
+  ],
+  "load_1m": 0.66162109375,
+  "n_queries": 300,
+  "protocol": "P-F",
+  "question": "P-F latency of the `cascade` configurations on the serving machine",
+  "raw_trace_paths": {
+    "disagreement-r02": "benchmarks/traces/20261224-040322-bench-pf-cascade-disagreement-r02-s13/trace.jsonl",
+    "disagreement-r04": "benchmarks/traces/20261224-041332-bench-pf-cascade-disagreement-r04-s13/trace.jsonl",
+    "disagreement-r10": "benchmarks/traces/20261224-042319-bench-pf-cascade-disagreement-r10-s13/trace.jsonl",
+    "disagreement-r20": "benchmarks/traces/20261224-043621-bench-pf-cascade-disagreement-r20-s13/trace.jsonl",
+    "disagreement-r30": "benchmarks/traces/20261224-045250-bench-pf-cascade-disagreement-r30-s13/trace.jsonl",
+    "disagreement-r50": "benchmarks/traces/20261224-051104-bench-pf-cascade-disagreement-r50-s13/trace.jsonl",
+    "entropy-r02": "benchmarks/traces/20261224-005736-bench-pf-cascade-entropy-r02-s13/trace.jsonl",
+    "entropy-r04": "benchmarks/traces/20261224-010651-bench-pf-cascade-entropy-r04-s13/trace.jsonl",
+    "entropy-r10": "benchmarks/traces/20261224-011624-bench-pf-cascade-entropy-r10-s13/trace.jsonl",
+    "entropy-r20": "benchmarks/traces/20261224-012946-bench-pf-cascade-entropy-r20-s13/trace.jsonl",
+    "entropy-r30": "benchmarks/traces/20261224-014651-bench-pf-cascade-entropy-r30-s13/trace.jsonl",
+    "entropy-r50": "benchmarks/traces/20261224-020735-bench-pf-cascade-entropy-r50-s13/trace.jsonl",
+    "margin-r02": "benchmarks/traces/20261224-023316-bench-pf-cascade-margin-r02-s13/trace.jsonl",
+    "margin-r04": "benchmarks/traces/20261224-024112-bench-pf-cascade-margin-r04-s13/trace.jsonl",
+    "margin-r10": "benchmarks/traces/20261224-025117-bench-pf-cascade-margin-r10-s13/trace.jsonl",
+    "margin-r20": "benchmarks/traces/20261224-030217-bench-pf-cascade-margin-r20-s13/trace.jsonl",
+    "margin-r30": "benchmarks/traces/20261224-031920-bench-pf-cascade-margin-r30-s13/trace.jsonl",
+    "margin-r50": "benchmarks/traces/20261224-033842-bench-pf-cascade-margin-r50-s13/trace.jsonl",
+    "student_only": "benchmarks/traces/20261224-005025-bench-pf-cascade-student-only-s13/trace.jsonl",
+    "teacher_only": "benchmarks/traces/20261224-002408-bench-pf-cascade-teacher-only-s13/trace.jsonl"
+  },
+  "rows": [
+    {
+      "cold_start_ms": 6057.4778,
+      "concurrency": 1,
+      "config_sha256": "d9502df1671f5f832e2453361192a5b61bb63ab798464341cb4e421c149f3468",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "teacher_only",
+      "mean_ms": 5064.1143,
+      "model_mb": 878.203,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4387072623635364,
+      "p95_ms": 6249.8902,
+      "p95_speedup_vs_reference": 1.0,
+      "peak_rss_mb": 14755.967,
+      "qps": 0.1975,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-002408-bench-pf-cascade-teacher-only-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": true,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 1.0,
+      "run_id": "20261224-002408-bench-pf-cascade-teacher-only-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 0.6307,
+          "p95": 1.4306,
+          "p99": 1.7864
+        },
+        "rerank_teacher": {
+          "p50": 5000.6577,
+          "p95": 6188.3864,
+          "p99": 6409.5386
+        },
+        "retrieve_bm25": {
+          "p50": 14.3631,
+          "p95": 23.241,
+          "p99": 27.1904
+        },
+        "retrieve_dense": {
+          "p50": 50.2329,
+          "p95": 60.3537,
+          "p99": 74.3131
+        }
+      },
+      "startup_s": 56.206,
+      "system": "B4",
+      "total_ms": {
+        "p50": 5072.8122,
+        "p95": 6249.8902,
+        "p99": 6483.0058
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1597.4367,
+      "concurrency": 1,
+      "config_sha256": "d57ad8d944b74cb895dc03623577bf1d46e943419e8bdc3e77beee9e2ee661b5",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "student_only",
+      "mean_ms": 1315.9599,
+      "model_mb": 268.361,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4174472919930936,
+      "p95_ms": 1689.6896,
+      "p95_speedup_vs_reference": 3.699,
+      "peak_rss_mb": 15048.897,
+      "qps": 0.7598,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-005025-bench-pf-cascade-student-only-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0,
+      "run_id": "20261224-005025-bench-pf-cascade-student-only-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 0.2303,
+          "p95": 0.3727,
+          "p99": 1.7432
+        },
+        "rerank_student": {
+          "p50": 1257.6664,
+          "p95": 1612.1719,
+          "p99": 1787.0604
+        },
+        "retrieve_bm25": {
+          "p50": 14.5214,
+          "p95": 22.979,
+          "p99": 27.0773
+        },
+        "retrieve_dense": {
+          "p50": 51.9896,
+          "p95": 60.9106,
+          "p99": 72.2394
+        }
+      },
+      "startup_s": 30.93,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1325.4493,
+        "p95": 1689.6896,
+        "p99": 1867.5481
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 2641.4908,
+      "concurrency": 1,
+      "config_sha256": "c5a8b4f4f653e1e3bdd8ddea7757e4c9813f357e889887f7fb320298582dcbc2",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "entropy-r02",
+      "mean_ms": 1597.396,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4176472607272646,
+      "p95_ms": 1856.9982,
+      "p95_speedup_vs_reference": 3.366,
+      "peak_rss_mb": 18437.64,
+      "qps": 0.626,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-005736-bench-pf-cascade-entropy-r02-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0394,
+      "run_id": "20261224-005736-bench-pf-cascade-entropy-r02-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 1.9469,
+          "p95": 5.6246,
+          "p99": 6.6022
+        },
+        "rerank_student": {
+          "p50": 1254.1453,
+          "p95": 1644.3031,
+          "p99": 1728.8872
+        },
+        "rerank_teacher": {
+          "p50": 6740.7279,
+          "p95": 7656.2512,
+          "p99": 7692.2991
+        },
+        "retrieve_bm25": {
+          "p50": 15.6773,
+          "p95": 25.4147,
+          "p99": 29.5772
+        },
+        "retrieve_dense": {
+          "p50": 61.6531,
+          "p95": 77.4019,
+          "p99": 97.731
+        }
+      },
+      "startup_s": 60.368,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1365.2988,
+        "p95": 1856.9982,
+        "p99": 8274.5827
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1493.6021,
+      "concurrency": 1,
+      "config_sha256": "97807a9893123405d44c3c2ea853aa39ac6b93e3eff57102103aeb8e7ab00a8d",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "entropy-r04",
+      "mean_ms": 1753.551,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4179666739907516,
+      "p95_ms": 7051.6234,
+      "p95_speedup_vs_reference": 0.886,
+      "peak_rss_mb": 18652.606,
+      "qps": 0.5702,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-010651-bench-pf-cascade-entropy-r04-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0645,
+      "run_id": "20261224-010651-bench-pf-cascade-entropy-r04-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 2.7254,
+          "p95": 5.0,
+          "p99": 5.8762
+        },
+        "rerank_student": {
+          "p50": 1211.3071,
+          "p95": 1584.8943,
+          "p99": 1712.6816
+        },
+        "rerank_teacher": {
+          "p50": 6467.7915,
+          "p95": 8390.3125,
+          "p99": 9795.5815
+        },
+        "retrieve_bm25": {
+          "p50": 15.5266,
+          "p95": 26.1635,
+          "p99": 29.4577
+        },
+        "retrieve_dense": {
+          "p50": 52.997,
+          "p95": 67.4858,
+          "p99": 105.2376
+        }
+      },
+      "startup_s": 47.798,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1320.9618,
+        "p95": 7051.6234,
+        "p99": 9300.5448
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1701.6245,
+      "concurrency": 1,
+      "config_sha256": "4d54ea39fe67f03a1e01547ad0ddb1634b8cff8cc8ee6bdcf1de2b029f25f16c",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "entropy-r10",
+      "mean_ms": 2414.1159,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.41869126712208915,
+      "p95_ms": 8654.0756,
+      "p95_speedup_vs_reference": 0.722,
+      "peak_rss_mb": 18630.115,
+      "qps": 0.4142,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-011624-bench-pf-cascade-entropy-r10-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.1505,
+      "run_id": "20261224-011624-bench-pf-cascade-entropy-r10-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 4.8185,
+          "p95": 7.8688,
+          "p99": 9.0684
+        },
+        "rerank_student": {
+          "p50": 1304.1821,
+          "p95": 1683.2075,
+          "p99": 1925.6034
+        },
+        "rerank_teacher": {
+          "p50": 6376.2033,
+          "p95": 8284.3203,
+          "p99": 8600.5185
+        },
+        "retrieve_bm25": {
+          "p50": 17.1308,
+          "p95": 31.2987,
+          "p99": 46.9425
+        },
+        "retrieve_dense": {
+          "p50": 57.9004,
+          "p95": 76.6172,
+          "p99": 105.6504
+        }
+      },
+      "startup_s": 69.074,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1447.1319,
+        "p95": 8654.0756,
+        "p99": 10030.1634
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1988.7615,
+      "concurrency": 1,
+      "config_sha256": "0f052de58b45072a1ea09cc23834c5324c52eb13286d5478f1df94681a96e868",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "entropy-r20",
+      "mean_ms": 3126.9938,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4220621715305663,
+      "p95_ms": 9132.2569,
+      "p95_speedup_vs_reference": 0.684,
+      "peak_rss_mb": 18290.409,
+      "qps": 0.3198,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-012946-bench-pf-cascade-entropy-r20-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.2724,
+      "run_id": "20261224-012946-bench-pf-cascade-entropy-r20-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 5.9607,
+          "p95": 15.8966,
+          "p99": 22.7336
+        },
+        "rerank_student": {
+          "p50": 1264.0269,
+          "p95": 1628.4961,
+          "p99": 1717.7249
+        },
+        "rerank_teacher": {
+          "p50": 6222.1972,
+          "p95": 8098.8421,
+          "p99": 8321.8581
+        },
+        "retrieve_bm25": {
+          "p50": 17.8635,
+          "p95": 37.9237,
+          "p99": 69.8641
+        },
+        "retrieve_dense": {
+          "p50": 57.0384,
+          "p95": 93.229,
+          "p99": 124.0314
+        }
+      },
+      "startup_s": 73.847,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1486.8227,
+        "p95": 9132.2569,
+        "p99": 9697.5753
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 4692.6128,
+      "concurrency": 1,
+      "config_sha256": "8ee48e455d9665789089419cea28fce5f1c6e9411737e043f116afcd19599ef9",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "entropy-r30",
+      "mean_ms": 3782.7071,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.42448599547079663,
+      "p95_ms": 8749.7489,
+      "p95_speedup_vs_reference": 0.714,
+      "peak_rss_mb": 18079.691,
+      "qps": 0.2644,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-014651-bench-pf-cascade-entropy-r30-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.3978,
+      "run_id": "20261224-014651-bench-pf-cascade-entropy-r30-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 9.347,
+          "p95": 15.1041,
+          "p99": 20.8763
+        },
+        "rerank_student": {
+          "p50": 1178.9187,
+          "p95": 1550.7125,
+          "p99": 1664.2853
+        },
+        "rerank_teacher": {
+          "p50": 6014.4437,
+          "p95": 7542.838,
+          "p99": 7661.2657
+        },
+        "retrieve_bm25": {
+          "p50": 17.9074,
+          "p95": 35.3121,
+          "p99": 50.6992
+        },
+        "retrieve_dense": {
+          "p50": 52.9696,
+          "p95": 60.4393,
+          "p99": 73.4768
+        }
+      },
+      "startup_s": 100.434,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1536.5366,
+        "p95": 8749.7489,
+        "p99": 9180.6052
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 10558.3918,
+      "concurrency": 1,
+      "config_sha256": "786708a77251c0d745b195278bd5eca3201fe7c587c6120f928492ab653e3506",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "entropy-r50",
+      "mean_ms": 4868.9789,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4303692816159548,
+      "p95_ms": 9156.4845,
+      "p95_speedup_vs_reference": 0.683,
+      "peak_rss_mb": 18464.834,
+      "qps": 0.2054,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-020735-bench-pf-cascade-entropy-r50-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.5771,
+      "run_id": "20261224-020735-bench-pf-cascade-entropy-r50-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 9.0407,
+          "p95": 13.6772,
+          "p99": 15.7526
+        },
+        "rerank_student": {
+          "p50": 1144.9899,
+          "p95": 1339.0237,
+          "p99": 1396.8291
+        },
+        "rerank_teacher": {
+          "p50": 6122.2819,
+          "p95": 7874.3217,
+          "p99": 7914.5483
+        },
+        "retrieve_bm25": {
+          "p50": 14.5531,
+          "p95": 25.3009,
+          "p99": 30.0378
+        },
+        "retrieve_dense": {
+          "p50": 49.5595,
+          "p95": 55.8855,
+          "p99": 59.9678
+        }
+      },
+      "startup_s": 76.122,
+      "system": "B8",
+      "total_ms": {
+        "p50": 6343.7412,
+        "p95": 9156.4845,
+        "p99": 9341.0415
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1689.2293,
+      "concurrency": 1,
+      "config_sha256": "680a3e87c1ca77b915b1bc611c3474c99487064ff40ca587fc7702903957cbfc",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "margin-r02",
+      "mean_ms": 1409.2413,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4179421173352717,
+      "p95_ms": 1583.4797,
+      "p95_speedup_vs_reference": 3.947,
+      "peak_rss_mb": 18287.78,
+      "qps": 0.7095,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-023316-bench-pf-cascade-margin-r02-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0287,
+      "run_id": "20261224-023316-bench-pf-cascade-margin-r02-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 0.2579,
+          "p95": 0.3394,
+          "p99": 0.4557
+        },
+        "rerank_student": {
+          "p50": 1167.8235,
+          "p95": 1396.8482,
+          "p99": 1563.6897
+        },
+        "rerank_teacher": {
+          "p50": 5791.4701,
+          "p95": 7759.3111,
+          "p99": 7764.9597
+        },
+        "retrieve_bm25": {
+          "p50": 14.2313,
+          "p95": 23.6945,
+          "p99": 28.4584
+        },
+        "retrieve_dense": {
+          "p50": 49.7666,
+          "p95": 57.2517,
+          "p99": 72.8284
+        }
+      },
+      "startup_s": 36.076,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1245.5238,
+        "p95": 1583.4797,
+        "p99": 7521.1604
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 4003.5997,
+      "concurrency": 1,
+      "config_sha256": "a147b6c0cd5d4d306955d98c5604e782295ea7ef106bf0857babc8a467914807",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "margin-r04",
+      "mean_ms": 1653.667,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.41814888170833386,
+      "p95_ms": 5001.3987,
+      "p95_speedup_vs_reference": 1.25,
+      "peak_rss_mb": 17943.175,
+      "qps": 0.6047,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-024112-bench-pf-cascade-margin-r04-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0573,
+      "run_id": "20261224-024112-bench-pf-cascade-margin-r04-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 6.6264,
+          "p95": 14.4781,
+          "p99": 18.2533
+        },
+        "rerank_student": {
+          "p50": 1209.7779,
+          "p95": 1552.4809,
+          "p99": 1640.7781
+        },
+        "rerank_teacher": {
+          "p50": 6477.773,
+          "p95": 7510.6125,
+          "p99": 7550.1902
+        },
+        "retrieve_bm25": {
+          "p50": 16.8906,
+          "p95": 31.0668,
+          "p99": 61.9353
+        },
+        "retrieve_dense": {
+          "p50": 51.9917,
+          "p95": 61.1091,
+          "p99": 101.2108
+        }
+      },
+      "startup_s": 93.486,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1322.3467,
+        "p95": 5001.3987,
+        "p99": 8905.7224
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1928.6025,
+      "concurrency": 1,
+      "config_sha256": "5b104a7f0875a125f1439bd0d165998c0015965eaa99a8cd8710047747edaf3f",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "margin-r10",
+      "mean_ms": 1931.2537,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4198329469544949,
+      "p95_ms": 8086.318,
+      "p95_speedup_vs_reference": 0.773,
+      "peak_rss_mb": 18099.429,
+      "qps": 0.5178,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-025117-bench-pf-cascade-margin-r10-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.1111,
+      "run_id": "20261224-025117-bench-pf-cascade-margin-r10-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 5.174,
+          "p95": 8.8519,
+          "p99": 9.5792
+        },
+        "rerank_student": {
+          "p50": 1158.5328,
+          "p95": 1521.2476,
+          "p99": 1648.0168
+        },
+        "rerank_teacher": {
+          "p50": 6498.7185,
+          "p95": 7602.9037,
+          "p99": 7706.8151
+        },
+        "retrieve_bm25": {
+          "p50": 14.6983,
+          "p95": 24.7666,
+          "p99": 27.6731
+        },
+        "retrieve_dense": {
+          "p50": 50.1942,
+          "p95": 57.037,
+          "p99": 60.8478
+        }
+      },
+      "startup_s": 48.838,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1283.4039,
+        "p95": 8086.318,
+        "p99": 8908.4626
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 3177.0763,
+      "concurrency": 1,
+      "config_sha256": "7423b7e9fdf5096b2242e9b767631aabca1b6e17e6d85712d2e8e498d52acefa",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "margin-r20",
+      "mean_ms": 3053.1346,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.42069448013571425,
+      "p95_ms": 9797.9712,
+      "p95_speedup_vs_reference": 0.638,
+      "peak_rss_mb": 18005.287,
+      "qps": 0.3275,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-030217-bench-pf-cascade-margin-r20-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.2258,
+      "run_id": "20261224-030217-bench-pf-cascade-margin-r20-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 6.3851,
+          "p95": 17.0275,
+          "p99": 22.8247
+        },
+        "rerank_student": {
+          "p50": 1308.9978,
+          "p95": 1689.2629,
+          "p99": 1784.6172
+        },
+        "rerank_teacher": {
+          "p50": 7714.2466,
+          "p95": 8733.9403,
+          "p99": 9166.7801
+        },
+        "retrieve_bm25": {
+          "p50": 18.1613,
+          "p95": 40.6742,
+          "p99": 108.1718
+        },
+        "retrieve_dense": {
+          "p50": 57.7894,
+          "p95": 76.8016,
+          "p99": 106.2552
+        }
+      },
+      "startup_s": 70.139,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1480.1633,
+        "p95": 9797.9712,
+        "p99": 10374.044
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 13667.3377,
+      "concurrency": 1,
+      "config_sha256": "653f98ae4c34fc47d0a6f9bd884269c7697cc423e1b42c82bdbb0091cd7c230b",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "margin-r30",
+      "mean_ms": 3397.259,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4225060173851601,
+      "p95_ms": 9321.8999,
+      "p95_speedup_vs_reference": 0.67,
+      "peak_rss_mb": 17246.523,
+      "qps": 0.2943,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-031920-bench-pf-cascade-margin-r30-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.2903,
+      "run_id": "20261224-031920-bench-pf-cascade-margin-r30-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 6.938,
+          "p95": 17.9913,
+          "p99": 25.8271
+        },
+        "rerank_student": {
+          "p50": 1270.9453,
+          "p95": 1607.9212,
+          "p99": 1687.2731
+        },
+        "rerank_teacher": {
+          "p50": 7225.6489,
+          "p95": 8127.9992,
+          "p99": 8582.5078
+        },
+        "retrieve_bm25": {
+          "p50": 18.9179,
+          "p95": 62.8782,
+          "p99": 119.0543
+        },
+        "retrieve_dense": {
+          "p50": 57.4885,
+          "p95": 73.6933,
+          "p99": 90.088
+        }
+      },
+      "startup_s": 110.715,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1455.4801,
+        "p95": 9321.8999,
+        "p99": 9931.8448
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 10886.5912,
+      "concurrency": 1,
+      "config_sha256": "ef7472d34a648107da3c0364e069b1b700702b640891b3f932968399fc729c25",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "margin-r50",
+      "mean_ms": 4521.7979,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4261118628268717,
+      "p95_ms": 9562.1344,
+      "p95_speedup_vs_reference": 0.654,
+      "peak_rss_mb": 18182.042,
+      "qps": 0.2211,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-033842-bench-pf-cascade-margin-r50-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.4695,
+      "run_id": "20261224-033842-bench-pf-cascade-margin-r50-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 7.6661,
+          "p95": 46.3237,
+          "p99": 84.3499
+        },
+        "rerank_student": {
+          "p50": 1230.9265,
+          "p95": 1514.3827,
+          "p99": 1722.8269
+        },
+        "rerank_teacher": {
+          "p50": 7092.669,
+          "p95": 8298.2076,
+          "p99": 8843.1788
+        },
+        "retrieve_bm25": {
+          "p50": 17.9584,
+          "p95": 35.6114,
+          "p99": 87.448
+        },
+        "retrieve_dense": {
+          "p50": 53.2739,
+          "p95": 67.2445,
+          "p99": 83.6514
+        }
+      },
+      "startup_s": 103.843,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1653.7125,
+        "p95": 9562.1344,
+        "p99": 10117.9547
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 5552.8549,
+      "concurrency": 1,
+      "config_sha256": "c2c87a56a0c3a073df5e144120fa783638e6367b2c74682f366a6de08d6d20b6",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "disagreement-r02",
+      "mean_ms": 1538.5975,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4176276259581243,
+      "p95_ms": 1748.0228,
+      "p95_speedup_vs_reference": 3.575,
+      "peak_rss_mb": 18335.937,
+      "qps": 0.6499,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-040322-bench-pf-cascade-disagreement-r02-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0287,
+      "run_id": "20261224-040322-bench-pf-cascade-disagreement-r02-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 6.1782,
+          "p95": 16.2228,
+          "p99": 19.8513
+        },
+        "rerank_student": {
+          "p50": 1222.7882,
+          "p95": 1536.7947,
+          "p99": 1655.5494
+        },
+        "rerank_teacher": {
+          "p50": 7400.9117,
+          "p95": 9415.7248,
+          "p99": 9932.2002
+        },
+        "retrieve_bm25": {
+          "p50": 18.5047,
+          "p95": 59.0744,
+          "p99": 133.7051
+        },
+        "retrieve_dense": {
+          "p50": 54.4941,
+          "p95": 66.651,
+          "p99": 124.8626
+        }
+      },
+      "startup_s": 132.256,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1339.0443,
+        "p95": 1748.0228,
+        "p99": 9169.9068
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1602.1704,
+      "concurrency": 1,
+      "config_sha256": "c500fbb886c3608ed7d4373bfbdef8d88c17b1ddea09efb9b48ba0ce9a57c9b6",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "disagreement-r04",
+      "mean_ms": 1740.3235,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4181901403861375,
+      "p95_ms": 6915.6149,
+      "p95_speedup_vs_reference": 0.904,
+      "peak_rss_mb": 18568.098,
+      "qps": 0.5746,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-041332-bench-pf-cascade-disagreement-r04-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0645,
+      "run_id": "20261224-041332-bench-pf-cascade-disagreement-r04-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 4.7465,
+          "p95": 8.2352,
+          "p99": 10.9987
+        },
+        "rerank_student": {
+          "p50": 1222.88,
+          "p95": 1520.8439,
+          "p99": 1659.1217
+        },
+        "rerank_teacher": {
+          "p50": 7080.0015,
+          "p95": 8713.9125,
+          "p99": 8940.0639
+        },
+        "retrieve_bm25": {
+          "p50": 15.42,
+          "p95": 27.1483,
+          "p99": 30.2419
+        },
+        "retrieve_dense": {
+          "p50": 52.5506,
+          "p95": 63.0881,
+          "p99": 96.1068
+        }
+      },
+      "startup_s": 56.615,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1333.3597,
+        "p95": 6915.6149,
+        "p99": 9270.775
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 2071.6602,
+      "concurrency": 1,
+      "config_sha256": "63124ff84a876eeaae6ea7b4ba72b22e5933ca605734c8a28ad7fa6388121cc8",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "disagreement-r10",
+      "mean_ms": 2124.6953,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.41896613167141866,
+      "p95_ms": 8593.4803,
+      "p95_speedup_vs_reference": 0.727,
+      "peak_rss_mb": 17885.585,
+      "qps": 0.4706,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-042319-bench-pf-cascade-disagreement-r10-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.1111,
+      "run_id": "20261224-042319-bench-pf-cascade-disagreement-r10-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 7.3651,
+          "p95": 14.3647,
+          "p99": 16.9731
+        },
+        "rerank_student": {
+          "p50": 1254.2581,
+          "p95": 1558.4679,
+          "p99": 1676.8624
+        },
+        "rerank_teacher": {
+          "p50": 7162.6695,
+          "p95": 8704.9391,
+          "p99": 8876.0679
+        },
+        "retrieve_bm25": {
+          "p50": 17.5622,
+          "p95": 35.9329,
+          "p99": 66.9977
+        },
+        "retrieve_dense": {
+          "p50": 60.3883,
+          "p95": 75.8189,
+          "p99": 102.8931
+        }
+      },
+      "startup_s": 110.663,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1409.0315,
+        "p95": 8593.4803,
+        "p99": 9971.8446
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 3510.1956,
+      "concurrency": 1,
+      "config_sha256": "41b341857144aabff10f46293c500dc12d2342e58620dbd13539486e9362d4d5",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "disagreement-r20",
+      "mean_ms": 2787.3725,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.42091046222899464,
+      "p95_ms": 8998.1663,
+      "p95_speedup_vs_reference": 0.695,
+      "peak_rss_mb": 17877.484,
+      "qps": 0.3587,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-043621-bench-pf-cascade-disagreement-r20-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.2151,
+      "run_id": "20261224-043621-bench-pf-cascade-disagreement-r20-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 7.2244,
+          "p95": 14.4586,
+          "p99": 18.4887
+        },
+        "rerank_student": {
+          "p50": 1225.0052,
+          "p95": 1503.2396,
+          "p99": 1649.9912
+        },
+        "rerank_teacher": {
+          "p50": 6902.5959,
+          "p95": 8650.4779,
+          "p99": 8909.9234
+        },
+        "retrieve_bm25": {
+          "p50": 19.0096,
+          "p95": 49.7166,
+          "p99": 88.3734
+        },
+        "retrieve_dense": {
+          "p50": 59.8921,
+          "p95": 71.9679,
+          "p99": 80.6679
+        }
+      },
+      "startup_s": 135.211,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1426.6302,
+        "p95": 8998.1663,
+        "p99": 10218.8301
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 1828.8514,
+      "concurrency": 1,
+      "config_sha256": "3f126311cc02a9b1528e9f7e2906ac3d25071162798bd868d5519879a98cf5fa",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "disagreement-r30",
+      "mean_ms": 3429.0209,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4225571555956408,
+      "p95_ms": 9320.773,
+      "p95_speedup_vs_reference": 0.671,
+      "peak_rss_mb": 18515.12,
+      "qps": 0.2916,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-045250-bench-pf-cascade-disagreement-r30-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.3082,
+      "run_id": "20261224-045250-bench-pf-cascade-disagreement-r30-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 7.005,
+          "p95": 13.7624,
+          "p99": 21.7911
+        },
+        "rerank_student": {
+          "p50": 1232.2463,
+          "p95": 1524.519,
+          "p99": 1721.2983
+        },
+        "rerank_teacher": {
+          "p50": 7019.6771,
+          "p95": 8323.4833,
+          "p99": 9295.3584
+        },
+        "retrieve_bm25": {
+          "p50": 15.7802,
+          "p95": 28.9179,
+          "p99": 40.9908
+        },
+        "retrieve_dense": {
+          "p50": 54.535,
+          "p95": 68.8895,
+          "p99": 90.6334
+        }
+      },
+      "startup_s": 66.095,
+      "system": "B8",
+      "total_ms": {
+        "p50": 1439.4366,
+        "p95": 9320.773,
+        "p99": 10192.4304
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 13711.7501,
+      "concurrency": 1,
+      "config_sha256": "9c4d86dab6f86b034f9aea12ec21fd16cfbdfa082967f72ed975a080e690b9a0",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b2-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 928.24,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "disagreement-r50",
+      "mean_ms": 4886.9974,
+      "model_mb": 1012.388,
+      "model_paths": [
+        "models/bi_encoder-b2-bge-small-ft",
+        "models/teacher-b4-deberta-v3-base-full",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.42821475472822657,
+      "p95_ms": 9806.032,
+      "p95_speedup_vs_reference": 0.637,
+      "peak_rss_mb": 17711.608,
+      "qps": 0.2046,
+      "quality_source": "experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261224-051104-bench-pf-cascade-disagreement-r50-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.5125,
+      "run_id": "20261224-051104-bench-pf-cascade-disagreement-r50-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 7.4422,
+          "p95": 18.5558,
+          "p99": 24.3144
+        },
+        "rerank_student": {
+          "p50": 1262.4156,
+          "p95": 1573.8203,
+          "p99": 1683.195
+        },
+        "rerank_teacher": {
+          "p50": 7153.7198,
+          "p95": 8454.0379,
+          "p99": 8970.4683
+        },
+        "retrieve_bm25": {
+          "p50": 19.0629,
+          "p95": 48.2755,
+          "p99": 96.4486
+        },
+        "retrieve_dense": {
+          "p50": 58.9597,
+          "p95": 75.6585,
+          "p99": 94.3875
+        }
+      },
+      "startup_s": 116.413,
+      "system": "B8",
+      "total_ms": {
+        "p50": 6308.9019,
+        "p95": 9806.032,
+        "p99": 10519.9056
+      },
+      "warmup_requests": 20
+    }
+  ],
+  "run_ids": [
+    "20261224-002408-bench-pf-cascade-teacher-only-s13",
+    "20261224-005025-bench-pf-cascade-student-only-s13",
+    "20261224-005736-bench-pf-cascade-entropy-r02-s13",
+    "20261224-010651-bench-pf-cascade-entropy-r04-s13",
+    "20261224-011624-bench-pf-cascade-entropy-r10-s13",
+    "20261224-012946-bench-pf-cascade-entropy-r20-s13",
+    "20261224-014651-bench-pf-cascade-entropy-r30-s13",
+    "20261224-020735-bench-pf-cascade-entropy-r50-s13",
+    "20261224-023316-bench-pf-cascade-margin-r02-s13",
+    "20261224-024112-bench-pf-cascade-margin-r04-s13",
+    "20261224-025117-bench-pf-cascade-margin-r10-s13",
+    "20261224-030217-bench-pf-cascade-margin-r20-s13",
+    "20261224-031920-bench-pf-cascade-margin-r30-s13",
+    "20261224-033842-bench-pf-cascade-margin-r50-s13",
+    "20261224-040322-bench-pf-cascade-disagreement-r02-s13",
+    "20261224-041332-bench-pf-cascade-disagreement-r04-s13",
+    "20261224-042319-bench-pf-cascade-disagreement-r10-s13",
+    "20261224-043621-bench-pf-cascade-disagreement-r20-s13",
+    "20261224-045250-bench-pf-cascade-disagreement-r30-s13",
+    "20261224-051104-bench-pf-cascade-disagreement-r50-s13"
+  ],
+  "schema_version": 1,
+  "seed": 13,
+  "split": "validation",
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "systems": [
+    "B4",
+    "B8"
+  ],
+  "trace_path": "benchmarks/query_traces/validation-s13-n300.jsonl",
+  "trace_sha256": "2229d0899854be099fb0cc75a10151700272d0aa1f4f3626197a722c3b69ff27"
+}
