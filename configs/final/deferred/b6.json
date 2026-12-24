@@ -1,0 +1,6 @@
+{
+  "reason": "B6 (B5 + learned constraints) is not trained: it needs B5 and the E05 constraint training. Deferred by the owner on 2026-12-24 (D-038).",
+  "decision": "D-038",
+  "date": "2026-12-24",
+  "approved_by": "owner, 2026-12-24 chat"
+}

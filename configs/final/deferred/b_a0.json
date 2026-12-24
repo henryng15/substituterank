@@ -1,0 +1,6 @@
+{
+  "reason": "B-A0 (Amazon Task 1 MiniLM baseline) is not trained: models/b_a0-ms-marco-minilm-l12-esci-title does not exist and the fine-tune needs GPU time. Deferred by the owner on 2026-12-24 (D-038, E02-REQ-92); OQ-4 stays open.",
+  "decision": "D-038",
+  "date": "2026-12-24",
+  "approved_by": "owner, 2026-12-24 chat"
+}

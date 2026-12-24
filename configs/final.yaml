@@ -15,24 +15,34 @@ systems:
   - {system_id: B1, config: configs/retrieval.yaml, request: B1}
   - {system_id: B2, config: configs/b2.yaml, request: B1}          # experiment A
   - {system_id: ExpB, config: configs/expb.yaml, request: B1}      # experiment B (intermediate ablation)
-  - {system_id: B3, config: configs/expc.yaml, request: B1}        # experiment C
-  # Owner, at the S6 freeze: the frozen pipeline configs of B4 … B7 and B6-rules do not exist yet.
-  # - {system_id: B4, config: configs/final/b4.yaml, request: B4}
-  # - {system_id: B5, config: configs/final/b5.yaml, request: B4}
-  # - {system_id: B6-rules, config: configs/final/b6_rules.yaml, request: B6-rules}
-  # - {system_id: B6, config: configs/final/b6.yaml, request: B6-rules}
-  # - {system_id: B7, config: configs/final/b7.yaml, request: B7}
-  - {system_id: B8, config: configs/cascade.frozen.yaml, request: B8}   # written by cascade_report freeze (E06)
-  - {system_id: B-A0, config: configs/b_a0.yaml, request: B-A0}   # or {system_id: B-A0, deferred: <b_a0 defer file>}
+  - {system_id: B3, config: configs/retrieval_b3.yaml, request: B1}  # experiment C round 3 (b3-expc-r3; expc.yaml names round 1)
+  - {system_id: B4, config: configs/final/b4.yaml, request: B4}      # frozen teacher (D-033)
+  - {system_id: B5, deferred: configs/final/deferred/b5.json}        # D-038: not trained (paid pod)
+  - {system_id: B6-rules, deferred: configs/final/deferred/b6_rules.json}   # D-038
+  - {system_id: B6, deferred: configs/final/deferred/b6.json}        # D-038: needs B5
+  - {system_id: B7, config: configs/final/b7.yaml, request: B7}      # student alone, uncalibrated (D-035)
+  - {system_id: B8, config: configs/cascade.frozen.yaml, request: B8}   # D-037: student_only, written by cascade_report freeze
+  - {system_id: B-A0, deferred: configs/final/deferred/b_a0.json}    # D-038: not trained (was configs/b_a0.yaml)
 error_analysis_systems: [B0, B1, B8]         # E02-REQ-119
 # Ablation rows (BENCHMARK_PLAN §6): step -> CT-13 report holding the `systems: [a, b]` comparison (delta a - b).
 # `run: opening` reads the frozen opening's own reports (test_official); any other run ID is a validation run.
 # A step left out is shown as missing, naming its owning epic (E02-REQ-117).
 ablation:
   "B0→B1": {run: opening, key: P-A, systems: [B1, B0]}
+  "B1→B2": {run: opening, key: P-A, systems: [B2, B1]}
+  "B2→B3": {run: opening, key: P-A, systems: [B3, B2]}
+  "B3→B4": {run: opening, key: P-A, systems: [B4, B3]}
+  "B7→B8": {run: opening, key: P-A, systems: [B8, B7]}   # D-037: the calibrated order of the same student
+  # B4→B5, B5→B6, B6→B7 stay missing: B5 and B6 are deferred (D-038).
+  "A/B/C": {run: 20261222-173816-eval-abc-validation-s13, key: P-B/es, systems: [exp-C, exp-A]}
+  "single vs multi-task": {run: 20261222-145617-eval-b4-validation-report-s13, key: P-A/es, systems: [B4-rank-l1.0, B4-esci]}
+  "title-only vs full text": {run: 20261222-145617-eval-b4-validation-report-s13, key: P-A/es, systems: [B4-esci, B4-esci-title]}
 # Sensitivity rows: parameter -> validation run ID (CT-11); a run that read a test split is refused (INV-2).
 # Keys: lambda1, lambda2, alpha, T, cascade_threshold, rrf_k, rerank_k.
-sensitivity: {}
+# Only runs whose record holds one scalar validation metric per setting are listed; the others stay missing.
+sensitivity:
+  rrf_k: 20261222-212452-eval-rrf-b3-k-validation-s13   # B0 + B3 pool, k = 10 chosen (D-032)
 # Calibration on test_official P-C (E02-REQ-118): the frozen teacher and student systems, and the validation
 # calibration run whose validation_metrics[temperature_model].temperature the student uses.
-calibration: null                            # e.g. {teacher: B4, student: B8, temperature_run: <run id>, temperature_model: <student artifact id>}
+calibration: {teacher: B4, student: B8, temperature_run: 20261223-215351-calibrate-temperature-validation-s13, temperature_model: student}
+# was null; e.g. {teacher: B4, student: B8, temperature_run: <run id>, temperature_model: <student artifact id>}
