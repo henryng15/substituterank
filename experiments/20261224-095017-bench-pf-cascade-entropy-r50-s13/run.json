@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "run_id": "20261224-095017-bench-pf-cascade-entropy-r50-s13",
+  "capability": "bench",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "benchmarks.pf",
+    "run",
+    "--config",
+    "experiments/20261224-081251-eval-cascade-sweep-validation-s13/pf_cascade.yaml",
+    "--experiment",
+    "cascade"
+  ],
+  "git_commit": "e8155ca3123ff34224cccf2da5a1f607f56183a1",
+  "git_dirty": false,
+  "config_file": "experiments/20261224-081251-eval-cascade-sweep-validation-s13/pf_cascade.yaml",
+  "config_sha256": "1fc5d0ee9c7b09af49600ae3724a345c1ed6971f1d216fce24b931e90b5d7d99",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 785.4,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-24T09:50:17Z",
+  "ended_at": "2026-12-24T10:14:48Z",
+  "wall_seconds": 1470.4,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": "benchmarks/traces/20261224-095017-bench-pf-cascade-entropy-r50-s13/trace.jsonl",
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "protocol": "P-F",
+  "trace_sha256": "2229d0899854be099fb0cc75a10151700272d0aa1f4f3626197a722c3b69ff27",
+  "hardware_ref": "20261222-035248-data-hardware-probe-s13",
+  "pipeline_health": {
+    "status": "healthy",
+    "degraded": [],
+    "index_ids": [
+      "b0-bm25",
+      "b3-expc-r3-bge-small-ft-flatip"
+    ],
+    "manifests": [
+      {
+        "kind": "index",
+        "id": "b0-bm25",
+        "schema_version": 1
+      },
+      {
+        "kind": "model",
+        "id": "bi_encoder-b3-expc-r3-bge-small-ft",
+        "schema_version": 1
+      },
+      {
+        "kind": "index",
+        "id": "b3-expc-r3-bge-small-ft-flatip",
+        "schema_version": 1
+      },
+      {
+        "kind": "model",
+        "id": "teacher-b4-deberta-v3-base-full",
+        "schema_version": 1
+      },
+      {
+        "kind": "model",
+        "id": "student_ce-b7-minilm-l12-esci",
+        "schema_version": 1
+      }
+    ],
+    "refused": {},
+    "loaded_stages": [
+      "retrieve_bm25",
+      "retrieve_dense",
+      "fuse",
+      "rerank_student",
+      "rerank_teacher"
+    ],
+    "absent_stages": [
+      "extract",
+      "verify",
+      "rank_and_explain"
+    ],
+    "fallback_counts": {
+      "no_rerank": 0
+    },
+    "cascade": {
+      "signal": "entropy",
+      "threshold": 0.7100602389521224,
+      "temperature": 1.124971,
+      "calibrator_id": "calibrator-student_ce-b7-minilm-l12-esci",
+      "teacher_deadline_ms": null,
+      "teacher_escalation": "enabled",
+      "teacher_refused": null
+    }
+  },
+  "experiment": "cascade",
+  "variant": "entropy-r50",
+  "num_threads": 6,
+  "load_1m_after": 5.86474609375,
+  "frozen_config_sha256": null
+}

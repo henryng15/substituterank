@@ -1,0 +1,82 @@
+{
+  "cold_start_ms": 2483.6572,
+  "concurrency": 1,
+  "config_sha256": "2fbbb8e91f449b69d56e31771fcfebf293476f2f1ad51ca127dc4ffa623c2436",
+  "degraded_counts": {},
+  "embedding_dim": 384,
+  "hardware": "20261222-035248-data-hardware-probe-s13",
+  "health": [],
+  "index_size_mb": 2960.691,
+  "indexes": {
+    "b0-bm25": {
+      "ann_recall": null,
+      "build_seconds": 102.052,
+      "embedding_dim": null,
+      "index_type": "bm25s-0.3.17",
+      "size_mb": 1076.117
+    },
+    "b3-expc-r3-bge-small-ft-flatip": {
+      "ann_recall": null,
+      "build_seconds": 1045.148,
+      "embedding_dim": 384,
+      "index_type": "flat_ip",
+      "size_mb": 1884.574
+    }
+  },
+  "label": "disagreement-r10",
+  "mean_ms": 2083.98,
+  "model_mb": 1012.388,
+  "model_paths": [
+    "models/bi_encoder-b3-expc-r3-bge-small-ft",
+    "models/teacher-b4-deberta-v3-base-full",
+    "models/student_ce-b7-minilm-l12-esci"
+  ],
+  "n_requests": 300,
+  "n_warm": 279,
+  "ndcg@10": 0.41896613167141866,
+  "p95_ms": 8433.4115,
+  "peak_rss_mb": 18012.533,
+  "qps": 0.4798,
+  "quality_source": "experiments/20261224-081251-eval-cascade-sweep-validation-s13/metrics.json",
+  "raw_trace_path": "benchmarks/traces/20261224-115511-bench-pf-cascade-disagreement-r10-s13/trace.jsonl",
+  "recall@100": null,
+  "reference": false,
+  "rerank_k": 50,
+  "routed_to_teacher_fraction": 0.1254,
+  "run_id": "20261224-115511-bench-pf-cascade-disagreement-r10-s13",
+  "stage_ms": {
+    "fuse": {
+      "p50": 6.5182,
+      "p95": 12.7061,
+      "p99": 16.171
+    },
+    "rerank_student": {
+      "p50": 1170.0135,
+      "p95": 1377.7463,
+      "p99": 1504.172
+    },
+    "rerank_teacher": {
+      "p50": 6985.1516,
+      "p95": 7616.8923,
+      "p99": 7683.9206
+    },
+    "retrieve_bm25": {
+      "p50": 15.3476,
+      "p95": 26.8067,
+      "p99": 32.2195
+    },
+    "retrieve_dense": {
+      "p50": 50.8799,
+      "p95": 57.964,
+      "p99": 66.3218
+    }
+  },
+  "startup_s": 41.557,
+  "system": "B8",
+  "total_ms": {
+    "p50": 1329.4696,
+    "p95": 8433.4115,
+    "p99": 8974.8492
+  },
+  "warmup_requests": 20
+}

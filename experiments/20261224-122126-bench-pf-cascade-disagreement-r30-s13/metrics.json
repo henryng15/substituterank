@@ -1,0 +1,82 @@
+{
+  "cold_start_ms": 1487.4842,
+  "concurrency": 1,
+  "config_sha256": "85df09a5649e19fe2f9d1173ed405fe206ed5dd4a5965f60d692756287a7969a",
+  "degraded_counts": {},
+  "embedding_dim": 384,
+  "hardware": "20261222-035248-data-hardware-probe-s13",
+  "health": [],
+  "index_size_mb": 2960.691,
+  "indexes": {
+    "b0-bm25": {
+      "ann_recall": null,
+      "build_seconds": 102.052,
+      "embedding_dim": null,
+      "index_type": "bm25s-0.3.17",
+      "size_mb": 1076.117
+    },
+    "b3-expc-r3-bge-small-ft-flatip": {
+      "ann_recall": null,
+      "build_seconds": 1045.148,
+      "embedding_dim": 384,
+      "index_type": "flat_ip",
+      "size_mb": 1884.574
+    }
+  },
+  "label": "disagreement-r30",
+  "mean_ms": 3430.8821,
+  "model_mb": 1012.388,
+  "model_paths": [
+    "models/bi_encoder-b3-expc-r3-bge-small-ft",
+    "models/teacher-b4-deberta-v3-base-full",
+    "models/student_ce-b7-minilm-l12-esci"
+  ],
+  "n_requests": 300,
+  "n_warm": 279,
+  "ndcg@10": 0.4225571555956408,
+  "p95_ms": 8703.8065,
+  "peak_rss_mb": 18038.911,
+  "qps": 0.2915,
+  "quality_source": "experiments/20261224-081251-eval-cascade-sweep-validation-s13/metrics.json",
+  "raw_trace_path": "benchmarks/traces/20261224-122126-bench-pf-cascade-disagreement-r30-s13/trace.jsonl",
+  "recall@100": null,
+  "reference": false,
+  "rerank_k": 50,
+  "routed_to_teacher_fraction": 0.3405,
+  "run_id": "20261224-122126-bench-pf-cascade-disagreement-r30-s13",
+  "stage_ms": {
+    "fuse": {
+      "p50": 7.917,
+      "p95": 11.4571,
+      "p99": 14.5097
+    },
+    "rerank_student": {
+      "p50": 1177.9214,
+      "p95": 1355.822,
+      "p99": 1385.8172
+    },
+    "rerank_teacher": {
+      "p50": 6748.0898,
+      "p95": 7461.9932,
+      "p99": 7559.9757
+    },
+    "retrieve_bm25": {
+      "p50": 15.3563,
+      "p95": 26.2639,
+      "p99": 30.0473
+    },
+    "retrieve_dense": {
+      "p50": 49.3153,
+      "p95": 58.1538,
+      "p99": 69.8939
+    }
+  },
+  "startup_s": 43.087,
+  "system": "B8",
+  "total_ms": {
+    "p50": 1405.3031,
+    "p95": 8703.8065,
+    "p99": 8897.9479
+  },
+  "warmup_requests": 20
+}
