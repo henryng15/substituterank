@@ -62,3 +62,16 @@ def test_owner_choice_freezes_student_only(tmp_path: Path):
     f = doc["frozen"]
     assert doc["rerank"]["teacher_dir"] is None and f["artifact_ids"]["teacher"] is None
     assert f["signal"] is None and f["threshold"] is None and f["quality"]["ndcg@10"] == "student.ndcg@10"
+
+
+def test_freeze_reads_git_state_before_writing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """CT-11: the frozen file the command writes does not exist yet when the run record reads the git state."""
+    from substituterank.common import run_record
+
+    cfg_path, exp = chain_config(tmp_path), tmp_path / "experiments"
+    select = cr.select(cfg_path, pf_report(cr.sweep(cfg_path, exp, student=StubStudent(SWEEP_STUDENT)), exp), exp)
+    out, seen = Path(yaml.safe_load(cfg_path.read_text())["freeze"]["output"]), []
+    real = run_record.git_state
+    monkeypatch.setattr(run_record, "git_state", lambda repo: seen.append(out.exists()) or real(repo))
+    cr.freeze(cfg_path, select, exp, approved_by="owner")
+    assert seen == [False] and out.exists()

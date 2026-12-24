@@ -444,15 +444,16 @@ def freeze(cfg_path: Path, select_run: Path, experiments: Path, *, approved_by: 
               "frozen_at": datetime.now(UTC).isoformat(timespec="seconds")}
     doc = {**pipeline, "frozen": frozen}
     doc["config_sha256"] = frozen_sha256(doc)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("# E06 frozen S6 configuration (E06-REQ-69); written by cascade_report freeze, never edited.\n"
-                   + yaml.safe_dump(doc, sort_keys=True))
+    # the git state is read before the frozen file exists, so the file itself never makes the record dirty
     ctx = RunContext.start(experiments_root=experiments, capability="eval", name="cascade-freeze",
                            seed=int(cfg["seed"]), config=cfg, config_file=str(cfg_path), hardware=probe(),
                            command=[sys.executable, "-m", __spec__.name, "freeze", *(argv or [])])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("# E06 frozen S6 configuration (E06-REQ-69); written by cascade_report freeze, never edited.\n"
+                   + yaml.safe_dump(doc, sort_keys=True))
     ctx.record.update(frozen_config=str(out), frozen_config_sha256=doc["config_sha256"], approved_by=approved_by,
                       select_run_id=Path(select_run).name, selected_checkpoint=label,
-                      selection_reason=f"chosen on the validation Pareto frontier by {Path(select_run).name}")
+                      selection_reason=f"{Path(select_run).name}: {_record(select_run)['selection_reason']}")
     return ctx.finish(outcome="success", metrics={"frozen_config": str(out), "config_sha256": doc["config_sha256"],
                                                   "frozen": frozen})
 
