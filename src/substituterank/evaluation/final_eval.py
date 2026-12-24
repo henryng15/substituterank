@@ -89,6 +89,17 @@ def manifest_paths(sid: str, cfg: dict[str, Any], request: str) -> list[tuple[st
     return out + ([("model", Path(calibrator) / MANIFEST_FILE)] if calibrator else [])
 
 
+def data_files(sid: str, cfg: dict[str, Any]) -> list[dict[str, str]]:
+    """Data files a system serves with that carry no manifest: the CT-07 attribute store of the constraint stages,
+    pinned by its file SHA-256 so a rebuilt store cannot pass the pre-flight under the frozen hash."""
+    store = (cfg.get("constraints") or {}).get("attribute_store")
+    if not store:
+        return []
+    if not Path(store).is_file():
+        raise FinalRefused(f"{sid}: missing {store}")
+    return [{"kind": "attribute_store", "path": str(store), "sha256": sha256_file(Path(store))}]
+
+
 def system_entry(entry: dict[str, Any], split_hash: str) -> dict[str, Any]:
     """One frozen system: its config SHA-256, artifact and index IDs with manifest hashes, split manifest hash."""
     sid = entry["system_id"]
@@ -106,7 +117,7 @@ def system_entry(entry: dict[str, Any], split_hash: str) -> dict[str, Any]:
         artifacts.append({"kind": kind, "id": m.get("artifact_id") or m.get("index_id"), "manifest": str(path),
                           "manifest_sha256": sha256_file(path)})
     return {"system_id": sid, "request": request, "config_file": str(entry["config"]),
-            "config_sha256": config_sha256(cfg), "artifacts": artifacts,
+            "config_sha256": config_sha256(cfg), "artifacts": artifacts, "data_files": data_files(sid, cfg),
             "model_artifact_ids": [a["id"] for a in artifacts if a["kind"] == "model"],
             "index_ids": [a["id"] for a in artifacts if a["kind"] == "index"], "split_manifest_sha256": split_hash}
 
@@ -196,6 +207,9 @@ def preflight(cfg: dict[str, Any], freeze_path: Path, leakage_path: Path) -> dic
                 raise FinalRefused(f"{sid}: missing {path}")
             if sha256_file(path) != a["manifest_sha256"]:
                 raise FinalRefused(f"{sid}: {path} changed after the freeze")
+        for d in f.get("data_files") or []:
+            if not Path(d["path"]).is_file() or sha256_file(Path(d["path"])) != d["sha256"]:
+                raise FinalRefused(f"{sid}: {d['path']} is missing or changed after the freeze")
     return record
 
 

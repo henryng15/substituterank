@@ -153,3 +153,31 @@ def test_student_only_b8_needs_no_teacher(tmp_path):
     assert paths[-2:] == ["md/st/MANIFEST.json", "md/cal/MANIFEST.json"] and not any("teacher" in p for p in paths)
     with pytest.raises(fe.FinalRefused, match="teacher_dir"):
         fe.manifest_paths("B4", {**cfg, "rerank": {"teacher_dir": None}}, "B4")
+
+
+def test_attribute_store_pinned_in_freeze(ws, tmp_path):
+    """B6-rules serves with the CT-07 store, which has no manifest: the freeze pins its SHA-256 and the pre-flight
+    refuses a rebuilt or missing store before any test read."""
+    import yaml
+
+    from substituterank.common.config import load_config
+
+    store = tmp_path / "rules.parquet"
+    store.write_bytes(b"store v0")
+    b6 = tmp_path / "b6_rules.yaml"
+    b6.write_text(yaml.safe_dump({**yaml.safe_load(Path(ws["configs"]["B4"]).read_text()),
+                                  "constraints": {"attribute_store": str(store), "violation_policy": "filter"}}))
+    cfg_path = final_config(ws, tmp_path, systems=[{"system_id": "B6-rules", "config": str(b6), "request": "B6-rules"}])
+    exp = tmp_path / "experiments"
+    freeze, leakage = fe.freeze(cfg_path, exp, approved_by="owner"), fe.leakage(cfg_path, exp)
+    entry = json.loads(freeze.read_text())["systems"][0]
+    assert entry["data_files"] == [{"kind": "attribute_store", "path": str(store),
+                                    "sha256": hashlib.sha256(b"store v0").hexdigest()}]
+    cfg = load_config(cfg_path)
+    fe.preflight(cfg, freeze, leakage)
+    store.write_bytes(b"store v1")                          # rebuilt after the freeze
+    with pytest.raises(fe.FinalRefused, match="changed after the freeze"):
+        fe.preflight(cfg, freeze, leakage)
+    store.unlink()
+    with pytest.raises(fe.FinalRefused, match="missing or changed"):
+        fe.preflight(cfg, freeze, leakage)
