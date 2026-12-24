@@ -1,0 +1,399 @@
+seed: 13
+data_config: configs/data.yaml
+pipeline_config: configs/retrieval.yaml
+serving_hardware_run: experiments/20261222-035248-data-hardware-probe-s13
+traces_dir: benchmarks/traces
+trace:
+  file: benchmarks/query_traces/validation-s13-n300.jsonl
+  seed: 13
+  n_queries: 300
+replay:
+  system: B4
+  top_k: 10
+  rerank_k: 20
+  warmup_requests: 20
+  concurrency: 1
+  num_threads: 6
+  max_load_1m: 1.0
+pipeline:
+  dense:
+    index_id: b2-bge-small-ft-flatip
+    artifact_id: bi_encoder-b2-bge-small-ft
+  rerank:
+    teacher_dir: models/teacher-b4-deberta-v3-base-esci
+    deadline_ms: null
+indexes:
+  reduced:
+  - source_index_id: b2-bge-small-ft-flatip
+    index_id: b2-bge-small-ft-flatip-d256
+    embedding_dim: 256
+  - source_index_id: b2-bge-small-ft-flatip
+    index_id: b2-bge-small-ft-flatip-d128
+    embedding_dim: 128
+  hnsw:
+    source_index_id: b2-bge-small-ft-flatip
+    index_id: b2-bge-small-ft-hnsw-m32
+    m: 32
+    ef_construction: 200
+    ef_search: 128
+    recall_k: 100
+    recall_queries: 1000
+experiments:
+  cascade:
+    reference: teacher_only
+    variants:
+      teacher_only:
+        replay:
+          system: B4
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: teacher.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: null
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade: null
+      student_only:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: student.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: null
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: entropy
+              threshold: 0.0
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      entropy-r02:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.entropy-r02.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: entropy
+              threshold: 1.1996925272204906
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      entropy-r04:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.entropy-r04.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: entropy
+              threshold: 1.1511243494085999
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      entropy-r10:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.entropy-r10.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: entropy
+              threshold: 1.067373327841777
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      entropy-r20:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.entropy-r20.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: entropy
+              threshold: 0.9635985572347492
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      entropy-r30:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.entropy-r30.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: entropy
+              threshold: 0.8826392610388771
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      entropy-r50:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.entropy-r50.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: entropy
+              threshold: 0.7100602389521224
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      margin-r02:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.margin-r02.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: margin
+              threshold: 7.188036341351678e-05
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      margin-r04:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.margin-r04.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: margin
+              threshold: 0.00017507510444205287
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      margin-r10:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.margin-r10.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: margin
+              threshold: 0.000568870945281208
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      margin-r20:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.margin-r20.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: margin
+              threshold: 0.0014231537897977824
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      margin-r30:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.margin-r30.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: margin
+              threshold: 0.0025606178211654007
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      margin-r50:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.margin-r50.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: margin
+              threshold: 0.006391627182920689
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      disagreement-r02:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.disagreement-r02.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: disagreement
+              threshold: 0.5493877551020409
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      disagreement-r04:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.disagreement-r04.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: disagreement
+              threshold: 0.5257142857142857
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      disagreement-r10:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.disagreement-r10.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: disagreement
+              threshold: 0.4897959183673469
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      disagreement-r20:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.disagreement-r20.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: disagreement
+              threshold: 0.4530612244897959
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      disagreement-r30:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.disagreement-r30.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: disagreement
+              threshold: 0.4236734693877551
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
+      disagreement-r50:
+        replay:
+          system: B8
+          rerank_k: 50
+        quality:
+          file: experiments/20261224-002152-eval-cascade-sweep-validation-s13/metrics.json
+          ndcg@10: points.disagreement-r50.ndcg@10
+        pipeline:
+          rerank:
+            student_dir: models/student_ce-b7-minilm-l12-esci
+            teacher_dir: models/teacher-b4-deberta-v3-base-full
+            rerank_k: 50
+            cascade:
+              router: threshold
+              signal: disagreement
+              threshold: 0.36979591836734693
+              calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+              teacher_deadline_ms: null
