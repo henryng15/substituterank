@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "query_partition",
+    "near_duplicate_clusters",
+    "row_carving",
+    "unseen_products",
+    "unseen_within_test_official"
+  ],
+  "error": null,
+  "run_id": "20261224-151633-data-final-leakage-s13",
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "status": "passed"
+}

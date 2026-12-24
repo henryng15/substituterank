@@ -1,0 +1,41 @@
+ablation:
+  "B0\u2192B1":
+    key: P-A
+    run: opening
+    systems:
+    - B1
+    - B0
+b_a0_tolerance: null
+calibration: null
+challenge_freeze: null
+data_config: configs/data.yaml
+error_analysis_systems:
+- B0
+- B1
+- B8
+evaluation_config: configs/evaluation.yaml
+seed: 13
+sensitivity: {}
+systems:
+- config: configs/retrieval.yaml
+  request: B0
+  system_id: B0
+- config: configs/retrieval.yaml
+  request: B1
+  system_id: B1
+- config: configs/b2.yaml
+  request: B1
+  system_id: B2
+- config: configs/expb.yaml
+  request: B1
+  system_id: ExpB
+- config: configs/expc.yaml
+  request: B1
+  system_id: B3
+- config: configs/cascade.frozen.yaml
+  request: B8
+  system_id: B8
+- config: configs/b_a0.yaml
+  request: B-A0
+  system_id: B-A0
+top_k: 100
