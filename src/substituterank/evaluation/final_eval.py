@@ -49,6 +49,8 @@ BA0 = "B-A0"
 # The rerank folders each system needs in its pipeline config (B8 also reads its calibrator when configured).
 RERANK_DIRS = {"B4": ["teacher_dir"], "B6-rules": ["teacher_dir"], "B7": ["student_dir"],
                CASCADE: ["student_dir", "teacher_dir"]}
+# B8 frozen as the student alone (D-037) names no teacher; every other listed model is required.
+OPTIONAL_DIRS = {CASCADE: {"teacher_dir"}}
 
 
 class FinalRefused(RuntimeError):
@@ -78,6 +80,8 @@ def manifest_paths(sid: str, cfg: dict[str, Any], request: str) -> list[tuple[st
         out += [("index", indexes / cfg["dense"]["index_id"] / MANIFEST_FILE),
                 ("model", model_dir(cfg["dense"], models) / MANIFEST_FILE)]
     for key in RERANK_DIRS.get(request, []):
+        if not rr.get(key) and key in OPTIONAL_DIRS.get(request, set()):
+            continue
         if not rr.get(key):
             raise FinalRefused(f"{sid}: its config names no rerank.{key}")
         out.append(("model", Path(rr[key]) / MANIFEST_FILE))

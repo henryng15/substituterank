@@ -142,3 +142,14 @@ def test_protocols_at_opening(ws, tmp_path):
     e07 = fr.Build(Path("."), {"experiments": str(exp), "systems": [run.name]}, tmp_path)
     assert e07.check_test_numbers()["run_id"] == run.name   # E07 story 2 reads it as the single opening
     assert all(json.loads(p.read_text()).get("split") != "validation" for p in exp.glob("*/metrics.json"))
+
+
+def test_student_only_b8_needs_no_teacher(tmp_path):
+    """D-037: B8 frozen as the student alone lists the student and its calibrator; B4 still needs its teacher."""
+    cfg = {"bm25": {"index_id": "bm"}, "dense": {"index_id": "dn", "artifact_id": "bi"}, "indexes_dir": "ix",
+           "models_dir": "md", "rerank": {"student_dir": "md/st", "teacher_dir": None,
+                                          "cascade": {"calibrator_dir": "md/cal"}}}
+    paths = [str(p) for _, p in fe.manifest_paths("B8", cfg, "B8")]
+    assert paths[-2:] == ["md/st/MANIFEST.json", "md/cal/MANIFEST.json"] and not any("teacher" in p for p in paths)
+    with pytest.raises(fe.FinalRefused, match="teacher_dir"):
+        fe.manifest_paths("B4", {**cfg, "rerank": {"teacher_dir": None}}, "B4")
