@@ -1,5 +1,5 @@
 {
-  "reason": "B6-rules (frozen B4 + rules-v0 constraints) is not frozen: SearchPipeline.from_config does not load the attribute store yet, the violation policy (O-07) is open, and its challenge run waits for the frozen challenge set. Deferred by the owner on 2026-12-24 (D-038).",
+  "reason": "B6-rules (frozen B4 + rules-v0 constraints) is not frozen yet: its pipeline configs/final/b6_rules.yaml loads and serves (2026-12-24 smoke on validation queries: 14.2 GB RSS, every result with constraint states), but the violation policy (O-07) is open and the challenge set is not frozen. Deferred by the owner on 2026-12-24 (D-038).",
   "decision": "D-038",
   "date": "2026-12-24",
   "approved_by": "owner, 2026-12-24 chat"
