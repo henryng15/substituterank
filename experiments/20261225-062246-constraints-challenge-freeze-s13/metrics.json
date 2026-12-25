@@ -1,0 +1,18 @@
+{
+  "agreement": {
+    "kappa": null,
+    "reason": "no second-annotator file: O-10 is open (owner alone, or owner plus a second annotator on about 100 items)"
+  },
+  "n_items": 200,
+  "n_pending_dropped": 549,
+  "n_rejected": 74,
+  "type_counts": {
+    "categorical": 44,
+    "compatibility": 14,
+    "compound": 38,
+    "missing": 21,
+    "negation": 7,
+    "numeric": 34,
+    "unit": 42
+  }
+}

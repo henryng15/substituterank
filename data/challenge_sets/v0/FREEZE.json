@@ -1,0 +1,34 @@
+{
+  "agreement": {
+    "kappa": null,
+    "reason": "no second-annotator file: O-10 is open (owner alone, or owner plus a second annotator on about 100 items)"
+  },
+  "base_version": null,
+  "frozen_at": "2026-12-25T06:22:46+00:00",
+  "guidelines_file": "guidelines.md",
+  "guidelines_sha256": "1266b6e1a9771bb1587d877c2542668fd4160ea31e2e2facaf8664e2f3e7de2b",
+  "items_file": "items.jsonl",
+  "n_counterfactual_unlinked": 7,
+  "n_items": 200,
+  "n_items_target": {
+    "max": 250,
+    "met": true,
+    "min": 150
+  },
+  "n_pending_dropped": 549,
+  "n_rejected": 74,
+  "schema_versions": [
+    "v0"
+  ],
+  "sha256": "89bba762139321e5be439096a4b4b3065bd918deda9436b15b454c60167e99a4",
+  "type_counts": {
+    "categorical": 44,
+    "compatibility": 14,
+    "compound": 38,
+    "missing": 21,
+    "negation": 7,
+    "numeric": 34,
+    "unit": 42
+  },
+  "version": "v0"
+}
