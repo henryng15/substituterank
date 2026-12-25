@@ -1,0 +1,25 @@
+{
+  "system_id": "B7",
+  "load_s": 62.5,
+  "n_queries": 50,
+  "protocols": [
+    "P-A",
+    "P-B",
+    "P-E",
+    "P-D",
+    "P-C"
+  ],
+  "mean_s": {
+    "P-A": 0.9171,
+    "P-B": 4.2562,
+    "P-C": 1.7946
+  },
+  "p95_s": {
+    "P-A": 4.4447,
+    "P-B": 5.6899,
+    "P-C": 2.8215
+  },
+  "mean_small_candidates": 6.9,
+  "mean_large_candidates": 18.2,
+  "peak_rss_gb": 14.8
+}

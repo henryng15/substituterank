@@ -1,0 +1,27 @@
+{
+  "system_id": "B4",
+  "load_s": 45.6,
+  "n_queries": 50,
+  "protocols": [
+    "P-A",
+    "P-B",
+    "P-E",
+    "P-D",
+    "P-C"
+  ],
+  "mean_s": {
+    "P-A": 0.1391,
+    "P-B": 1.2198,
+    "P-C": 0.3677
+  },
+  "p95_s": {
+    "P-A": 0.7235,
+    "P-B": 1.4853,
+    "P-C": 0.6951
+  },
+  "mean_small_candidates": 6.9,
+  "mean_large_candidates": 18.2,
+  "refused": {},
+  "head_device": "cuda",
+  "peak_rss_gb": 16.9
+}

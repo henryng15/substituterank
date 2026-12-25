@@ -1,0 +1,24 @@
+{
+  "system_id": "ExpB",
+  "load_s": 18.6,
+  "n_queries": 50,
+  "protocols": [
+    "P-A",
+    "P-B",
+    "P-E",
+    "P-D"
+  ],
+  "mean_s": {
+    "P-A": 0.024,
+    "P-B": 0.2637
+  },
+  "p95_s": {
+    "P-A": 0.1009,
+    "P-B": 0.3597
+  },
+  "mean_small_candidates": 6.9,
+  "mean_large_candidates": 18.2,
+  "refused": {},
+  "head_device": "None",
+  "peak_rss_gb": 7.7
+}

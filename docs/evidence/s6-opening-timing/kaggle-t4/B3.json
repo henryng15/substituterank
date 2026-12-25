@@ -1,0 +1,24 @@
+{
+  "system_id": "B3",
+  "load_s": 18.5,
+  "n_queries": 50,
+  "protocols": [
+    "P-A",
+    "P-B",
+    "P-E",
+    "P-D"
+  ],
+  "mean_s": {
+    "P-A": 0.025,
+    "P-B": 0.2654
+  },
+  "p95_s": {
+    "P-A": 0.1059,
+    "P-B": 0.3794
+  },
+  "mean_small_candidates": 6.9,
+  "mean_large_candidates": 18.2,
+  "refused": {},
+  "head_device": "None",
+  "peak_rss_gb": 7.7
+}

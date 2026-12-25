@@ -1,0 +1,22 @@
+{
+  "system_id": "B2",
+  "load_s": 41.1,
+  "n_queries": 50,
+  "protocols": [
+    "P-A",
+    "P-B",
+    "P-E",
+    "P-D"
+  ],
+  "mean_s": {
+    "P-A": 0.1749,
+    "P-B": 0.5552
+  },
+  "p95_s": {
+    "P-A": 0.7147,
+    "P-B": 0.7338
+  },
+  "mean_small_candidates": 6.9,
+  "mean_large_candidates": 18.2,
+  "peak_rss_gb": 6.8
+}
