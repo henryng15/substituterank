@@ -558,8 +558,7 @@ def run(cfg_path: Path, experiments: Path, *, rung: str | None = None, device: s
                            seed=seed, config=cfg, config_file=str(cfg_path), tracker=tracker or "none",
                            hardware=probe(), command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     if resume:
-        ctx.run_dir = Path(resume)
-        ctx.record["run_id"] = ctx.run_dir.name
+        ctx.resume(resume)
     ctx.record.update(rung=t["rung"], positive_policy=t["positive_policy"], w_s=t.get("w_s"),
                       multi_positive_form=t["multi_positive_form"], temperature=t["temperature"],
                       learning_rate=t["learning_rate"], batch_size=t["batch_size"], epochs=t["epochs"],

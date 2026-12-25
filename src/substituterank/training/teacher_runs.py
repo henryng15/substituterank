@@ -86,7 +86,7 @@ def run_plan(plan_path: Path, experiments: Path, *, device: str | None = None, p
     for name, seed, cfg in configs:
         path = ctx.run_dir / f"{name}-s{seed}.yaml"
         path.write_text(yaml.safe_dump(cfg, sort_keys=False))
-        before = set(Path(experiments).glob("*-reranker-teacher-*"))
+        before = set(Path(experiments).glob("*-reranker-teacher-*/run.json"))
         error = None
         try:
             if cfg["loss"]["imbalance"] == "focal":   # REQ-36 again, on the results that exist now
@@ -96,7 +96,8 @@ def run_plan(plan_path: Path, experiments: Path, *, device: str | None = None, p
         except Exception as exc:  # noqa: BLE001 - kept as a failed row, the plan goes on
             error = f"{type(exc).__name__}: {exc}"
             ctx.log(f"{name} seed {seed} failed: {error}")
-        made = sorted(set(Path(experiments).glob("*-reranker-teacher-*")) - before)
+        records = set(Path(experiments).glob("*-reranker-teacher-*/run.json")) - before
+        made = sorted(p.parent for p in records)
         record = json.loads((made[-1] / "run.json").read_text()) if made else {}
         if made and plan.get("drop_checkpoints"):
             shutil.rmtree(made[-1] / tr.CHECKPOINTS_DIR, ignore_errors=True)

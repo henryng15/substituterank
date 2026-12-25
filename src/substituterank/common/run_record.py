@@ -53,6 +53,18 @@ def make_run_id(capability: str, name: str, seed: int, now: datetime | None = No
     return f"{now:%Y%m%d-%H%M%S}-{capability}-{slug}-s{seed}"
 
 
+def _reserve_run_id(root: Path, capability: str, name: str, seed: int) -> str:
+    """Create the run folder at start. A taken ID waits for the next second, so the ID format stays."""
+    root.mkdir(parents=True, exist_ok=True)
+    while True:
+        run_id = make_run_id(capability, name, seed)
+        try:
+            (root / run_id).mkdir()
+            return run_id
+        except FileExistsError:
+            time.sleep(0.1)
+
+
 def git_state(repo: Path) -> tuple[str | None, bool]:
     """(commit SHA or None, dirty). A repository without commits is dirty by definition."""
     head = subprocess.run(["git", "rev-parse", "--verify", "-q", "HEAD"], cwd=repo,
@@ -119,7 +131,7 @@ class RunContext:
               config: dict[str, Any], config_file: str | None, command: list[str] | None = None,
               tracker: Any = "none", hardware: dict | None = None, repo: Path | None = None,
               raw_manifest_sha256: str | None = None) -> "RunContext":
-        run_id = make_run_id(capability, name, seed)
+        run_id = _reserve_run_id(Path(experiments_root), capability, name, seed)
         commit, dirty = git_state(repo or Path.cwd())
         record: dict[str, Any] = {f: None for f in CT11_FIELDS}
         record.update(
@@ -130,6 +142,12 @@ class RunContext:
             library_versions=library_versions(), started_at=_utc_now(), evidence_label="MEASURED",
         )
         return cls(Path(experiments_root) / run_id, record, config, TrackingAdapter.from_spec(tracker))
+
+    def resume(self, run_dir: Path) -> None:
+        """Continue in an earlier run's folder and drop the empty one `start` reserved."""
+        self.run_dir.rmdir()
+        self.run_dir = Path(run_dir)
+        self.record["run_id"] = self.run_dir.name
 
     def log(self, message: str) -> None:
         self.log_lines.append(f"{_utc_now()} {message}")

@@ -210,8 +210,7 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
                            tracker=tracker or cfg.get("tracker", "none"), hardware=probe(),
                            command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     if resume:
-        ctx.run_dir = Path(resume)
-        ctx.record["run_id"] = ctx.run_dir.name
+        ctx.resume(resume)
     pin = {"model_id": m["model_id"], "revision": m["revision"]}
     ctx.record.update(rung=t["rung"], distill=cfg["distill"], base_checkpoint=pin,
                       base_checkpoint_revision=m["revision"], teacher_artifact_id=te["artifact_id"],

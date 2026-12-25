@@ -475,8 +475,7 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
                            config_file=str(cfg_path), tracker=tracker or cfg.get("tracker", "none"), hardware=probe(),
                            command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     if resume:
-        ctx.run_dir = Path(resume)
-        ctx.record["run_id"] = ctx.run_dir.name
+        ctx.resume(resume)
     ctx.record.update(rung=t["rung"], heads=cfg["heads"], imbalance=cfg["loss"]["imbalance"],
                       lambda_1=cfg["loss"]["lambda_1"], lambda_2=cfg["loss"]["lambda_2"],
                       gain_weights=cfg["gain_weights"], base_checkpoint_revision=m["revision"],

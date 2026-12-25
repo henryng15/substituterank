@@ -352,8 +352,7 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
                            config=cfg, config_file=str(cfg_path), tracker="none", hardware=probe(),
                            command=[sys.executable, "-m", __spec__.name, *(argv or [])])
     if resume:
-        ctx.run_dir = Path(resume)
-        ctx.record["run_id"] = ctx.run_dir.name
+        ctx.resume(resume)
     ctx.record.update(base_checkpoint_revision=m["revision"], device=str(dev), splits_read=["train"])
     t0 = time.monotonic()
     try:

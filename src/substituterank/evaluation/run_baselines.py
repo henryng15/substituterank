@@ -367,7 +367,7 @@ def b1_tolerance(eval_cfg: dict[str, Any]) -> float:
 
 def latest_run(experiments: Path, name: str) -> Path:
     pattern = re.compile(rf"^\d{{8}}-\d{{6}}-{re.escape(name)}$")
-    runs = sorted(p for p in Path(experiments).glob("*") if p.is_dir() and pattern.match(p.name))
+    runs = sorted(p for p in Path(experiments).glob("*") if (p / "run.json").is_file() and pattern.match(p.name))
     if not runs:
         raise GateError(f"no stored run named *-{name} under {experiments}")
     return runs[-1]
