@@ -7,7 +7,7 @@
 seed: 13
 data_config: configs/data.yaml
 evaluation_config: configs/evaluation.yaml   # frozen_ledger, n_resamples, bootstrap_seed, calibration_bins
-challenge_freeze: null                       # CT-16 FREEZE.json of the frozen challenge version (P-D), e.g. data/challenge_sets/v1/FREEZE.json
+challenge_freeze: data/challenge_sets/v1/FREEZE.json   # CT-16 FREEZE.json of the frozen challenge version (P-D); D-041
 top_k: 100                                   # P-B depth (Recall@100)
 b_a0_tolerance: null                         # OQ-4: owner sets the B-A0 agreement tolerance; null shows `pending OQ-4`
 systems:
