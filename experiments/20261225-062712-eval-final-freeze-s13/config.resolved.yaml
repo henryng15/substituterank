@@ -1,0 +1,99 @@
+ablation:
+  A/B/C:
+    key: P-B/es
+    run: 20261222-173816-eval-abc-validation-s13
+    systems:
+    - exp-C
+    - exp-A
+  "B0\u2192B1":
+    key: P-A
+    run: opening
+    systems:
+    - B1
+    - B0
+  "B1\u2192B2":
+    key: P-A
+    run: opening
+    systems:
+    - B2
+    - B1
+  "B2\u2192B3":
+    key: P-A
+    run: opening
+    systems:
+    - B3
+    - B2
+  "B3\u2192B4":
+    key: P-A
+    run: opening
+    systems:
+    - B4
+    - B3
+  "B7\u2192B8":
+    key: P-A
+    run: opening
+    systems:
+    - B8
+    - B7
+  single vs multi-task:
+    key: P-A/es
+    run: 20261222-145617-eval-b4-validation-report-s13
+    systems:
+    - B4-rank-l1.0
+    - B4-esci
+  title-only vs full text:
+    key: P-A/es
+    run: 20261222-145617-eval-b4-validation-report-s13
+    systems:
+    - B4-esci
+    - B4-esci-title
+b_a0_tolerance: null
+calibration:
+  student: B8
+  teacher: B4
+  temperature_model: student
+  temperature_run: 20261223-215351-calibrate-temperature-validation-s13
+challenge_freeze: data/challenge_sets/v1/FREEZE.json
+data_config: configs/data.yaml
+error_analysis_systems:
+- B0
+- B1
+- B8
+evaluation_config: configs/evaluation.yaml
+seed: 13
+sensitivity:
+  rrf_k: 20261222-212452-eval-rrf-b3-k-validation-s13
+systems:
+- config: configs/retrieval.yaml
+  request: B0
+  system_id: B0
+- config: configs/retrieval.yaml
+  request: B1
+  system_id: B1
+- config: configs/b2.yaml
+  request: B1
+  system_id: B2
+- config: configs/expb.yaml
+  request: B1
+  system_id: ExpB
+- config: configs/retrieval_b3.yaml
+  request: B1
+  system_id: B3
+- config: configs/final/b4.yaml
+  request: B4
+  system_id: B4
+- deferred: configs/final/deferred/b5.json
+  system_id: B5
+- deferred: configs/final/deferred/b6_rules.json
+  system_id: B6-rules
+- deferred: configs/final/deferred/b6.json
+  system_id: B6
+- config: configs/final/b7.yaml
+  request: B7
+  system_id: B7
+- config: configs/cascade.frozen.yaml
+  request: B8
+  system_id: B8
+- deferred: configs/final/deferred/b_a0.json
+  system_id: B-A0
+top_k: 100
