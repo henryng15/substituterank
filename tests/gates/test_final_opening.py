@@ -234,29 +234,54 @@ def test_kept_lines_give_the_same_reports(ws, tmp_path):
 
 
 def test_opening_across_sessions_equals_one_run(ws, tmp_path):
-    """A GPU session has a time limit: a run over some systems ends `partial` without reports; a run resumed from
-    it evaluates the rest and writes the same reports as one run. A changed file of a finished system refuses."""
+    """A GPU session has a time limit: runs over some systems or protocols end `partial` without reports, and can
+    run side by side; a run resumed from all of them evaluates the rest and writes the same reports as one run.
+    A changed file of a finished system, or two runs that disagree, refuse."""
     cfg, freeze, leakage = _ready(ws, tmp_path)
     exp = tmp_path / "experiments"
-    whole = _open(cfg, freeze, leakage, ws, tmp_path)
-    with pytest.raises(fe.FinalRefused, match="not served"):
-        fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner", systems=["B9"])
-    first = fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner",
-                          runners=stub_runners(ws), systems=SYSTEMS[:2])
-    assert json.loads((first / "run.json").read_text())["outcome"] == "partial"
-    assert json.loads((first / "metrics.json").read_text()) == {"finished": SYSTEMS[:2], "pending": SYSTEMS[2:]}
-    second = fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner",
-                           runners=stub_runners(ws), resume=first)
-    record = json.loads((second / "run.json").read_text())
-    assert record["outcome"] == "success" and record["resumed_systems"] == sorted(SYSTEMS[:2])
-    assert record["evaluated_systems"] == SYSTEMS[2:]
-    def same(run: Path) -> str:  # the run id and ledger times differ between runs, nothing else may
-        return re.sub(r"\d{4}-\d\d-\d\dT[\d:]+\+00:00", "TIME", (run / "metrics.json").read_text().replace(run.name, "RUN"))
-    assert same(second) == same(whole)
-    for sid in SYSTEMS:
-        assert json.loads((second / "per_query" / sid / fe.DONE_FILE).read_text())["resumed"] == (sid in SYSTEMS[:2])
-    victim = next((first / "per_query" / SYSTEMS[0]).glob("*.jsonl"))
-    victim.write_text(victim.read_text() + "\n{}\n")
+
+    def run(**kw) -> Path:
+        return fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner",
+                             runners=stub_runners(ws), **kw)
+
+    def same(r: Path) -> str:  # run id, ledger times and the free-disk probe differ between runs, nothing else may
+        def drop(x):
+            if isinstance(x, dict):
+                return {k: drop(v) for k, v in x.items() if k != "hardware"}
+            return [drop(v) for v in x] if isinstance(x, list) else x
+        text = json.dumps(drop(json.loads((r / "metrics.json").read_text())), sort_keys=True)
+        return re.sub(r"\d{4}-\d\d-\d\dT[\d:]+\+00:00", "TIME", text.replace(r.name, "RUN"))
+
+    whole = run()
+    for kw, match in (({"systems": ["B9"]}, "not served"), ({"protocols": ["P-Z"]}, "not a protocol")):
+        with pytest.raises(fe.FinalRefused, match=match):
+            run(**kw)
+    first, rest = SYSTEMS[:2], SYSTEMS[2:]
+    a = run(systems=first)
+    b = run(systems=rest[:1], protocols=["P-B"])   # side by side: one system's protocols split over two runs
+    c = run(systems=rest[:1], protocols=["P-A", "P-C", "P-D", "P-E"])
+    assert json.loads((a / "run.json").read_text())["outcome"] == "partial"
+    assert json.loads((b / "metrics.json").read_text())["protocols_done"] == {rest[0]: ["P-B"]}
+    merged = run(resume=[a, b, c])
+    record = json.loads((merged / "run.json").read_text())
+    assert record["outcome"] == "success" and record["resumed_systems"] == sorted([*first, rest[0]])
+    assert record["evaluated_systems"] == rest[1:]
+    assert same(merged) == same(whole)
+    assert json.loads((merged / "per_query" / rest[1] / fe.DONE_FILE).read_text())["resumed"] == []
+    assert record["evaluated_in"][rest[0]] == {"P-B": b.name, **{p: c.name for p in ("P-A", "P-C", "P-D", "P-E")}}
+    assert set(record["evaluated_in"][rest[1]].values()) == {merged.name}
+    victim = next((a / "per_query" / first[0]).glob("*.jsonl"))
+    saved = victim.read_text()
+    victim.write_text(saved + "\n{}\n")
     with pytest.raises(fe.FinalRefused, match="changed after its system finished"):
-        fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner",
-                      runners=stub_runners(ws), resume=first)
+        run(resume=[a])
+    victim.write_text(saved)
+    other = run(systems=rest[:1], protocols=["P-B"])
+    line = (other / "per_query" / rest[0] / "P-B-test_official.jsonl")
+    line.write_text(line.read_text().replace('"rank": 1', '"rank": 0', 1))
+    done = other / "per_query" / rest[0] / fe.DONE_FILE
+    mark = json.loads(done.read_text())
+    mark["files"]["P-B"] = hashlib.sha256(line.read_bytes()).hexdigest()
+    done.write_text(json.dumps(mark))
+    with pytest.raises(fe.FinalRefused, match="hold different results"):
+        run(resume=[b, other])

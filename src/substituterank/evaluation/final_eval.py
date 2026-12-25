@@ -317,26 +317,27 @@ def pc_lines(sid: str, runner: Any, data: Any) -> list[dict[str, Any]]:
 
 def evaluate(sid: str, runner: Any, data: dict[str, Any], *, unseen_ids: set[str], items: list[dict[str, Any]],
              eval_cfg: dict[str, Any], top_k: int, sources: dict[str, str],
-             categories: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
-    """CT-12 lines per protocol for one system: P-A, P-B, P-C on test_official, P-E on test_unseen_product, P-D."""
+             categories: dict[str, Any], only: set[str] | None = None) -> dict[str, list[dict[str, Any]]]:
+    """CT-12 lines per protocol for one system: P-A, P-B, P-C on test_official, P-E on test_unseen_product, P-D;
+    `only` limits it to those protocols."""
     official, unseen = data["test_official"], data["test_unseen_product"]
     small = judged_lists(official.judgments, official.query_ids, "small_version")
     large = judged_lists(official.judgments, official.query_ids, "large_version")
     out: dict[str, list[dict[str, Any]]] = {}
-    if "P-A" in runner.protocols:
+    if "P-A" in runner.protocols and (only is None or "P-A" in only):
         lines = run_pa(small, sid, lambda q, c: runner.rank(official.queries[q], c, len(c)))
         out["P-A"] = _scored(lines, small, eval_cfg, sources, categories)
-    if "P-B" in runner.protocols:
+    if "P-B" in runner.protocols and (only is None or "P-B" in only):
         lines, _ = run_pb(official.query_ids, runner.catalog, sid,
                           lambda q, _c: runner.rank(official.queries[q], None, top_k), index_ids=[])
         out["P-B"] = _scored(lines, large, eval_cfg, sources, categories)
-    if "P-E" in runner.protocols:
+    if "P-E" in runner.protocols and (only is None or "P-E" in only):
         lines, judged = run_pe(unseen.judgments, unseen.query_ids, unseen_ids, sid,
                                lambda q, c: runner.rank(unseen.queries[q], c, len(c)))
         out["P-E"] = _scored(lines, judged, eval_cfg, sources, categories)
-    if "P-C" in runner.protocols:
+    if "P-C" in runner.protocols and (only is None or "P-C" in only):
         out["P-C"] = pc_lines(sid, runner, official)
-    if "P-D" in runner.protocols:
+    if "P-D" in runner.protocols and (only is None or "P-D" in only):
         query = {it["item_id"]: it["query"] for it in items}
         out["P-D"] = run_ranking("P-D", sid, {it["item_id"]: [c["product_id"] for c in it["candidates"]]
                                              for it in items},
@@ -360,34 +361,44 @@ def split_of(protocol: str) -> str:
 DONE_FILE = "DONE.json"
 
 
-def resumed(resume: Path, frozen_hash: str) -> dict[str, dict[str, Path]]:
-    """Systems a stopped opening of the same freeze finished: {system_id: {protocol: per-query file}}. A system
-    counts only with its DONE.json (written after all its files), the same frozen hash and matching file hashes."""
-    out: dict[str, dict[str, Path]] = {}
-    for done in sorted(Path(resume).glob(f"per_query/*/{DONE_FILE}")):
-        mark = json.loads(done.read_text())
-        if mark["config_sha256"] != frozen_hash:
-            raise FinalRefused(f"{done}: opened under config hash {mark['config_sha256']}, not the frozen "
-                               f"{frozen_hash}")
-        files = {}
-        for protocol, digest in mark["files"].items():
-            path = done.parent / f"{protocol}-{split_of(protocol)}.jsonl"
-            if sha256_file(path) != digest:
-                raise FinalRefused(f"{path} changed after its system finished")
-            files[protocol] = path
-        out[mark["system_id"]] = files
+def resumed(resumes: list[Path], frozen_hash: str) -> dict[str, dict[str, Any]]:
+    """What stopped openings of the same freeze finished, merged over their run folders:
+    {system_id: {"files": {protocol: per-query file}, "expected": protocols, "complete": bool}}. A file counts
+    only through its system's DONE.json (written after the files), the same frozen hash and a matching hash; two
+    runs that hold one system's protocol with different contents refuse."""
+    out: dict[str, dict[str, Any]] = {}
+    digests: dict[tuple[str, str], str] = {}
+    for resume in resumes:
+        for done in sorted(Path(resume).glob(f"per_query/*/{DONE_FILE}")):
+            mark = json.loads(done.read_text())
+            sid = mark["system_id"]
+            if mark["config_sha256"] != frozen_hash:
+                raise FinalRefused(f"{done}: opened under config hash {mark['config_sha256']}, not the frozen "
+                                   f"{frozen_hash}")
+            entry = out.setdefault(sid, {"files": {}, "expected": mark["expected"], "evaluated_in": {}})
+            for protocol, digest in mark["files"].items():
+                path = done.parent / f"{protocol}-{split_of(protocol)}.jsonl"
+                if sha256_file(path) != digest:
+                    raise FinalRefused(f"{path} changed after its system finished")
+                if digests.setdefault((sid, protocol), digest) != digest:
+                    raise FinalRefused(f"{sid} {protocol}: the resumed runs hold different results")
+                entry["files"].setdefault(protocol, path)
+                entry["evaluated_in"].setdefault(protocol, mark["evaluated_in"][protocol])
+    for entry in out.values():
+        entry["complete"] = set(entry["files"]) >= set(entry["expected"])
     return out
 
 
 def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiments: Path, *,
                frozen_evaluation: bool, approved_by: str | None, runners: dict[str, Any] | None = None,
                argv: list[str] | None = None, device: str | None = None, systems: list[str] | None = None,
-               resume: Path | None = None) -> Path:
+               protocols: list[str] | None = None, resume: list[Path] | None = None) -> Path:
     """The single S6 opening: CT-12 files per system and protocol, CT-13 reports in the run's metrics.json.
 
-    One opening may span sessions (a GPU session has a time limit): `systems` evaluates only those, `resume`
-    reuses the systems a stopped run of the same freeze finished (their files are copied in). A run that leaves
-    a served system pending ends `partial` without reports; the run that completes the set writes them."""
+    One opening may span sessions (a GPU session has a time limit): `systems` and `protocols` limit what this run
+    evaluates, `resume` reuses what stopped runs of the same freeze finished (their files are copied in). A run
+    that leaves a served system pending ends `partial` without reports; the run that completes the set writes
+    them."""
     if not frozen_evaluation or not approved_by:
         raise FinalRefused("the owner opens the frozen tests once: pass --frozen-evaluation and --approved-by "
                            "<owner> (INV-3, INV-24)")
@@ -405,7 +416,10 @@ def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiment
     ids = [s["system_id"] for s in served]
     if systems is not None and (unknown := sorted(set(systems) - set(ids))):
         raise FinalRefused(f"--systems names {', '.join(unknown)}: not served by the freeze record")
-    done = resumed(resume, frozen_hash) if resume is not None else {}
+    if protocols is not None and (bad := sorted(set(protocols) - {"P-A", "P-B", "P-C", "P-D", "P-E"})):
+        raise FinalRefused(f"--protocols names {', '.join(bad)}: not a protocol of the opening")
+    prior = resumed(list(resume), frozen_hash) if resume else {}
+    done = {sid for sid, entry in prior.items() if entry["complete"]}
     todo = [s for s in served if s["system_id"] not in done and (systems is None or s["system_id"] in systems)]
     given = runners or {}
     for s in served:  # every system left must load before any test read; each is released at once (one fits in RAM)
@@ -426,19 +440,26 @@ def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiment
     sources, categories = breakdown_inputs(cfg, data["test_official"])
     files: dict[str, dict[str, dict[str, Any]]] = {}
     pd_metrics = {}
-    finished = []
+    finished, evaluated_in = [], {}
     for s in served:  # one system in memory at a time
         sid = s["system_id"]
-        if sid in done:  # finished by the resumed run: copy its files in, read back what the reports need
-            out = {protocol: read_per_query(path) for protocol, path in done[sid].items()}
-        elif s in todo:
+        before = prior.get(sid, {"files": {}, "expected": None, "evaluated_in": {}})
+        if s in todo:
             runner = given.get(sid) or make_runner(s, device)
+            expected = list(runner.protocols)
+            want = {p for p in expected if p not in before["files"] and (protocols is None or p in protocols)}
             out = evaluate(sid, runner, data, unseen_ids=unseen_ids, items=items, eval_cfg=eval_cfg,
-                           top_k=int(cfg["top_k"]), sources=sources, categories=categories)
+                           top_k=int(cfg["top_k"]), sources=sources, categories=categories, only=want)
             del runner  # before the next system loads
             gc.collect()
+        elif before["files"]:  # finished, or partly done and not evaluated here: carried into this run
+            expected, out = before["expected"], {}
         else:
             continue
+        where = {**before["evaluated_in"], **{p: {"run_id": ctx.record["run_id"], "device": device,
+                                                  "hardware": hardware} for p in out}}
+        # resumed files are copied in and read back for what the reports need
+        out.update({protocol: read_per_query(path) for protocol, path in before["files"].items()})
         digests = {}
         for protocol, lines in out.items():
             path = write_per_query(ctx.run_dir / "per_query" / sid / f"{protocol}-{split_of(protocol)}.jsonl", lines)
@@ -450,17 +471,21 @@ def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiment
         del out
         gc.collect()
         (ctx.run_dir / "per_query" / sid / DONE_FILE).write_text(json.dumps(
-            {"system_id": sid, "config_sha256": frozen_hash, "files": digests, "resumed": sid in done},
-            indent=2, sort_keys=True) + "\n")
-        finished.append(sid)
+            {"system_id": sid, "config_sha256": frozen_hash, "files": digests, "expected": expected,
+             "resumed": sorted(before["files"]), "evaluated_in": where}, indent=2, sort_keys=True) + "\n")
+        evaluated_in[sid] = {p: w["run_id"] for p, w in where.items()}
+        if set(digests) >= set(expected):
+            finished.append(sid)
     pending = [sid for sid in ids if sid not in finished]
     common = dict(frozen_evaluation=True, freeze_record=str(freeze_path), approved_by=approved_by, device=device,
-                  split_manifest_sha256=record["split_manifest_sha256"], resumed_from=str(resume) if resume else None,
-                  resumed_systems=sorted(done), evaluated_systems=[s["system_id"] for s in todo])
+                  split_manifest_sha256=record["split_manifest_sha256"], resumed_from=[str(p) for p in resume or []],
+                  resumed_systems=sorted(done), protocols=protocols, evaluated_in=evaluated_in, evaluated_systems=[s["system_id"] for s in todo])
     if pending:
         ctx.record.update(**common, splits_read=[*TEST_SPLITS, "challenge"], selected_checkpoint=None,
                           selection_reason="none: test numbers choose nothing (INV-2)")
-        return ctx.finish(outcome="partial", metrics={"finished": finished, "pending": pending})
+        return ctx.finish(outcome="partial", metrics={"finished": finished, "pending": pending, "protocols_done": {
+            sid: sorted(json.loads((ctx.run_dir / "per_query" / sid / DONE_FILE).read_text())["files"])
+            for sid in ids if (ctx.run_dir / "per_query" / sid / DONE_FILE).is_file()}})
     context = {"run_id": ctx.record["run_id"], "split_manifest_sha256": record["split_manifest_sha256"],
                "seeds": [int(cfg["seed"])], "hardware": hardware, "systems": {s["system_id"]: s for s in served},
                "command_and_config": {"command": ctx.record["command"], "config_sha256": frozen_hash},
@@ -488,7 +513,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--opening", type=Path, default=None, help="tables: the opening's run folder")
     parser.add_argument("--device", default=None, help="open: model device override (cpu | cuda | auto)")
     parser.add_argument("--systems", default=None, help="open: comma-separated systems to evaluate in this run")
-    parser.add_argument("--resume", type=Path, default=None, help="open: a stopped opening run folder to reuse")
+    parser.add_argument("--protocols", default=None, help="open: comma-separated protocols to evaluate in this run")
+    parser.add_argument("--resume", type=Path, nargs="+", default=None, help="open: stopped opening run folders")
     args = parser.parse_args(argv)
     try:
         if args.command == "leakage":
@@ -504,6 +530,7 @@ def main(argv: list[str] | None = None) -> int:
             path = open_tests(args.config, args.freeze, args.leakage, args.experiments,
                               frozen_evaluation=args.frozen_evaluation, approved_by=args.approved_by, argv=argv,
                               device=args.device, resume=args.resume,
+                              protocols=args.protocols.split(",") if args.protocols else None,
                               systems=args.systems.split(",") if args.systems else None)
         else:
             if args.opening is None:
