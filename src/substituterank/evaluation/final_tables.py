@@ -171,6 +171,7 @@ class Tables:
         self.cfg, self.opening = cfg, Path(opening)
         self.b = Build(Path("."), {"experiments": str(experiments)}, out_dir)
         self.b.out_dir = Path(out_dir)
+        self._anchors: set[str] = set()
         self.run_id = self.opening.name
         rec = self.b.record(self.run_id)
         if not rec.get("frozen_evaluation"):
@@ -180,7 +181,11 @@ class Tables:
 
     def cite(self, value: float, rep: dict[str, Any], anchor: str, column: str, raw: list[Any],
              run_id: str | None = None) -> str:
-        return self.b.cite(value, run_id or self.run_id, raw, anchor=anchor, column=column, rep=rep)
+        text = self.b.cite(value, run_id or self.run_id, raw, anchor=anchor, column=column, rep=rep)
+        if anchor not in self._anchors:
+            self._anchors.add(anchor)
+            text = f'<a id="{anchor}"></a>{text}'
+        return text
 
     def lines(self, protocol: str, sid: str) -> list[dict[str, Any]]:
         rep = self.reports[f"P-A/{BA0}" if sid == BA0 else protocol]
@@ -377,11 +382,31 @@ class Tables:
         rows = []
         for n in self.b.numbers:
             rec = self.b.record(n["run_id"])
+            def portable(path: str) -> str:
+                p = Path(path)
+                if p.is_absolute():
+                    try:
+                        return str(p.relative_to(Path.cwd()))
+                    except ValueError:
+                        pass
+                return str(p)
+
+            raw_paths = [portable(p) for p in n["raw"]]
+            evaluated_in = []
+            for raw_path in raw_paths:
+                p = Path(raw_path)
+                done = p.parent / "DONE.json"
+                if done.is_file():
+                    source = json.loads(done.read_text()).get("evaluated_in", {}).get(n["protocol"])
+                    if source:
+                        evaluated_in.append({"raw_log_path": raw_path, **source})
             rows.append({"number": n["id"], "value": n["value"], "protocol": n["protocol"], "split": n["split"],
                          "run_id": n["run_id"], "command": rec["command"],
                          "config": f"{rec.get('config_file')} ({rec['config_sha256']})", "seed": rec["seed"],
                          "dataset_revision": revision, "split_manifest_sha256": rec.get("split_manifest_sha256"),
-                         "hardware": rec.get("hardware"), "raw_log_path": n["raw"][0], "date": rec.get("ended_at"),
+                         "hardware": rec.get("hardware"), "hardware_role": "report run; see evaluated_in for source runs",
+                         "evaluated_in": evaluated_in, "raw_log_path": raw_paths[0], "raw_log_paths": raw_paths,
+                         "date": rec.get("ended_at"),
                          "report_row": f"final-tables.md#{n['anchor']}", "current_label": rec["evidence_label"],
                          "status": "proposed: awaiting owner approval"})
         return {"rows": rows}

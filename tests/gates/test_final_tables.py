@@ -162,11 +162,16 @@ def test_final_evidence_proposed(tw, built):
     run, data = built
     before = {p: json.loads(p.read_text())["evidence_label"] for p in tw["experiments"].glob("*/run.json")}
     rows = json.loads((run / "evidence_proposal.json").read_text())["rows"]
+    markdown = (run / "final-tables.md").read_text()
     assert len(rows) == data["linked"]
     for r in rows:
         for field in ("number", "value", "protocol", "split", "run_id", "command", "config", "seed",
                       "split_manifest_sha256", "hardware", "raw_log_path", "date", "report_row", "current_label"):
             assert field in r, field
         assert r["status"] == "proposed: awaiting owner approval" and r["report_row"].startswith("final-tables.md#")
+        assert f'<a id="{r["report_row"].split("#", 1)[1]}"></a>' in markdown
+        assert r["raw_log_paths"] and r["raw_log_paths"][0] == r["raw_log_path"]
+        if "/delta" in r["number"]:
+            assert len(r["raw_log_paths"]) >= 2
     after = {p: json.loads(p.read_text())["evidence_label"] for p in before}
     assert after == before   # no evidence label moves (INV-24)

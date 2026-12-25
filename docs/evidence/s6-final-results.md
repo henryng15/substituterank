@@ -7,8 +7,14 @@ The frozen test splits were opened once, on 2026-12-25 UTC. This was done under 
 
 Test numbers choose nothing (INV-2). Every number below comes from a run record. The full tables, with a link to the
 run record and raw file for each of their 130 numbers, are in
-[`experiments/20261225-191947-eval-final-tables-s13/final-tables.md`](../../experiments/20261225-191947-eval-final-tables-s13/final-tables.md).
+[`experiments/20261225-215303-eval-final-tables-s13/final-tables.md`](../../experiments/20261225-215303-eval-final-tables-s13/final-tables.md)
+(D-045; [provenance](../../experiments/20261225-215303-eval-final-tables-s13/PROVENANCE.md)).
 Label: **MEASURED** (synthetic benchmark on a public dataset; personal lab; not production).
+
+The generated evidence proposal remains pending owner approval. Its `hardware` and `command` fields describe the
+report run; `evaluated_in` identifies the source session, device, and hardware for each available opening input.
+Comparisons retain all of their raw input paths. Four validation RRF-k entries have no hardware in their source run
+record, so their hardware remains unknown. This does not establish `VERIFIED` for any claim.
 
 ## How it ran
 
@@ -25,7 +31,8 @@ loaded no model.
 | c2 | `20261225-075944-eval-final-opening-s13` | ExpB, B3 · all | Kaggle CPU (4 vCPU) | 07:59–12:03 (4 h 03 m) |
 | g3 | `20261225-153401-eval-final-opening-s13` | B4 · P-A, P-C, P-D, P-E | Tesla T4, `--device cuda` | 15:34–19:04 (3 h 30 m) |
 | merge | `20261225-191229-eval-final-opening-s13` | all 8 resumed, 0 evaluated | local Core Ultra 7 255H | 19:12–19:19 (6 m 51 s, peak RSS 3.6 GB) |
-| tables | `20261225-191947-eval-final-tables-s13` | `final_eval tables` | local | 19:19 |
+| tables | `20261225-191947-eval-final-tables-s13` | `final_eval tables`, kept, superseded by D-045 | local | 19:19 |
+| tables | `20261225-215303-eval-final-tables-s13` | `final_eval tables`, same values, fuller evidence rows | local | 21:53 |
 
 Totals:
 
@@ -58,8 +65,8 @@ The confidence intervals are paired bootstrap 95% intervals against the row name
 | B1 BGE-small pretrained | 0.7329 | 0.3302 | 0.7562 | 0.5035 |
 | B2 BGE-small fine-tuned | 0.7358 | 0.3499 | 0.7675 | 0.5380 |
 | ExpB (hard negatives, round 1) | 0.7445 | 0.3520 | 0.7720 | 0.5356 |
-| B3 (constraint-aware negatives, round 3, + RRF) | 0.7445 | 0.3677 | 0.7738 | 0.5531 |
-| B4 multi-task DeBERTa teacher | **0.8137** | **0.4267** | **0.8310** | 0.5650 |
+| B3 (experiment C round 3 hard negatives, dense only; D-026: the constraint filter touches ~0.65% of mined negatives) | 0.7445 | 0.3677 | 0.7738 | 0.5531 |
+| B4 multi-task DeBERTa teacher (reranks the B0 + B3 RRF pool, rerank_k 50) | **0.8137** | **0.4267** | **0.8310** | 0.5650 |
 | B7 MiniLM student | 0.7675 | 0.4048 | 0.7820 | 0.5650 |
 | B8 cascade, `student_only` (D-037) | 0.7681 | 0.4049 | 0.7832 | 0.5650 |
 
