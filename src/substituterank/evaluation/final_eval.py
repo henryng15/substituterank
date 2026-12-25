@@ -39,7 +39,7 @@ from substituterank.evaluation.b6_report import pd_system
 from substituterank.evaluation.eval_data import data_dirs, load_eval_data
 from substituterank.evaluation.guard import EVALUATOR, FrozenSplitError, check_access
 from substituterank.evaluation.protocols import (judged_lists, load_challenge_gold, run_pa, run_pb, run_pd, run_pe,
-                                                 run_ranking, write_per_query)
+                                                 read_per_query, run_ranking, write_per_query)
 from substituterank.evaluation.ranking import evaluate_ranking
 from substituterank.inference.pipeline import CASCADE, RERANK_STAGE, SearchPipeline, SearchRequest
 from substituterank.ranking.router import softmax
@@ -285,10 +285,11 @@ class BA0Runner:
         return sorted(items, key=lambda it: (-it["score"], it["product_id"]))[:top_k]
 
 
-def make_runner(entry: dict[str, Any]) -> Any:
+def make_runner(entry: dict[str, Any], device: str | None = None) -> Any:
+    """`device` overrides the frozen config's model device: a hardware choice, so the config hashes still hold."""
     if entry["request"] == BA0:
-        return BA0Runner(Path(entry["config_file"]))
-    return PipelineRunner(SearchPipeline.from_config(entry["config_file"]), entry["request"])
+        return BA0Runner(Path(entry["config_file"]), device)
+    return PipelineRunner(SearchPipeline.from_config(entry["config_file"], device=device), entry["request"])
 
 
 # --- the single opening (E02-REQ-106, REQ-107) --------------------------------------------------------------
@@ -356,10 +357,37 @@ def split_of(protocol: str) -> str:
     return {"P-E": "test_unseen_product", "P-D": "challenge"}.get(protocol, "test_official")
 
 
+DONE_FILE = "DONE.json"
+
+
+def resumed(resume: Path, frozen_hash: str) -> dict[str, dict[str, Path]]:
+    """Systems a stopped opening of the same freeze finished: {system_id: {protocol: per-query file}}. A system
+    counts only with its DONE.json (written after all its files), the same frozen hash and matching file hashes."""
+    out: dict[str, dict[str, Path]] = {}
+    for done in sorted(Path(resume).glob(f"per_query/*/{DONE_FILE}")):
+        mark = json.loads(done.read_text())
+        if mark["config_sha256"] != frozen_hash:
+            raise FinalRefused(f"{done}: opened under config hash {mark['config_sha256']}, not the frozen "
+                               f"{frozen_hash}")
+        files = {}
+        for protocol, digest in mark["files"].items():
+            path = done.parent / f"{protocol}-{split_of(protocol)}.jsonl"
+            if sha256_file(path) != digest:
+                raise FinalRefused(f"{path} changed after its system finished")
+            files[protocol] = path
+        out[mark["system_id"]] = files
+    return out
+
+
 def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiments: Path, *,
                frozen_evaluation: bool, approved_by: str | None, runners: dict[str, Any] | None = None,
-               argv: list[str] | None = None) -> Path:
-    """The single S6 opening: CT-12 files per system and protocol, CT-13 reports in the run's metrics.json."""
+               argv: list[str] | None = None, device: str | None = None, systems: list[str] | None = None,
+               resume: Path | None = None) -> Path:
+    """The single S6 opening: CT-12 files per system and protocol, CT-13 reports in the run's metrics.json.
+
+    One opening may span sessions (a GPU session has a time limit): `systems` evaluates only those, `resume`
+    reuses the systems a stopped run of the same freeze finished (their files are copied in). A run that leaves
+    a served system pending ends `partial` without reports; the run that completes the set writes them."""
     if not frozen_evaluation or not approved_by:
         raise FinalRefused("the owner opens the frozen tests once: pass --frozen-evaluation and --approved-by "
                            "<owner> (INV-3, INV-24)")
@@ -374,10 +402,15 @@ def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiment
                            command=_command(argv))
     assert ctx.record["config_sha256"] == frozen_hash  # the run's config is the freeze record (AD-7)
     served = [s for s in record["systems"] if s.get("evidence_label") != "DEFERRED"]
+    ids = [s["system_id"] for s in served]
+    if systems is not None and (unknown := sorted(set(systems) - set(ids))):
+        raise FinalRefused(f"--systems names {', '.join(unknown)}: not served by the freeze record")
+    done = resumed(resume, frozen_hash) if resume is not None else {}
+    todo = [s for s in served if s["system_id"] not in done and (systems is None or s["system_id"] in systems)]
     given = runners or {}
-    for s in served:  # every system must load before any test read; each is released at once (one fits in RAM)
-        if s["system_id"] not in given:
-            make_runner(s)  # discarded: nothing keeps it, and the collection frees its indexes and models
+    for s in served:  # every system left must load before any test read; each is released at once (one fits in RAM)
+        if s["system_id"] not in given and s["system_id"] not in done:
+            make_runner(s, device)  # discarded: nothing keeps it, and the collection frees its indexes and models
             gc.collect()
     access = {"frozen_evaluation": True, "config_hash": frozen_hash, "run_id": ctx.record["run_id"],
               "freeze_record": Path(freeze_path), "run_record": ctx.record}
@@ -393,29 +426,48 @@ def open_tests(cfg_path: Path, freeze_path: Path, leakage_path: Path, experiment
     sources, categories = breakdown_inputs(cfg, data["test_official"])
     files: dict[str, dict[str, dict[str, Any]]] = {}
     pd_metrics = {}
+    finished = []
     for s in served:  # one system in memory at a time
         sid = s["system_id"]
-        runner = given.get(sid) or make_runner(s)
-        out = evaluate(sid, runner, data, unseen_ids=unseen_ids, items=items, eval_cfg=eval_cfg,
-                       top_k=int(cfg["top_k"]), sources=sources, categories=categories)
-        del runner  # before the next system loads
-        gc.collect()
+        if sid in done:  # finished by the resumed run: copy its files in, read back what the reports need
+            out = {protocol: read_per_query(path) for protocol, path in done[sid].items()}
+        elif s in todo:
+            runner = given.get(sid) or make_runner(s, device)
+            out = evaluate(sid, runner, data, unseen_ids=unseen_ids, items=items, eval_cfg=eval_cfg,
+                           top_k=int(cfg["top_k"]), sources=sources, categories=categories)
+            del runner  # before the next system loads
+            gc.collect()
+        else:
+            continue
+        digests = {}
         for protocol, lines in out.items():
-            path = ctx.run_dir / "per_query" / sid / f"{protocol}-{split_of(protocol)}.jsonl"
-            files.setdefault(protocol, {})[sid] = {"path": str(write_per_query(path, lines)),
-                                                   "lines": kept(protocol, lines)}
+            path = write_per_query(ctx.run_dir / "per_query" / sid / f"{protocol}-{split_of(protocol)}.jsonl", lines)
+            digests[protocol] = sha256_file(path)
+            files.setdefault(protocol, {})[sid] = {"path": str(path), "lines": kept(protocol, lines)}
         if "P-D" in out:
             pd_metrics[sid] = run_pd(Path(record["challenge_freeze"]), pd_system(items, out["P-D"]),
                                      int(eval_cfg["suitable_k"]))[0]
+        del out
+        gc.collect()
+        (ctx.run_dir / "per_query" / sid / DONE_FILE).write_text(json.dumps(
+            {"system_id": sid, "config_sha256": frozen_hash, "files": digests, "resumed": sid in done},
+            indent=2, sort_keys=True) + "\n")
+        finished.append(sid)
+    pending = [sid for sid in ids if sid not in finished]
+    common = dict(frozen_evaluation=True, freeze_record=str(freeze_path), approved_by=approved_by, device=device,
+                  split_manifest_sha256=record["split_manifest_sha256"], resumed_from=str(resume) if resume else None,
+                  resumed_systems=sorted(done), evaluated_systems=[s["system_id"] for s in todo])
+    if pending:
+        ctx.record.update(**common, splits_read=[*TEST_SPLITS, "challenge"], selected_checkpoint=None,
+                          selection_reason="none: test numbers choose nothing (INV-2)")
+        return ctx.finish(outcome="partial", metrics={"finished": finished, "pending": pending})
     context = {"run_id": ctx.record["run_id"], "split_manifest_sha256": record["split_manifest_sha256"],
                "seeds": [int(cfg["seed"])], "hardware": hardware, "systems": {s["system_id"]: s for s in served},
                "command_and_config": {"command": ctx.record["command"], "config_sha256": frozen_hash},
                "n_queries": {s: len(d.query_ids) for s, d in data.items()}, "pd_header": pd_header,
                "pd_n_items": len(items)}
     reports = ft.system_reports(files, pd_metrics, context, eval_cfg)
-    ctx.record.update(frozen_evaluation=True, freeze_record=str(freeze_path), approved_by=approved_by,
-                      split_manifest_sha256=record["split_manifest_sha256"],
-                      splits_read=[*TEST_SPLITS, "challenge"], per_query_outputs=str(ctx.run_dir / "per_query"),
+    ctx.record.update(**common, splits_read=[*TEST_SPLITS, "challenge"], per_query_outputs=str(ctx.run_dir / "per_query"),
                       challenge_freeze_sha256=pd_header["challenge_freeze_sha256"],
                       model_artifact_ids=sorted({i for s in served for i in s["model_artifact_ids"]}),
                       index_ids=sorted({i for s in served for i in s["index_ids"]}), selected_checkpoint=None,
@@ -434,6 +486,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--leakage", type=Path, default=None, help="open: the metrics.json written by `leakage`")
     parser.add_argument("--frozen-evaluation", action="store_true", help="open: the frozen-evaluation flag (AD-7)")
     parser.add_argument("--opening", type=Path, default=None, help="tables: the opening's run folder")
+    parser.add_argument("--device", default=None, help="open: model device override (cpu | cuda | auto)")
+    parser.add_argument("--systems", default=None, help="open: comma-separated systems to evaluate in this run")
+    parser.add_argument("--resume", type=Path, default=None, help="open: a stopped opening run folder to reuse")
     args = parser.parse_args(argv)
     try:
         if args.command == "leakage":
@@ -447,7 +502,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.freeze is None or args.leakage is None:
                 parser.error("open needs --freeze and --leakage")
             path = open_tests(args.config, args.freeze, args.leakage, args.experiments,
-                              frozen_evaluation=args.frozen_evaluation, approved_by=args.approved_by, argv=argv)
+                              frozen_evaluation=args.frozen_evaluation, approved_by=args.approved_by, argv=argv,
+                              device=args.device, resume=args.resume,
+                              systems=args.systems.split(",") if args.systems else None)
         else:
             if args.opening is None:
                 parser.error("tables needs --opening")

@@ -155,8 +155,9 @@ class SearchPipeline:
                                       "teacher_refused": self.refused.get("rerank_teacher")}
 
     @classmethod
-    def from_config(cls, config_path: str | Path) -> SearchPipeline:
-        """Load CT-09 / CT-10 manifests, run the AD-9 check, record health (CT-14)."""
+    def from_config(cls, config_path: str | Path, device: str | None = None) -> SearchPipeline:
+        """Load CT-09 / CT-10 manifests, run the AD-9 check, record health (CT-14). `device` overrides the
+        rerankers' `rerank.device` (a hardware choice, so the config and its hash stay as frozen)."""
         cfg = load_config(config_path)
         data_cfg = load_config(cfg["data_config"])
         processed = Path(data_cfg.get("processed_dir", "data/processed"))
@@ -212,7 +213,7 @@ class SearchPipeline:
                 else:
                     scorer = TeacherScorer.load(Path(rr[key]), catalog_version=catalog["serialization_version"],
                                                 processed=processed, batch_size=int(rr["batch_size"]),
-                                                device=resolve_device(rr["device"]), role=role)
+                                                device=resolve_device(device or rr["device"]), role=role)
                 manifests.append(_entry("model", scorer.artifact_id, scorer.manifest))
                 scorers[stage] = scorer
             except TeacherRefused as exc:

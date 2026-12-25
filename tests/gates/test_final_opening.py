@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -192,10 +193,10 @@ def test_opening_holds_one_system_at_a_time(ws, tmp_path, monkeypatch):
     events, alive = [], weakref.WeakSet()
     real_make, real_load = fe.make_runner, fe.load_eval_data
 
-    def make(entry):
+    def make(entry, device=None):
         gc.collect()
         events.append(("load", entry["system_id"], len(alive)))
-        runner = real_make(entry)
+        runner = real_make(entry, device)
         alive.add(runner)
         return runner
 
@@ -230,3 +231,32 @@ def test_kept_lines_give_the_same_reports(ws, tmp_path):
             names = {n for ln in full for n in ln.get("metrics", {})}
             assert {n: ft._mean(small, n) for n in names} == {n: ft._mean(full, n) for n in names}
             assert [ln["query_id"] for ln in small] == [ln["query_id"] for ln in full]
+
+
+def test_opening_across_sessions_equals_one_run(ws, tmp_path):
+    """A GPU session has a time limit: a run over some systems ends `partial` without reports; a run resumed from
+    it evaluates the rest and writes the same reports as one run. A changed file of a finished system refuses."""
+    cfg, freeze, leakage = _ready(ws, tmp_path)
+    exp = tmp_path / "experiments"
+    whole = _open(cfg, freeze, leakage, ws, tmp_path)
+    with pytest.raises(fe.FinalRefused, match="not served"):
+        fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner", systems=["B9"])
+    first = fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner",
+                          runners=stub_runners(ws), systems=SYSTEMS[:2])
+    assert json.loads((first / "run.json").read_text())["outcome"] == "partial"
+    assert json.loads((first / "metrics.json").read_text()) == {"finished": SYSTEMS[:2], "pending": SYSTEMS[2:]}
+    second = fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner",
+                           runners=stub_runners(ws), resume=first)
+    record = json.loads((second / "run.json").read_text())
+    assert record["outcome"] == "success" and record["resumed_systems"] == sorted(SYSTEMS[:2])
+    assert record["evaluated_systems"] == SYSTEMS[2:]
+    def same(run: Path) -> str:  # the run id and ledger times differ between runs, nothing else may
+        return re.sub(r"\d{4}-\d\d-\d\dT[\d:]+\+00:00", "TIME", (run / "metrics.json").read_text().replace(run.name, "RUN"))
+    assert same(second) == same(whole)
+    for sid in SYSTEMS:
+        assert json.loads((second / "per_query" / sid / fe.DONE_FILE).read_text())["resumed"] == (sid in SYSTEMS[:2])
+    victim = next((first / "per_query" / SYSTEMS[0]).glob("*.jsonl"))
+    victim.write_text(victim.read_text() + "\n{}\n")
+    with pytest.raises(fe.FinalRefused, match="changed after its system finished"):
+        fe.open_tests(cfg, freeze, leakage, exp, frozen_evaluation=True, approved_by="owner",
+                      runners=stub_runners(ws), resume=first)
