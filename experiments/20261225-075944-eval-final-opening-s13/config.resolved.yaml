@@ -1,0 +1,226 @@
+challenge_freeze: data/challenge_sets/v1/FREEZE.json
+challenge_freeze_sha256: 9c443eac8bef1be7f6bddf926c02880e8c96629c8b8fc16288014259ddae934f
+final_config: configs/final.yaml
+frozen_at: '2026-12-25T06:27:12+00:00'
+frozen_by: owner
+schema_version: 1
+split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+systems:
+- artifacts:
+  - id: b0-bm25
+    kind: index
+    manifest: indexes/b0-bm25/MANIFEST.json
+    manifest_sha256: 7787b2c2e71d3f1ab3a75eba4466c7eb9728b83cc3d950bb744797bf227b270f
+  config_file: configs/retrieval.yaml
+  config_sha256: b5a4649537cfb72ad749198a714374dc8e5a6e22e6d559c21c270069144f45f9
+  data_files: []
+  index_ids:
+  - b0-bm25
+  model_artifact_ids: []
+  request: B0
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+  system_id: B0
+- artifacts:
+  - id: b1-bge-small-flatip
+    kind: index
+    manifest: indexes/b1-bge-small-flatip/MANIFEST.json
+    manifest_sha256: d510d63e4e679b7eaaf4e98e6676b5d751df362a635efe88602d07444961dbce
+  - id: bi_encoder-bge-small-en-v1.5-pretrained
+    kind: model
+    manifest: models/bi_encoder-bge-small-en-v1.5-pretrained/MANIFEST.json
+    manifest_sha256: 65f81af59073bd7b707ec7c5db594c58a352a3eb97897b3a6b1c50202b67c059
+  config_file: configs/retrieval.yaml
+  config_sha256: b5a4649537cfb72ad749198a714374dc8e5a6e22e6d559c21c270069144f45f9
+  data_files: []
+  index_ids:
+  - b1-bge-small-flatip
+  model_artifact_ids:
+  - bi_encoder-bge-small-en-v1.5-pretrained
+  request: B1
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+  system_id: B1
+- artifacts:
+  - id: b2-bge-small-ft-flatip
+    kind: index
+    manifest: indexes/b2-bge-small-ft-flatip/MANIFEST.json
+    manifest_sha256: 3dcc5f18be8157696f5eafe8ea0aed83f3968b3f8a92dfe950aaac9bbf73c057
+  - id: bi_encoder-b2-bge-small-ft
+    kind: model
+    manifest: models/bi_encoder-b2-bge-small-ft/MANIFEST.json
+    manifest_sha256: 12a85701fb389d37b03c82b79230c87dc0c3bfbc1532a521919f02a5a8e2679d
+  config_file: configs/b2.yaml
+  config_sha256: e03fafe67056c89bed824d8aa428d0a3e03ed85b132438a6483b6bd3ee88a284
+  data_files: []
+  index_ids:
+  - b2-bge-small-ft-flatip
+  model_artifact_ids:
+  - bi_encoder-b2-bge-small-ft
+  request: B1
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+  system_id: B2
+- artifacts:
+  - id: b2-expb-bge-small-ft-flatip
+    kind: index
+    manifest: indexes/b2-expb-bge-small-ft-flatip/MANIFEST.json
+    manifest_sha256: ca2eaf43a0eed68a0a32735b13d8be7842958b800a4dfa53f8dcf8974e6a7bce
+  - id: bi_encoder-b2-expb-bge-small-ft
+    kind: model
+    manifest: models/bi_encoder-b2-expb-bge-small-ft/MANIFEST.json
+    manifest_sha256: 5ae286726ec314d000e58f5e6c57c5eb77460f68f9c5b98d7b12229fdfad3138
+  config_file: configs/expb.yaml
+  config_sha256: e277f9c67bd1df306c2512b672f208495d7d393d874f2a667dd5cb8c3d590308
+  data_files: []
+  index_ids:
+  - b2-expb-bge-small-ft-flatip
+  model_artifact_ids:
+  - bi_encoder-b2-expb-bge-small-ft
+  request: B1
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+  system_id: ExpB
+- artifacts:
+  - id: b3-expc-r3-bge-small-ft-flatip
+    kind: index
+    manifest: indexes/b3-expc-r3-bge-small-ft-flatip/MANIFEST.json
+    manifest_sha256: 1e70029c356bcb3c6d024a8e9135fc864af4593e9d8c31d7ac88f67652166cf1
+  - id: bi_encoder-b3-expc-r3-bge-small-ft
+    kind: model
+    manifest: models/bi_encoder-b3-expc-r3-bge-small-ft/MANIFEST.json
+    manifest_sha256: eb8234527f3eb11b37ea0c3c7b395834ed032a05d690350b4c9c386abb41f0b9
+  config_file: configs/retrieval_b3.yaml
+  config_sha256: c41dbd6ab3839ee287efde852a77ce04c549447b8adb7d6fb9418d67ab3d6440
+  data_files: []
+  index_ids:
+  - b3-expc-r3-bge-small-ft-flatip
+  model_artifact_ids:
+  - bi_encoder-b3-expc-r3-bge-small-ft
+  request: B1
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+  system_id: B3
+- artifacts:
+  - id: b0-bm25
+    kind: index
+    manifest: indexes/b0-bm25/MANIFEST.json
+    manifest_sha256: 7787b2c2e71d3f1ab3a75eba4466c7eb9728b83cc3d950bb744797bf227b270f
+  - id: b3-expc-r3-bge-small-ft-flatip
+    kind: index
+    manifest: indexes/b3-expc-r3-bge-small-ft-flatip/MANIFEST.json
+    manifest_sha256: 1e70029c356bcb3c6d024a8e9135fc864af4593e9d8c31d7ac88f67652166cf1
+  - id: bi_encoder-b3-expc-r3-bge-small-ft
+    kind: model
+    manifest: models/bi_encoder-b3-expc-r3-bge-small-ft/MANIFEST.json
+    manifest_sha256: eb8234527f3eb11b37ea0c3c7b395834ed032a05d690350b4c9c386abb41f0b9
+  - id: teacher-b4-deberta-v3-base-full
+    kind: model
+    manifest: models/teacher-b4-deberta-v3-base-full/MANIFEST.json
+    manifest_sha256: e47a1ba1f19e57f7f990100e06dcfb07efab415726435573ebb3b363d7a77fe9
+  config_file: configs/final/b4.yaml
+  config_sha256: de240376401e59ba05988a7e9416d83e329c11130976fd64253da4ed164002c7
+  data_files: []
+  index_ids:
+  - b0-bm25
+  - b3-expc-r3-bge-small-ft-flatip
+  model_artifact_ids:
+  - bi_encoder-b3-expc-r3-bge-small-ft
+  - teacher-b4-deberta-v3-base-full
+  request: B4
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+  system_id: B4
+- deferred:
+    approved_by: owner, 2026-12-24 chat
+    date: '2026-12-24'
+    decision: D-038
+    reason: 'B5 (teacher B5) is not trained: it needs a paid GPU pod, which the owner
+      has not approved. Deferred by the owner on 2026-12-24 (D-038).'
+  evidence_label: DEFERRED
+  system_id: B5
+- deferred:
+    approved_by: owner, 2026-12-24 chat
+    date: '2026-12-24'
+    decision: D-038
+    reason: 'B6-rules (frozen B4 + rules-v0 constraints) is not frozen yet: its pipeline
+      configs/final/b6_rules.yaml loads and serves (2026-12-24 smoke on validation
+      queries: 14.2 GB RSS, every result with constraint states), but the violation
+      policy (O-07) is open (the challenge set was frozen on 2026-12-25, D-041). Deferred
+      by the owner on 2026-12-24 (D-038).'
+  evidence_label: DEFERRED
+  system_id: B6-rules
+- deferred:
+    approved_by: owner, 2026-12-24 chat
+    date: '2026-12-24'
+    decision: D-038
+    reason: 'B6 (B5 + learned constraints) is not trained: it needs B5 and the E05
+      constraint training. Deferred by the owner on 2026-12-24 (D-038).'
+  evidence_label: DEFERRED
+  system_id: B6
+- artifacts:
+  - id: b0-bm25
+    kind: index
+    manifest: indexes/b0-bm25/MANIFEST.json
+    manifest_sha256: 7787b2c2e71d3f1ab3a75eba4466c7eb9728b83cc3d950bb744797bf227b270f
+  - id: b3-expc-r3-bge-small-ft-flatip
+    kind: index
+    manifest: indexes/b3-expc-r3-bge-small-ft-flatip/MANIFEST.json
+    manifest_sha256: 1e70029c356bcb3c6d024a8e9135fc864af4593e9d8c31d7ac88f67652166cf1
+  - id: bi_encoder-b3-expc-r3-bge-small-ft
+    kind: model
+    manifest: models/bi_encoder-b3-expc-r3-bge-small-ft/MANIFEST.json
+    manifest_sha256: eb8234527f3eb11b37ea0c3c7b395834ed032a05d690350b4c9c386abb41f0b9
+  - id: student_ce-b7-minilm-l12-esci
+    kind: model
+    manifest: models/student_ce-b7-minilm-l12-esci/MANIFEST.json
+    manifest_sha256: b07fbd34442e99f82ae1e5b4ac35cdf2993e924764da9ac14e9d02fabd9db604
+  config_file: configs/final/b7.yaml
+  config_sha256: 9ba6b19a1b3087ed7352393e1f6c48167cf825266307ae0b8d2990bba74fae0a
+  data_files: []
+  index_ids:
+  - b0-bm25
+  - b3-expc-r3-bge-small-ft-flatip
+  model_artifact_ids:
+  - bi_encoder-b3-expc-r3-bge-small-ft
+  - student_ce-b7-minilm-l12-esci
+  request: B7
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+  system_id: B7
+- artifacts:
+  - id: b0-bm25
+    kind: index
+    manifest: indexes/b0-bm25/MANIFEST.json
+    manifest_sha256: 7787b2c2e71d3f1ab3a75eba4466c7eb9728b83cc3d950bb744797bf227b270f
+  - id: b3-expc-r3-bge-small-ft-flatip
+    kind: index
+    manifest: indexes/b3-expc-r3-bge-small-ft-flatip/MANIFEST.json
+    manifest_sha256: 1e70029c356bcb3c6d024a8e9135fc864af4593e9d8c31d7ac88f67652166cf1
+  - id: bi_encoder-b3-expc-r3-bge-small-ft
+    kind: model
+    manifest: models/bi_encoder-b3-expc-r3-bge-small-ft/MANIFEST.json
+    manifest_sha256: eb8234527f3eb11b37ea0c3c7b395834ed032a05d690350b4c9c386abb41f0b9
+  - id: student_ce-b7-minilm-l12-esci
+    kind: model
+    manifest: models/student_ce-b7-minilm-l12-esci/MANIFEST.json
+    manifest_sha256: b07fbd34442e99f82ae1e5b4ac35cdf2993e924764da9ac14e9d02fabd9db604
+  - id: calibrator-student_ce-b7-minilm-l12-esci
+    kind: model
+    manifest: models/calibrator-student_ce-b7-minilm-l12-esci/MANIFEST.json
+    manifest_sha256: 19f56e51b926ecb86d68f255db9b9b9d169db6862a87fa365bad02f5215c8ff8
+  config_file: configs/cascade.frozen.yaml
+  config_sha256: a297c229e94f474ece83ef526838b50e9c619e545a6dd30390d0c0461f258bdd
+  data_files: []
+  index_ids:
+  - b0-bm25
+  - b3-expc-r3-bge-small-ft-flatip
+  model_artifact_ids:
+  - bi_encoder-b3-expc-r3-bge-small-ft
+  - student_ce-b7-minilm-l12-esci
+  - calibrator-student_ce-b7-minilm-l12-esci
+  request: B8
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+  system_id: B8
+- deferred:
+    approved_by: owner, 2026-12-24 chat
+    date: '2026-12-24'
+    decision: D-038
+    reason: 'B-A0 (Amazon Task 1 MiniLM baseline) is not trained: models/b_a0-ms-marco-minilm-l12-esci-title
+      does not exist and the fine-tune needs GPU time. Deferred by the owner on 2026-12-24
+      (D-038, E02-REQ-92); OQ-4 stays open.'
+  evidence_label: DEFERRED
+  system_id: B-A0

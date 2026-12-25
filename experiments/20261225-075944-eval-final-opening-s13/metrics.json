@@ -1,0 +1,28 @@
+{
+  "finished": [
+    "ExpB",
+    "B3"
+  ],
+  "pending": [
+    "B0",
+    "B1",
+    "B2",
+    "B4",
+    "B7",
+    "B8"
+  ],
+  "protocols_done": {
+    "B3": [
+      "P-A",
+      "P-B",
+      "P-D",
+      "P-E"
+    ],
+    "ExpB": [
+      "P-A",
+      "P-B",
+      "P-D",
+      "P-E"
+    ]
+  }
+}

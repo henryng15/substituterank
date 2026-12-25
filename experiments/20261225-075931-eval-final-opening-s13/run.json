@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "20261225-075931-eval-final-opening-s13",
+  "capability": "eval",
+  "command": [
+    "/root/devseek/.venv/bin/python",
+    "-m",
+    "substituterank.evaluation.final_eval",
+    "open",
+    "--config",
+    "configs/final.yaml",
+    "--freeze",
+    "experiments/20261225-062712-eval-final-freeze-s13/freeze.json",
+    "--leakage",
+    "experiments/20261225-062644-data-final-leakage-s13/metrics.json",
+    "--frozen-evaluation",
+    "--approved-by",
+    "owner",
+    "--device",
+    "cuda",
+    "--systems",
+    "B4",
+    "--protocols",
+    "P-B"
+  ],
+  "git_commit": "2761767a174b4793ef6f6513f8d5ca679c61262e",
+  "git_dirty": false,
+  "config_file": "experiments/20261225-062712-eval-final-freeze-s13/freeze.json",
+  "config_sha256": "0fdc3718f670de8624eaa5a38075db3c99dfc0a4c93052d70317caa947838655",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "logical_cpus": 4,
+    "ram_gb": 31.3,
+    "free_disk_gb": 2493.3,
+    "os": "Linux",
+    "kernel": "6.18.67+",
+    "python_version": "3.12.3",
+    "wsl": false,
+    "gpu": {
+      "name": "Tesla T4",
+      "vram_mib": 15360
+    },
+    "gpu_passthrough": "visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": null
+  },
+  "started_at": "2026-12-25T07:59:31Z",
+  "ended_at": "2026-12-25T16:25:17Z",
+  "wall_seconds": 30346.226,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": "none: test numbers choose nothing (INV-2)",
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "MEASURED",
+  "outcome": "partial",
+  "frozen_openings": [
+    {
+      "split": "test_official",
+      "config_sha256": "0fdc3718f670de8624eaa5a38075db3c99dfc0a4c93052d70317caa947838655",
+      "run_id": "20261225-075931-eval-final-opening-s13",
+      "time": "2026-12-25T08:06:23+00:00",
+      "repeat": false
+    },
+    {
+      "split": "test_unseen_product",
+      "config_sha256": "0fdc3718f670de8624eaa5a38075db3c99dfc0a4c93052d70317caa947838655",
+      "run_id": "20261225-075931-eval-final-opening-s13",
+      "time": "2026-12-25T08:06:24+00:00",
+      "repeat": false
+    },
+    {
+      "split": "challenge",
+      "config_sha256": "0fdc3718f670de8624eaa5a38075db3c99dfc0a4c93052d70317caa947838655",
+      "run_id": "20261225-075931-eval-final-opening-s13",
+      "time": "2026-12-25T08:06:24+00:00",
+      "repeat": false
+    }
+  ],
+  "frozen_evaluation": true,
+  "freeze_record": "experiments/20261225-062712-eval-final-freeze-s13/freeze.json",
+  "approved_by": "owner",
+  "device": "cuda",
+  "resumed_from": [],
+  "resumed_systems": [],
+  "protocols": [
+    "P-B"
+  ],
+  "evaluated_in": {
+    "B4": {
+      "P-B": "20261225-075931-eval-final-opening-s13"
+    }
+  },
+  "evaluated_systems": [
+    "B4"
+  ],
+  "splits_read": [
+    "test_official",
+    "test_unseen_product",
+    "challenge"
+  ]
+}
