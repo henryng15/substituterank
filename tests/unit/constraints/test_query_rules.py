@@ -89,3 +89,29 @@ def test_query_normalizer_keeps_signal():
     out = normalize_query("Phone case without ring, not 100W, no 6.6 ft cable")
     for token in ["without", "not", "no", "100W", "6.6 ft"]:
         assert token in out
+
+
+@pytest.mark.parametrize("query,attribute,operator", [
+    ("apple watch band 38mm", "length_m", "="),
+    ("4 inch car speakers", "length_m", "="),
+    ("12v led light string", "voltage_v", "="),
+    ("uv 36w bulb", "power_w", "="),
+    ("500w power supply", "power_w", ">="),
+    ("tv stand for 50 inch tv", "length_m", ">="),
+    ("hdmi cable 3ft", "length_m", ">="),
+    ("usb flash drive 64gb storage", "storage_gb", ">="),
+    ("apple watch band at least 38mm", "length_m", ">="),
+])
+def test_bare_quantity_is_exact_only_where_the_size_must_fit(query, attribute, operator):
+    assert [(c["attribute"], c["operator"]) for c in parse_query(query)["constraints"]] == [(attribute, operator)]
+
+
+def test_negated_words_that_are_not_known_features_add_no_constraint():
+    for query in ("feast without fear", "do not disturb sign", "not the end of the world"):
+        assert parse_query(query)["constraints"] == [], query
+    assert parse_query("phone case without rings")["exclusions"] == ["feature:ring"]
+
+
+def test_number_after_a_number_is_not_an_exact_size():
+    (c,) = parse_query("ipad 9 7 inch cover")["constraints"]
+    assert c["operator"] == ">="

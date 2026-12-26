@@ -2,8 +2,9 @@
 
 The query is split into clauses at `,` `;` `.` `and` `but`. Per clause: a soft marker moves
 its requirements to `preferences`; `not` / `without` / `no` + a word phrase becomes a hard
-absence constraint and an exclusion; quantities become numeric constraints (a bare quantity
-means `>=`). Spans are character offsets in the normalized query.
+absence constraint and an exclusion, for the registry's known features only; quantities become
+numeric constraints. A bare quantity means `>=`, except where the query names a size that must fit
+(`_bare_operator`). Spans are character offsets in the normalized query.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from substituterank.constraints.schema import FEATURE_PREFIX, attribute_spec, lo
 from substituterank.constraints.units import NUMBER, UNIT_ALT, to_canonical
 from substituterank.data_processing.text_normalize import normalize_text
 
-EXTRACTOR_VERSION = "rules-v0"
+EXTRACTOR_VERSION = "rules-v1"
 OPERATORS = {"at least": ">=", "more than": ">", "over": ">", "above": ">", "under": "<",
              "less than": "<", "below": "<", "up to": "<=", "at most": "<=", "exactly": "="}
 OP_ALT = "|".join(sorted(map(re.escape, OPERATORS), key=len, reverse=True))
@@ -33,6 +34,13 @@ RAM_RE = re.compile(r"\b(?:ram|memory)\b", re.I)
 STORAGE_RE = re.compile(r"\b(?:ssd|storage|hdd|hard drive|emmc)\b", re.I)
 BOOLEANS = {"touchscreen": "touchscreen", "touch_screen": "touchscreen",
             "right_angle": "right_angle", "right_angled": "right_angle"}
+# A bare quantity is the exact value only where the words around it make that clear; anywhere else it stays a minimum.
+FIT_RE = re.compile(r"\b(?:band|strap|blade|wheel|speaker|filter|tablet|laptop|monitor|macbook|ipad|curtain|mattress|"
+                    r"topper|pan|skillet|ribbon|belt|clock|frame|number|case|cover|sleeve)s?\b", re.I)
+# The number then describes something else (a stand for a 50 inch TV) or a length where longer can do (a 6 ft cable).
+NOT_FIT_RE = re.compile(r"\b(?:mount|stand|bracket|holder|arm|rack|shelf|cabinet|table|desk|bag|backpack|cable|cord|"
+                        r"hose|rope|wire)s?\b", re.I)
+BULB_RE = re.compile(r"\bbulbs?\b", re.I)
 DIMENSION_ATTR = {"W": "power_w", "m": "length_m", "L": "capacity_l", "V": "voltage_v", "USD": "price_usd"}
 
 
@@ -49,12 +57,23 @@ def _clauses(text: str):
     yield start, text[start:]
 
 
-def _negated_attribute(phrase: str) -> str:
+def _negated_attribute(phrase: str) -> str | None:
+    """The registry attribute a `no` / `without` phrase names, or None: "no fear" is not a product requirement."""
     key = re.sub(r"[\s-]+", "_", phrase.strip().lower())
     for alias, attribute in BOOLEANS.items():
         if key == alias or key.startswith(alias + "_"):
             return attribute
-    return FEATURE_PREFIX + key.split("_")[0]
+    term = key.split("_")[0]
+    known = load_registry()["attributes"][FEATURE_PREFIX + "*"].get("terms", [])
+    term = next((t for t in known if term in (t, t + "s")), None)
+    return FEATURE_PREFIX + term if term else None
+
+
+def _bare_operator(attribute: str, query: str) -> str:
+    """`=` for a voltage, a bulb's wattage and a length that must fit; `>=` for everything else."""
+    exact = (attribute == "voltage_v" or (attribute == "power_w" and BULB_RE.search(query) is not None)
+             or (attribute == "length_m" and FIT_RE.search(query) is not None and NOT_FIT_RE.search(query) is None))
+    return "=" if exact else ">="
 
 
 def _item(attribute, op, value, unit, hard, raw, unit_raw, span) -> dict[str, Any]:
@@ -70,7 +89,9 @@ def extract_query_rules(text: str) -> dict[str, Any]:
         negated: list[tuple[int, int]] = []
         for m in NEGATION_RE.finditer(clause):
             negated.append(m.span())
-            items.append(_item(_negated_attribute(m["phrase"]), "=", False, None, hard, m[0].strip(), None,
+            if (feature := _negated_attribute(m["phrase"])) is None:
+                continue
+            items.append(_item(feature, "=", False, None, hard, m[0].strip(), None,
                                [offset + m.start(), offset + m.start() + len(m[0].strip())]))
         for m in NUMERIC_RE.finditer(clause):
             if m["neg"]:
@@ -84,7 +105,9 @@ def extract_query_rules(text: str) -> dict[str, Any]:
                 attribute = "ram_gb" if RAM_RE.search(clause) else "storage_gb" if STORAGE_RE.search(clause) else None
             if attribute is None:
                 continue
-            op = OPERATORS[m["op"].lower()] if m["op"] else ">="
+            op = OPERATORS[m["op"].lower()] if m["op"] else _bare_operator(attribute, text)
+            if not m["op"] and re.search(r"\d\s+$", clause[:m.start()]):
+                op = ">="  # "ipad 9 7 inch": the number is only half read, so it is not an exact size
             items.append(_item(attribute, op, value, unit, hard, m[0], "$" if m["price"] else m["unit"],
                                [offset + m.start(), offset + m.end()]))
         for m in MATERIAL_RE.finditer(clause):
