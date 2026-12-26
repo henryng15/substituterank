@@ -1,0 +1,296 @@
+{
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "-m",
+    "benchmarks.pf",
+    "run",
+    "--config",
+    "configs/pf.yaml",
+    "--experiment",
+    "final_concurrency"
+  ],
+  "config_sha256": "6d1292e23a749e4158cbde4e5832c0932bf7189b1de5add4a2fb6a22a1f2a652",
+  "created_at": "2026-12-26T16:55:34+00:00",
+  "evidence_label": "MEASURED",
+  "experiment": "final_concurrency",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "free_disk_gb": 729.3,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "logical_cpus": 16,
+    "os": "Linux",
+    "python_version": "3.12.3",
+    "ram_gb": 19.5,
+    "wsl": true
+  },
+  "limitations": [
+    "concurrency [1, 2, 4]: in-process client threads share one SearchPipeline (no HTTP, no network); cold and warm-up requests run sequentially; client-observed = around SearchPipeline.search"
+  ],
+  "load_1m": 0.79833984375,
+  "n_queries": 300,
+  "protocol": "P-F",
+  "question": "P-F latency of the `final_concurrency` configurations on the serving machine",
+  "raw_trace_paths": {
+    "c1": "benchmarks/traces/20261226-162329-bench-pf-final-concurrency-c1-s13/trace.jsonl",
+    "c2": "benchmarks/traces/20261226-163402-bench-pf-final-concurrency-c2-s13/trace.jsonl",
+    "c4": "benchmarks/traces/20261226-164411-bench-pf-final-concurrency-c4-s13/trace.jsonl"
+  },
+  "rows": [
+    {
+      "cold_start_ms": 5611.1706,
+      "concurrency": 1,
+      "config_sha256": "28836c10fba57a3d8b7c91728551f4940b9eae56ac86969feae3457dccc404e4",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "c1",
+      "mean_ms": 1568.4397,
+      "model_mb": 268.362,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4174472919930936,
+      "p95_ms": 2303.4092,
+      "p95_speedup_vs_reference": null,
+      "peak_rss_mb": 13964.394,
+      "qps": 0.6375,
+      "quality_source": "experiments/20261224-081251-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261226-162329-bench-pf-final-concurrency-c1-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0,
+      "run_id": "20261226-162329-bench-pf-final-concurrency-c1-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 6.339,
+          "p95": 12.2675,
+          "p99": 27.6888
+        },
+        "rerank_student": {
+          "p50": 1394.7163,
+          "p95": 1969.5745,
+          "p99": 2711.6119
+        },
+        "retrieve_bm25": {
+          "p50": 19.3539,
+          "p95": 75.6879,
+          "p99": 174.3019
+        },
+        "retrieve_dense": {
+          "p50": 63.1774,
+          "p95": 117.5883,
+          "p99": 283.6342
+        }
+      },
+      "startup_s": 137.175,
+      "system": "B8",
+      "torch_threads_per_client": [
+        6
+      ],
+      "total_ms": {
+        "p50": 1494.1375,
+        "p95": 2303.4092,
+        "p99": 3154.8685
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 2574.7101,
+      "concurrency": 2,
+      "config_sha256": "28836c10fba57a3d8b7c91728551f4940b9eae56ac86969feae3457dccc404e4",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "c2",
+      "mean_ms": 2967.5021,
+      "model_mb": 268.362,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4174472919930936,
+      "p95_ms": 4545.6646,
+      "p95_speedup_vs_reference": null,
+      "peak_rss_mb": 14043.546,
+      "qps": 0.6732,
+      "quality_source": "experiments/20261224-081251-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261226-163402-bench-pf-final-concurrency-c2-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0,
+      "run_id": "20261226-163402-bench-pf-final-concurrency-c2-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 16.8911,
+          "p95": 72.835,
+          "p99": 192.9586
+        },
+        "rerank_student": {
+          "p50": 2485.7614,
+          "p95": 4182.3472,
+          "p99": 6701.197
+        },
+        "retrieve_bm25": {
+          "p50": 30.2417,
+          "p95": 119.9437,
+          "p99": 508.909
+        },
+        "retrieve_dense": {
+          "p50": 105.665,
+          "p95": 234.0984,
+          "p99": 397.1546
+        }
+      },
+      "startup_s": 133.085,
+      "system": "B8",
+      "torch_threads_per_client": [
+        6
+      ],
+      "total_ms": {
+        "p50": 2747.1032,
+        "p95": 4545.6646,
+        "p99": 7592.9836
+      },
+      "warmup_requests": 20
+    },
+    {
+      "cold_start_ms": 7056.573,
+      "concurrency": 4,
+      "config_sha256": "28836c10fba57a3d8b7c91728551f4940b9eae56ac86969feae3457dccc404e4",
+      "degraded_counts": {},
+      "embedding_dim": 384,
+      "hardware": "20261222-035248-data-hardware-probe-s13",
+      "health": [],
+      "index_size_mb": 2960.691,
+      "indexes": {
+        "b0-bm25": {
+          "ann_recall": null,
+          "build_seconds": 102.052,
+          "embedding_dim": null,
+          "index_type": "bm25s-0.3.17",
+          "size_mb": 1076.117
+        },
+        "b3-expc-r3-bge-small-ft-flatip": {
+          "ann_recall": null,
+          "build_seconds": 1045.148,
+          "embedding_dim": 384,
+          "index_type": "flat_ip",
+          "size_mb": 1884.574
+        }
+      },
+      "label": "c4",
+      "mean_ms": 4595.3103,
+      "model_mb": 268.362,
+      "model_paths": [
+        "models/bi_encoder-b3-expc-r3-bge-small-ft",
+        "models/student_ce-b7-minilm-l12-esci"
+      ],
+      "n_requests": 300,
+      "n_warm": 279,
+      "ndcg@10": 0.4174472919930936,
+      "p95_ms": 5927.0856,
+      "p95_speedup_vs_reference": null,
+      "peak_rss_mb": 14875.628,
+      "qps": 0.8668,
+      "quality_source": "experiments/20261224-081251-eval-cascade-sweep-validation-s13/metrics.json",
+      "raw_trace_path": "benchmarks/traces/20261226-164411-bench-pf-final-concurrency-c4-s13/trace.jsonl",
+      "recall@100": null,
+      "reference": false,
+      "rerank_k": 50,
+      "routed_to_teacher_fraction": 0.0,
+      "run_id": "20261226-164411-bench-pf-final-concurrency-c4-s13",
+      "stage_ms": {
+        "fuse": {
+          "p50": 15.5328,
+          "p95": 83.818,
+          "p99": 184.7168
+        },
+        "rerank_student": {
+          "p50": 4057.2267,
+          "p95": 5549.8825,
+          "p99": 6486.8475
+        },
+        "retrieve_bm25": {
+          "p50": 40.5545,
+          "p95": 336.9381,
+          "p99": 870.6296
+        },
+        "retrieve_dense": {
+          "p50": 198.4148,
+          "p95": 310.4548,
+          "p99": 396.0858
+        }
+      },
+      "startup_s": 183.813,
+      "system": "B8",
+      "torch_threads_per_client": [
+        6
+      ],
+      "total_ms": {
+        "p50": 4495.7924,
+        "p95": 5927.0856,
+        "p99": 7194.7845
+      },
+      "warmup_requests": 20
+    }
+  ],
+  "run_ids": [
+    "20261226-162329-bench-pf-final-concurrency-c1-s13",
+    "20261226-163402-bench-pf-final-concurrency-c2-s13",
+    "20261226-164411-bench-pf-final-concurrency-c4-s13"
+  ],
+  "schema_version": 1,
+  "seed": 13,
+  "split": "validation",
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "systems": [
+    "B8"
+  ],
+  "trace_path": "benchmarks/query_traces/validation-s13-n300.jsonl",
+  "trace_sha256": "2229d0899854be099fb0cc75a10151700272d0aa1f4f3626197a722c3b69ff27"
+}

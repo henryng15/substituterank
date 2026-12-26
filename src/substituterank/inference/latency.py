@@ -13,9 +13,11 @@ import json
 import os
 import shutil
 import sys
+import threading
 import time
 from collections import Counter
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -121,44 +123,75 @@ def check_quiet(max_load_1m: float | None, loadavg: Callable[[], tuple[float, fl
 
 
 def check_replay(replay: dict[str, Any]) -> None:
-    """E06-REQ-14: rerank K in {10, 20, 50, 100}; only sequential replay (concurrency 1) is built."""
+    """E06-REQ-14: rerank K in {10, 20, 50, 100}; concurrency a positive integer (in-process client threads)."""
     if replay.get("rerank_k") not in RERANK_K_SET:
         raise PFRefused("config", f"rerank_k {replay.get('rerank_k')} is outside {list(RERANK_K_SET)}")
-    if replay.get("concurrency", 1) != 1:
-        raise PFRefused("unsupported", f"concurrency {replay['concurrency']}: only 1 is built")
+    n = replay.get("concurrency", 1)
+    if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+        raise PFRefused("config", f"concurrency {n!r} is not a positive integer")
 
 
 # --- replay ----------------------------------------------------------------------------------------------------
 
+def worker_threads() -> int | None:
+    """torch intra-op threads seen by the calling thread (None when torch is not loaded, e.g. stub pipelines)."""
+    torch = sys.modules.get("torch")
+    return int(torch.get_num_threads()) if torch is not None else None
+
+
 def replay(pipeline: Any, trace: list[tuple[str, str]], replay_cfg: dict[str, Any], out: Path, *,
            config_sha256: str, hardware: str, validation_ids: set[str],
            clock: Callable[[], float] = time.perf_counter) -> dict[str, Any]:
-    """E06-REQ-03/05/06/08: each trace query through `pipeline.search` in file order, one CT-18 row appended per
-    request. The first request of the (fresh) pipeline is `cold`; `stage_ms.total` is client-observed."""
+    """E06-REQ-03/05/06/08: each trace query through `pipeline.search`, one CT-18 row appended per request. The first
+    request of the (fresh) pipeline is `cold`; `stage_ms.total` is client-observed.
+
+    Concurrency 1 replays in file order. Concurrency N > 1: the cold and warm-up requests still run one by one (the
+    pipeline settles before threads share it), then N client threads share the one pipeline and take the counted
+    requests in file order; rows are written in completion order and returned in file order. `warm_wall_s` runs from
+    the first counted request's start to the last one's end, so qps = counted requests / that wall."""
     check_trace([q for q, _ in trace], validation_ids)
     check_replay(replay_cfg)
     system = replay_cfg["system"]
     rerank_k = replay_cfg["rerank_k"] if system in RERANK_STAGE else None
+    concurrency = int(replay_cfg.get("concurrency", 1))
     first_counted = 1 + int(replay_cfg.get("warmup_requests", 0))
-    rows, warm_start = [], None
+    rows: list[dict[str, Any] | None] = [None] * len(trace)
+    threads: dict[int, int | None] = {}  # client thread id -> torch intra-op threads it saw
+    lock = threading.Lock()
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("x") as fh:  # never overwrite a raw trace
-        for i, (qid, text) in enumerate(trace):
+
+        def one(i: int) -> None:
+            qid, text = trace[i]
             request = SearchRequest(query=text, system=system, top_k=int(replay_cfg["top_k"]), rerank_k=rerank_k)
             start = clock()
-            if i == first_counted:
-                warm_start = start
             response = pipeline.search(request)
             total_ms = (clock() - start) * 1000
             row = {"request_id": response.request_id, "query_id": qid, "phase": "cold" if i == 0 else "warm",
-                   "concurrency": 1, "stage_ms": {**response.timings_ms, "total": total_ms},
+                   "concurrency": concurrency if i >= first_counted else 1,
+                   "stage_ms": {**response.timings_ms, "total": total_ms},
                    "routed_to_teacher": "rerank_teacher" in response.timings_ms, "degraded": list(response.degraded),
                    "rerank_k": rerank_k, "config_sha256": config_sha256, "hardware": hardware}
-            fh.write(json.dumps(row, sort_keys=True) + "\n")
-            fh.flush()
-            rows.append(row)
-    return {"rows": rows, "warm_wall_s": clock() - warm_start if warm_start is not None else 0.0}
+            with lock:
+                threads.setdefault(threading.get_ident(), worker_threads())
+                fh.write(json.dumps(row, sort_keys=True) + "\n")
+                fh.flush()
+                rows[i] = row
+
+        counted = range(min(first_counted, len(trace)), len(trace))
+        for i in range(min(first_counted, len(trace))):
+            one(i)
+        warm_start = clock()
+        if concurrency == 1:
+            for i in counted:
+                one(i)
+        else:
+            with ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="pf-client") as pool:
+                list(pool.map(one, counted))  # re-raises the first request error
+        warm_wall_s = clock() - warm_start if len(counted) else 0.0
+    return {"rows": rows, "warm_wall_s": warm_wall_s, "concurrency": concurrency,
+            "torch_threads": sorted({t for t in threads.values() if t is not None})}
 
 
 # --- metrics ---------------------------------------------------------------------------------------------------
@@ -175,7 +208,8 @@ def throughput(n_requests: int, wall_s: float, concurrency: int = 1) -> dict[str
     return {"qps": round(n_requests / wall_s, 4) if wall_s > 0 else None, "concurrency": concurrency}
 
 
-def summarize(rows: list[dict[str, Any]], warmup_requests: int, warm_wall_s: float) -> dict[str, Any]:
+def summarize(rows: list[dict[str, Any]], warmup_requests: int, warm_wall_s: float,
+              concurrency: int = 1) -> dict[str, Any]:
     """E06-REQ-07/08/09: warm percentiles after the warm-up, the cold request apart, per-stage percentiles."""
     cold = [r for r in rows if r["phase"] == "cold"]
     warm = [r for r in rows if r["phase"] == "warm"][warmup_requests:]
@@ -187,7 +221,7 @@ def summarize(rows: list[dict[str, Any]], warmup_requests: int, warm_wall_s: flo
             "mean_ms": round(float(np.mean([r["stage_ms"]["total"] for r in warm])), 4) if warm else None,
             "stage_ms": {s: percentiles([r["stage_ms"][s] for r in warm if s in r["stage_ms"]])
                          for s in STAGES if s in present},
-            **throughput(len(warm), warm_wall_s, 1),
+            **throughput(len(warm), warm_wall_s, concurrency),
             "routed_to_teacher_fraction": round(sum(r["routed_to_teacher"] for r in warm) / len(warm), 4)
             if warm else None,
             "degraded_counts": dict(Counter(d for r in warm for d in r["degraded"]))}
@@ -277,7 +311,8 @@ def build_pf_report(header: dict[str, Any], rows: list[dict[str, Any]]) -> dict[
 
 def render_table(report: dict[str, Any]) -> str:
     cols = ["label", "system", "rerank_k", "embedding_dim", "ndcg@10", "recall@100", "p50", "p95", "p99",
-            "cold_start_ms", "qps", "peak_rss_mb", "model_mb", "index_size_mb", "reference", "p95_speedup_vs_reference"]
+            "cold_start_ms", "qps", "concurrency", "peak_rss_mb", "model_mb", "index_size_mb", "reference",
+            "p95_speedup_vs_reference"]
     title = (f"P-F `{report['experiment']}` on {report['hardware'].get('cpu_model')} · trace "
              f"{report['trace_sha256'][:12]} · seed {report['seed']} · split {report['split_manifest_sha256'][:12]}")
     lines = [title, "", "| " + " | ".join(cols) + " |", "|" + " --- |" * len(cols)]
@@ -321,11 +356,17 @@ def frozen_variant(cfg: dict[str, Any], exp: dict[str, Any]) -> dict[str, Any]:
 
 def variants(cfg: dict[str, Any], experiment: str) -> dict[str, dict[str, Any]]:
     """{label: {pipeline, replay, quality, reference}}; `rerank_k: [...]` expands to one variant per K (REQ-13);
-    `frozen: <file>` is the one frozen configuration. Every variant config is validated before any pipeline is built
-    (REQ-14)."""
+    `frozen: <file>` is the one frozen configuration, and with `concurrency: [...]` one variant `c<N>` per client
+    count. Every variant config is validated before any pipeline is built (REQ-14)."""
     exp = cfg["experiments"][experiment]
     if exp.get("frozen"):
-        return {"final": frozen_variant(cfg, exp)}
+        final = frozen_variant(cfg, exp)
+        if not exp.get("concurrency"):
+            return {"final": final}
+        out = {f"c{n}": {**final, "replay": merge(final["replay"], {"concurrency": n})} for n in exp["concurrency"]}
+        for v in out.values():
+            check_replay(v["replay"])
+        return out
     base_pipeline = merge(load_config(cfg["pipeline_config"]), cfg.get("pipeline"))
     raw = dict(exp.get("variants") or {})
     for k in exp.get("rerank_k") or []:
@@ -369,12 +410,14 @@ def run_variant(cfg: dict[str, Any], cfg_path: Path, experiment: str, label: str
     served_sha = v.get("frozen_sha256") or ctx.record["config_sha256"]  # the frozen config's hash on its replay
     out = replay(pipeline, trace, v["replay"], trace_dir / "trace.jsonl", config_sha256=served_sha,
                  hardware=hardware_ref, validation_ids=validation_ids, clock=clock)
-    summary = summarize(out["rows"], int(v["replay"].get("warmup_requests", 0)), out["warm_wall_s"])
+    summary = summarize(out["rows"], int(v["replay"].get("warmup_requests", 0)), out["warm_wall_s"],
+                        out["concurrency"])
     row = {"label": label, "run_id": ctx.record["run_id"], "raw_trace_path": str(trace_dir / "trace.jsonl"),
            "system": v["replay"]["system"], "rerank_k": out["rows"][0]["rerank_k"] if out["rows"] else None,
            "config_sha256": served_sha, "reference": v["reference"], "hardware": hardware_ref,
            "embedding_dim": (pipeline.dense.manifest.get("embedding_dim") if pipeline.dense is not None else None),
            "startup_s": startup_s, "health": pipeline.health["degraded"], **summary,
+           "torch_threads_per_client": out["torch_threads"],
            **resources(pipeline, model_paths(v["pipeline"], pipeline.health["loaded_stages"])),
            **quality(v["quality"])}
     ctx.record.update(split_manifest_sha256=meta["split_manifest_sha256"], per_query_outputs=row["raw_trace_path"],
@@ -411,6 +454,13 @@ def run_experiment(cfg_path: Path, experiment: str, *, experiments_root: Path = 
     return write_report(cfg, Path(cfg_path), experiment, rows, here, argv, experiments_root, load_1m=load)
 
 
+def limitation(levels: list[int]) -> str:
+    if levels == [1]:
+        return "concurrency 1 only (sequential in-process replay, client-observed = around SearchPipeline.search)"
+    return (f"concurrency {levels}: in-process client threads share one SearchPipeline (no HTTP, no network); "
+            "cold and warm-up requests run sequentially; client-observed = around SearchPipeline.search")
+
+
 def write_report(cfg: dict[str, Any], cfg_path: Path, experiment: str, rows: list[dict[str, Any]],
                  hardware: dict[str, Any], argv: list[str], experiments_root: Path, **extra: Any) -> Path:
     """The P-F report run (CT-13 P-F): one row per variant run, header with the 8 labels."""
@@ -425,8 +475,7 @@ def write_report(cfg: dict[str, Any], cfg_path: Path, experiment: str, rows: lis
               "trace_sha256": meta["sha256"], "trace_path": cfg["trace"]["file"], "n_queries": meta["n_queries"],
               "raw_trace_paths": {r["label"]: r["raw_trace_path"] for r in rows},
               "run_ids": [r["run_id"] for r in rows], "systems": sorted({r["system"] for r in rows}),
-              "limitations": [("concurrency 1 only (sequential in-process replay, client-observed = around "
-                               "SearchPipeline.search)")], **extra}
+              "limitations": [limitation(sorted({r["concurrency"] for r in rows}))], **extra}
     ctx.run_dir.mkdir(parents=True, exist_ok=True)
     report = build_pf_report(header, rows)
     (ctx.run_dir / "pf_table.md").write_text(render_table(report))

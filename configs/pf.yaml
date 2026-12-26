@@ -17,7 +17,7 @@ replay:
   top_k: 10
   rerank_k: 20                                  # must be in {10, 20, 50, 100} (E06-REQ-14); set to B4's chosen K
   warmup_requests: 20                           # warm requests after the cold one, left out of the percentiles
-  concurrency: 1                                # only sequential replay is built
+  concurrency: 1                                # client threads sharing one pipeline; 1 = sequential
   num_threads: 6                                # torch threads; 6 measured fastest on this CPU (retrieval.yaml)
   max_load_1m: 1.0                              # refuse (machine_busy) when the 1-minute load is higher; null: off
 pipeline:                                       # applied to every variant
@@ -57,6 +57,9 @@ experiments:
              pipeline: {rerank: {teacher_dir: null}, dense: {index_id: b2-bge-small-ft-flatip-d128, embedding_dim: 128}}}
   final:                                        # E06-REQ-70 (S6): the frozen cascade config, replayed unchanged; its
     frozen: configs/cascade.frozen.yaml         # SHA-256 stamps every CT-18 row; quality comes from its `frozen` block
+  final_concurrency:                            # D-050: the frozen B8 at 1, 2 and 4 in-process client threads (one fresh
+    frozen: configs/cascade.frozen.yaml         # pipeline per level); cold + warm-up sequential, then N threads share it
+    concurrency: [1, 2, 4]
   distill_speedup:                              # E06-REQ-38 (OKR-9, D-033): frozen B4 vs the B7 student, one trace, one machine;
     reference: teacher_b4                       # B0 + B3 pool, rerank_k 50 (D-032); `p95_speedup_vs_reference` = B4 p95 / B7 p95
     variants:

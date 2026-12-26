@@ -6,9 +6,11 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 
 from substituterank.evaluation.distill_metrics import SpeedupRefused, speedup
-from substituterank.inference.latency import resources, size_mb, summarize, throughput
+from substituterank.inference.latency import (PFRefused, check_replay, frozen_sha256, resources, size_mb, summarize,
+                                              throughput, variants)
 from tests.pf_fixture import FakeClock, stub_pipeline
 
 pytestmark = pytest.mark.unit
@@ -60,3 +62,31 @@ def test_throughput_and_sizes(tmp_path: Path):
     assert out["indexes"]["stub-bm25"] == {"index_type": "bm25s", "embedding_dim": None, "size_mb": 2.0,
                                           "build_seconds": 1.5, "ann_recall": None}
     assert out["indexes"]["stub-dense-d384"]["size_mb"] == 3.84 and out["index_size_mb"] == 5.84
+
+
+@pytest.mark.parametrize("bad", [0, -1, 1.5, "2", True, None])
+def test_concurrency_must_be_positive_int(bad):
+    with pytest.raises(PFRefused, match="concurrency") as err:
+        check_replay({"rerank_k": 50, "concurrency": bad})
+    assert err.value.code == "config"
+    check_replay({"rerank_k": 50, "concurrency": 4})
+    check_replay({"rerank_k": 50})  # absent: sequential
+
+
+def test_frozen_concurrency_levels_expand(tmp_path: Path):
+    doc = {"frozen": {"system": "B8", "rerank_k": 50}, "rerank": {"rerank_k": 50}}
+    doc["config_sha256"] = frozen_sha256(doc)
+    frozen = tmp_path / "frozen.yaml"
+    frozen.write_text(yaml.safe_dump(doc))
+    pf = {"replay": {"system": "B4", "rerank_k": 20, "top_k": 10, "concurrency": 1},
+          "experiments": {"final": {"frozen": str(frozen)},
+                          "levels": {"frozen": str(frozen), "concurrency": [1, 2, 4]}}}
+    assert list(variants(pf, "final")) == ["final"]
+    levels = variants(pf, "levels")
+    assert list(levels) == ["c1", "c2", "c4"]
+    assert [v["replay"]["concurrency"] for v in levels.values()] == [1, 2, 4]
+    assert {(v["replay"]["system"], v["replay"]["rerank_k"], v["frozen_sha256"]) for v in levels.values()} == {
+        ("B8", 50, doc["config_sha256"])}
+    pf["experiments"]["levels"]["concurrency"] = [0]
+    with pytest.raises(PFRefused, match="concurrency"):
+        variants(pf, "levels")

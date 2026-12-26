@@ -3,12 +3,17 @@
 from __future__ import annotations
 
 import json
+import threading
+import time
 from pathlib import Path
 
 import pytest
 
 from substituterank.inference.latency import CT18_FIELDS, replay, run_experiment, summarize
+from substituterank.inference.pipeline import SearchPipeline
+from tests.integration.test_rerank_stage import SCORES, StubEncoder, StubIndex
 from tests.pf_fixture import HARDWARE, QUERIES, FakeClock, factory, report_of, rows, stub_pipeline, workspace
+from tests.teacher_fixture import FUSED_Q1
 
 pytestmark = [pytest.mark.integration, pytest.mark.fixture]
 
@@ -78,3 +83,71 @@ def test_teacher_only_reference_row(tmp_path: Path):
     assert "| teacher_only | B4 | 20 |" in (run / "pf_table.md").read_text()
     record = json.loads((tmp_path / "exp" / row["run_id"] / "run.json").read_text())
     assert record["protocol"] == "P-F" and record["per_query_outputs"] == row["raw_trace_path"]
+
+
+class BarrierTeacher:
+    """After `sequential` calls, each call waits until `parties` calls are in flight at once (BrokenBarrierError after
+    5 s otherwise, which the pipeline serves as `no_rerank`): an undegraded row proves the requests overlapped."""
+
+    artifact_id = "teacher-barrier"
+
+    def __init__(self, parties: int, sequential: int):
+        self.barrier, self.sequential, self.calls, self.lock = threading.Barrier(parties, timeout=5), sequential, 0, \
+            threading.Lock()
+
+    def __call__(self, _query: str, keys: list) -> dict:
+        with self.lock:
+            self.calls += 1
+            n = self.calls
+        if n > self.sequential:
+            self.barrier.wait()
+        return {k: SCORES.get(k[1], 0.0) for k in keys}
+
+
+def test_concurrency_one_rows_unchanged(tmp_path: Path):
+    """An explicit `concurrency: 1` replays exactly like the sequential default (same rows but request_id)."""
+    ids = ["q1", "q2", "q3", "q4"]
+    runs = []
+    for name, extra in (("default", {}), ("c1", {"concurrency": 1})):
+        clock = FakeClock()
+        out = _replay(stub_pipeline(clock, [30.0, 10.0, 20.0]), ids, tmp_path / f"{name}.jsonl", clock,
+                      warmup_requests=1, **extra)
+        assert rows(tmp_path / f"{name}.jsonl") == out["rows"] and out["concurrency"] == 1
+        runs.append(([{**{k: v for k, v in r.items() if k != "request_id"},  # retrieval stages use the real clock
+                       "stage_ms": {s: r["stage_ms"][s] for s in ("rerank_teacher", "total")}} for r in out["rows"]],
+                     out["warm_wall_s"]))
+    assert runs[0] == runs[1]
+    assert [r["query_id"] for r in runs[0][0]] == ids and {r["concurrency"] for r in runs[0][0]} == {1}
+    assert runs[0][1] == pytest.approx(0.04)
+
+
+def test_concurrent_replay_overlaps_requests(tmp_path: Path):
+    """Concurrency 2: cold + warm-up run alone, then two client threads share the pipeline; every request is served
+    (no barrier timeout), rows return in trace order, and qps counts only the concurrent part."""
+    teacher = BarrierTeacher(parties=2, sequential=2)  # 1 cold + 1 warm-up
+    pipeline = SearchPipeline(bm25=StubIndex(FUSED_Q1, "stub-bm25"), dense=StubIndex(FUSED_Q1, "stub-dense"),
+                              encoder=StubEncoder(), teacher=teacher, rerank_k=20, clock=time.perf_counter)
+    ids = ["q1", "q2", "q3", "q4", "q1", "q2"]
+    out = replay(pipeline, [(q, QUERIES[q]) for q in ids], {**REPLAY, "warmup_requests": 1, "concurrency": 2},
+                 tmp_path / "t.jsonl", config_sha256="cfg", hardware="s0-hw", validation_ids=set(QUERIES))
+    assert [r["query_id"] for r in out["rows"]] == ids and [r["phase"] for r in out["rows"]] == ["cold"] + ["warm"] * 5
+    assert [r["concurrency"] for r in out["rows"]] == [1, 1, 2, 2, 2, 2]
+    assert all(r["degraded"] == [] and r["routed_to_teacher"] for r in out["rows"]) and teacher.calls == 6
+    written = rows(tmp_path / "t.jsonl")
+    assert sorted(r["request_id"] for r in written) == sorted(r["request_id"] for r in out["rows"])
+    assert [r["query_id"] for r in written[:2]] == ["q1", "q2"]  # the sequential part is written first
+    summary = summarize(out["rows"], 1, out["warm_wall_s"], out["concurrency"])
+    assert summary["n_warm"] == 4 and summary["concurrency"] == 2
+    assert summary["qps"] == pytest.approx(4 / out["warm_wall_s"], rel=1e-3)
+    assert isinstance(out["torch_threads"], list)  # torch threads per client thread ([] when torch is not loaded)
+
+
+def test_concurrency_experiment_writes_one_run_per_level(tmp_path: Path):
+    cfg = workspace(tmp_path, experiments={"levels": {"variants": {"c1": {"replay": {"concurrency": 1}},
+                                                                    "c2": {"replay": {"concurrency": 2}}}}})
+    run = run_experiment(cfg, "levels", experiments_root=tmp_path / "exp", hardware=HARDWARE, env={},
+                         make_pipeline=factory(FakeClock(), [10.0]))
+    report = report_of(run)
+    assert [(r["label"], r["concurrency"], r["n_warm"]) for r in report["rows"]] == [("c1", 1, 3), ("c2", 2, 3)]
+    assert "concurrency [1, 2]" in report["limitations"][0]
+    assert "| qps | concurrency |" in (run / "pf_table.md").read_text()
