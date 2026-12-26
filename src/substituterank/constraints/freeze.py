@@ -49,14 +49,14 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def cohen_kappa(a: list[int], b: list[int]) -> dict[str, Any]:
-    """Cohen's kappa of two binary label lists, with p_o and p_e, rounded to six decimals."""
+def cohen_kappa(a: list, b: list) -> dict[str, Any]:
+    """Cohen's kappa of two label lists (any number of classes), with p_o and p_e, rounded to six decimals."""
     n = len(a)
     if n == 0:
         return {"kappa": None, "reason": "the second annotator shares no reviewed candidate", "n_sample": 0}
     p_o = sum(x == y for x, y in zip(a, b)) / n
-    pa, pb = sum(a) / n, sum(b) / n
-    p_e = pa * pb + (1 - pa) * (1 - pb)
+    ca, cb = Counter(a), Counter(b)
+    p_e = sum(ca[k] * cb[k] for k in ca) / (n * n)
     if p_e == 1:
         return {"kappa": None, "reason": "undefined: both annotators gave one label only", "n_sample": n,
                 "p_o": round(p_o, 6), "p_e": 1.0}

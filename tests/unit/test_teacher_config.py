@@ -69,3 +69,13 @@ def test_unknown_early_stop_metric_rejected(cfg: dict):
     cfg["selection"].update(metric="macro_f1", patience=0)
     with pytest.raises(TeacherConfigError, match="patience"):
         check_config(cfg)
+
+
+def test_score_challenge_must_be_bool(cfg: dict):
+    """B5 clean-label plan: train.score_challenge is true by default; anything but a bool is refused."""
+    assert cfg["train"]["score_challenge"] is True
+    del cfg["train"]["score_challenge"]
+    check_config(copy.deepcopy(cfg))   # earlier configs without the key keep scoring the challenge set
+    cfg["train"]["score_challenge"] = "no"
+    with pytest.raises(TeacherConfigError, match="score_challenge"):
+        check_config(cfg)

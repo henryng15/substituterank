@@ -1,0 +1,26 @@
+attribute_store: data/processed/attributes/rules-v1.parquet
+batch_size: 250
+bullet_chars: 300
+challenge_root: data/challenge_sets
+data_config: configs/data.yaml
+gold:
+  b4_per_query: experiments/20261226-064122-eval-b6-rules-validation-filter-s13/per_query/P-B-validation-B4.jsonl
+  item_offset: 100000
+  n_queries: 120
+  top_k: 10
+guideline: docs/evidence/s6-b6-rules-heldout-guideline.md
+handoff_out: data/processed/constraint_training/clean-v1.jsonl
+out_dir: data/processed/clean_labels
+overlap: 800
+screen:
+  exclude:
+    blind_check: docs/evidence/s6-b6-rules-validation-check/labels.jsonl
+    heldout_ids: docs/evidence/s6-b6-rules-heldout-ids.txt
+    v2_pool_ids: docs/evidence/s6-b6-rules-v2-pool-ids.txt
+  n: 600
+seed: 13
+train_sample:
+  satisfied: 1252
+  unknown: 500
+  violated: null
+training_run: experiments/20261226-064152-constraints-constraint-training-set-s13

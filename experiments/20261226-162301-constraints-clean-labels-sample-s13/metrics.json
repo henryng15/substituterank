@@ -1,0 +1,17 @@
+{
+  "n_blind_check": 30,
+  "n_challenge_texts": 162,
+  "n_heldout": 150,
+  "n_overlap": 800,
+  "n_screen_pool": 7169,
+  "n_screen_sheet": 600,
+  "n_train_items": 3954,
+  "n_train_items_without_us_text": 0,
+  "n_v2_pool_parsed": 108,
+  "n_validation_queries": 7464,
+  "train_weak_counts": {
+    "satisfied": 1252,
+    "unknown": 500,
+    "violated": 2202
+  }
+}

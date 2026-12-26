@@ -1,0 +1,25 @@
+# B5 clean constraint labels (docs/plans/B5_CLEAN_LABEL_PLAN.md). Hashed into each clean_labels run record.
+#   uv run python -m substituterank.constraints.clean_labels sample --config configs/clean_labels.yaml
+seed: 13
+data_config: configs/data.yaml
+training_run: experiments/20261226-064152-constraints-constraint-training-set-s13   # rules-v1 training set
+attribute_store: data/processed/attributes/rules-v1.parquet   # rule weak state of the gold pairs (baseline)
+challenge_root: data/challenge_sets                           # every frozen query text is left out of the gold pool
+guideline: docs/evidence/s6-b6-rules-heldout-guideline.md
+out_dir: data/processed/clean_labels                          # git-ignored: sheets hold ESCI text
+batch_size: 250
+bullet_chars: 300                                             # bullets are one string in products.parquet
+train_sample: {violated: null, satisfied: 1252, unknown: 500}   # null: every pair of that weak state
+overlap: 800                                                  # training items labeller B also labels
+screen:
+  n: 600                                                      # first validation queries of the seeded order
+  exclude:
+    blind_check: docs/evidence/s6-b6-rules-validation-check/labels.jsonl   # 30 queries
+    heldout_ids: docs/evidence/s6-b6-rules-heldout-ids.txt                 # 150 queries
+    v2_pool_ids: docs/evidence/s6-b6-rules-v2-pool-ids.txt                 # only its rule-parsed queries (108)
+gold:
+  n_queries: 120
+  top_k: 10
+  item_offset: 100000                                         # gold items never share a number with training items
+  b4_per_query: experiments/20261226-064122-eval-b6-rules-validation-filter-s13/per_query/P-B-validation-B4.jsonl
+handoff_out: data/processed/constraint_training/clean-v1.jsonl

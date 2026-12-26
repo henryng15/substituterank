@@ -1,0 +1,98 @@
+{
+  "a_vs_b_gold": {
+    "confusion": {
+      "satisfied|satisfied": 849,
+      "satisfied|unknown": 7,
+      "satisfied|violated": 8,
+      "unknown|satisfied": 52,
+      "unknown|unknown": 111,
+      "unknown|violated": 22,
+      "violated|satisfied": 31,
+      "violated|unknown": 6,
+      "violated|violated": 114
+    },
+    "kappa": 0.743758,
+    "n": 1200,
+    "n_agree": 1074,
+    "n_sample": 1200,
+    "p_e": 0.590231,
+    "p_o": 0.895
+  },
+  "a_vs_b_train": {
+    "confusion": {
+      "satisfied|satisfied": 1313,
+      "satisfied|unknown": 8,
+      "satisfied|violated": 30,
+      "unknown|satisfied": 81,
+      "unknown|unknown": 293,
+      "unknown|violated": 29,
+      "violated|satisfied": 38,
+      "violated|unknown": 13,
+      "violated|violated": 2149
+    },
+    "kappa": 0.909717,
+    "n": 3954,
+    "n_agree": 3755,
+    "n_sample": 3954,
+    "p_e": 0.442543,
+    "p_o": 0.949671
+  },
+  "counts_a": {
+    "satisfied": 2215,
+    "unknown": 588,
+    "violated": 2351
+  },
+  "counts_b": {
+    "satisfied": 2364,
+    "unknown": 438,
+    "violated": 2352
+  },
+  "gold_label_counts": {
+    "satisfied": 860,
+    "unknown": 160,
+    "violated": 180
+  },
+  "label_counts": {
+    "None": 28789,
+    "satisfied": 1357,
+    "unknown": 356,
+    "violated": 2241
+  },
+  "n_decisions": 325,
+  "n_gold": 1200,
+  "n_gold_disagreements_open": 0,
+  "n_pair_rows": 32743,
+  "n_train_disagreements_open": 0,
+  "weak_vs_final_gold": {
+    "confusion": {
+      "None|satisfied": 860,
+      "None|unknown": 160,
+      "None|violated": 180
+    },
+    "kappa": 0.0,
+    "n": 1200,
+    "n_agree": 0,
+    "n_sample": 1200,
+    "p_e": 0.0,
+    "p_o": 0.0
+  },
+  "weak_vs_final_train": {
+    "confusion": {
+      "satisfied|satisfied": 876,
+      "satisfied|unknown": 102,
+      "satisfied|violated": 274,
+      "unknown|satisfied": 246,
+      "unknown|unknown": 85,
+      "unknown|violated": 169,
+      "violated|satisfied": 235,
+      "violated|unknown": 169,
+      "violated|violated": 1798
+    },
+    "kappa": 0.464432,
+    "n": 3954,
+    "n_agree": 2759,
+    "n_sample": 3954,
+    "p_e": 0.435691,
+    "p_o": 0.697774
+  }
+}

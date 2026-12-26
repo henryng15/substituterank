@@ -48,6 +48,7 @@ train:
   max_grad_norm: 1.0
   eval_batch_size: 128
   challenge_freeze_manifest: null        # null: the CT-04 challenge pointer; INV-10 exclusion
+  score_challenge: true                  # constraint head: score the frozen challenge set into P-D (false: skip)
   pilot_run_id: null                     # full rung only: the pilot run (improved or explained), E04-REQ-28
 checkpoint:
   every_steps: 500                       # N (AD-21); also at each epoch end and the last step

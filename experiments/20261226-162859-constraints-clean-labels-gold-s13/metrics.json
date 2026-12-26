@@ -1,0 +1,9 @@
+{
+  "gold_weak_counts": {
+    "None": 1200
+  },
+  "n_gold_items": 1200,
+  "n_gold_items_without_us_text": 0,
+  "n_gold_queries": 120,
+  "n_queries_rule_parsed": 0
+}

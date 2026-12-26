@@ -9,7 +9,8 @@ gate (`loss.focal_after`) and a validation P-C pass (large version) on the selec
 Story 3 adds Head 2: with `constraint` in `heads` the weak labels come from E05's constraint set
 (`constraint_labels`, checked before step 1), L_constraint is masked on unlabelled rows, and the kept model scores
 the frozen challenge candidates into `per_query/P-D-challenge.jsonl` (`neural_constraint_probs`, the only Head 2
-gold; the weights may stay on the pod). Any head subset trains; without the ESCI head there is no P-C pass.
+gold; the weights may stay on the pod) unless `train.score_challenge` is false (B5 clean-label runs; the challenge
+pairs are still excluded from training). Any head subset trains; without the ESCI head there is no P-C pass.
 
 Usage (device-agnostic; on a pod: --device cuda):
   python -m substituterank.training.train_reranker --config configs/reranker.yaml [--device cpu|cuda]
@@ -137,6 +138,9 @@ def check_config(cfg: dict[str, Any]) -> dict[str, Any]:
     for key, (value, allowed) in checks.items():
         if value not in allowed:
             raise TeacherConfigError(f"{key} {value!r} is not one of {', '.join(allowed)}")
+    if not isinstance(cfg["train"].get("score_challenge", True), bool):
+        raise TeacherConfigError("train.score_challenge must be true or false (false: no P-D scoring of the frozen "
+                                 "challenge set; the INV-10 exclusion stays)")
     patience = cfg["selection"].get("patience")
     if patience is not None and (not isinstance(patience, int) or patience < 1):
         raise TeacherConfigError(f"selection.patience {patience!r}: a positive number of validation passes or null")
@@ -503,7 +507,9 @@ def train(cfg_path: Path, experiments: Path, *, device: str | None = None, platf
                                                  banned_pairs=challenge_pairs(Path(freeze)),
                                                  split_manifest_sha256=data.split_manifest_sha256)
             rows["constraint_label"] = label_column(rows, labels_rows)
-            challenge = challenge_inputs(Path(freeze), cfg)
+            if t.get("score_challenge", True):   # false: the frozen slice is not scored (it stays excluded)
+                challenge = challenge_inputs(Path(freeze), cfg)
+            ctx.record["score_challenge"] = challenge is not None
             ctx.record["constraint_labels"] = {
                 "producer_run": str(spec["producer_run"]), "sha256": spec["sha256"],
                 "schema_version": spec["schema_version"], "n_label_rows": len(labels_rows),
