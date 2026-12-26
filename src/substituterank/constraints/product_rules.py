@@ -14,7 +14,7 @@ from substituterank.constraints.schema import FEATURE_PREFIX, attribute_spec, lo
 from substituterank.constraints.units import iter_quantities
 from substituterank.data_processing.text_normalize import normalize_text
 
-EXTRACTOR_VERSION = "rules-v1"
+EXTRACTOR_VERSION = "rules-v2"
 FIELDS = [("title", "product_title"), ("bullet", "product_bullet_point"),
           ("description", "product_description"), ("color", "product_color")]
 GB_KIND_RE = re.compile(r"\s*(?:ddr\d\s+)?(?P<kind>ram|memory|ssd|storage|hdd|emmc)\b", re.I)

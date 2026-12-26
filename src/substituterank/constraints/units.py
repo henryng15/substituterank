@@ -34,6 +34,10 @@ _CHAIN_RE = re.compile(rf"{AMOUNT_START}(?P<chain>{AMOUNT}(?:{_SEPARATOR}{AMOUNT
                        re.I | re.A)
 
 
+# "5'X5'", "3.9' x 13.1'": feet marks count only in a pair of dimensions, since a lone "'" is mostly punctuation.
+_FEET_PAIR_RE = re.compile(rf"{AMOUNT_START}(?P<a>{NUMBER})\s*['’]\s*[x×]\s*(?P<b>{NUMBER})\s*['’](?![\w'\"])", re.I | re.A)
+
+
 def is_inch_mark(text: str, position: int) -> bool:
     """False for a mark that closes a quotation ('"iPhone 12"') or follows feet (`6' 2"`)."""
     before = text[:position]
@@ -58,6 +62,10 @@ def iter_quantities(text: str) -> Iterator[tuple[float, str, int, int]]:
             numbers = numbers[-1:]
         for number in numbers:
             value, unit = to_canonical(number, unit_raw)
+            yield value, unit, match.start(), match.end()
+    for match in _FEET_PAIR_RE.finditer(text):
+        for number in (match["a"], match["b"]):
+            value, unit = to_canonical(number, "ft")
             yield value, unit, match.start(), match.end()
 
 

@@ -49,7 +49,9 @@ def test_unrecognised_unit_returns_none():
     ("110/220V", [(110.0, "V"), (220.0, "V")]),
     ("4 x 1.5V cells", [(1.5, "V")]),
     ("2x 10W speakers", [(10.0, "W")]),
+    ("Circle Rug 5'X5' for kids", [(1.524, "m"), (1.524, "m")]),
     # not quantities
+    ("90's x 80's party", []),
     ('case for "iPhone 12" owners', []),
     ("model is 5' 9\" tall", []),
     ("8,27 inches", []),
