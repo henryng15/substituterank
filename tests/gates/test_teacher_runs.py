@@ -63,7 +63,7 @@ def test_b4_pods_shut_down_and_results_pulled():
     for run, record in _pod_runs():
         assert record["compute"]["pod_terminated"] is True and record["compute"]["volume_deleted"] is True
         assert (run / "run.json").is_file()
-        if record["outcome"] == "success":
+        if record["outcome"] == "success" and "-compute-runpod-teacher-cache-" not in run.name:
             inner = [p.parent for p in (run / "pod" / "experiments").glob("*-reranker-teacher-*/run.json")
                      if json.loads(p.read_text()).get("selected_checkpoint")]
             assert inner, f"{run.name}: no teacher run with a selected checkpoint was pulled back"

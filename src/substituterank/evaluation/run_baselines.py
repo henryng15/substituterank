@@ -423,6 +423,12 @@ def gate(cfg_path: Path, workdir: Path, experiments: Path, tracker: str | None =
         new_data.pop("splits_dir", None)
     (workdir / "data.yaml").write_text(yaml.safe_dump(new_data))
     new_cfg = {**cfg, "data_config": str(workdir / "data.yaml"), "indexes_dir": str(workdir / "indexes")}
+    if "b1" in only:
+        source_model = model_dir(cfg["dense"], Path(cfg.get("models_dir", "models")))
+        isolated_model = workdir / "models" / cfg["dense"]["artifact_id"]
+        shutil.copytree(source_model, isolated_model)
+        new_cfg["models_dir"] = str(workdir / "models")
+        new_cfg["dense"] = {**cfg["dense"], "model_dir": str(isolated_model)}
     new_path = workdir / "retrieval.yaml"
     new_path.write_text(yaml.safe_dump(new_cfg))
     new_exp = workdir / "experiments"

@@ -89,6 +89,12 @@ def test_fixture_s1_gate_reproduces_and_proposes(s1_workspace: Path, s1_bench: P
     from tests.s1_fixture import check_proposal
 
     cfg = yaml.safe_load(s1_workspace.read_text())
+    model = shutil.copytree(cfg["dense"]["model_dir"], tmp_path / "model")   # the gate must not write into it
+    cfg["dense"]["model_dir"] = str(model)
+    original_manifest = Path(model) / "MANIFEST.json"
+    manifest = json.loads(original_manifest.read_text())
+    original_manifest.write_text(json.dumps({**manifest, "run_id": "written-by-the-original-build"}))
+    original_bytes = original_manifest.read_bytes()
     ev = yaml.safe_load(Path(cfg["evaluation_config"]).read_text())
     ev["reproducibility"] = {"b1_tolerance": 1e-6}
     (tmp_path / "evaluation.yaml").write_text(yaml.safe_dump(ev))
@@ -97,6 +103,7 @@ def test_fixture_s1_gate_reproduces_and_proposes(s1_workspace: Path, s1_bench: P
     exp = tmp_path / "experiments"
     shutil.copytree(s1_bench.parent, exp)
     assert rb.gate(tmp_path / "retrieval.yaml", tmp_path / "gate", exp) == 0
+    assert original_manifest.read_bytes() == original_bytes
     (gate_run,) = exp.glob("*-eval-s1-reproducibility-gate-s13")
     check_proposal(gate_run / "evidence_proposal.json")
 
