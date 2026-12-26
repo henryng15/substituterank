@@ -195,7 +195,8 @@ class SearchPipeline:
                 refused["retrieve_dense"] = field
             else:
                 encoder = Encoder(mdir, max_seq_length=model_m["max_seq_len"], query_prefix=model_m["query_prefix"],
-                                  pooling=model_m["pooling"], output_dim=dcfg.get("embedding_dim"))
+                                  pooling=model_m["pooling"], output_dim=dcfg.get("embedding_dim"),
+                                  num_threads=dcfg.get("num_threads"))
         fusion = cfg.get("fusion") or {}
         rr = cfg.get("rerank") or {}
         scorers: dict[str, TeacherScorer | None] = {}

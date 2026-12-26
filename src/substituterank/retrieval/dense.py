@@ -72,6 +72,7 @@ class Encoder:
                  output_dim: int | None = None):
         if num_threads:
             torch.set_num_threads(num_threads)  # process-wide; fewer threads can be faster on hybrid CPUs
+            faiss.omp_set_num_threads(num_threads)  # faiss keeps its own OpenMP count; all cores made queries ~16x slower
         self.path, self.max_seq_length, self.query_prefix, self.pooling = Path(path), max_seq_length, query_prefix, pooling
         self.device = torch.device(device)
         self.amp = amp and self.device.type == "cuda"  # fp16 autocast only on a GPU
