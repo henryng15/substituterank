@@ -69,6 +69,8 @@ Replay of the stored B4 P-B top 100 over 7,464 queries; no model loaded, no test
 - Filter and demote give the same metrics, so validation does not settle O-07.
 - A blind check of the swapped products finds B6-rules **adds** violations, and names three causes
   ([check](s6-b6-rules-validation-check.md)).
+- A conservative fix (D-047) was then run on 150 reserved queries: violations per top 10 −0.027 (95% CI −0.080 to
+  0.000), 3 queries changed. The success criterion was **not met** ([result](s6-b6-rules-heldout-result.md)).
 
 ## Demo gate (S6)
 

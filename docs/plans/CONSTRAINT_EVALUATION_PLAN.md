@@ -43,10 +43,15 @@ constraint in 5.1% of queries, and excludes mostly Exact or Substitute items amo
 sample E1 queries independently as above. Freezing B6-rules for v1 or v2 now is not worthwhile.
 
 A [blind check](../evidence/s6-b6-rules-validation-check.md) on 2026-12-26 found three causes: bare numbers parsed as
-minimums, junk `feature:` constraints, and demotion of Unknown. Fix these before E1, and draw E1 from queries outside
-that check.
+minimums, junk `feature:` constraints, and demotion of Unknown. A conservative fix was run on a held-out sample afterwards
+(below). E1 should be drawn from queries outside both samples.
 
-## Fixing B6-rules (proposal, not started)
+## Fixing B6-rules (run once, 2026-12-26 UTC, inconclusive)
+
+Done with the conservative variant the owner approved (D-047): a bare number is exact only where the context makes
+it clear (voltage, bulb wattage, the size of a part to fit). The success criterion was **not met**; see the
+[result](../evidence/s6-b6-rules-heldout-result.md). Owner review of the labels is open. The text below is the plan as
+proposed.
 
 This replaces E1–E2 for the rule fix. E3 (v2) still applies to any claim about negation and compatibility.
 
