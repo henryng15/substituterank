@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "run_id": "20261226-195353-eval-b-a0-validation-s13",
+  "capability": "eval",
+  "command": [
+    "/root/devseek/.venv/bin/python",
+    "-m",
+    "substituterank.evaluation.b_a0",
+    "evaluate",
+    "--config",
+    "/root/kit/b_a0.yaml",
+    "--device",
+    "cuda",
+    "--models-dir",
+    "/kaggle/working/models",
+    "--tracker",
+    "none"
+  ],
+  "git_commit": "41aa7a3e0b4e974838fc0e720d820b78d5200032",
+  "git_dirty": false,
+  "config_file": "/root/kit/b_a0.yaml",
+  "config_sha256": "c8fd13a3ed7731bc5b47c0690bce3dca7cb609a936832afc2ae8223b17940a00",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": "7b0235231ca2674cb8ca8f022859a6eba2b1c968",
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "logical_cpus": 4,
+    "ram_gb": 31.3,
+    "free_disk_gb": 2493.3,
+    "os": "Linux",
+    "kernel": "6.18.67+",
+    "python_version": "3.12.3",
+    "wsl": false,
+    "gpu": {
+      "name": "Tesla T4",
+      "vram_mib": 15360
+    },
+    "gpu_passthrough": "visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": null
+  },
+  "started_at": "2026-12-26T19:53:53Z",
+  "ended_at": "2026-12-26T19:54:49Z",
+  "wall_seconds": 55.49,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": "b_a0-ms-marco-minilm-l12-esci-title",
+  "selection_reason": "step 11748 chosen on validation P-A ndcg@10 when fine-tuned",
+  "validation_metrics": {
+    "P-A/e": {
+      "ndcg@10": 0.7543682463028547,
+      "ndcg@20": 0.8309557027413095,
+      "recall@10": 0.7071111448989957,
+      "recall@50": 0.999310309909543,
+      "recall@100": 1.0,
+      "mrr": 0.8260797607633658,
+      "map": 0.6943201161033694,
+      "substitute_precision@10": 0.08792872454448017,
+      "substitute_recall@10": 0.4896979106725718,
+      "suitable@10": 0.0,
+      "n_queries": 7464,
+      "duplicate_ids": 0,
+      "excluded_no_relevant": 5378,
+      "excluded_no_substitute": 5651,
+      "suitable_null": 2086,
+      "n_failed": 0,
+      "relevant_labels": [
+        "E"
+      ]
+    },
+    "P-A/es": {
+      "ndcg@10": 0.7543682463028547,
+      "ndcg@20": 0.8309557027413095,
+      "recall@10": 0.6093281521393404,
+      "recall@50": 0.9991293042885286,
+      "recall@100": 1.0,
+      "mrr": 0.9443327778538708,
+      "map": 0.8844335704760252,
+      "substitute_precision@10": 0.08792872454448017,
+      "substitute_recall@10": 0.4896979106725718,
+      "suitable@10": 0.0,
+      "n_queries": 7464,
+      "duplicate_ids": 0,
+      "excluded_no_relevant": 5378,
+      "excluded_no_substitute": 5651,
+      "suitable_null": 2086,
+      "n_failed": 0,
+      "relevant_labels": [
+        "E",
+        "S"
+      ]
+    }
+  },
+  "per_query_outputs": "experiments/20261226-195353-eval-b-a0-validation-s13/per_query/P-A-validation.jsonl",
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "splits_read": [
+    "validation"
+  ],
+  "benchmark_run": "experiments/20261226-013333-eval-s1-benchmark-validation-s13",
+  "model_run_id": "20261226-192454-ba0-train-s13"
+}

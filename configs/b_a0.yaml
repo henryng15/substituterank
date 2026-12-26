@@ -12,7 +12,7 @@ downloads:
   approved_by: null                      # INV-24: owner name approves the MiniLM download (or --approved-by)
 compute:
   approved_by: null                      # owner name approves the compute plan below (or --compute-approved-by)
-  platform: local                        # local | kaggle | runpod (D-023: Kaggle first, then RunPod)
+  platform: kaggle                       # local | kaggle | runpod (D-023: Kaggle first, then RunPod)
   device: auto                           # auto | cpu | cuda (or --device)
   hourly_price_usd: null                 # RunPod only (D-022), for cost_usd in the run record
   pre_estimate_usd: null                 # RunPod only: the estimate approved before renting

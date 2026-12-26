@@ -1,0 +1,4 @@
+2026-12-26T19:25:19Z B-A0 375938 train pairs, 42452 validation P-A pairs on cuda
+2026-12-26T19:37:11Z step-5000 loss=0.17460 validation P-A ndcg@10=0.7407408342430498
+2026-12-26T19:49:04Z step-10000 loss=0.19646 validation P-A ndcg@10=0.7535288908992446
+2026-12-26T19:53:47Z step-11748 loss=0.15497 validation P-A ndcg@10=0.7543682463028547

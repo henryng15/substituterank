@@ -33,7 +33,7 @@ def ba0_config(root: Path, retrieval_cfg: Path | None = None, **train) -> Path:
     cfg.update(data_config=rcfg["data_config"], evaluation_config=rcfg["evaluation_config"],
                models_dir=str(root / "models"), tracker="none")
     cfg["downloads"]["approved_by"] = "fixture"
-    cfg["compute"]["approved_by"] = "fixture"
+    cfg["compute"].update(approved_by="fixture", platform="local")  # the repo config names the Kaggle run
     cfg["model"].update(model_dir=str(tiny_cross_encoder(root / "tiny_ce")), revision="tiny-random-init-s13",
                         max_seq_len=64)
     cfg["train"].update(batch_size=2, warmup_steps=1, eval_every_steps=1, eval_batch_size=4, lr=1e-3, **train)

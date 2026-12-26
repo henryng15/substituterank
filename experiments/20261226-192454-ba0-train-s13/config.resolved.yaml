@@ -1,0 +1,34 @@
+compute:
+  approved_by: null
+  device: auto
+  hourly_price_usd: null
+  platform: kaggle
+  pre_estimate_usd: null
+data_config: configs/data.yaml
+downloads:
+  approved_by: null
+evaluation_config: configs/evaluation.yaml
+model:
+  artifact_id: b_a0-ms-marco-minilm-l12-esci-title
+  base_artifact_id: ce-ms-marco-minilm-l12-v2-pretrained
+  max_seq_len: 512
+  model_dir: null
+  model_id: cross-encoder/ms-marco-MiniLM-L-12-v2
+  revision: 7b0235231ca2674cb8ca8f022859a6eba2b1c968
+models_dir: models
+seed: 13
+serialization:
+  fields:
+  - title
+tracker: mlflow
+train:
+  batch_size: 32
+  epochs: 1
+  eval_batch_size: 256
+  eval_every_steps: 5000
+  lr: 7.0e-06
+  max_grad_norm: 1.0
+  max_steps: null
+  selection_metric: ndcg@10
+  warmup_steps: 5000
+  weight_decay: 0.01
