@@ -19,7 +19,7 @@ from tests.report_fixture import edit_json, mini
 
 pytestmark = pytest.mark.integration
 
-MODELS, INDEXES = ["fx-bi-encoder", "fx-student", "fx-teacher"], ["fx-bm25", "fx-flat-ip"]
+MODELS, INDEXES = ["calibrator-fx-student", "fx-bi-encoder", "fx-student", "fx-teacher"], ["fx-bm25", "fx-flat-ip"]
 ROW = "B0 · P-A · nDCG@10"
 RESULT = re.compile(r"^\s*(\d+)\. (FX-\d+)  .*$", re.MULTILINE)
 
@@ -74,7 +74,7 @@ def test_demo_starts_from_frozen_artifacts(apis, repo, capsys):
 
 
 def test_artifact_mismatch_stops_demo(apis, tmp_path, capsys):
-    repo = frozen_repo(tmp_path, ["fx-bi-encoder", "fx-student-v2", "fx-teacher"])
+    repo = frozen_repo(tmp_path, ["calibrator-fx-student", "fx-bi-encoder", "fx-student-v2", "fx-teacher"])
     code, out, err = step(capsys, 1, apis, repo)
     assert code != 0 and "step 1:" not in out and "the demo stops" in err
     assert "fx-student-v2" in out.split("report frozen artifacts")[1]
@@ -184,3 +184,31 @@ def test_step5_mismatch_fails(s1_workspace, tmp_path, capfd):
     code, _, err = reproduce(repo, capfd)
     assert code != 0
     assert f"report row {ROW} does not reproduce: reported {value + 0.01}, recomputed {value}" in err
+
+
+def test_served_system_takes_its_ids_from_the_freeze_record(tmp_path, apis, capsys):
+    repo = frozen_repo(tmp_path, ["fx-bi-encoder", "fx-teacher", "fx-another-system-model"])
+    freeze = repo / "freeze.json"
+    freeze.write_text(json.dumps({"systems": [{"system_id": "B8", "model_artifact_ids": MODELS,
+                                               "index_ids": INDEXES}]}))
+    edit_json(repo / "experiments" / "fx-final-eval" / "run.json", lambda r: r.update(freeze_record="freeze.json"))
+    spec = yaml.safe_load((repo / "report.yaml").read_text())
+    (repo / "report.yaml").write_text(yaml.safe_dump({**spec, "served_system": "B8"}, sort_keys=False))
+    code, out, _ = step(capsys, 1, apis, repo)
+    assert code == 0 and "fx-another-system-model" not in out
+
+
+@pytest.mark.parametrize("n", [2, 3])
+def test_steps_2_and_3_fail_without_constraint_states(apis, repo, capsys, n):
+    class Bare:
+        def get(self, path):
+            return apis["final"].get(path)
+
+        def post(self, path, json):
+            body = apis["final"].post(path, json=json).json()
+            for r in body["results"] + (body.get("excluded") or []):
+                r["constraints"] = None
+            return type("Reply", (), {"json": lambda self: body})()
+
+    code, _, err = step(capsys, n, {**apis, "final": Bare()}, repo)
+    assert code != 0 and "no constraint state" in err

@@ -84,9 +84,14 @@ def _error(body: dict[str, Any]) -> bool:
 
 
 def frozen_ids(repo: Path, spec: Path) -> list[str]:
-    """Model and index artifact IDs of the report's final-table rows on the frozen test splits."""
-    b = fr.Build(repo, load_config(spec), repo)
+    """Model and index artifact IDs of the served system: `served_system` of the spec, read from the freeze record of
+    the report's test run. Without it, every artifact of the report's rows on the frozen test splits."""
+    cfg = load_config(spec)
+    b = fr.Build(repo, cfg, repo)
     reps = [r for r in b.tables["systems"] if r["split"] in fr.TEST_SPLITS]
+    if cfg.get("served_system"):
+        freeze = json.loads(b.path(b.record(reps[0]["_source"])["freeze_record"]).read_text())
+        reps = [s for s in freeze["systems"] if s["system_id"] == cfg["served_system"]]
     return sorted({i for r in reps for i in [*(r.get("model_artifact_ids") or []), *(r.get("index_ids") or [])]})
 
 
@@ -139,6 +144,11 @@ def run_step(step: int, apis: dict[str, Any], repo: Path, spec: Path, query: str
     final = bodies["final"]
     if _error(final):
         return 1
+    if step in (2, 3) and not any(r.get("constraints") for r in final["results"] + (final.get("excluded") or [])):
+        show(final)
+        print(f"error: step {step} not shown: the served system {final['system_id']} returned no constraint state",
+              file=sys.stderr)
+        return 1
     print(f"\nfinal system {final['system_id']} · degraded: {', '.join(final['degraded']) or 'none'}")
     show(final)
     if final.get("excluded"):
@@ -157,18 +167,20 @@ def reproduce(repo: Path, spec: Path, row: str, evaluation_config: Path) -> int:
 
     system, protocol, metric = (p.strip() for p in row.split("·"))
     b = fr.Build(repo, load_config(spec), repo)
-    found = [r for t in b.tables.values() for r in t if r["protocol"] == protocol and system in r["systems"]
+    found = [r for r in b.tables["systems"] if r["protocol"] == protocol and system in r["systems"]
              and isinstance((r["metrics"].get(metric.lower()) or {}).get(system), (int, float))]
     reps = [r for r in found if r["split"] not in fr.TEST_SPLITS]
-    if len(reps) != 1:
+    if len({(r["_source"], r["metrics"][metric.lower()][system]) for r in reps}) != 1:   # label sets may agree
         why = (f"{len(reps)} validation rows: {[(r['_source'], r['_key'], r['split']) for r in reps]}" if reps else
                "only rows on frozen test splits, which open once (INV-3)" if found else "no such row")
         print(f"error: report row {row}: {why}", file=sys.stderr)
         return 2
     rep = reps[0]
     reported, run_id = rep["metrics"][metric.lower()][system], b.system_run(rep, system)
-    command = b.record(run_id)["command"]
-    command = [sys.executable, *command[1:]] if command[1:2] == ["-m"] else command
+    record = b.record(run_id)
+    command = record["command"]
+    if command[1:2] == ["-m"]:   # old records hold `-m __main__`; rerun_command names the module
+        command = [sys.executable, *shlex.split(fr.rerun_command(command, record.get("capability", "")))[3:]]
     before = {p.parent.name for p in b.experiments.glob("*/run.json")}
     print(f"step 5: reproduce report row {row} ({rep['split']}, {rep['_key']}, run {run_id})\nrerun: "
           f"{shlex.join(command)}", flush=True)
