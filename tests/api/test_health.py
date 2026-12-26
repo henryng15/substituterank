@@ -21,7 +21,8 @@ def test_health_reports_artifacts_and_schema_versions(api, serving_mini: Path):
     cfg = yaml.safe_load(serving_mini.read_text())
     folders = [Path(cfg["indexes_dir"], cfg[b]["index_id"]) for b in ("bm25", "dense")]
     folders += [Path(cfg["models_dir"], cfg["dense"]["artifact_id"]), *(Path(cfg["rerank"][f"{r}_dir"])
-                                                                        for r in ("student", "teacher"))]
+                                                                        for r in ("student", "teacher")),
+                Path(cfg["rerank"]["cascade"]["calibrator_dir"])]
     manifests = [json.loads((f / "MANIFEST.json").read_text()) for f in folders]
     on_disk = {m.get("index_id") or m["artifact_id"]: m["schema_version"] for m in manifests}
     assert on_disk.keys() == ARTIFACTS and set(on_disk.values()) == {1}

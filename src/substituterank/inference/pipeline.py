@@ -224,6 +224,9 @@ class SearchPipeline:
             except Exception:  # noqa: BLE001 - a broken checkpoint folder degrades to the fused order (FP-2)
                 refused[stage] = "load_failed"
         cascade = cascade_settings(rr["cascade"], scorers["rerank_student"]) if rr.get("cascade") else None
+        if cascade and cascade["calibrator_id"]:   # it changes the served confidence, so /health names it
+            manifests.append(_entry("model", cascade["calibrator_id"],
+                                    read_manifest(Path(rr["cascade"]["calibrator_dir"]))))
         cc = cfg.get("constraints")  # B6-rules / B8 constraint stages over the CT-07 store (all rows in memory)
         constraints = ConstraintStage(store_rows(Path(cc["attribute_store"])), policy=cc.get("violation_policy",
                                       "filter"), soft_weight=float(cc.get("soft_weight", 0.05))) if cc else None
@@ -323,6 +326,8 @@ class SearchPipeline:
             self.fallback_counts[NO_RERANK] += 1
             return pool, len(pool)
         student_order, values = out
+        if self.cascade.get("calibrator_id"):
+            artifacts["model_artifact_ids"].append(self.cascade["calibrator_id"])
         artifacts["model_artifact_ids"].append(getattr(self.student, "artifact_id", "student"))
         if self.teacher is None or not routes(values, self.cascade["signal"], self.cascade["threshold"]):
             return student_order, k
