@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "run_id": "20261226-013333-eval-s1-benchmark-validation-s13",
+  "capability": "eval",
+  "command": [
+    "<repo>/.venv/bin/python",
+    "-m",
+    "substituterank.evaluation.run_baselines",
+    "benchmark",
+    "--config",
+    "configs/retrieval.yaml"
+  ],
+  "git_commit": "c1fe6fbb07a3877d6caba4030eed91755bb3422a",
+  "git_dirty": true,
+  "config_file": "configs/retrieval.yaml",
+  "config_sha256": "b5a4649537cfb72ad749198a714374dc8e5a6e22e6d559c21c270069144f45f9",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 748.3,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-26T01:33:33Z",
+  "ended_at": "2026-12-26T01:33:43Z",
+  "wall_seconds": 10.15,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": {
+    "P-A/es": {
+      "B0": 0.6968150360268339,
+      "B1": 0.7329542074141763
+    },
+    "P-A/e": {
+      "B0": 0.6968150360268339,
+      "B1": 0.7329542074141763
+    },
+    "P-B/es": {
+      "B0": 0.32715734413534087,
+      "B1": 0.34533039029234147
+    },
+    "P-B/e": {
+      "B0": 0.32715734413534087,
+      "B1": 0.34533039029234147
+    }
+  },
+  "per_query_outputs": [
+    {
+      "P-A": "experiments/20261226-012508-eval-b0-validation-s13/per_query/P-A-validation.jsonl",
+      "P-B": "experiments/20261226-012508-eval-b0-validation-s13/per_query/P-B-validation.jsonl"
+    },
+    {
+      "P-A": "experiments/20261226-012653-eval-b1-validation-s13/per_query/P-A-validation.jsonl",
+      "P-B": "experiments/20261226-012653-eval-b1-validation-s13/per_query/P-B-validation.jsonl"
+    }
+  ],
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "splits_read": [
+    "validation"
+  ],
+  "absent_stages": [
+    "extract",
+    "rerank_student",
+    "rerank_teacher",
+    "verify",
+    "rank_and_explain"
+  ]
+}

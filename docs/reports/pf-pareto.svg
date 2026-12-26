@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" font-family="sans-serif" font-size="11">
+<rect width="760" height="420" fill="white"/>
+<path d="M70 20V370H640" fill="none" stroke="black"/>
+<text x="330" y="405">p95 ms (1,502 to 8,774)</text>
+<text transform="translate(20 260) rotate(-90)">nDCG@10 (0.4174 to 0.4387)</text>
+<circle cx="407.4" cy="30.0" r="4" fill="white" stroke="black"/><text x="413.4" y="34.0">teacher_only</text>
+<circle cx="81.8" cy="360.0" r="4" fill="black" stroke="black"/><text x="87.8" y="364.0">student_only</text>
+<circle cx="83.8" cy="356.9" r="4" fill="white" stroke="black"/><text x="89.8" y="360.9">entropy-r02</text>
+<circle cx="451.0" cy="351.9" r="4" fill="white" stroke="black"/><text x="457.0" y="355.9">entropy-r04</text>
+<circle cx="546.1" cy="340.7" r="4" fill="white" stroke="black"/><text x="552.1" y="344.7">entropy-r10</text>
+<circle cx="604.0" cy="288.4" r="4" fill="white" stroke="black"/><text x="610.0" y="292.4">entropy-r20</text>
+<circle cx="610.6" cy="250.7" r="4" fill="white" stroke="black"/><text x="616.6" y="254.7">entropy-r30</text>
+<circle cx="611.1" cy="159.4" r="4" fill="white" stroke="black"/><text x="617.1" y="163.4">entropy-r50</text>
+<circle cx="80.0" cy="352.3" r="4" fill="white" stroke="black"/><text x="86.0" y="356.3">margin-r02</text>
+<circle cx="418.3" cy="349.1" r="4" fill="white" stroke="black"/><text x="424.3" y="353.1">margin-r04</text>
+<circle cx="575.9" cy="323.0" r="4" fill="white" stroke="black"/><text x="581.9" y="327.0">margin-r10</text>
+<circle cx="609.7" cy="309.6" r="4" fill="white" stroke="black"/><text x="615.7" y="313.6">margin-r20</text>
+<circle cx="616.2" cy="281.5" r="4" fill="white" stroke="black"/><text x="622.2" y="285.5">margin-r30</text>
+<circle cx="620.0" cy="225.5" r="4" fill="white" stroke="black"/><text x="626.0" y="229.5">margin-r50</text>
+<circle cx="83.3" cy="357.2" r="4" fill="white" stroke="black"/><text x="89.3" y="361.2">disagreement-r02</text>
+<circle cx="456.8" cy="348.5" r="4" fill="white" stroke="black"/><text x="462.8" y="352.5">disagreement-r04</text>
+<circle cx="594.7" cy="336.4" r="4" fill="white" stroke="black"/><text x="600.7" y="340.4">disagreement-r10</text>
+<circle cx="618.5" cy="306.2" r="4" fill="white" stroke="black"/><text x="624.5" y="310.2">disagreement-r20</text>
+<circle cx="614.8" cy="280.7" r="4" fill="white" stroke="black"/><text x="620.8" y="284.7">disagreement-r30</text>
+<circle cx="611.1" cy="192.9" r="4" fill="white" stroke="black"/><text x="617.1" y="196.9">disagreement-r50</text>
+</svg>

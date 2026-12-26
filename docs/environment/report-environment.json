@@ -1,0 +1,898 @@
+{
+  "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-105607-reranker-teacher-esci-pilot-esci-ce-s13": {
+    "hardware": {
+      "cpu_model": "AMD EPYC 7443 24-Core Processor",
+      "free_disk_gb": 26.8,
+      "gpu": {
+        "name": "NVIDIA RTX PRO 4000 Blackwell",
+        "vram_mib": 24467
+      },
+      "gpu_passthrough": "visible",
+      "kernel": "6.8.0-151-generic",
+      "logical_cpus": 48,
+      "os": "Linux",
+      "python_version": "3.12.16",
+      "ram_gb": 125.6,
+      "wsl": false
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.16",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-111739-reranker-teacher-esci-pilot-esci-inverse-frequency-s13": {
+    "hardware": {
+      "cpu_model": "AMD EPYC 7443 24-Core Processor",
+      "free_disk_gb": 26.0,
+      "gpu": {
+        "name": "NVIDIA RTX PRO 4000 Blackwell",
+        "vram_mib": 24467
+      },
+      "gpu_passthrough": "visible",
+      "kernel": "6.8.0-151-generic",
+      "logical_cpus": 48,
+      "os": "Linux",
+      "python_version": "3.12.16",
+      "ram_gb": 125.6,
+      "wsl": false
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.16",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-113915-reranker-teacher-esci-pilot-esci-sqrt-inverse-frequency-s13": {
+    "hardware": {
+      "cpu_model": "AMD EPYC 7443 24-Core Processor",
+      "free_disk_gb": 25.3,
+      "gpu": {
+        "name": "NVIDIA RTX PRO 4000 Blackwell",
+        "vram_mib": 24467
+      },
+      "gpu_passthrough": "visible",
+      "kernel": "6.8.0-151-generic",
+      "logical_cpus": 48,
+      "os": "Linux",
+      "python_version": "3.12.16",
+      "ram_gb": 125.6,
+      "wsl": false
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.16",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-120046-reranker-teacher-esci-pilot-esci-balanced-sampling-s13": {
+    "hardware": {
+      "cpu_model": "AMD EPYC 7443 24-Core Processor",
+      "free_disk_gb": 24.6,
+      "gpu": {
+        "name": "NVIDIA RTX PRO 4000 Blackwell",
+        "vram_mib": 24467
+      },
+      "gpu_passthrough": "visible",
+      "kernel": "6.8.0-151-generic",
+      "logical_cpus": 48,
+      "os": "Linux",
+      "python_version": "3.12.16",
+      "ram_gb": 125.6,
+      "wsl": false
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.16",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122218-reranker-teacher-esci-pilot-esci-title-s13": {
+    "hardware": {
+      "cpu_model": "AMD EPYC 7443 24-Core Processor",
+      "free_disk_gb": 23.9,
+      "gpu": {
+        "name": "NVIDIA RTX PRO 4000 Blackwell",
+        "vram_mib": 24467
+      },
+      "gpu_passthrough": "visible",
+      "kernel": "6.8.0-151-generic",
+      "logical_cpus": 48,
+      "os": "Linux",
+      "python_version": "3.12.16",
+      "ram_gb": 125.6,
+      "wsl": false
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.16",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-122736-reranker-teacher-esci-rank-pilot-rank-l0-3-s13": {
+    "hardware": {
+      "cpu_model": "AMD EPYC 7443 24-Core Processor",
+      "free_disk_gb": 23.2,
+      "gpu": {
+        "name": "NVIDIA RTX PRO 4000 Blackwell",
+        "vram_mib": 24467
+      },
+      "gpu_passthrough": "visible",
+      "kernel": "6.8.0-151-generic",
+      "logical_cpus": 48,
+      "os": "Linux",
+      "python_version": "3.12.16",
+      "ram_gb": 125.6,
+      "wsl": false
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.16",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13": {
+    "hardware": {
+      "cpu_model": "AMD EPYC 7443 24-Core Processor",
+      "free_disk_gb": 22.4,
+      "gpu": {
+        "name": "NVIDIA RTX PRO 4000 Blackwell",
+        "vram_mib": 24467
+      },
+      "gpu_passthrough": "visible",
+      "kernel": "6.8.0-151-generic",
+      "logical_cpus": 48,
+      "os": "Linux",
+      "python_version": "3.12.16",
+      "ram_gb": 125.6,
+      "wsl": false
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.16",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-134559-eval-b0-validation-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.2,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-134734-eval-b1-validation-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.2,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-135341-eval-s1-benchmark-validation-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.2,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-142341-eval-b0-validation-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.1,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-142513-eval-b1-validation-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.1,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-143110-eval-rrf-validation-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 796.1,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": null,
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261222-145617-eval-b4-validation-report-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 795.8,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-081503-bench-pf-cascade-teacher-only-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-084049-bench-pf-cascade-student-only-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-084742-bench-pf-cascade-entropy-r02-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-085547-bench-pf-cascade-entropy-r04-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-090438-bench-pf-cascade-entropy-r10-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-091543-bench-pf-cascade-entropy-r20-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-093051-bench-pf-cascade-entropy-r30-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-095017-bench-pf-cascade-entropy-r50-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-101508-bench-pf-cascade-margin-r02-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-102322-bench-pf-cascade-margin-r04-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-103214-bench-pf-cascade-margin-r10-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-104303-bench-pf-cascade-margin-r20-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-105751-bench-pf-cascade-margin-r30-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-111521-bench-pf-cascade-margin-r50-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-113810-bench-pf-cascade-disagreement-r02-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-114630-bench-pf-cascade-disagreement-r04-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-115511-bench-pf-cascade-disagreement-r10-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-120610-bench-pf-cascade-disagreement-r20-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-122126-bench-pf-cascade-disagreement-r30-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261224-123854-bench-pf-cascade-disagreement-r50-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 785.4,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  },
+  "20261225-191229-eval-final-opening-s13": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+      "free_disk_gb": 760.5,
+      "gpu": null,
+      "gpu_passthrough": "no GPU visible",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "logical_cpus": 16,
+      "os": "Linux",
+      "python_version": "3.12.3",
+      "ram_gb": 19.5,
+      "wsl": true
+    },
+    "library_versions": {
+      "faiss-cpu": "1.16.1",
+      "mlflow": "3.19.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "python": "3.12.3",
+      "pyyaml": "6.0.5",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    }
+  }
+}

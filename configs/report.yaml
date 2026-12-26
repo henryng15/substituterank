@@ -1,0 +1,33 @@
+# S6 report spec (E07 story 2): `python -m substituterank.evaluation.final_report --spec configs/report.yaml`.
+# Every entry is an existing run or manifest; the build opens no split. Models are git-ignored local files.
+experiments: experiments
+served_system: B8                      # configs/serving.yaml; the demo gate compares /health with its frozen artifacts
+systems:
+  - 20261225-191229-eval-final-opening-s13      # frozen opening, merged from five sessions (D-044)
+  - 20261222-135341-eval-s1-benchmark-validation-s13   # validation rows; the demo gate reproduces one (step 5)
+ablation:                                        # A/B/C (20261222-173816) left out: empty CT-13 decision field; final-tables.md cites it
+  - 20261222-145617-eval-b4-validation-report-s13
+sensitivity: []                                 # RRF k (20261222-212452) has no CT-13 report; see final-tables.md
+latency: {run: 20261224-130222-bench-pf-report-cascade-s13, chosen: student_only, budget_ms: 2000}
+models:
+  - models/bi_encoder-bge-small-en-v1.5-pretrained/MANIFEST.json
+  - models/bi_encoder-b2-bge-small-ft/MANIFEST.json
+  - models/bi_encoder-b2-expb-bge-small-ft/MANIFEST.json
+  - models/bi_encoder-b3-expc-r3-bge-small-ft/MANIFEST.json
+  - models/teacher-b4-deberta-v3-base-full/MANIFEST.json
+  - models/student_ce-b7-minilm-l12-esci/MANIFEST.json
+raw_manifest: data/raw/MANIFEST.json
+split_manifest: data/processed/splits/MANIFEST.json
+challenge_freeze: data/challenge_sets/v1/FREEZE.json
+limitations:
+  - "The serving thread fix of 2026-12-26 did not change P-F: a re-run of distill_speedup gave p95 6356 ms (teacher) and 1735 ms (student), against 6326 and 1745 before; the cascade experiment was not re-run"
+  - "B6-rules on validation is below B4 (nDCG@10 0.4359 vs 0.4387; Suitable@10 delta -0.0022, 95% CI -0.0030 to -0.0015); it was not evaluated on test"
+  - "No constraint layer was evaluated: B5, B6 and B6-rules are deferred (D-038). Every system has the same challenge-set false-eligibility (461 of 1,288) and Suitable@10 is null. No claim of fewer constraint violations is supported."
+  - "The rerankers lower substitute precision@10 against their own retrieval stage (B3 0.0408, B4 0.0374, B7 0.0379 on P-B). Higher nDCG@10 is not evidence of better substitute finding."
+  - "B8 is the B7 student with a calibrated confidence (student_only, D-037): no query is routed to the teacher. The preregistered rule chose a 2% routed configuration and the owner chose student_only for its p99."
+  - "The student's retention of teacher nDCG@10 is 0.9515 on the latency replay (95% CI 0.9437 to 0.9597), which does not clear the 0.95 target. The speed-up target was lowered from 5x to 3x after the result was seen (D-035)."
+  - "Latency was measured on one laptop CPU with 300 validation queries at concurrency 1. It is not GPU, production or load-test latency. The 2,000 ms budget was set after measurement (D-036)."
+  - "One seed and one test opening: no seed variance. US locale only. Recall is a lower bound."
+  - "B-A0 was not trained, so the pipeline has no agreement check against Amazon's 0.83 baseline."
+  - "Constraint-aware mining is not shown to cause the retrieval gain: verified violations are about 0.65% of mined negatives (D-026)."
+  - "The challenge set was labelled by two LLM annotators (kappa 0.863, agreeing items only) and reviewed once by the owner; its FREEZE.json still records kappa null."
