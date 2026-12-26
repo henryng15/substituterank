@@ -64,3 +64,16 @@ Code: `constraints/clean_labels.py` (`sample`, `gold`, `agreement`, `build`), `c
 - Rule coverage on gold is **0 of 120 queries**: every rule-parsed validation query is in an excluded set (blind
   check, held-out, v2 pool, challenge), so the rule baseline on gold is "all satisfied" by construction.
 
+
+### B5 launch (2026-12-26 UTC)
+
+- Labels: both models labelled every item (training κ 0.910, gold κ 0.744); the owner decided all 325
+  disagreements; hand-off `clean-v1.jsonl` from run `20261226-170358` (SHA-256 `e9359c8e…`).
+- Only 1,890 of the 3,954 labelled pairs are `small_version` train rows, the rows the full run trains on (as frozen
+  B4 did). Keeping B4's training rows was preferred over more labels; Head 2 therefore learns from about 1,890 rows.
+- Precision bf16, as frozen B4. The probe (`sr-b5-probe`, T4, 120 steps each, 2026-12-26 20:12–20:56 UTC; logs in
+  `docs/evidence/b5-kaggle/probe/`) ran bf16 at 2.2 s/step and fp32 ran out of GPU memory at step 2 (batch 32,
+  length 256, 14.5 GB). A first λ₁ 1.0 kernel pushed with fp32 before the probe ran was deleted while still queued.
+  At 2.2 s/step a full run is about 11,748 steps, 7–8 h plus validation, inside the 12 h session limit.
+- Kaggle datasets `sr-b5-code` (bundle of `main` `2477cae`) and `sr-b5-artifacts`; kernels `sr-b5-full-l1-10` and
+  `sr-b5-full-l1-03` (bf16), pushed 2026-12-26 ~21:00 UTC.

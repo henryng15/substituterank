@@ -1,0 +1,29 @@
+375938 train pairs from 18746 queries on cuda; 0 challenge pairs excluded
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: models/deberta-v3-base-pretrained
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+mask_predictions.classifier.weight      | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED |  | 
+lm_predictions.lm_head.bias             | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED |  | 
+mask_predictions.classifier.bias        | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED |  | 
+mask_predictions.dense.weight           | UNEXPECTED |  | 
+mask_predictions.dense.bias             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00, 22.91it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 11.55it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 12.22it/s]
+step 1/120 loss 2.5609 2.768 s/step
+step 2/120 loss 2.3260 2.405 s/step
+step 3/120 loss 2.1641 2.287 s/step
+step 4/120 loss 2.3082 2.230 s/step
+step 5/120 loss 2.1279 2.191 s/step
+step 50/120 loss 1.6587 2.160 s/step
+step 100/120 loss 2.1242 2.244 s/step
+run record: experiments/20261226-201118-reranker-teacher-esci-rank-constraint-full-b5-full-l1-1-0-s13
