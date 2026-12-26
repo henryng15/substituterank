@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from substituterank.constraints.units import normalize_quantity
+from substituterank.constraints.units import iter_quantities, normalize_quantity
 
 pytestmark = pytest.mark.unit
 
@@ -35,3 +35,24 @@ def test_storage_binary_units():
 def test_unrecognised_unit_returns_none():
     assert normalize_quantity("5 zorbs", "W") is None
     assert normalize_quantity("100 parsecs", "m") is None
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ('1.5" wide', [(0.0381, "m")]),
+    ("1.5'' wide", [(0.0381, "m")]),
+    ('27"W chair', [(0.6858, "m")]),
+    ("4-1/2-inch saw", [(0.1143, "m")]),
+    ('3/8" drive', [(0.009525, "m")]),
+    ("1,000 watts", [(1000.0, "W")]),
+    ("52 x 14 x 6 inches", [(1.3208, "m"), (0.3556, "m"), (0.1524, "m")]),
+    ("8x10mm", [(0.008, "m"), (0.01, "m")]),
+    ("110/220V", [(110.0, "V"), (220.0, "V")]),
+    ("4 x 1.5V cells", [(1.5, "V")]),
+    ("2x 10W speakers", [(10.0, "W")]),
+    # not quantities
+    ('case for "iPhone 12" owners', []),
+    ("model is 5' 9\" tall", []),
+    ("8,27 inches", []),
+])
+def test_iter_quantities_reads_listing_formats(text, expected):
+    assert [(v, u) for v, u, *_ in iter_quantities(text)] == [(pytest.approx(v), u) for v, u in expected]

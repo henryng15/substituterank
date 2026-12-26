@@ -14,7 +14,14 @@ from collections.abc import Callable
 from typing import Any
 
 from substituterank.constraints.schema import FEATURE_PREFIX, attribute_spec, load_registry
-from substituterank.constraints.units import NUMBER, UNIT_ALT, to_canonical
+from substituterank.constraints.units import (
+    AMOUNT,
+    AMOUNT_START,
+    NUMBER,
+    UNIT_OR_INCH_MARK,
+    is_inch_mark,
+    to_canonical,
+)
 from substituterank.data_processing.text_normalize import normalize_text
 
 EXTRACTOR_VERSION = "rules-v1"
@@ -24,7 +31,7 @@ OP_ALT = "|".join(sorted(map(re.escape, OPERATORS), key=len, reverse=True))
 PRICE = rf"\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|{NUMBER}"
 NUMERIC_RE = re.compile(
     rf"(?:\b(?P<neg>not|no|without)\s+)?(?:\b(?P<op>{OP_ALT})\s+)?"
-    rf"(?:\$\s*(?P<price>{PRICE})|(?<![\w.])(?P<num>{NUMBER})\s*-?\s*(?P<unit>{UNIT_ALT})\b)", re.I | re.A)
+    rf"(?:\$\s*(?P<price>{PRICE})|{AMOUNT_START}(?P<num>{AMOUNT})\s*-?\s*{UNIT_OR_INCH_MARK})", re.I | re.A)
 NEGATION_RE = re.compile(r"\b(?:not|without|no)\s+(?P<phrase>[a-z][\w-]*(?:\s+[a-z][\w-]*)*)", re.I)
 MATERIAL_RE = re.compile(r"\b(braided|nylon|pvc)\b", re.I)
 SOFT_RE = re.compile(r"\b(?:preferably|ideally|prefer|if possible)\b", re.I)
@@ -94,9 +101,9 @@ def extract_query_rules(text: str) -> dict[str, Any]:
             items.append(_item(feature, "=", False, None, hard, m[0].strip(), None,
                                [offset + m.start(), offset + m.start() + len(m[0].strip())]))
         for m in NUMERIC_RE.finditer(clause):
-            if m["neg"]:
+            if m["neg"] or (m["mark"] and not is_inch_mark(clause, m.start("mark"))):
                 continue
-            quantity = to_canonical(m["price"], "$") if m["price"] else to_canonical(m["num"], m["unit"])
+            quantity = to_canonical(m["price"], "$") if m["price"] else to_canonical(m["num"], m["unit"] or "inch")
             if quantity is None:
                 continue
             value, unit = quantity
@@ -108,7 +115,7 @@ def extract_query_rules(text: str) -> dict[str, Any]:
             op = OPERATORS[m["op"].lower()] if m["op"] else _bare_operator(attribute, text)
             if not m["op"] and re.search(r"\d\s+$", clause[:m.start()]):
                 op = ">="  # "ipad 9 7 inch": the number is only half read, so it is not an exact size
-            items.append(_item(attribute, op, value, unit, hard, m[0], "$" if m["price"] else m["unit"],
+            items.append(_item(attribute, op, value, unit, hard, m[0], "$" if m["price"] else m["unit"] or m["mark"],
                                [offset + m.start(), offset + m.end()]))
         for m in MATERIAL_RE.finditer(clause):
             if not any(s <= m.start() < e for s, e in negated):

@@ -11,13 +11,12 @@ from collections.abc import Callable
 from typing import Any
 
 from substituterank.constraints.schema import FEATURE_PREFIX, attribute_spec, load_registry
-from substituterank.constraints.units import NUMBER, UNIT_ALT, to_canonical
+from substituterank.constraints.units import iter_quantities
 from substituterank.data_processing.text_normalize import normalize_text
 
-EXTRACTOR_VERSION = "rules-v0"
+EXTRACTOR_VERSION = "rules-v1"
 FIELDS = [("title", "product_title"), ("bullet", "product_bullet_point"),
           ("description", "product_description"), ("color", "product_color")]
-QUANTITY_RE = re.compile(rf"(?<![\w.])(?P<num>{NUMBER})\s*-?\s*(?P<unit>{UNIT_ALT})\b", re.I | re.A)
 GB_KIND_RE = re.compile(r"\s*(?:ddr\d\s+)?(?P<kind>ram|memory|ssd|storage|hdd|emmc)\b", re.I)
 CONNECTOR_RE = re.compile(r"\b(?:(USB[\s-]?C|Type[\s-]?C)|(Lightning)|(USB[\s-]?A)|(Micro[\s-]?USB))\b", re.I)
 CONNECTORS = ["USB-C", "Lightning", "USB-A", "Micro-USB"]  # by regex group
@@ -56,15 +55,13 @@ def extract_product_rules(product: dict[str, Any], registry: dict[str, Any] | No
             rows.append({"attribute": "color", "value": text.lower(), "unit": None, "raw_text": text,
                          "evidence_field": field, "evidence_span": [0, len(text)]})
             continue
-        for m in QUANTITY_RE.finditer(text):
-            if (quantity := to_canonical(m["num"], m["unit"])) is None:
-                continue
-            value, unit = quantity
+        for value, unit, start, end in iter_quantities(text):
             attribute = DIMENSION_ATTR.get(unit)
-            if unit == "GB" and (kind := GB_KIND_RE.match(text, m.end())):
+            if unit == "GB" and (kind := GB_KIND_RE.match(text, end)):
                 attribute = "ram_gb" if kind["kind"].lower() in ("ram", "memory") else "storage_gb"
             if attribute:
-                add(attribute, value, unit, field, m)
+                rows.append({"attribute": attribute, "value": value, "unit": unit, "raw_text": text[start:end],
+                             "evidence_field": field, "evidence_span": [start, end]})
         for m in CONNECTOR_RE.finditer(text):
             add("connector", CONNECTORS[m.lastindex - 1], None, field, m)
         for m in MATERIAL_RE.finditer(text):
