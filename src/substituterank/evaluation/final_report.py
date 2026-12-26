@@ -492,6 +492,7 @@ class Build:
             protocols = ", ".join(sorted({r["protocol"] for r in used})) or "none in this report"
             base = m["base_checkpoint"]
             limits = dict.fromkeys(["trained and evaluated on US ESCI only (D-004)",
+                                    "does not enforce query constraints (negation, sizes, materials)",
                                     *(x for r in used for x in r.get("limitations") or [])])
             out += [f"## {m['artifact_id']}", "", f"- Role: {m['role']}",
                     f"- Base checkpoint: {base['model_id']} @ `{base['revision']}`" if isinstance(base, dict)

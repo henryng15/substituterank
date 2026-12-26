@@ -11,6 +11,7 @@
 ### Limitations
 
 - trained and evaluated on US ESCI only (D-004)
+- does not enforce query constraints (negation, sizes, materials)
 - single frozen opening (INV-3): one run per system, no seed variance on test
 - single run: retrieval is deterministic for fixed artifacts, no seed variance
 
@@ -25,6 +26,7 @@
 ### Limitations
 
 - trained and evaluated on US ESCI only (D-004)
+- does not enforce query constraints (negation, sizes, materials)
 - single frozen opening (INV-3): one run per system, no seed variance on test
 
 ## bi_encoder-b2-expb-bge-small-ft
@@ -38,6 +40,7 @@
 ### Limitations
 
 - trained and evaluated on US ESCI only (D-004)
+- does not enforce query constraints (negation, sizes, materials)
 - single frozen opening (INV-3): one run per system, no seed variance on test
 
 ## bi_encoder-b3-expc-r3-bge-small-ft
@@ -51,6 +54,7 @@
 ### Limitations
 
 - trained and evaluated on US ESCI only (D-004)
+- does not enforce query constraints (negation, sizes, materials)
 - single frozen opening (INV-3): one run per system, no seed variance on test
 - Amazon Task 2 0.23 / 0.62 and Task 3 0.44 / 0.76 are Amazon reference, not comparable split (BENCHMARK_PLAN §7)
 
@@ -65,6 +69,7 @@
 ### Limitations
 
 - trained and evaluated on US ESCI only (D-004)
+- does not enforce query constraints (negation, sizes, materials)
 - single frozen opening (INV-3): one run per system, no seed variance on test
 - Amazon Task 2 0.23 / 0.62 and Task 3 0.44 / 0.76 are Amazon reference, not comparable split (BENCHMARK_PLAN §7)
 
@@ -79,5 +84,6 @@
 ### Limitations
 
 - trained and evaluated on US ESCI only (D-004)
+- does not enforce query constraints (negation, sizes, materials)
 - single frozen opening (INV-3): one run per system, no seed variance on test
 - Amazon Task 2 0.23 / 0.62 and Task 3 0.44 / 0.76 are Amazon reference, not comparable split (BENCHMARK_PLAN §7)
