@@ -99,6 +99,21 @@ def all_records(experiments: Path) -> list[dict[str, Any]]:
     return [_load(p) for p in sorted(root.glob("*/run.json")) + sorted(root.glob("*/pod/experiments/*/run.json"))]
 
 
+def pareto_svg(rows: list[dict[str, Any]], chosen: str) -> str:
+    """nDCG@10 (up) against p95 ms (right), one labelled point per P-F row that has both; the chosen one filled."""
+    pts = [(r["total_ms"]["p95"], r["ndcg@10"], r["label"]) for r in rows if r.get("ndcg@10") is not None]
+    (x0, x1), (y0, y1) = ((min(v), max(v)) for v in ([p[0] for p in pts], [p[1] for p in pts]))
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" font-family="sans-serif" font-size="11">',
+           '<rect width="760" height="420" fill="white"/>', '<path d="M70 20V370H640" fill="none" stroke="black"/>',
+           f'<text x="330" y="405">p95 ms ({x0:,.0f} to {x1:,.0f})</text>',
+           f'<text transform="translate(20 260) rotate(-90)">nDCG@10 ({y0:.4f} to {y1:.4f})</text>']
+    for x, y, label in pts:
+        cx, cy = 80 + 540 * (x - x0) / ((x1 - x0) or 1), 360 - 330 * (y - y0) / ((y1 - y0) or 1)
+        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4" fill="{"black" if label == chosen else "white"}" '
+                   f'stroke="black"/><text x="{cx + 6:.1f}" y="{cy + 4:.1f}">{label}</text>')
+    return "\n".join([*out, "</svg>", ""])
+
+
 def frozen_openings(experiments: Path) -> dict[str, list[str]]:
     """{test split: run IDs of every recorded opening} from the run records (AD-7)."""
     out: dict[str, list[str]] = {}
@@ -109,6 +124,24 @@ def frozen_openings(experiments: Path) -> dict[str, list[str]]:
     return out
 
 
+def rerun_command(argv: list[str], capability: str) -> str:
+    """A recorded CT-11 argv as it reruns from the repo root: the recording machine's interpreter and checkout paths
+    are dropped, and the `-m __main__` of old records becomes the module that wrote them."""
+    head, rest = argv[0], argv[1:]
+    if "/src/substituterank/" in head and head.endswith(".py"):
+        rest, head = ["-m", "substituterank." + head.split("/src/substituterank/", 1)[1][:-3].replace("/", "."),
+                      *rest], "python"
+    if rest[:2] == ["-m", "__main__"]:
+        module = ("evaluation.run_baselines" if rest[2].startswith("build-") or rest[2] in ("benchmark", "rrf") else
+                  "retrieval.train_biencoder" if capability == "retrieval" else None)
+        if module is None:
+            raise ReportError(f"recorded command names no module: {shlex.join(argv)}")
+        rest = ["-m", f"substituterank.{module}", *rest[2:]]
+    if Path(head).name.startswith("python"):
+        head = "python"
+    return "uv run " + shlex.join([head, *rest])
+
+
 class Build:
     """Reads the sources once, validates them and renders the documents; `build` writes them."""
 
@@ -117,6 +150,7 @@ class Build:
         self.experiments = self.repo / spec.get("experiments", "experiments")
         self.out_dir = Path(out_root) / "docs" / "reports"
         self.numbers: list[dict[str, Any]] = []
+        self.plots: dict[str, str] = {}   # generated files, written with the documents
         self._records: dict[str, dict[str, Any]] = {}
         self._lines: dict[Path, list[dict[str, Any]]] = {}
         self.tables = {t: [r for run in spec.get(t) or [] for r in self.reports(run)]
@@ -126,6 +160,10 @@ class Build:
 
     def path(self, p: str | Path) -> Path:
         return Path(p) if Path(p).is_absolute() else self.repo / p
+
+    def local(self, text: str) -> str:
+        """Recorded argv hold this checkout's absolute path; printed commands drop it."""
+        return text.replace(f"{self.repo.resolve()}/", "")
 
     def link(self, p: Path) -> str:
         return os.path.relpath(p, self.out_dir).replace(os.sep, "/")
@@ -174,16 +212,14 @@ class Build:
     def check_test_numbers(self) -> dict[str, Any] | None:
         """REQ-26 … REQ-28 (INV-3): one opening per test split, and every test number from that run and hash."""
         openings = frozen_openings(self.experiments)
-        for split, runs in sorted(openings.items()):
-            if len(runs) > 1:
-                raise ReportError(f"{split} opened {len(runs)} times (INV-3): {', '.join(sorted(runs))}")
+        final, sessions = self.opening_campaign(openings)
         tests = [r for t in self.tables.values() for r in t if r["split"] in TEST_SPLITS]
         if not tests:
             return None
-        runs = sorted({r for rs in openings.values() for r in rs})
-        if len(runs) != 1:
-            raise ReportError(f"test numbers need one frozen-evaluation opening run; found {runs or 'none'}")
-        opening = self.record(runs[0])
+        if final is None:
+            raise ReportError("test numbers need one frozen-evaluation opening run; found none")
+        runs = [final]
+        opening = self.record(final)
         frozen = sorted({ln["config_sha256"] for ln in opening["frozen_openings"]})
         if not opening.get("frozen_evaluation") or len(frozen) != 1:
             raise ReportError(f"run {runs[0]}: not one frozen evaluation under one config hash ({frozen})")
@@ -195,8 +231,40 @@ class Build:
                                       f"{frozen[0]}")
                 if run_id != runs[0] or rep["split"] not in openings:
                     raise ReportError(f"test number from run {run_id}, not the single opening run {runs[0]} (AD-7)")
-        return {"run_id": runs[0], "config_sha256": frozen[0], "splits": sorted(openings),
+        return {"run_id": runs[0], "sessions": sessions, "config_sha256": frozen[0], "splits": sorted(openings),
                 "split_manifest_sha256": opening["split_manifest_sha256"]}
+
+    def opening_campaign(self, openings: dict[str, list[str]]) -> tuple[str | None, list[str]]:
+        """(run holding the test numbers, its sessions). Several opening runs are one opening only as the planned
+        campaign (D-043): `partial` sessions under one config, all merged by the single `success` run that resumed
+        them, no (system, protocol) scored twice. Anything else is a second opening."""
+        runs = sorted({r for rs in openings.values() for r in rs})
+        repeated = any(len(rs) != len(set(rs)) for rs in openings.values())
+        if len(runs) <= 1 and not repeated:
+            return (runs[0] if runs else None), []
+        refused = ReportError(f"test splits opened by {len(runs)} runs, not one opening or one merged campaign "
+                              f"(INV-3): {', '.join(runs)}")
+        records = {r: self.record(r) for r in runs}
+        finals = [r for r, rec in records.items() if rec.get("outcome") == "success" and rec.get("resumed_from")]
+        if repeated or len(finals) != 1:
+            raise refused
+        final = finals[0]
+        sessions = [r for r in runs if r != final]
+        merged = {Path(p).name for p in records[final]["resumed_from"]}
+        hashes = {records[r].get("config_sha256") for r in runs}
+        if (not set(sessions) <= merged or len(hashes) != 1
+                or any(records[r].get("outcome") != "partial" for r in sessions)):
+            raise refused
+        seen: dict[tuple[str, str], str] = {}
+        for run_id in sessions:
+            done = _load(run_record_path(self.experiments, run_id).parent / "metrics.json")["protocols_done"]
+            for system, protocols in done.items():
+                for protocol in protocols:
+                    if (system, protocol) in seen:
+                        raise ReportError(f"{system} {protocol} scored twice (INV-3): {seen[system, protocol]} "
+                                          f"and {run_id}")
+                    seen[system, protocol] = run_id
+        return final, sessions
 
     def comparisons(self) -> list[tuple[dict[str, Any], dict[str, Any], str]]:
         """(report, comparison, ID) for every comparison of every table; REQ-31 and REQ-36 (AD-16) checked."""
@@ -272,7 +340,7 @@ class Build:
             "decision": c["decision"] + (f" (outcome: {c['outcome']})" if c.get("outcome") else ""),
             "protocol": f"{c['protocol']} ({rep['split']})", "hardware": _hw(c["hardware"]),
         }
-        rows = [[FIELD_LABELS[f], values.get(f) or _txt(c[f]).replace("|", "/")] for f in TEMPLATE_FIELDS]
+        rows = [[FIELD_LABELS[f], values.get(f) or self.local(_txt(c[f])).replace("|", "/")] for f in TEMPLATE_FIELDS]
         return f'### {cid}\n\n<a id="{anchor}"></a>\n\n{_table(["Field", "Value"], rows)}'
 
     def negatives(self, comps: list[tuple[dict[str, Any], dict[str, Any], str]]) -> str:
@@ -317,8 +385,12 @@ class Build:
         """REQ-43 … REQ-46 (OKR-8): Pareto plot and table, warm and cold latency, the budget read."""
         spec = self.spec["latency"]
         rep = {**self.reports(spec["run"])[0]}
-        plot = self.path(spec["plot"])
-        if not plot.is_file():
+        if spec.get("plot"):
+            plot = self.path(spec["plot"])
+        else:
+            plot = self.out_dir / "pf-pareto.svg"
+            self.plots["reports/pf-pareto.svg"] = pareto_svg(rep["rows"], spec["chosen"])
+        if spec.get("plot") and not plot.is_file():
             raise ReportError(f"Pareto plot {plot} does not exist (REQ-43)")
         for r in rep["rows"]:
             trace = r.get("raw_trace_path")
@@ -374,7 +446,7 @@ class Build:
             rec = self.record(run_id)
             protocols = ", ".join(sorted({n["protocol"] for n in self.numbers if n["run_id"] == run_id}))
             rows.append([f"`{run_id}`", protocols, f"`{rec.get('split_manifest_sha256')}`",
-                         f"`{shlex.join(rec['command'])}`", f"`{rec.get('config_file')}` `{rec['config_sha256']}`",
+                         f"`{self.local(shlex.join(rec['command']))}`", f"`{rec.get('config_file')}` `{rec['config_sha256']}`",
                          str(rec["seed"]), _hw(rec.get("hardware")), str(rec.get("evidence_label"))])
         return _table(["Run", "Protocols", "Split manifest", "Command", "Config", "Seed", "Hardware", "Label"], rows)
 
@@ -393,6 +465,9 @@ class Build:
                       f"Run `{opening['run_id']}` opened {', '.join(opening['splits'])} once each (INV-3) · "
                       f"config_sha256 `{opening['config_sha256']}` · split_manifest_sha256 "
                       f"`{opening['split_manifest_sha256']}`.", ""]
+            if opening["sessions"]:
+                parts += ["The opening ran as one planned campaign (D-043). This run merged, and evaluated nothing "
+                          "twice from, these sessions: " + ", ".join(f"`{r}`" for r in opening["sessions"]) + ".", ""]
         parts += ["## Final tables", "", tables,
                   "## Comparisons", "", "\n".join(self.comparison_block(r, c, cid) for r, c, cid in comps),
                   "## Negative and flat results", "", self.negatives(comps),
@@ -400,6 +475,9 @@ class Build:
                   "## Published reference points", "", refs]
         if self.spec.get("latency"):
             parts += ["## Latency and Pareto front (P-F)", "", self.latency()]
+        if self.spec.get("limitations"):
+            parts += ["## Known limitations and unmet goals", "",
+                      *(f"- {x}" for x in self.spec["limitations"]), ""]
         parts += ["## Runs cited", "", self.provenance(), f"Linked numbers: {len(self.numbers)} of {len(self.numbers)}"]
         return "\n".join(parts) + "\n"
 
@@ -449,7 +527,9 @@ class Build:
                "Pod runs read the RunPod credential only from `RUNPOD_API_KEY` in this repo's git-ignored `.env` "
                "(D-011, D-022); never write its value into a command, document or record.", "",
                "Every download, training run and pod rental below needs the owner's approval (INV-24). The raw "
-               "ESCI data must already be downloaded with the owner's approval (CT-01).", ""]
+               "ESCI data must already be downloaded with the owner's approval (CT-01).", "",
+               "Commands are the recorded ones with the recording machine's interpreter and checkout paths removed; "
+               "each run record holds the argv as it ran. Run them from the repository root.", ""]
         for m in models:
             path = run_record_path(self.experiments, m["run_id"])
             rec = self.record(m["run_id"])
@@ -458,12 +538,12 @@ class Build:
                     f"- Config: `{rec.get('config_file')}` (config_sha256 `{rec['config_sha256']}`)",
                     f"- Seed: {rec['seed']}", f"- Split manifest: `{rec.get('split_manifest_sha256')}`",
                     f"- Hardware: {_hw(rec.get('hardware'))}", "", APPROVAL, "",
-                    "```bash", shlex.join(rec["command"]), "```", ""]
+                    "```bash", rerun_command(rec["command"], rec.get("capability", "")), "```", ""]
             if path.parent.parent.name == "experiments" and path.parent.parent.parent.name == "pod":
                 job = self.record(path.parents[3].name)
                 gpu = (job.get("compute") or {}).get("gpu_type")
                 out += [f"Trained on a RunPod pod ({gpu}) rented by pod job `{job['run_id']}`:", "", APPROVAL, "",
-                        "```bash", shlex.join(job["command"]), "```", ""]
+                        "```bash", rerun_command(job["command"], "compute"), "```", ""]
         return "\n".join(out)
 
     def evidence_rows(self) -> dict[str, Any]:
@@ -518,6 +598,7 @@ def build(repo: Path, spec_path: Path, *, out_root: Path | None = None) -> dict[
     spec = load_config(spec_path)
     b = Build(repo, spec, out_root)
     docs = {"reports/technical-report.md": b.technical_report()}
+    docs.update(b.plots)
     models = [_load(b.path(p)) for p in spec.get("models") or []]
     if models:
         docs["reports/training-instructions.md"] = b.training_instructions(models)

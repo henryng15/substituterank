@@ -287,3 +287,67 @@ def test_outputs_land_in_d012_locations(repo):
             "docs/reports/evidence-rows.draft.json", "docs/cards/model-card.md", "docs/cards/data-card.md",
             "docs/environment/report-environment.json"} == new
     assert all(os.path.dirname(p) in ("docs/reports", "docs/cards", "docs/environment") for p in new)
+
+
+def _campaign(repo: Path) -> None:
+    """The fixture's opening as the merge (D-043) of two `partial` sessions, one system each."""
+    for name, system, hour in (("fx-s1", "B0", 8), ("fx-s2", "B1", 9)):
+        run = rf.add_run(repo, name, outcome="partial", resumed_from=None, frozen_openings=[
+            {"split": "test_official", "config_sha256": A, "run_id": name, "repeat": False,
+             "time": f"2026-12-20T0{hour}:00:00Z"}])
+        (run / "metrics.json").write_text(json.dumps({"protocols_done": {system: ["P-A"]}}))
+    rf.edit_json(repo / "experiments/fx-final-eval/run.json",
+                 lambda r: r.update(outcome="success", resumed_from=["experiments/fx-s1", "experiments/fx-s2"]))
+
+
+def test_merged_sessions_count_as_one_opening(repo):
+    _campaign(repo)
+    result = rf.build(repo)
+    assert {n["run_id"] for n in result["numbers"] if n["split"].startswith("test_")} == {"fx-final-eval"}
+    opening = rf.section(rf.report(repo), "Frozen test opening")
+    assert "fx-s1" in opening and "fx-s2" in opening
+
+
+@pytest.mark.parametrize("run, change, reason", [
+    ("fx-s1", {"outcome": "success"}, "opened"),
+    ("fx-s1", {"config_sha256": B}, "opened"),
+    ("fx-final-eval", {"resumed_from": ["experiments/fx-s1"]}, "opened"),
+    ("fx-final-eval", {"outcome": "partial"}, "opened"),
+])
+def test_unplanned_openings_still_fail_build(repo, capsys, run, change, reason):
+    _campaign(repo)
+    rf.edit_json(repo / "experiments" / run / "run.json", lambda r: r.update(change))
+    code, _, err = rf.run(repo, capsys)
+    assert code != 0 and reason in err and not (repo / "docs").exists()
+
+
+def test_double_evaluation_across_sessions_fails_build(repo, capsys):
+    _campaign(repo)
+    (repo / "experiments/fx-s2/metrics.json").write_text(json.dumps({"protocols_done": {"B0": ["P-A"]}}))
+    code, _, err = rf.run(repo, capsys)
+    assert code != 0 and "B0 P-A" in err
+
+
+def test_pareto_plot_and_limitations_without_a_plot_file(repo):
+    import yaml
+
+    spec = yaml.safe_load((repo / "report.yaml").read_text())
+    del spec["latency"]["plot"]
+    rf.edit_spec(repo, latency=spec["latency"], limitations=["no constraint layer was served"])
+    rf.build(repo)
+    assert (repo / "docs/reports/pf-pareto.svg").read_text().startswith("<svg")
+    assert "no constraint layer was served" in rf.section(rf.report(repo), "Known limitations and unmet goals")
+
+
+@pytest.mark.parametrize("argv, capability, want", [
+    (["/tmp/x/.venv/bin/python3", "-m", "__main__", "build-b1", "--config", "c.yaml"], "retrieval",
+     "uv run python -m substituterank.evaluation.run_baselines build-b1 --config c.yaml"),
+    (["/workspace/.venv-pod/bin/python", "-m", "__main__", "--config", "c.yaml"], "retrieval",
+     "uv run python -m substituterank.retrieval.train_biencoder --config c.yaml"),
+    (["/home/a/repo/src/substituterank/compute/runpod.py", "launch", "--job", "j.yaml"], "compute",
+     "uv run python -m substituterank.compute.runpod launch --job j.yaml"),
+])
+def test_recorded_commands_rerun_from_the_repo_root(argv, capability, want):
+    from substituterank.evaluation.final_report import rerun_command
+
+    assert rerun_command(argv, capability) == want

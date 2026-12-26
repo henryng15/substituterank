@@ -29,7 +29,7 @@ def test_every_trained_artifact_has_instructions(tmp_path: Path):
         part = text.split(f"## {m['artifact_id']} ({m['role']})\n", 1)[1].split("\n## ", 1)[0]
         run_json = next((repo / "experiments").glob(f"**/{m['run_id']}/run.json"))
         rec = json.loads(run_json.read_text())
-        assert f"```bash\n{shlex.join(rec['command'])}\n```" in part
+        assert f"```bash\nuv run {shlex.join(rec['command'])}\n```" in part
         assert f"- Config: `{rec['config_file']}` (config_sha256 `{rec['config_sha256']}`)" in part
         assert f"- Seed: {rec['seed']}" in part
         assert f"- Split manifest: `{rec['split_manifest_sha256']}`" in part
