@@ -1,0 +1,56 @@
+# B5 full runs on clean constraint labels (docs/plans/B5_CLEAN_LABEL_PLAN.md): frozen B4 (configs/teacher_full.yaml)
+# plus Head 2, from the base encoder, seed 13, λ₂ as B4, λ₁ in {0.3, 1.0}; one free Kaggle T4 session per run
+# (docs/evidence/b5-kaggle/kaggle_b5.py). The challenge set stays excluded from training but is not scored
+# (train.score_challenge false); Head 2 is graded on the validation gold pairs (evaluation.head2_gold).
+# NOT ready to launch. Before launch (plan step 3):
+#   1. set the four `labels` values from the `clean_labels build` run.json (output_sha256, split_manifest_sha256);
+#   2. check (no data, no model): uv run python -m substituterank.training.teacher_runs --plan configs/teacher_b5_full.yaml --check
+name: teacher-b5-full
+base_config: configs/reranker.yaml
+seeds: [13]
+drop_checkpoints: false                  # the Kaggle kernel resumes from the last checkpoint across sessions
+parent: &parent 20261222-151619-reranker-teacher-esci-rank-full-full-s13   # frozen B4 full: the esci + rank stage
+labels: &labels                          # clean-label hand-off (E04-REQ-54, REQ-55): copy from the build run.json
+  producer_run: experiments/20261226-170358-constraints-constraint-training-set-clean-s13
+  schema_version: 1
+  sha256: e9359c8eab8c50749c3278f8bcba31b2a376b17297848d073e3623dd2871602b
+  split_manifest_sha256: 5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0
+full: &full                              # = configs/teacher_full.yaml `set`, plus Head 2
+  heads: [esci, rank, constraint]
+  parent_run_id: *parent
+  constraint_labels: *labels
+  serialization: {fields: [title, brand, color, features, description]}
+  train:
+    rung: full
+    max_pairs: null
+    epochs: 1
+    pilot_run_id: 20261222-105219-compute-runpod-teacher-pilots-s13/pod/experiments/20261222-124907-reranker-teacher-esci-rank-pilot-rank-l1-0-s13
+    score_challenge: false               # the frozen challenge slice is not read again (S6 opening already did)
+  checkpoint: {every_steps: 2000}
+  selection: {metric: ndcg@10, patience: 3}
+choices: &choices                        # E04-REQ-37: copied from configs/teacher_full.yaml; λ₁ per run below
+  lr: {value: 2.0e-5, reason: "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"}
+  max_seq_len: {value: 256, reason: "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"}
+  batch_size: {value: 32, reason: "not swept (D-022 budget): the pilot value, whose run reached validation P-A ndcg@10 0.7949 (B4-rank-l1.0)"}
+  epochs: {value: 1, reason: "D-028 budget cap; validation P-A ndcg@10 still rose at the pilot's last checkpoint (0.7949), early stopping on validation ndcg@10 ends it sooner"}
+  imbalance: {value: ce, reason: "plain cross-entropy kept: no paired 95% CI of validation P-C macro_f1 minus ce lies wholly above zero (balanced_sampling [-0.0299, -0.0168], inverse_frequency [-0.0374, -0.0253], sqrt_inverse_frequency [-0.0151, -0.0046])"}
+  lambda_2: {value: 1.0, reason: "max validation P-A ndcg@10 over ['B4-rank-l0.3', 'B4-rank-l1.0'] (B4-rank-l1.0, 0.794874)"}
+  heads: {value: [esci, rank, constraint], reason: "B4's heads (ranking head kept: validation P-A ndcg@10 B4-rank-l1.0 minus B4-esci paired 95% CI [0.0036, 0.0121]) plus Head 2, the one change B5 tests"}
+  serialization_fields: {value: [title, brand, color, features, description], reason: "full text kept: validation P-A ndcg@10 full text minus title only paired 95% CI [0.0094, 0.0205] (E04-REQ-47)"}
+runs:
+  - name: b5-full-l1-0.3
+    set:
+      <<: *full
+      model: {artifact_id: teacher-b5-deberta-v3-base-full-l1-03}
+      loss: {imbalance: ce, lambda_1: 0.3, lambda_2: 1.0}
+    choices:
+      <<: *choices
+      lambda_1: {value: 0.3, reason: "not chosen on validation yet: one of the two planned points (0.3, 1.0); B5 keeps the one with max validation P-A ndcg@10"}
+  - name: b5-full-l1-1.0
+    set:
+      <<: *full
+      model: {artifact_id: teacher-b5-deberta-v3-base-full-l1-10}
+      loss: {imbalance: ce, lambda_1: 1.0, lambda_2: 1.0}
+    choices:
+      <<: *choices
+      lambda_1: {value: 1.0, reason: "not chosen on validation yet: one of the two planned points (0.3, 1.0); B5 keeps the one with max validation P-A ndcg@10"}
