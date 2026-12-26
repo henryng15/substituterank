@@ -9,6 +9,11 @@ softmax(z / T)). Labels come from the validation judgments through the split gua
 label is read (INV-3). Per model the run records NLL and top-label ECE before and after scaling, the reliability
 bins (bin count `calibration_bins` of configs/evaluation.yaml, (lower, upper] bins as E02-REQ-26), the outcome
 (`improved`, or `negative` when ECE does not drop; kept) and writes a `calibrator` CT-09 manifest with T.
+
+Sensitivity of T (final tables, validation only; writes no manifest and chooses nothing):
+  python -m substituterank.training.calibrate --config configs/cascade.yaml --sweep 0.5 0.75 1.0 1.25 1.5 2.0
+scores the student's validation P-A file at each T and at the fitted T of `cascade.calibrator_dir`: nDCG@10 of the
+B8 order Σₖ wₖ·softmax(log p / T)ₖ (weights from the student manifest), NLL and top-label ECE.
 """
 
 from __future__ import annotations
@@ -27,8 +32,9 @@ from substituterank.common.run_record import RunContext
 from substituterank.evaluation.calibration import calibration
 from substituterank.evaluation.eval_data import EvalData, load_eval_data
 from substituterank.evaluation.protocols import judged_lists, read_per_query
+from substituterank.evaluation.ranking import evaluate_ranking
 from substituterank.models.multitask_ranker import LABEL_INDEX, LABEL_ORDER
-from substituterank.retrieval.manifests import write_manifest
+from substituterank.retrieval.manifests import read_manifest, write_manifest
 
 CALLER = "calibrator"
 MODELS = ("student", "teacher")
@@ -142,14 +148,65 @@ def run(cfg_path: Path, experiments: Path, argv: list[str] | None = None) -> Pat
     return ctx.finish(outcome=outcome, metrics={"split": "validation", "protocol": "P-A", "models": rows})
 
 
+def temperature_sweep(lines: list[dict[str, Any]], judged: dict[str, dict[str, str]], weights: list[float],
+                      temperatures: list[float], eval_cfg: dict[str, Any], n_bins: int) -> dict[str, dict[str, float]]:
+    """Per T: nDCG@10 of the order by Σₖ wₖ·softmax(log p / T)ₖ (the B8 student score, E06-REQ-54), NLL and ECE."""
+    logits, labels = validation_pairs(lines, judged)
+    out = {}
+    for t in temperatures:
+        z = logits / t
+        probs = np.exp(z - z.max(1, keepdims=True))
+        probs /= probs.sum(1, keepdims=True)
+        scores = iter((probs @ np.asarray(weights, dtype=np.float64)).tolist())
+        scaled = [{**ln, "ranked": [{**it, "score": next(scores)} for it in ln["ranked"]]} for ln in lines]
+        ndcg = evaluate_ranking(scaled, judged, eval_cfg)["metrics"]["ndcg@10"]
+        out[f"T={t:g}"] = {"temperature": t, "ndcg@10": ndcg, "nll": nll(logits, labels, t),
+                           "ece": calibration(*top_label(probs, labels), n_bins)["ece"]}
+    return out
+
+
+def sweep(cfg_path: Path, experiments: Path, temperatures: list[float], argv: list[str] | None = None) -> Path:
+    """The T sensitivity row: the student's validation P-A file at each T plus the fitted one; no manifest written."""
+    cfg = load_config(cfg_path)
+    fitted = read_manifest(Path(cfg["cascade"]["calibrator_dir"]))
+    student = read_manifest(Path(cfg["cascade"]["student_dir"]))
+    if fitted["calibrates"] != student["artifact_id"]:
+        raise CalibrationRefused(f"calibrator {fitted['artifact_id']} calibrates {fitted['calibrates']}, not the "
+                                 f"student {student['artifact_id']}")
+    eval_cfg = load_config(cfg["evaluation_config"])
+    data = load_split(cfg, "validation", Path(eval_cfg["frozen_ledger"]))
+    path = Path(cfg["calibration"]["student"]["per_query_validation"])
+    source = json.loads((path.parent.parent / "run.json").read_text())
+    if source["split_manifest_sha256"] != data.split_manifest_sha256:
+        raise CalibrationRefused(f"{path}: written under split manifest {source['split_manifest_sha256']}")
+    temps = sorted({*temperatures, float(fitted["temperature"])})
+    rows = temperature_sweep(read_per_query(path), judged_lists(data.judgments, data.query_ids, "small_version"),
+                             student["gain_weights"], temps, eval_cfg, int(eval_cfg["calibration_bins"]))
+    chosen = f"T={float(fitted['temperature']):g}"
+    ctx = RunContext.start(experiments_root=experiments, capability="calibrate", name="temperature-sweep-validation",
+                           seed=int(cfg["seed"]), config=cfg, config_file=str(cfg_path), hardware=probe(),
+                           command=[sys.executable, "-m", __spec__.name, *(argv or [])])
+    ctx.record.update(split_manifest_sha256=data.split_manifest_sha256, splits_read=data.splits_read, protocol="P-A",
+                      model_artifact_id=student["artifact_id"], calibrator_id=fitted["artifact_id"],
+                      source_run_id=source["run_id"], selected_checkpoint=chosen,
+                      selection_reason=f"T fitted by validation NLL in {fitted['run_id']}; this sweep chooses nothing",
+                      validation_metrics={k: r["ndcg@10"] for k, r in rows.items()})
+    return ctx.finish(outcome="success", metrics={"split": "validation", "protocol": "P-A", "metric": "ndcg@10",
+                                                  "fitted": chosen, "calibration_run_id": fitted["run_id"],
+                                                  "per_query_path": str(path), "points": rows})
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", type=Path, default=Path("configs/cascade.yaml"))
     parser.add_argument("--experiments", type=Path, default=Path("experiments"))
+    parser.add_argument("--sweep", type=float, nargs="+", metavar="T",
+                        help="score the student at these temperatures (sensitivity; no manifest is written)")
     args = parser.parse_args(argv)
     try:
-        path = run(args.config, args.experiments, argv)
+        path = (sweep(args.config, args.experiments, args.sweep, argv) if args.sweep
+                else run(args.config, args.experiments, argv))
     except (PermissionError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

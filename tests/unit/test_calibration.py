@@ -105,3 +105,63 @@ def test_calibrator_manifest(tmp_path):
         artifact_id = "student-stub"
 
     assert calibrator(path.parent, Student()) == (1.5, "calibrator-student-stub")
+
+
+# --- final tables: sensitivity of T on validation (no manifest written, nothing chosen) -------------------------
+
+def test_temperature_sweep_reorders_by_scaled_score():
+    import numpy as np
+
+    from substituterank.training.calibrate import nll, temperature_sweep
+
+    # A (label E) [0.5, 0.01, 0.01, 0.48], B (label I) [0.45, 0.53, 0.01, 0.01]; score Σ wₖ·softmax(log p / T)ₖ.
+    # T = 1: A 0.5011 < B 0.5031, so E sits at rank 2: nDCG@10 = 1 / log2(3). T = 0.5 (p² renormalised):
+    # A 0.5202 > B 0.4768, so E is first: nDCG@10 = 1.
+    a, b = [0.5, 0.01, 0.01, 0.48], [0.45, 0.53, 0.01, 0.01]
+    line = {"query_id": "q", "system_id": "B7", "protocol": "P-A", "degraded": [],
+            "ranked": [{"product_id": "A", "product_locale": "us", "rank": 1, "score": 0.0, "esci_probs": a},
+                       {"product_id": "B", "product_locale": "us", "rank": 2, "score": 0.0, "esci_probs": b}]}
+    rows = temperature_sweep([line], {"q": {"A": "E", "B": "I"}}, [1.0, 0.1, 0.01, 0.0], [0.5, 1.0],
+                             config(), 10)
+    assert list(rows) == ["T=0.5", "T=1"]
+    assert rows["T=0.5"]["ndcg@10"] == approx(1.0) and rows["T=1"]["ndcg@10"] == approx(1 / np.log2(3))
+    logits = np.log([a, b])
+    assert rows["T=1"]["nll"] == approx(nll(logits, np.array([0, 3]), 1.0))
+    # T = 1, top labels E at 0.5 (right, bin (0.4, 0.5]) and S at 0.53 (wrong, bin (0.5, 0.6]):
+    # ECE = (|1 - 0.5| + |0 - 0.53|) / 2 = 0.515.
+    assert rows["T=1"]["ece"] == approx(0.515)
+
+
+def test_temperature_sweep_run_records_validation_only(tmp_path):
+    from substituterank.retrieval.manifests import write_manifest
+    from substituterank.training import calibrate
+    from tests.cascade_fixture import GAIN, calibration_config
+
+    cfg_path = calibration_config(tmp_path)
+    cfg = yaml_load(cfg_path)
+    row = {"temperature": 1.5, "ece_before": 0.4, "ece_after": 0.1, "outcome": "improved"}
+    cfg["cascade"]["calibrator_dir"] = str(calibrate.write_calibrator(
+        tmp_path / "models", "student-stub", row, run_id="r-fit", split_manifest_sha256="s" * 64).parent)
+    cfg["cascade"]["student_dir"] = str(write_manifest(tmp_path / "models" / "student-stub", {
+        "artifact_id": "student-stub", "gain_weights": GAIN}).parent)
+    cfg_path.write_text(yaml_dump(cfg))
+    run = calibrate.sweep(cfg_path, tmp_path / "experiments", [1.0, 2.0])
+    record, metrics = (json.loads((run / f).read_text()) for f in ("run.json", "metrics.json"))
+    assert record["splits_read"] == ["validation"] and record["selected_checkpoint"] == "T=1.5"
+    assert list(record["validation_metrics"]) == ["T=1", "T=1.5", "T=2"]
+    # esci_tiny query 3: P004 (E) scores above P005 (I) at every T, so nDCG@10 is 1 throughout.
+    assert all(v == approx(1.0) for v in record["validation_metrics"].values())
+    assert metrics["calibration_run_id"] == "r-fit" and set(metrics["points"]["T=2"]) >= {"nll", "ece"}
+    assert sorted(p.name for p in (tmp_path / "models").iterdir()) == ["calibrator-student-stub", "student-stub"]
+
+
+def yaml_load(path):
+    import yaml
+
+    return yaml.safe_load(path.read_text())
+
+
+def yaml_dump(cfg):
+    import yaml
+
+    return yaml.safe_dump(cfg)

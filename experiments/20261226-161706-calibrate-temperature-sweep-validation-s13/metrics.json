@@ -1,0 +1,52 @@
+{
+  "calibration_run_id": "20261223-215351-calibrate-temperature-validation-s13",
+  "fitted": "T=1.12497",
+  "metric": "ndcg@10",
+  "per_query_path": "experiments/20261223-162549-compute-runpod-student-ce-s13/pod/experiments/20261223-163816-distill-student-ce-pilot-s13/per_query/P-A-validation.jsonl",
+  "points": {
+    "T=0.5": {
+      "ece": 0.20524917023843786,
+      "ndcg@10": 0.757641035558819,
+      "nll": 1.207264647938389,
+      "temperature": 0.5
+    },
+    "T=0.75": {
+      "ece": 0.11793653941021624,
+      "ndcg@10": 0.7602612612634214,
+      "nll": 1.0362508380798594,
+      "temperature": 0.75
+    },
+    "T=1": {
+      "ece": 0.049709542709936556,
+      "ndcg@10": 0.7630837694537654,
+      "nll": 0.9932357624060906,
+      "temperature": 1.0
+    },
+    "T=1.12497": {
+      "ece": 0.02343060634593313,
+      "ndcg@10": 0.7639950458744988,
+      "nll": 0.9897777246186708,
+      "temperature": 1.124971
+    },
+    "T=1.25": {
+      "ece": 0.010347515645145938,
+      "ndcg@10": 0.7639469993096653,
+      "nll": 0.9922624068369126,
+      "temperature": 1.25
+    },
+    "T=1.5": {
+      "ece": 0.044355620215360214,
+      "ndcg@10": 0.7634204247572937,
+      "nll": 1.0065925531234694,
+      "temperature": 1.5
+    },
+    "T=2": {
+      "ece": 0.10278435232429568,
+      "ndcg@10": 0.7629745426848944,
+      "nll": 1.0467894095460446,
+      "temperature": 2.0
+    }
+  },
+  "protocol": "P-A",
+  "split": "validation"
+}
