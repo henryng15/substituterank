@@ -7,6 +7,7 @@ data_config: configs/data.yaml
 evaluation_config: configs/evaluation.yaml
 attribute_store: data/processed/attributes/rules-v0.parquet   # CT-07 store (constraints.attribute_store)
 violation_policy: filter       # AD-20 default while O-07 is open; the owner's dated decision sets it (E05-REQ-54)
+unknown_policy: keep           # trial (owner, 2026-12-25): Unknown keeps its reranked place; the default is INV-14
 soft_weight: 0.05              # added per Satisfied preference, subtracted per Violated one; placeholder, untuned
 rows_chunk: 1000               # validation queries per attribute-store read (bounds memory)
 compute:

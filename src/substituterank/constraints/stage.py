@@ -21,6 +21,7 @@ from substituterank.constraints.query_rules import extract_query_rules, parse_qu
 from substituterank.constraints.schema import FEATURE_PREFIX, attribute_spec, load_registry
 
 POLICIES = ("filter", "demote")
+UNKNOWN_POLICIES = ("below_satisfied", "keep")  # INV-14 is the default; `keep` leaves the reranked order
 QUERY_UNPARSED = "query_unparsed"
 BOUND = {">=": "minimum", ">": "minimum", "<=": "maximum", "<": "maximum"}
 HOLDS = {">=": "≥", ">": ">", "<=": "≤", "<": "<", "=": "=", "!=": "≠", "in": "in", "compatible_with": "fits"}
@@ -63,12 +64,14 @@ class ConstraintStage:
     def __init__(self, rows: Mapping[str, list[dict[str, Any]]], *, policy: str = "filter", soft_weight: float = 0.05,
                  extractor: Callable[[str], dict[str, Any]] = extract_query_rules,
                  registry: dict[str, Any] | None = None, fallback: Callable[[str], dict[str, Any]] | None = None,
-                 selection: dict[str, Any] | None = None):
+                 selection: dict[str, Any] | None = None, unknown_policy: str = "below_satisfied"):
+        if unknown_policy not in UNKNOWN_POLICIES:
+            raise ValueError(f"unknown_policy {unknown_policy!r} is not one of {', '.join(UNKNOWN_POLICIES)}")
         if policy not in POLICIES:
             raise ValueError(f"violation_policy {policy!r} is not one of {', '.join(POLICIES)}")
         self.rows, self.policy, self.soft_weight = rows, policy, float(soft_weight)
         self.extractor, self.registry = extractor, registry or load_registry()
-        self.fallback, self.selection = fallback, selection
+        self.fallback, self.selection, self.unknown_policy = fallback, selection, unknown_policy
 
     def extract(self, query: str) -> dict[str, Any]:
         parsed = parse_query(query, self.extractor, self.registry)
@@ -105,7 +108,8 @@ class ConstraintStage:
 
         def key(pair: tuple[int, dict[str, Any]]) -> tuple:
             i, it = pair
-            tier = 2 if not it["eligible"] else 1 if any(c["state"] == U for c in it["constraints"]) else 0
+            below = self.unknown_policy == "below_satisfied" and any(c["state"] == U for c in it["constraints"])
+            tier = 2 if not it["eligible"] else int(below)
             if i >= head:
                 return tier, 1, i
             adjusted = it["score"] + it["soft_score_adjustment"]

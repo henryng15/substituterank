@@ -229,7 +229,8 @@ class SearchPipeline:
                                     read_manifest(Path(rr["cascade"]["calibrator_dir"]))))
         cc = cfg.get("constraints")  # B6-rules / B8 constraint stages over the CT-07 store (all rows in memory)
         constraints = ConstraintStage(store_rows(Path(cc["attribute_store"])), policy=cc.get("violation_policy",
-                                      "filter"), soft_weight=float(cc.get("soft_weight", 0.05))) if cc else None
+                                      "filter"), soft_weight=float(cc.get("soft_weight", 0.05)),
+                                      unknown_policy=cc.get("unknown_policy", "below_satisfied")) if cc else None
         return cls(bm25=bm25, dense=dense, encoder=encoder, manifests=manifests, refused=refused,
                    rrf_k=int(fusion.get("k", 60)), branch_depth=int(fusion.get("branch_depth", 100)),
                    teacher=scorers["rerank_teacher"], student=scorers["rerank_student"],

@@ -201,7 +201,8 @@ def stage_options(cfg: dict[str, Any]) -> dict[str, Any]:
 
 def _stage(cfg: dict[str, Any], pids: list[str], policy: str, opts: dict[str, Any]) -> ConstraintStage:
     return ConstraintStage(store_rows(Path(cfg["attribute_store"]), pids), policy=policy,
-                           soft_weight=cfg["soft_weight"], **opts)
+                           soft_weight=cfg["soft_weight"],
+                           unknown_policy=cfg.get("unknown_policy", "below_satisfied"), **opts)
 
 
 def validation_inputs(cfg: dict[str, Any], ledger: Path, split: str = "validation"):

@@ -261,3 +261,14 @@ def test_b6_unknown_below_satisfied(tmp_path: Path):
             assert all(u["rank"] > s["rank"] for u in unk for s in sat), ln["query_id"]
             outscored += sum(u["rerank_score"] > s["rerank_score"] for u in unk for s in sat)
     assert outscored > 0  # an Unknown the B5 stub scored higher still ranks below the all-Satisfied product
+
+
+def test_keep_policy_leaves_unknown_in_its_reranked_place():
+    items = [{"product_id": p, "score": s, "soft_score_adjustment": 0.0, "eligible": p != "BAD",
+              "constraints": [{"state": state, "attribute": "power_w", "operator": ">=", "target_value": 100,
+                               "product_value": None, "evidence_field": None, "evidence_span": None}]}
+             for p, s, state in (("UNK", 0.9, "unknown"), ("OK", 0.8, "satisfied"), ("BAD", 0.7, "violated"))]
+    parsed = {"parse_status": "parsed"}
+    for policy, order in (("keep", ["UNK", "OK"]), ("below_satisfied", ["OK", "UNK"])):
+        kept, excluded = ConstraintStage({}, unknown_policy=policy).rank_and_explain(parsed, items)
+        assert [i["product_id"] for i in kept] == order and [i["product_id"] for i in excluded] == ["BAD"]
