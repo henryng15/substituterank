@@ -11,7 +11,7 @@ Status words: **Done** (evidence exists and meets the planned gate), **Partial**
 
 | # | Deliverable | Status | Evidence | Gap or limit |
 |---|---|---|---|---|
-| 1 | Reproducible preprocessing | Done | S1 reproducibility gate and split hashes (`5e7a0c4e…`) | The full B1 re-run gate (~6.7 h) was not repeated after its 2026-12-25 fix |
+| 1 | Reproducible preprocessing | Done | S1 reproducibility gate and split hashes (`5e7a0c4e…`); the B0 half re-ran clean at `77c62d2` on 2026-12-26 (`20261226-070713-eval-s1-reproducibility-gate-b0-s13`, pass, no diffs, 25 min) | The full B1 re-run gate (~6.7 h) was not repeated after its 2026-12-25 fix |
 | 2 | BM25 and pretrained baselines | Done | B0, B1 in [final results](s6-final-results.md) | Amazon's Task 1 baseline (B-A0) was not trained |
 | 3 | Fine-tuned bi-encoder | Done | B2: Recall@100 0.538 vs B1 0.504 (test P-B) | One seed |
 | 4 | Hard-negative experiments | Done | A/B/C validation runs; B3 Recall@100 0.553 | The constraint filter touched ~0.65% of mined negatives (D-026), so no gain is attributed to it |

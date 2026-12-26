@@ -1,0 +1,11 @@
+{
+  "b1_tolerance": null,
+  "diffs": {
+    "b0": []
+  },
+  "evidence_proposal": null,
+  "only": [
+    "b0"
+  ],
+  "passed": true
+}
