@@ -88,6 +88,17 @@ Run on the development machine (19.5 GB RAM) with `configs/serving.yaml` (frozen
 | 4 degraded path | Pass: `degraded: no_rerank` with `configs/serving_timeout.yaml` |
 | 5 reproduce a report row | Pass: B0 · P-A · nDCG@10 recomputed 0.696815, equal to the reported value (`20261226-013333-eval-s1-benchmark-validation-s13`) |
 
+Re-check after the constraint code changes (2026-12-26 UTC): every artifact of `configs/serving.yaml` is present; the
+API was healthy after about 84 s, peaked at 13.9 GB, answered in 7.8 s cold and 1.5 s warm, and returned 422 for an
+empty query. Steps 2 and 3 stay not met. Adding the rule constraint stages to this server was not tried: loading the
+attribute store alone takes 3.6 GB (`rules-v0`) or 5.7 GB (`rules-v1`), which with the server does not fit safely in
+19.5 GB. Loading attribute rows only for the candidates would remove that limit (not built).
+
+## Stage status after this work
+
+No S0–S6 status, OKR verdict or deliverable status changed: done S0, S1 (without B-A0), S2, S5 (with limits); not met
+S3 and S4; partial S6. Deferred: B5, B6, B6-rules, B-A0.
+
 ## Search speed fix (2026-12-26 UTC)
 
 The serving pipeline did not pass `dense.num_threads` to the query encoder, and faiss kept one thread per core. A B1
