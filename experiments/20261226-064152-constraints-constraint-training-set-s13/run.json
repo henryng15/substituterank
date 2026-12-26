@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "20261226-064152-constraints-constraint-training-set-s13",
+  "capability": "constraints",
+  "command": [
+    "<repo>/.venv/bin/python",
+    "-m",
+    "substituterank.constraints.training_set",
+    "--config",
+    "/tmp/claude-1000/s/760419606139/scratchpad/challenge-v1store.yaml"
+  ],
+  "git_commit": "e9c3bb15c4c50ee8dd4e54ab5caf9af01414a438",
+  "git_dirty": false,
+  "config_file": "/tmp/claude-1000/s/760419606139/scratchpad/challenge-v1store.yaml",
+  "config_sha256": "b6537261ad6ffd652a304187afe0bfe17a6b4a06a3a86bd087d3579b77ad77ca",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 736.2,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-26T06:41:52Z",
+  "ended_at": "2026-12-26T06:41:57Z",
+  "wall_seconds": 4.707,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": null,
+  "evidence_label": "IMPLEMENTED_UNVERIFIED",
+  "outcome": "success",
+  "splits_read": [
+    "train"
+  ],
+  "n_train_queries_total": 67177,
+  "challenge_versions": [
+    "v0",
+    "v1"
+  ],
+  "challenge_pointer": "data/challenge_sets/v1/FREEZE.json",
+  "output": "data/processed/constraint_training/rules-v1.jsonl",
+  "output_sha256": "6c38691e8c5aa5fb7634a71dadbab949a010cb1e80e6a6b2b183f8b63b8ba83d",
+  "handoff_schema_version": 1,
+  "handoff_contract": "OQ-6 v1 (provisional): pair-level constraint_label, no confidence cut-off"
+}

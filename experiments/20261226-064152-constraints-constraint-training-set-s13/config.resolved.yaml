@@ -1,0 +1,424 @@
+attribute_store: data/processed/attributes/rules-v1.parquet
+categories:
+  computer accessories:
+  - cable
+  - charger
+  - adapter
+  - hard drive
+  - ssd
+  - flash drive
+  - usb
+  - hub
+  - mouse
+  - keyboard
+  - power bank
+  - power supply
+  - monitor
+  - router
+  - cord
+  - sd card
+  - battery
+  consumer electronics:
+  - laptop
+  - phone case
+  - phone
+  - case
+  - iphone
+  - ipad
+  - tablet
+  - headphones
+  - earbuds
+  - speaker
+  - tv
+  - camera
+  - watch band
+  - screen protector
+  - chromebook
+  household appliances:
+  - kettle
+  - heater
+  - cooker
+  - vacuum
+  - blender
+  - fan
+  - microwave
+  - toaster
+  - coffee maker
+  - humidifier
+  - air fryer
+  - dehumidifier
+  - refrigerator
+  - iron
+  - hair dryer
+challenge_root: data/challenge_sets
+data_config: configs/data.yaml
+drafts: data/audit/challenge/drafts.jsonl
+guidelines: docs/CHALLENGE_GUIDELINES.md
+max_items: 1200
+max_pairs: 2
+max_per_state: 2
+missing_items: true
+second_sheet: data/audit/challenge/second-annotator.csv
+seed: 13
+sheet: data/audit/challenge/review.csv
+source_split: validation
+template_pool: 300
+templates:
+- query: usb-c cable at least {v}W
+  title_has: cable
+  values:
+  - 30
+  - 60
+  - 65
+  - 100
+  - 140
+  - 240
+- query: '{v}w usb c cable'
+  title_has: cable
+  values:
+  - 60
+  - 100
+  - 240
+- query: usb c charger at least {v}w
+  title_has: charger
+  values:
+  - 18
+  - 20
+  - 30
+  - 45
+  - 65
+  - 100
+  - 140
+- query: wall charger over {v} watts
+  title_has: charger
+  values:
+  - 20
+  - 30
+  - 65
+- query: charger under {v}w
+  title_has: charger
+  values:
+  - 20
+  - 30
+  - 65
+- query: laptop charger at least {v} watts
+  title_has: charger
+  values:
+  - 45
+  - 65
+  - 90
+  - 130
+- query: power bank at least {v}w
+  title_has: power bank
+  values:
+  - 18
+  - 20
+  - 45
+  - 65
+- query: laptop with at least {v}gb ram
+  title_has: laptop
+  values:
+  - 4
+  - 8
+  - 16
+  - 32
+- query: laptop with at least {v}gb ssd
+  title_has: laptop
+  values:
+  - 128
+  - 256
+  - 512
+  - 1000
+- query: usb flash drive at least {v}gb
+  title_has: flash drive
+  values:
+  - 32
+  - 64
+  - 128
+  - 256
+- query: micro sd card at least {v}gb
+  title_has: sd card
+  values:
+  - 64
+  - 128
+  - 256
+  - 512
+- query: ssd at least {v}gb
+  title_has: ssd
+  values:
+  - 250
+  - 500
+  - 1000
+  - 2000
+- query: electric kettle at least {v} l
+  title_has: kettle
+  values:
+  - 1
+  - 1.2
+  - 1.5
+  - 1.7
+- query: rice cooker at least {v} liters
+  title_has: rice cooker
+  values:
+  - 1
+  - 1.5
+  - 2
+  - 3
+- query: space heater at least {v}w
+  title_has: heater
+  values:
+  - 500
+  - 750
+  - 1000
+  - 1500
+- query: heater under {v} watts
+  title_has: heater
+  values:
+  - 500
+  - 1000
+  - 1500
+- query: vacuum at least {v}w
+  title_has: vacuum
+  values:
+  - 300
+  - 600
+  - 1000
+  - 1200
+- query: blender at least {v} watts
+  title_has: blender
+  values:
+  - 300
+  - 500
+  - 1000
+  - 1500
+- query: hair dryer at least {v}w
+  title_has: hair dryer
+  values:
+  - 1200
+  - 1800
+  - 2000
+- query: microwave at least {v} watts
+  title_has: microwave
+  values:
+  - 700
+  - 900
+  - 1000
+  - 1200
+- query: exactly {v}v power adapter
+  title_has: adapter
+  values:
+  - 5
+  - 9
+  - 12
+  - 19
+  - 24
+- query: '{v}v power supply'
+  title_has: power supply
+  values:
+  - 5
+  - 12
+  - 24
+- query: battery charger at least {v}v
+  title_has: battery
+  values:
+  - 6
+  - 12
+  - 20
+- query: '{v} ft usb-c cable'
+  title_has: cable
+  values:
+  - 3
+  - 6
+  - 10
+  - 15
+- query: lightning cable at least {v} feet
+  title_has: lightning
+  values:
+  - 3
+  - 6
+  - 10
+- query: hdmi cable at least {v} ft
+  title_has: hdmi
+  values:
+  - 6
+  - 10
+  - 15
+  - 25
+  - 50
+- query: ethernet cable at least {v} feet
+  title_has: ethernet
+  values:
+  - 10
+  - 25
+  - 50
+  - 100
+- query: extension cord at least {v} ft
+  title_has: extension cord
+  values:
+  - 6
+  - 10
+  - 25
+  - 50
+- query: usb cable under {v} inches
+  title_has: cable
+  values:
+  - 12
+  - 24
+- query: aux cable at least {v} cm
+  title_has: aux
+  values:
+  - 50
+  - 100
+  - 150
+- query: external hard drive at least {v}tb
+  title_has: hard drive
+  values:
+  - 1
+  - 2
+  - 4
+  - 5
+  - 8
+- query: portable ssd at least {v} tb
+  title_has: ssd
+  values:
+  - 1
+  - 2
+  - 4
+- query: space heater at least {v} kw
+  title_has: heater
+  values:
+  - 1
+  - 1.5
+  - 2
+- query: braided {v} cable
+  title_has: cable
+  values:
+  - usb-c
+  - lightning
+  - micro usb
+  - hdmi
+  - charging
+  - aux
+  - usb
+- query: nylon {v} cable
+  title_has: cable
+  values:
+  - charging
+  - usb-c
+  - lightning
+- query: '{v} without ring'
+  title_has: case
+  values:
+  - phone case
+  - iphone case
+  - samsung case
+- query: '{v} without kickstand'
+  title_has: case
+  values:
+  - phone case
+  - tablet case
+  - ipad case
+- query: '{v} without magsafe'
+  title_has: case
+  values:
+  - phone case
+  - iphone case
+- query: '{v} not touchscreen'
+  title_has: '{v}'
+  values:
+  - laptop
+  - monitor
+  - chromebook
+- query: usb-c cable at least {v}w and at least 6 ft
+  title_has: cable
+  values:
+  - 60
+  - 100
+  - 240
+- query: usb-c cable at least 100w and at least {v} m
+  title_has: cable
+  values:
+  - 1
+  - 2
+  - 3
+- query: laptop with at least {v}gb ram and at least 512gb ssd
+  title_has: laptop
+  values:
+  - 8
+  - 16
+- query: laptop with at least 16gb ram and at least {v}gb ssd
+  title_has: laptop
+  values:
+  - 256
+  - 1000
+- query: electric kettle at least {v} l and at least 1500w
+  title_has: kettle
+  values:
+  - 1
+  - 1.5
+  - 1.7
+- query: braided usb-c cable at least {v}w
+  title_has: cable
+  values:
+  - 60
+  - 100
+- query: phone case without ring and without {v}
+  title_has: case
+  values:
+  - kickstand
+  - magsafe
+- constraints:
+  - attribute: compatible_with
+    operator: compatible_with
+    value: '{v}'
+  query: usb-c cable compatible with {v}
+  title_has: cable
+  values:
+  - macbook pro
+  - macbook air
+  - ipad pro
+  - samsung galaxy
+  - pixel
+  - nintendo switch
+  - steam deck
+- constraints:
+  - attribute: compatible_with
+    operator: compatible_with
+    value: '{v}'
+  query: phone case for {v}
+  title_has: case
+  values:
+  - iphone 15
+  - iphone 14
+  - iphone 13
+  - galaxy s23
+  - galaxy s22
+  - pixel 7
+  - pixel 8
+- constraints:
+  - attribute: compatible_with
+    operator: compatible_with
+    value: '{v}'
+  query: charger compatible with {v}
+  title_has: charger
+  values:
+  - nintendo switch
+  - macbook air
+  - macbook pro
+  - dell xps
+  - kindle
+  - airpods
+- constraints:
+  - attribute: compatible_with
+    operator: compatible_with
+    value: '{v}'
+  query: screen protector for {v}
+  title_has: screen protector
+  values:
+  - iphone 15
+  - ipad air
+  - galaxy s23
+  - apple watch
+training_set:
+  max_pairs_per_query: 3
+  out: data/processed/constraint_training/rules-v1.jsonl

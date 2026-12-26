@@ -1,0 +1,75 @@
+{
+  "deltas": {
+    "suitable@10": {
+      "ci95_a": [
+        0.3700405278670954,
+        0.38437868435155415
+      ],
+      "ci95_b": [
+        0.3698543006430868,
+        0.3842316452304394
+      ],
+      "ci95_high": 0.0002277599142551101,
+      "ci95_low": 5.3590568060035704e-05,
+      "ci_excludes_zero": true,
+      "delta": 0.00013397642015005356,
+      "mean_a": 0.37741157556270094,
+      "mean_b": 0.37727759914255093,
+      "n_queries": 7464,
+      "n_resamples": 1000,
+      "paired": true,
+      "seed": 7
+    }
+  },
+  "n_queries": 7464,
+  "protocol": "P-B",
+  "query_extractor_failure_rate": 0.0,
+  "split": "validation",
+  "systems": {
+    "B4": {
+      "duplicate_ids": 0,
+      "excluded_no_relevant": 0,
+      "excluded_no_substitute": 3108,
+      "map": 0.3106910440670558,
+      "mrr": 0.6243907262797938,
+      "n_failed": 0,
+      "n_queries": 7464,
+      "ndcg@10": 0.4387072623635364,
+      "ndcg@20": 0.44528600719028333,
+      "recall@10": 0.25117671418365234,
+      "recall@100": 0.5774071609434351,
+      "recall@50": 0.48281206016265993,
+      "relevant_labels": [
+        "E",
+        "S"
+      ],
+      "substitute_precision@10": 0.031082529474812434,
+      "substitute_recall@10": 0.07253168755303187,
+      "suitable@10": 0.37727759914255093,
+      "suitable_null": 0
+    },
+    "B6-rules": {
+      "duplicate_ids": 0,
+      "excluded_no_relevant": 0,
+      "excluded_no_substitute": 3108,
+      "map": 0.3104582371288441,
+      "mrr": 0.6244022099729496,
+      "n_failed": 0,
+      "n_queries": 7464,
+      "ndcg@10": 0.4386167917136715,
+      "ndcg@20": 0.44513080803291477,
+      "recall@10": 0.25115293488464613,
+      "recall@100": 0.5765507229424457,
+      "recall@50": 0.48245534193701667,
+      "relevant_labels": [
+        "E",
+        "S"
+      ],
+      "substitute_precision@10": 0.031069131832797428,
+      "substitute_recall@10": 0.07251881111970089,
+      "suitable@10": 0.37741157556270094,
+      "suitable_null": 0
+    }
+  },
+  "violation_policy": "filter"
+}

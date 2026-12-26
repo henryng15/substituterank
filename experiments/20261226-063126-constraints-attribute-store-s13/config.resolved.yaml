@@ -1,0 +1,69 @@
+data:
+  conflict_rule: majority
+  esci:
+    license: Apache-2.0
+    source_revision: 7916cdf6ab75a462e77f20ab40428a10923998d5
+    source_url: https://github.com/amazon-science/esci-data
+  locale: us
+  processed_dir: data/processed
+  raw_dir: data/raw
+  seed: 13
+  serialization:
+    version: v1
+  splits:
+    near_duplicate:
+      method: token_sorted_text
+    validation_fraction: 0.1
+  tracker: mlflow
+extractor_version: rules-v1
+schema:
+  attributes:
+    capacity_l:
+      type: number
+      unit: L
+    color:
+      type: enum
+    compatible_with:
+      type: entity_list
+    connector:
+      type: enum_set
+      values:
+      - USB-C
+      - Lightning
+      - USB-A
+      - Micro-USB
+    feature:*:
+      terms:
+      - ring
+      - kickstand
+      - magsafe
+      type: boolean
+    length_m:
+      type: number
+      unit: m
+    material:
+      type: enum
+      values:
+      - braided
+      - nylon
+      - pvc
+    power_w:
+      type: number
+      unit: W
+    price_usd:
+      type: number
+      unit: USD
+    ram_gb:
+      type: number
+      unit: GB
+    right_angle:
+      type: boolean
+    storage_gb:
+      type: number
+      unit: GB
+    touchscreen:
+      type: boolean
+    voltage_v:
+      type: number
+      unit: V
+  schema_version: v0

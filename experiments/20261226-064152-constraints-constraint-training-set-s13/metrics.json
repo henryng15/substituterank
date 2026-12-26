@@ -1,0 +1,13 @@
+{
+  "n_challenge_pairs_excluded": 0,
+  "n_counterfactual_rows": 319,
+  "n_eligible": 30541,
+  "n_pair_rows": 32743,
+  "n_train_queries": 1741,
+  "n_train_queries_parsed": 1741,
+  "state_counts": {
+    "satisfied": 9078,
+    "unknown": 22317,
+    "violated": 2248
+  }
+}
