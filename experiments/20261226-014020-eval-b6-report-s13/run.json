@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "run_id": "20261226-014020-eval-b6-report-s13",
+  "capability": "eval",
+  "command": [
+    "<repo>/.venv/bin/python",
+    "-m",
+    "substituterank.evaluation.b6_report",
+    "report",
+    "--config",
+    "configs/b6_rules.yaml"
+  ],
+  "git_commit": "c1fe6fbb07a3877d6caba4030eed91755bb3422a",
+  "git_dirty": true,
+  "config_file": "configs/b6_rules.yaml",
+  "config_sha256": "db897ad6c58f91d5b73a0dc028f3103fcab06219b2a8eb0aabb6c5aee8600522",
+  "seed": 13,
+  "split_manifest_sha256": "5e7a0c4ed778580ea839479c100a4178da53774a996cc1affe62d904cfe3f8a0",
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 748.5,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-26T01:40:20Z",
+  "ended_at": "2026-12-26T01:40:20Z",
+  "wall_seconds": 0.0,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": {
+    "validation/filter": {
+      "B4": "experiments/20261226-013933-eval-b6-rules-validation-filter-s13/per_query/P-B-validation-B4.jsonl",
+      "B6-rules": "experiments/20261226-013933-eval-b6-rules-validation-filter-s13/per_query/P-B-validation-B6-rules.jsonl"
+    },
+    "validation/demote": {
+      "B4": "experiments/20261226-014010-eval-b6-rules-validation-demote-s13/per_query/P-B-validation-B4.jsonl",
+      "B6-rules": "experiments/20261226-014010-eval-b6-rules-validation-demote-s13/per_query/P-B-validation-B6-rules.jsonl"
+    }
+  },
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "violation_policy": "filter",
+  "splits_read": [
+    "validation"
+  ]
+}

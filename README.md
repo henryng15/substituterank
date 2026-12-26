@@ -1,6 +1,6 @@
 # SubstituteRank · Constraint-aware neural product substitution
 
-**P1 · Applied AI/ML · In progress (December 25, 2026).** Code for every epic is built and tested on fixtures. The frozen test splits were opened once on December 25, 2026. That run covered 8 systems (B0–B4, ExpB, B7, B8) on free Kaggle sessions. The final tables, with every number linked to its run record, are summarized in [s6-final-results.md](docs/evidence/s6-final-results.md). B5, B6, B6-rules and B-A0 are DEFERRED, so the constraint results (P-D, Suitable@10) do not yet separate the systems. See [DECISIONS.md](docs/DECISIONS.md) for the decisions still open. SubstituteRank replaces DevSeek as the flagship for the. The DevSeek plan is kept in [archive/devseek-v0/](docs/archive/devseek-v0/ARCHIVE_NOTE.md). The folder and repository are still named `devseek` until the owner decides on a rename ([DECISIONS.md](docs/DECISIONS.md), O-01).
+**P1 · Applied AI/ML · In progress (December 25, 2026).** Code for every epic is built and tested on fixtures. The frozen test splits were opened once on December 25, 2026. That run covered 8 systems (B0–B4, ExpB, B7, B8) on free Kaggle sessions. The final tables, with every number linked to its run record, are summarized in [s6-final-results.md](docs/evidence/s6-final-results.md). B5, B6, B6-rules and B-A0 are DEFERRED, so the constraint results (P-D, Suitable@10) do not yet separate the systems. The project is not complete: see the [completion audit](docs/evidence/s6-completion-audit.md), the [technical report](docs/reports/technical-report.md), the [model card](docs/cards/model-card.md) and the [data card](docs/cards/data-card.md). See [DECISIONS.md](docs/DECISIONS.md) for the decisions still open. SubstituteRank replaces DevSeek as the flagship for the. The DevSeek plan is kept in [archive/devseek-v0/](docs/archive/devseek-v0/ARCHIVE_NOTE.md). The folder and repository are still named `devseek` until the owner decides on a rename ([DECISIONS.md](docs/DECISIONS.md), O-01).
 
 A shopper wants a product that is out of stock, too expensive or discontinued. SubstituteRank finds products that can take its place **without dropping the requirements the shopper stated**. Take the query *"USB-C cable, at least 100W, 2 meters, braided"*. A 100W, 2 m braided cable from another brand is a suitable substitute. A 65W, 2 m cable reads almost the same but violates the power requirement. A 100W USB-C wall charger is related, but it is a complement and cannot replace a cable.
 
@@ -32,7 +32,7 @@ All documentation lives under [docs/](docs/README.md). BMAD Method planning arti
 
 ## Quick start
 
-The API runs on the local CPU machine. The frozen artifacts are git-ignored, so a clean clone needs them first.
+The API runs on the local CPU machine. `configs/serving.yaml` serves B8, the frozen final system (a MiniLM student reranking a BM25 + fine-tuned BGE pool). On the development machine it took about 140 s to load, peaked at about 15 GB of RAM, and answered a warm query in 1.4–1.9 s. It does not enforce query constraints: for example, "without" is not handled. The frozen artifacts are git-ignored, so a clean clone needs them first.
 
 1. Install the locked environment:
 
@@ -60,13 +60,15 @@ Public deployment needs separate authorization from the owner.
 
 The owner runs it from a fresh clone after the quick-start, with the S6 report spec `configs/report.yaml` ([BUILD_PLAN.md §4](docs/plans/BUILD_PLAN.md)). The demo script calls only the local `/search` and `/health` endpoints, and every step first checks that `/health` serves the report's frozen artifact IDs.
 
+Status on the development machine (2026-12-25): step 4 passes and step 5 reproduces its row (B0 · P-A · nDCG@10, equal within 1e-06). Steps 2 and 3 fail, because no served system returns constraint states (D-038). Step 1 was not run, because the baseline and final APIs together need more than 19.5 GB of RAM. The gate has not been run from a fresh clone.
+
 ```bash
 uv run python -m api.app --config configs/serving_b0.yaml --port 8001   # column B0, own terminal
 uv run python -m api.app --config configs/serving_b1.yaml --port 8002   # column B1, own terminal
 uv run python -m substituterank.evaluation.demo_gate step 1 --spec configs/report.yaml
 uv run python -m substituterank.evaluation.demo_gate step 2 --spec configs/report.yaml
 uv run python -m substituterank.evaluation.demo_gate step 3 --spec configs/report.yaml
-# restart the port-8000 API with the forced-timeout serving config, then:
+# restart the port-8000 API with configs/serving_timeout.yaml (1 ms rerank deadline), then:
 uv run python -m substituterank.evaluation.demo_gate step 4 --spec configs/report.yaml
 uv run python -m substituterank.evaluation.demo_gate step 5 --spec configs/report.yaml --row "B0 · P-A · nDCG@10"
 ```

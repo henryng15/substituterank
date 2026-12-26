@@ -1,0 +1,22 @@
+attribute_store: data/processed/attributes/rules-v0.parquet
+b4_pool_run: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13
+compute:
+  device: auto
+  eval_batch_size: 32
+data_config: configs/data.yaml
+evaluation_config: configs/evaluation.yaml
+extraction_annotations: data/audit/extraction/heldout.jsonl
+rows_chunk: 1000
+runs:
+  challenge:
+    demote: null
+    filter: null
+  extraction: null
+  validation:
+    demote: experiments/20261226-014010-eval-b6-rules-validation-demote-s13
+    filter: experiments/20261226-013933-eval-b6-rules-validation-filter-s13
+seed: 13
+soft_weight: 0.05
+teacher:
+  artifact_dir: models/teacher-b4-deberta-v3-base-full
+violation_policy: filter

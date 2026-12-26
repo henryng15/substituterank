@@ -14,9 +14,9 @@ compute:
   eval_batch_size: 32
 teacher:
   artifact_dir: models/teacher-b4-deberta-v3-base-full   # the frozen B4 (E04-REQ-49): scores the challenge candidates
-b4_pool_run: null              # the E04 `teacher_report pool` run: its P-B validation file is replayed
+b4_pool_run: experiments/20261222-234319-compute-runpod-b4-pool-b3-s13/pod/experiments/20261223-004014-eval-b4-pool-validation-s13   # B0 + B3 pool (D-032)
 extraction_annotations: data/audit/extraction/heldout.jsonl   # git-ignored; the owner annotates it (E05-REQ-50)
 runs:                          # run folders (CT-11) the report reads
-  validation: {filter: null, demote: null}
+  validation: {filter: experiments/20261226-013933-eval-b6-rules-validation-filter-s13, demote: experiments/20261226-014010-eval-b6-rules-validation-demote-s13}
   challenge: {filter: null, demote: null}
   extraction: null             # constraints.extraction_eval run (span F1)
