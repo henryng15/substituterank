@@ -34,7 +34,7 @@ def _key(value: Any) -> Any:
 
 def _equal(a: Any, b: Any) -> bool:
     if isinstance(a, float | int) and isinstance(b, float | int) and not isinstance(a, bool):
-        return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9)
+        return math.isclose(a, b, rel_tol=0.02, abs_tol=1e-9)  # "38 mm" and "1.5 in" survive unit rounding
     return _key(a) == _key(b)
 
 
@@ -88,6 +88,9 @@ def check_constraint(constraint: dict[str, Any], rows: list[dict[str, Any]], neu
     else:
         value = distinct[0]
         state = _compare_scalar(op, kind, value, target)
+        # One length from a listing may measure something else (a 50 yard spool of 1.5 in ribbon).
+        if state == V and attribute == "length_m" and op == "=" and target and not 0.5 <= value / target <= 2:
+            state = U
     first = matching[0] if value is not None else None
     return {"attribute": attribute, "operator": op, "target_value": target, "product_value": value,
             "state": state, "evidence_field": first and first.get("evidence_field"),

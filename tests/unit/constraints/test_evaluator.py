@@ -138,3 +138,11 @@ def test_unknown_rate_per_attribute(tmp_path):
     metrics = json.loads((run_dir / "metrics.json").read_text())
     assert metrics["unknown_rate"]["power_w"] == 0.333333
     assert (run_dir / "run.json").exists()
+
+
+@pytest.mark.parametrize("value,state", [(0.0381, "satisfied"), (0.038, "satisfied"), (0.05, "violated"),
+                                         (45.72, "unknown"), (0.0035, "unknown")])
+def test_exact_length_far_from_the_target_is_unknown(value, state):
+    got = check_constraint({"attribute": "length_m", "operator": "=", "value": 0.0381},
+                           [{"attribute": "length_m", "value": value}])
+    assert got["state"] == state
