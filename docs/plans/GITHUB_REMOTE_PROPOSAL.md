@@ -1,18 +1,10 @@
-# GitHub remote: proposal (2026-12-26, waiting for the owner)
+# GitHub remote (2026-12-26)
 
-No remote is configured and nothing was pushed. The connected account is `henryng15`; none of its repositories is
-named for this project (`devseek` or `substituterank`), so none was chosen.
+**Done on 2026-12-26:** the owner allowed one push. The private repository
+[`henryng15/substituterank`](https://github.com/henryng15/substituterank) was created, added as `origin`, and `main`
+was pushed at `4c8f5a1`. Every later push needs the owner to ask for it.
 
-**Proposal:** create a **private** repository `henryng15/substituterank`, add it as `origin`, push `main` after the
-owner approves the push.
-
-```bash
-gh repo create henryng15/substituterank --private
-git remote add origin git@github.com:henryng15/substituterank.git
-git push -u origin main    # needs its own approval
-```
-
-Choice for the owner: keep the folder name `devseek/` (O-01) or rename it; the repository name does not depend on it.
+The folder name stays `devseek/` until the owner decides (O-01).
 
 ## Checked on 2026-12-26
 
