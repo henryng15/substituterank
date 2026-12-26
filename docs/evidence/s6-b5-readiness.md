@@ -37,7 +37,7 @@ One LLM labeller, title, brand, color and first bullet only, no owner review. Th
 - Kaggle quota checked with `kaggle quota`: 30.00 GPU h free, resets 2027-01-02. Cost USD 0.
 - Time: the pilot is 16,700 steps, about 2 h at the 0.426 s/step measured on an RTX 4000 Ada. Speed on a Kaggle T4 is
   unmeasured. A full run is about 2.6 h on the same assumption as the [plan](../plans/CONSTRAINT_EVALUATION_PLAN.md).
-- Memory: B4 ran on Kaggle T4 sessions for the opening; B5 adds one small head. Training memory on T4 is unmeasured.
+- Memory: B4 scored (inference only) on Kaggle T4 sessions for the opening; B5 adds one small head. Training memory on T4 is unmeasured.
 - Checkpoints: the trainer saves and resumes checkpoints; a Kaggle session keeps `/kaggle/working` when it ends, so a
   multi-session run would have to upload the checkpoint folder as a dataset. Not tested.
 

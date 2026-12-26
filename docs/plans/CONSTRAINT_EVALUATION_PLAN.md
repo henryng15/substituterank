@@ -105,6 +105,9 @@ Each fix gets unit tests from the development cases and is measured on its own t
 - Limits: validation, not test; US English; product text only; two LLM labellers share biases; queries with
   constraints are a small share of traffic, so the effect on the whole system is small.
 
+A second check after the unit-reading fix was also **not met** ([result](../evidence/s6-b6-rules-v2-result.md)).
+B5 readiness and the weak-label problem are in [this note](../evidence/s6-b5-readiness.md).
+
 ## B5, B6 and B-A0
 
 | System | Missing | GPU estimate | Cost |

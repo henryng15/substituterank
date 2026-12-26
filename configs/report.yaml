@@ -23,6 +23,8 @@ limitations:
   - "The serving thread fix of 2026-12-26 did not change P-F: a re-run of distill_speedup gave p95 6356 ms (teacher) and 1735 ms (student), against 6326 and 1745 before; the cascade experiment was not re-run"
   - "B6-rules on validation is below B4 (nDCG@10 0.4359 vs 0.4387; Suitable@10 delta -0.0022, 95% CI -0.0030 to -0.0015); it was not evaluated on test"
   - "A conservative rule fix (D-047) on 150 reserved validation queries changed 3 of them; violations per top 10 -0.027 (95% CI -0.080 to 0.000, LLM labels without owner review), so no reduction is established"
+  - "A second check after a unit-reading fix (D-048) on 7,277 reserved validation queries: 18 changed, 14 violating products removed and 11 added, no reduction shown (preliminary, one LLM model, no owner review)"
+  - "B5 was not trained: in a 40-pair LLM check, 12 weak satisfied constraint labels were judged violated"
   - "No constraint layer was evaluated: B5, B6 and B6-rules are deferred (D-038). Every system has the same challenge-set false-eligibility (461 of 1,288) and Suitable@10 is null. No claim of fewer constraint violations is supported."
   - "The rerankers lower substitute precision@10 against their own retrieval stage (B3 0.0408, B4 0.0374, B7 0.0379 on P-B). Higher nDCG@10 is not evidence of better substitute finding."
   - "B8 is the B7 student with a calibrated confidence (student_only, D-037): no query is routed to the teacher. The preregistered rule chose a 2% routed configuration and the owner chose student_only for its p99."

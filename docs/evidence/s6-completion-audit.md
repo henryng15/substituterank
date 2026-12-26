@@ -71,6 +71,10 @@ Replay of the stored B4 P-B top 100 over 7,464 queries; no model loaded, no test
   ([check](s6-b6-rules-validation-check.md)).
 - A conservative fix (D-047) was then run on 150 reserved queries: violations per top 10 −0.027 (95% CI −0.080 to
   0.000), 3 queries changed. The success criterion was **not met** ([result](s6-b6-rules-heldout-result.md)).
+- After the unit-reading fix (D-048), a second check on a larger reserved pool: 14 violating products removed, 11
+  added over 18 changed queries; violations per top 10 −0.0004 (95% CI −0.0025 to +0.0010). **Not met**, preliminary
+  ([result](s6-b6-rules-v2-result.md)).
+- B5 was not trained: its weak labels are not reliable enough ([readiness](s6-b5-readiness.md)).
 
 ## Demo gate (S6)
 
