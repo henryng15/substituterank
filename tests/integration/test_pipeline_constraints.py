@@ -71,6 +71,19 @@ def test_verify_attaches_result_to_every_candidate():
         assert r.eligible is (r.product_id != "P002")
 
 
+def test_rows_read_per_request_match_rows_in_memory():
+    """A loader function (constraints.load: per_request) gives the same states as the in-memory map."""
+    asked = []
+    lazy = SearchPipeline(bm25=StubIndex(POOL, "stub-bm25"), dense=StubIndex(POOL, "stub-dense"),
+                          encoder=StubEncoder(), teacher=StubTeacher(SCORES), rerank_k=4,
+                          constraints=ConstraintStage(lambda pids: asked.append(pids) or
+                                                      {p: ROWS[p] for p in pids if p in ROWS}, policy="demote"))
+    request = SearchRequest(query=Q_CABLE, system="B6-rules", top_k=10)
+    states = lambda r: [(x.product_id, [c["state"] for c in x.constraints]) for x in r.results]  # noqa: E731
+    assert states(lazy.search(request)) == states(pipeline(policy="demote").search(request))
+    assert len(asked) == 1 and sorted(asked[0]) == sorted(POOL)
+
+
 def test_unknown_ranks_below_all_satisfied():
     order = ids(search(policy="filter").results)
     assert order.index("K-NOWATT") > order.index("P001") and order.index("K-NOWATT") > order.index("K-100")

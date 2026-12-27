@@ -1,0 +1,102 @@
+# Demo gate steps 2-3 (2026-12-27): the frozen B8 pipeline (configs/cascade.frozen.yaml, unchanged) plus the
+# rule constraint stages over rules-v2, read per request so the server fits in 19.5 GB. Not a frozen system:
+# demote never removes a product; B6-rules ranking is not claimed (s6-b6-rules-v2-result.md).
+benchmark:
+  label_sets:
+    e:
+    - E
+    es:
+    - E
+    - S
+  split: validation
+  systems:
+  - B0
+  - B1
+  top_k: 100
+bm25:
+  grid:
+    b:
+    - 0.4
+    - 0.75
+    k1:
+    - 0.9
+    - 1.2
+    - 1.5
+  index_id: b0-bm25
+  selection_metric: ndcg@10
+  selection_protocol: P-B
+data_config: configs/data.yaml
+dense:
+  artifact_id: bi_encoder-b3-expc-r3-bge-small-ft
+  batch_size: 64
+  index_id: b3-expc-r3-bge-small-ft-flatip
+  max_seq_length: 256
+  model_dir: null
+  model_id: BAAI/bge-small-en-v1.5
+  num_threads: 6
+  pooling: cls
+  query_prefix: 'Represent this sentence for searching relevant passages: '
+  revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+downloads:
+  approved_by: null
+evaluation_config: configs/evaluation.yaml
+frozen:
+  approved_by: 'owner, 2026-12-24 chat: freeze B7 alone (student_only, D-037)'
+  artifact_ids:
+    bm25_index: b0-bm25
+    calibrator: calibrator-student_ce-b7-minilm-l12-esci
+    dense_index: b3-expc-r3-bge-small-ft-flatip
+    dense_model: bi_encoder-b3-expc-r3-bge-small-ft
+    student: student_ce-b7-minilm-l12-esci
+    teacher: null
+  beats_teacher_only: true
+  frozen_at: '2026-12-24T15:13:03+00:00'
+  label: student_only
+  pf_run_id: 20261224-084049-bench-pf-cascade-student-only-s13
+  quality:
+    file: experiments/20261224-081251-eval-cascade-sweep-validation-s13/metrics.json
+    ndcg@10: student.ndcg@10
+  rerank_k: 50
+  select_run: experiments/20261224-151107-eval-cascade-select-validation-s13
+  signal: null
+  system: B8
+  temperature: 1.124971
+  threshold: null
+  validation:
+    mean_ms: 1239.3184
+    ndcg@10: 0.4174472919930936
+    p95_ms: 1526.7981
+    p99_ms: 1734.2919
+fusion:
+  branch_depth: 100
+  grid:
+  - 10
+  - 30
+  - 60
+  - 100
+  k: 10
+  selection_label_set: es
+  selection_metric: recall@100
+indexes_dir: indexes
+models_dir: models
+rerank:
+  batch_size: 32
+  cascade:
+    calibrator_dir: models/calibrator-student_ce-b7-minilm-l12-esci
+    router: threshold
+    signal: entropy
+    teacher_deadline_ms: null
+    threshold: 0.0
+  deadline_ms: null
+  device: cpu
+  rerank_k: 50
+  student_dir: models/student_ce-b7-minilm-l12-esci
+  teacher_dir: null
+seed: 13
+tracker: mlflow
+constraints:
+  attribute_store: data/processed/attributes/rules-v2.parquet
+  load: per_request
+  violation_policy: demote
+  soft_weight: 0.05
+  unknown_policy: below_satisfied

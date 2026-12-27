@@ -227,8 +227,11 @@ class SearchPipeline:
         if cascade and cascade["calibrator_id"]:   # it changes the served confidence, so /health names it
             manifests.append(_entry("model", cascade["calibrator_id"],
                                     read_manifest(Path(rr["cascade"]["calibrator_dir"]))))
-        cc = cfg.get("constraints")  # B6-rules / B8 constraint stages over the CT-07 store (all rows in memory)
-        constraints = ConstraintStage(store_rows(Path(cc["attribute_store"])), policy=cc.get("violation_policy",
+        cc = cfg.get("constraints")  # B6-rules / B8 constraint stages over the CT-07 store
+        store = Path(cc["attribute_store"]) if cc else None   # load: all (rows in memory) or per_request (candidates)
+        rows = (lambda ids: store_rows(store, ids)) if cc and cc.get("load") == "per_request" else \
+            (store_rows(store) if cc else None)
+        constraints = ConstraintStage(rows, policy=cc.get("violation_policy",
                                       "filter"), soft_weight=float(cc.get("soft_weight", 0.05)),
                                       unknown_policy=cc.get("unknown_policy", "below_satisfied")) if cc else None
         return cls(bm25=bm25, dense=dense, encoder=encoder, manifests=manifests, refused=refused,

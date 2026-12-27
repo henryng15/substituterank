@@ -59,9 +59,11 @@ def explain(checks: list[dict[str, Any]], registry: dict[str, Any] | None = None
 
 
 class ConstraintStage:
-    """`rows` maps product_id to its CT-07 attribute rows; a product without rows gets Unknown states (AD-4)."""
+    """`rows` maps product_id to its CT-07 attribute rows, or is a function that returns that map for a list of
+    product IDs (read per request, so the whole store need not sit in memory); a product without rows gets Unknown
+    states (AD-4)."""
 
-    def __init__(self, rows: Mapping[str, list[dict[str, Any]]], *, policy: str = "filter", soft_weight: float = 0.05,
+    def __init__(self, rows: Mapping[str, list[dict[str, Any]]] | Callable[[list[str]], Mapping[str, list[dict]]], *, policy: str = "filter", soft_weight: float = 0.05,
                  extractor: Callable[[str], dict[str, Any]] = extract_query_rules,
                  registry: dict[str, Any] | None = None, fallback: Callable[[str], dict[str, Any]] | None = None,
                  selection: dict[str, Any] | None = None, unknown_policy: str = "below_satisfied"):
@@ -86,9 +88,9 @@ class ConstraintStage:
 
     def verify(self, parsed: dict[str, Any], items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """Each item (`product_id`, `score`, ...) gains CT-08 `constraints`, `eligible`, `soft_score_adjustment`."""
-        out = []
+        out, rows_of = [], self.rows([it["product_id"] for it in items]) if callable(self.rows) else self.rows
         for it in items:
-            rows = list(self.rows.get(it["product_id"], []))
+            rows = list(rows_of.get(it["product_id"], []))
             result = evaluate(parsed, rows, it["product_id"], registry=self.registry)
             out.append({**it, "constraints": result["constraints"], "eligible": result["eligible"],
                         "soft_score_adjustment": self.soft_adjustment(parsed["preferences"], rows)})
