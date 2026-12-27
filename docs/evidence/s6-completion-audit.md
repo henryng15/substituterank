@@ -34,7 +34,7 @@ Status words: **Done** (evidence exists and meets the planned gate), **Partial**
 | S3 reranking (Core tier) | **Not met** | The reranker improves ranking, but the second half of the exit, B6-rules lowering the violation rate on the challenge slice, was never measured. The Core tier is therefore not complete |
 | S4 constraint intelligence | **Partial** | Challenge set and constraint head (B5) exist; the P-D violation comparison was measured and is not met (over-exclusion); no neural extractor |
 | S5 efficiency | Done, with limits | Student-only beats teacher-only on p95 latency. It gives up about 5% nDCG@10. The routing cascade was not adopted (D-037) |
-| S6 evaluation and deployment | **Partial** | Test opened once, tables, report and cards exist. Demo gate steps 2 and 3 fail, step 1 did not fit in memory, and the 12-item tracker is not complete. No public deployment |
+| S6 evaluation and deployment | **Partial** | Test opened once, tables, report and cards exist. A clean clone runs the quick-start (D-053). Demo gate steps 3–5 met, step 2 partial, step 1 did not fit in memory; the 12-item tracker is not complete. Local demo only, no hosted deployment |
 
 ## OKRs
 
