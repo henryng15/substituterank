@@ -1,0 +1,100 @@
+{
+  "gold_counts": {
+    "satisfied": 860,
+    "unknown": 160,
+    "violated": 180
+  },
+  "head2": {
+    "accuracy": 0.7883333333333333,
+    "confusion_matrix": [
+      [
+        810,
+        50,
+        0
+      ],
+      [
+        44,
+        136,
+        0
+      ],
+      [
+        64,
+        96,
+        0
+      ]
+    ],
+    "labels": [
+      "satisfied",
+      "violated",
+      "unknown"
+    ],
+    "macro_f1": 0.49996023224369673,
+    "micro_f1": 0.7883333333333333,
+    "n_pairs": 1200,
+    "per_class": {
+      "satisfied": {
+        "f1": 0.9111361079865017,
+        "precision": 0.8823529411764706,
+        "recall": 0.9418604651162791
+      },
+      "unknown": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "violated": {
+        "f1": 0.5887445887445887,
+        "precision": 0.48226950354609927,
+        "recall": 0.7555555555555555
+      }
+    }
+  },
+  "n_pairs": 1200,
+  "n_queries": 120,
+  "n_rule_parsed": 0,
+  "rules": {
+    "accuracy": 0.7166666666666667,
+    "confusion_matrix": [
+      [
+        860,
+        0,
+        0
+      ],
+      [
+        180,
+        0,
+        0
+      ],
+      [
+        160,
+        0,
+        0
+      ]
+    ],
+    "labels": [
+      "satisfied",
+      "violated",
+      "unknown"
+    ],
+    "macro_f1": 0.27831715210355984,
+    "micro_f1": 0.7166666666666667,
+    "n_pairs": 1200,
+    "per_class": {
+      "satisfied": {
+        "f1": 0.8349514563106796,
+        "precision": 0.7166666666666667,
+        "recall": 1.0
+      },
+      "unknown": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "violated": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    }
+  }
+}

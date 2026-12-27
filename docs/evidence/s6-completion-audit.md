@@ -12,16 +12,16 @@ Status words: **Done** (evidence exists and meets the planned gate), **Partial**
 | # | Deliverable | Status | Evidence | Gap or limit |
 |---|---|---|---|---|
 | 1 | Reproducible preprocessing | Done | S1 reproducibility gate and split hashes (`5e7a0c4e…`); the B0 half re-ran clean at `77c62d2` on 2026-12-26 (`20261226-070713-eval-s1-reproducibility-gate-b0-s13`, pass, no diffs, 25 min) | The full B1 re-run gate (~6.7 h) was not repeated after its 2026-12-25 fix |
-| 2 | BM25 and pretrained baselines | Done | B0, B1 in [final results](s6-final-results.md) | Amazon's Task 1 baseline (B-A0) was not trained |
+| 2 | BM25 and pretrained baselines | Done | B0, B1 in [final results](s6-final-results.md); B-A0 validation P-A nDCG@10 0.754 ([result](s6-b-a0-result.md)) | B-A0 has no test row (another opening) |
 | 3 | Fine-tuned bi-encoder | Done | B2: Recall@100 0.538 vs B1 0.504 (test P-B) | One seed |
 | 4 | Hard-negative experiments | Done | A/B/C validation runs; B3 Recall@100 0.553 | The constraint filter touched ~0.65% of mined negatives (D-026), so no gain is attributed to it |
-| 5 | Multi-task cross-encoder | Partial | B4 (ESCI + ranking): P-A nDCG@10 0.814 vs B3 0.745 | Constraint head (B5) deferred |
+| 5 | Multi-task cross-encoder | Done | B4 (ESCI + ranking): P-A nDCG@10 0.814 vs B3 0.745; B5 (+ constraint head, λ₁ 0.3) equals B4 on validation, Head 2 accuracy 0.788 vs rules 0.717 on gold pairs ([B5 result](s6-b5-result.md)) | One seed; B5 validation only; Head 2 never predicts Unknown |
 | 6 | Trained attribute extractor | Not met | Rule extractor and trainer code exist | No held-out annotations, no span F1, no neural extractor checkpoint |
 | 7 | Human-reviewed challenge set | Done | v1: 650 items, sha `9c443eac…` (D-040, D-041) | Labels drafted by two LLM annotators (κ 0.863 between them) with one owner review; no second human; `FREEZE.json` records `kappa: null` |
 | 8 | Distilled student | Done | B7 keeps 94.3% (P-A) and 94.9% (P-B) of B4's test nDCG@10 | Below the 95% OKR-9 threshold on test |
-| 9 | Latency and throughput | Partial | P-F replay: p95 1.53 s student-only, 5.91 s teacher-only, 300 queries, laptop CPU | Concurrency 1 only, so no throughput under load |
-| 10 | Ablations and statistics | Partial | Paired-bootstrap CIs on the comparisons in the final tables | B4→B5→B6→B7 steps missing; λ₁, λ₂, α, T, threshold and rerank-K sensitivity rows missing; one seed |
-| 11 | API and demo | Partial | Real B8 API served on the development machine; see the demo gate below | No constraint states; no clean-clone run; minimal page only as far as the API |
+| 9 | Latency and throughput | Done, with limits | P-F replay: p95 1.53 s student-only, 5.91 s teacher-only, 300 queries, laptop CPU; B8 at 1/2/4 clients: 0.64/0.67/0.87 qps ([concurrency](s6-pf-concurrency.md)) | Concurrency runs on a loaded laptop (load 10–25); no quiet re-run |
+| 10 | Ablations and statistics | Partial | Paired-bootstrap CIs on the comparisons in the final tables; B4→B5 on validation; λ₁, λ₂, α, T, threshold and rerank-K rows on validation ([sensitivity](s6-sensitivity-validation.md)) | B5→B6 (needs a GPU pool pass) and B6→B7 missing; one seed |
+| 11 | API and demo | Done, with limits | Real B8 API; clean-clone quick-start passes; rule constraint states served with `configs/serving_constraints.yaml` ([B5 result](s6-b5-result.md#demo-gate-re-check-and-clean-clone-2026-12-27)) | Step 2 partial (no product ring feature); step 1 not run (memory); CLI only, no page |
 | 12 | Report, model card, data card | Done (draft) | [technical report](../reports/technical-report.md), [model card](../cards/model-card.md), [data card](../cards/data-card.md), [training instructions](../reports/training-instructions.md) | Built from `configs/report.yaml`; the owner has not reviewed them; training commands were not re-executed |
 
 ## Stages S0–S6 (build plan §2)
@@ -29,10 +29,10 @@ Status words: **Done** (evidence exists and meets the planned gate), **Partial**
 | Stage | Status | Reason |
 |---|---|---|
 | S0 feasibility | Done | Decisions and S0 evidence recorded |
-| S1 data and baselines | Done, B-A0 excepted | B-A0 was "if compute allows" and is deferred |
+| S1 data and baselines | Done | B-A0 trained on Kaggle, validation only (D-049) |
 | S2 neural retrieval | Done | B3 beats B1 on Recall@100 with a CI above zero |
 | S3 reranking (Core tier) | **Not met** | The reranker improves ranking, but the second half of the exit, B6-rules lowering the violation rate on the challenge slice, was never measured. The Core tier is therefore not complete |
-| S4 constraint intelligence | **Not met** | Only the challenge set exists; no neural extractor, constraint head or violation comparison |
+| S4 constraint intelligence | **Partial** | Challenge set and constraint head (B5) exist; the P-D violation comparison was measured and is not met (over-exclusion); no neural extractor |
 | S5 efficiency | Done, with limits | Student-only beats teacher-only on p95 latency. It gives up about 5% nDCG@10. The routing cascade was not adopted (D-037) |
 | S6 evaluation and deployment | **Partial** | Test opened once, tables, report and cards exist. Demo gate steps 2 and 3 fail, step 1 did not fit in memory, and the 12-item tracker is not complete. No public deployment |
 
@@ -42,15 +42,15 @@ Status words: **Done** (evidence exists and meets the planned gate), **Partial**
 |---|---|---|
 | 1 ranking | Met for ranking against B0 and B1 | B4 and B7 beat both with CIs above zero on test |
 | 2 candidate recall | Partial | B3 beats B2 and B1 on Recall@100. No pooled audit of the lower bound, no HNSW comparison |
-| 3 ESCI classification | Partial | B4 Macro-F1 0.588, Micro-F1 0.726 (P-C). No multi-task vs B5 study |
-| 4 evaluator validity | Partial | Metric fixtures pass. No B-A0 agreement check against Amazon's 0.83 |
-| 5 false eligibility | **Not met** | No constrained system was evaluated on P-D; every system has 461/1,288 false-eligible on P-D |
+| 3 ESCI classification | Partial | B4 Macro-F1 0.588, Micro-F1 0.726 (P-C). B5 equals B4 on validation P-C (Δ −0.0004, CI −0.0035 to +0.0027) |
+| 4 evaluator validity | Partial | Metric fixtures pass. B-A0 trained (validation 0.754); the agreement check against Amazon's 0.83 needs a test opening, not proposed |
+| 5 false eligibility | **Not met** | B5 Head 2 on P-D v1: 6/184 false-eligible vs 461/1,288 unconstrained (Δ CI −0.363 to −0.290), but 649 of 827 gold-eligible candidates excluded; not usable as a filter |
 | 6 attribute extraction | **Not met** | No span F1 |
 | 7 suitable substitutes | **Not met** | On test, Suitable@10 is null for every system. On validation B6-rules is below B4 (see below) |
 | 8 latency | Met only against the relaxed budget | p95 1.53 s ≤ 2,000 ms (D-036, raised after measurement); the original 200 ms target is missed |
 | 9 distillation retention | Partial | Speed-up 3.9× passes the 3× bar (lowered from 5× after results, D-035). Retention 0.9515 on the latency trace (CI 0.944–0.960, not clearly ≥ 0.95) and 94.3–94.9% on test |
 | 10 adaptive cascade | Partial | Temperature scaling lowers validation ECE (student 0.050 → 0.023). No routing configuration was adopted |
-| 11 completion | **Not met** | 7 of 12 done, 4 partial, 1 not met |
+| 11 completion | **Not met** | 10 of 12 done (three with limits), 1 partial (ablations), 1 not met (attribute extractor) |
 
 ## B6-rules on validation (2026-12-26 UTC, negative)
 
@@ -83,8 +83,8 @@ Run on the development machine (19.5 GB RAM) with `configs/serving.yaml` (frozen
 | Step | Result |
 |---|---|
 | 1 baseline vs final side by side | Not run: the baseline and final APIs together do not fit in memory |
-| 2 constraint states | Not met: B8 returns none |
-| 3 failure case | Not met: B8 returns no constraint state |
+| 2 constraint states | Partial (2026-12-27): with `configs/serving_constraints.yaml` the query parses to `feature:ring = False`, but the ring-holder case shows Unknown (no product ring feature); Head 2 offline marks it Violated |
+| 3 failure case | Met (2026-12-27): Q1 shows Unknown for products whose attributes the rules miss, never Satisfied |
 | 4 degraded path | Pass: `degraded: no_rerank` with `configs/serving_timeout.yaml` |
 | 5 reproduce a report row | Pass: B0 · P-A · nDCG@10 recomputed 0.696815, equal to the reported value (`20261226-013333-eval-s1-benchmark-validation-s13`) |
 
@@ -92,12 +92,16 @@ Re-check after the constraint code changes (2026-12-26 UTC): every artifact of `
 API was healthy after about 84 s, peaked at 13.9 GB, answered in 7.8 s cold and 1.5 s warm, and returned 422 for an
 empty query. Steps 2 and 3 stay not met. Adding the rule constraint stages to this server was not tried: loading the
 attribute store alone takes 3.6 GB (`rules-v0`) or 5.7 GB (`rules-v1`), which with the server does not fit safely in
-19.5 GB. Loading attribute rows only for the candidates would remove that limit (not built).
+19.5 GB. Loading attribute rows only for the candidates removes that limit (built 2026-12-27, D-053: `constraints.load: per_request`).
 
 ## Stage status after this work
 
 No S0–S6 status, OKR verdict or deliverable status changed: done S0, S1 (without B-A0), S2, S5 (with limits); not met
 S3 and S4; partial S6. Deferred: B5, B6, B6-rules, B-A0.
+
+Update 2026-12-27 (D-049, D-050, D-053): S1 done with B-A0; S4 partial (B5 trained, P-D measured, not met); S6 partial
+(clean clone passes, demo steps 3–5 met, step 2 partial, step 1 not run). Deliverables 2, 5, 9 and 11 moved to done.
+Still not met: S3's second half (no constrained system lowers violations without over-excluding), OKR-5, OKR-6, OKR-7.
 
 ## Search speed fix (2026-12-26 UTC)
 
@@ -119,8 +123,13 @@ not depend on the thread count.
 
 ## What remains, and what it needs
 
-See the [constraint evaluation plan](../plans/CONSTRAINT_EVALUATION_PLAN.md) for items 5–7, B5, B6 and B6-rules,
-with costs. Outside the constraint layer: B-A0, throughput at concurrency above 1, a clean-clone run, and owner
-review of the report and cards.
+Recorded as limitations on 2026-12-27 (owner: finish the plan, no more long GPU runs, D-053), not scheduled:
+
+- B6 (B5 + constraint stages) on validation P-B and Suitable@10: a GPU pass of B5 over 746,400 pool pairs.
+- An independent challenge set v2 (E1–E4 in the [constraint evaluation plan](../plans/CONSTRAINT_EVALUATION_PLAN.md)):
+  10–15 h of annotation and a second annotator.
+- A neural attribute extractor (deliverable 6, OKR-6): hand span annotations first.
+- More seeds; B5 and B-A0 on test (another opening); the full B1 reproducibility gate (~6.7 h CPU); a quiet P-F
+  concurrency re-run; demo step 1 (three APIs do not fit in 19.5 GB); owner review of the report and cards.
 
 See also [decisions](../DECISIONS.md) and the [build plan](../plans/BUILD_PLAN.md).

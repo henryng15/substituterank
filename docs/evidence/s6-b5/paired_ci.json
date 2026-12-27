@@ -1,0 +1,44 @@
+{
+ "settings": {
+  "n_resamples": 1000,
+  "bootstrap_seed": 7,
+  "b4_run": "experiments/20261222-151059-compute-runpod-teacher-full-s13/pod/experiments/20261222-151619-reranker-teacher-esci-rank-full-full-s13"
+ },
+ "B4 ndcg@10": 0.806326516236352,
+ "20261226-225634-reranker-teacher-esci-rank-constraint-full-b5-full-l1-0-3-s13": {
+  "P-A ndcg@10": {
+   "n_queries": 2086,
+   "mean_a": 0.8063749510034597,
+   "mean_b": 0.8063265162363521,
+   "delta": 4.843476710761392e-05,
+   "ci95_low": -0.002841799238092882,
+   "ci95_high": 0.0026659665738877486
+  },
+  "P-C macro_f1": {
+   "n_queries": 7464,
+   "mean_a": 0.5881613889015707,
+   "mean_b": 0.5885448079881324,
+   "delta": -0.0003834190865616982,
+   "ci95_low": -0.0035446245805627855,
+   "ci95_high": 0.0026521861199094166
+  }
+ },
+ "20261226-225626-reranker-teacher-esci-rank-constraint-full-b5-full-l1-1-0-s13": {
+  "P-A ndcg@10": {
+   "n_queries": 2086,
+   "mean_a": 0.8052371979056535,
+   "mean_b": 0.8063265162363521,
+   "delta": -0.0010893183306984807,
+   "ci95_low": -0.0037287079713985483,
+   "ci95_high": 0.0016522671083105231
+  },
+  "P-C macro_f1": {
+   "n_queries": 7464,
+   "mean_a": 0.5874025435758178,
+   "mean_b": 0.5885448079881324,
+   "delta": -0.0011422644123145753,
+   "ci95_low": -0.0037988151615172046,
+   "ci95_high": 0.0016365962785548829
+  }
+ }
+}

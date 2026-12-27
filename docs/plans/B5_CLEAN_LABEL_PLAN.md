@@ -77,3 +77,12 @@ Code: `constraints/clean_labels.py` (`sample`, `gold`, `agreement`, `build`), `c
   At 2.2 s/step a full run is about 11,748 steps, 7–8 h plus validation, inside the 12 h session limit.
 - Kaggle datasets `sr-b5-code` (bundle of `main` `2477cae`) and `sr-b5-artifacts`; kernels `sr-b5-full-l1-10` and
   `sr-b5-full-l1-03` (bf16), pushed 2026-12-26 ~21:00 UTC.
+
+### B5 result (2026-12-27 UTC)
+
+- Both kernels completed in one session each (λ₁ 0.3: 10.3 h, λ₁ 1.0: 11.0 h; 2.35 s/step). λ₁ 0.3 selected on
+  validation P-A nDCG@10 (0.8064 vs 0.8052). B5 equals B4 on validation P-A and P-C (CIs include 0).
+- Head 2 on the gold pairs: accuracy 0.788 vs 0.717 (rules = all satisfied); no Unknown predicted. P-D on v1:
+  false eligibility 3.3% vs 35.8%, but 649 of 827 gold-eligible candidates excluded. Full numbers:
+  [B5 result](../evidence/s6-b5-result.md).
+

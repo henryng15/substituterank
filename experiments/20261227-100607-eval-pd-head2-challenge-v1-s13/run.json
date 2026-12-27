@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "20261227-100607-eval-pd-head2-challenge-v1-s13",
+  "capability": "eval",
+  "command": [
+    "<repo>/.venv/bin/python3",
+    "docs/evidence/s6-b5/pd_head2.py",
+    "experiments/20261226-225634-reranker-teacher-esci-rank-constraint-full-b5-full-l1-0-3-s13",
+    "models/teacher-b5-deberta-v3-base-full-l1-03",
+    "--device",
+    "cpu"
+  ],
+  "git_commit": "a32feec3b9edff4e2a7ffc5a01182a3b94aa41aa",
+  "git_dirty": true,
+  "config_file": null,
+  "config_sha256": "fb63dd045760480727cea8d16f2fdf40432ce210bd363f1379ebc9e87439ae93",
+  "seed": 13,
+  "split_manifest_sha256": null,
+  "raw_manifest_sha256": null,
+  "base_checkpoint_revision": null,
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpus": 16,
+    "ram_gb": 19.5,
+    "free_disk_gb": 674.1,
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python_version": "3.12.3",
+    "wsl": true,
+    "gpu": null,
+    "gpu_passthrough": "no GPU visible"
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "faiss-cpu": "1.16.1",
+    "mlflow": "3.19.0"
+  },
+  "started_at": "2026-12-27T10:06:07Z",
+  "ended_at": "2026-12-27T10:14:15Z",
+  "wall_seconds": 487.2,
+  "seconds_per_step": null,
+  "curves_file": null,
+  "selected_checkpoint": null,
+  "selection_reason": null,
+  "validation_metrics": null,
+  "per_query_outputs": {
+    "B5": "experiments/20261227-100607-eval-pd-head2-challenge-v1-s13/per_query/P-D-challenge.jsonl"
+  },
+  "evidence_label": "MEASURED",
+  "outcome": "success",
+  "splits_read": [
+    "challenge"
+  ],
+  "challenge_freeze_sha256": "9c443eac8bef1be7f6bddf926c02880e8c96629c8b8fc16288014259ddae934f",
+  "model_artifact_id": "teacher-b5-deberta-v3-base-full-l1-03",
+  "model_run_id": "20261226-225634-reranker-teacher-esci-rank-constraint-full-b5-full-l1-0-3-s13",
+  "note": "second read of challenge v1 (owner approval 2026-12-27); rule-parsable constraints only"
+}

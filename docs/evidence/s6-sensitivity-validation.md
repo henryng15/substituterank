@@ -19,7 +19,7 @@ re-run. The rows live here instead. The runs marked "table-ready" below already 
 | distillation T | **filled (pilot, 2 values)**, stored run | same run |
 | calibration T (extra) | **new run** (table-ready) | `20261226-161706-calibrate-temperature-sweep-validation-s13` |
 | λ₂ (rank loss weight) | **filled (pilot, 3 values)**, stored runs | `20261222-145617-eval-b4-validation-report-s13` |
-| λ₁ (constraint loss weight) | **missing** | needs B5 (constraint head), deferred (D-038, D-048) |
+| λ₁ (constraint loss weight) | filled 2026-12-27 | 0.3 → P-A nDCG@10 0.8064, Macro-F1 0.5882, gold Head 2 accuracy 0.788; 1.0 → 0.8052, 0.5874, 0.783; 0.3 selected ([B5 result](s6-b5-result.md)) |
 
 ## rerank K (frozen B4 teacher, B0 + B3 fused pool, P-B)
 
@@ -150,8 +150,6 @@ throughout (no constraint head).
 
 ## Still missing
 
-- **λ₁** (constraint loss weight): it only exists in B5 (ESCI + constraint + rank heads). B5 is not trained: it needs
-  a paid pod (D-038), and its weak constraint labels failed an LLM check (D-048). Each λ₁ value is a separate
-  training run, so no stored output can stand in for it.
+- **λ₁**: two values only (0.3, 1.0), one seed, full rung on Kaggle T4; filled in the [B5 result](s6-b5-result.md).
 - **λ₂ at the full rung and with a constraint head**, and **α / distillation T beyond the 2 × 2 pilot grid**: each
   extra value needs another training run.

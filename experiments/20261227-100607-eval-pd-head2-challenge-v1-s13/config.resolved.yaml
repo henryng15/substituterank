@@ -1,0 +1,5 @@
+b5_run: experiments/20261226-225634-reranker-teacher-esci-rank-constraint-full-b5-full-l1-0-3-s13
+device: cpu
+freeze: data/challenge_sets/v1/FREEZE.json
+model: models/teacher-b5-deberta-v3-base-full-l1-03
+policy: filter

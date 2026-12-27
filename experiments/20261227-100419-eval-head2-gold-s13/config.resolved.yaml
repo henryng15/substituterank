@@ -1,0 +1,5 @@
+batch_size: 32
+data_config: configs/data.yaml
+device: auto
+gold: data/processed/clean_labels/gold.jsonl
+model: models/teacher-b5-deberta-v3-base-full-l1-10
