@@ -1,10 +1,13 @@
 """E07-REQ-75: every relative link in README.md and docs/** resolves. Links that leave the repository point into the
 planning workspace and are not checked here (a clean clone has no workspace). docs/archive/ keeps archived plans as
-they were written and is not checked (its four workspace links predate the move; owner question in E07 story 3)."""
+they were written and is not checked (its four workspace links predate the move; owner question in E07 story 3).
+A missing target that git ignores (run outputs under experiments/, models/, data/) is not broken: a clean clone has
+no artifacts by design."""
 
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -29,8 +32,10 @@ def broken_links(root: Path) -> list[str]:
                 continue
             resolved = (f.parent / path).resolve()
             if resolved.is_relative_to(root.resolve()) and not resolved.exists():
-                out.append(f"{f.relative_to(root)}: {target}")
-    return out
+                out.append((f"{f.relative_to(root)}: {target}", str(resolved.relative_to(root.resolve()))))
+    ignored = set(subprocess.run(["git", "check-ignore", "--stdin"], cwd=root, capture_output=True, text=True,
+                                 input="\n".join(rel for _, rel in out)).stdout.split()) if out else set()
+    return [link for link, rel in out if rel not in ignored]
 
 
 def test_relative_links_resolve(tmp_path: Path):
