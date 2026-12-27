@@ -36,6 +36,7 @@ CT11_FIELDS = [
 NON_NULL_FIELDS = ["schema_version", "run_id", "capability", "command", "git_dirty",
                    "config_sha256", "seed", "started_at", "outcome"]
 SECRET_NAME = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD)", re.I)
+REPO_ROOT = Path(__file__).resolve().parents[3]
 LIBRARIES = ["numpy", "pandas", "pyarrow", "pyyaml", "torch", "transformers", "faiss-cpu", "mlflow"]
 
 
@@ -94,9 +95,10 @@ def _secret_values() -> list[str]:
 
 
 def _redact(text: str) -> str:
+    """Drop secrets, and write local paths repo-relative (home as `~`) so records name no local folders."""
     for value in _secret_values():
         text = text.replace(value, "[REDACTED]")
-    return text
+    return text.replace(f"{REPO_ROOT}/", "").replace(str(Path.home()), "~")
 
 
 def write_run_record(run_dir: Path, record: dict[str, Any], resolved_config: dict[str, Any],

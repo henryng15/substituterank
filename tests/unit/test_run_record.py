@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from substituterank.common.config import config_sha256
-from substituterank.common.run_record import CT11_FIELDS, RunRecordError, git_state, write_run_record
+from substituterank.common.run_record import CT11_FIELDS, REPO_ROOT, RunRecordError, git_state, write_run_record
 from substituterank.data_processing import s0_profile
 from tests.conftest import write_tiny_raw
 
@@ -107,3 +107,12 @@ def test_secret_never_written(tmp_path: Path, monkeypatch):
     profile_dir = _run_fixture_profile(tmp_path / "p")
     for name in ("run.json", "config.resolved.yaml", "log.txt"):
         assert secret not in (profile_dir / name).read_text(), name
+
+
+def test_local_paths_never_written(tmp_path: Path):
+    run_dir = tmp_path / "run"
+    record = _minimal_record(command=[f"{REPO_ROOT}/.venv/bin/python", "-m", "x", f"{Path.home()}/data/f"])
+    write_run_record(run_dir, record, resolved_config={}, log_lines=[f"wrote {REPO_ROOT}/experiments/r"])
+    text = (run_dir / "run.json").read_text() + (run_dir / "log.txt").read_text()
+    assert str(REPO_ROOT) not in text and str(Path.home()) not in text
+    assert '".venv/bin/python"' in text and '"~/data/f"' in text and "wrote experiments/r" in text
