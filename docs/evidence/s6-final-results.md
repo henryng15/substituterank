@@ -98,7 +98,7 @@ Calibration on test_official, 10 bins:
 - **P-D challenge set (v1): every system scores the same.** Each of the 8 systems has 461 false-eligible results out
   of 1,288, a false-eligibility rate of 0.3579, and an unknown-detection rate of 0.0. No served system has a
   constraint layer, because B6 and B6-rules are deferred (D-038). So P-D measures the challenge set, not the rankers.
-  SR-T4's "reduced the false-eligibility rate" has no evidence.
+  A claim of a reduced false-eligibility rate has no evidence.
 - **Suitable@10 is null for every system** (`missing_constraint_states`), for the same reason. The OKR-7 table has no
   constrained row.
 - **The reranker lowers substitute precision.** substitute_precision@10 on P-B is 0.0408 for B3, 0.0374 for B4 and

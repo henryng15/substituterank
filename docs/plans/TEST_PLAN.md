@@ -35,13 +35,13 @@ Rows without a pytest node id (manual or owner checks): 13.
 | E04 Multi-task neural reranking | 3 | 105 |
 | E05 Constraint intelligence and challenge set | 5 | 97 |
 | E06 Efficient inference — distillation, calibration and cascade | 3 | 72 |
-| E07 Serving, demo and research report | 3 | 85 |
+| E07 Serving, demo and research report | 3 | 81 |
 | E08 Stretch extensions | 0 | 0 |
-| **Total** | **26** | **653** |
+| **Total** | **26** | **649** |
 
-Marker counts (a test can carry several): `unit` 231, `data` 48, `fixture` 86, `smoke` 37, `integration` 127, `api` 20, `gate` 178, `needs_data` 48, `slow` 32, `gpu` 7, `bench` 5, `manual` 9.
+Marker counts (a test can carry several): `unit` 231, `data` 48, `fixture` 86, `smoke` 37, `integration` 127, `api` 20, `gate` 174, `needs_data` 48, `slow` 32, `gpu` 7, `bench` 5, `manual` 9.
 
-Planned test files: 169.
+Planned test files: 168.
 
 ## 3. Planned test files
 
@@ -97,7 +97,6 @@ Planned test files: 169.
 | `tests/gates/test_report_builder.py` | 13 |
 | `tests/gates/test_report_real.py` | 1 |
 | `tests/gates/test_reproducibility.py` | 6 |
-| `tests/gates/test_claims_check.py` | 4 |
 | `tests/gates/test_router_gate.py` | 1 |
 | `tests/gates/test_run_record.py` | 4 |
 | `tests/gates/test_run_record_gate.py` | 2 |
@@ -1036,10 +1035,7 @@ Story: [story-reviewers-trace-every-report-number.md](../bmad/initiative-substit
 | E07-REQ-53 | `tests/gates/test_secrets.py::test_no_runpod_key_in_docs_or_records` [`gate`] |
 | E07-REQ-54, INV-24 | `tests/gates/test_training_instructions.py::test_gated_steps_carry_owner_approval_note` [`gate`] |
 | E07-REQ-55 | `tests/gates/test_evidence_rows.py::test_each_measured_number_has_a_draft_row` [`gate`] |
-| E07-REQ-56 | `tests/gates/test_claims_check.py::test_claims_without_evidence_stay_target_only` [`gate`] |
-| E07-REQ-57 | `tests/gates/test_claims_check.py::test_measured_claim_links_report_row` [`gate`] |
-| E07-REQ-58 | `tests/gates/test_claims_check.py::test_verified_needs_owner_checklist` [`gate`]; Manual: owner ticks the checklist |
-| E07-REQ-59 | `tests/gates/test_claims_check.py::test_listed_technologies_appear_in_run_records` [`gate`] |
+| E07-REQ-56 … REQ-59 | Removed 2026-12-27 (out of scope) |
 
 #### 7.3 A clean environment runs the demo gate
 

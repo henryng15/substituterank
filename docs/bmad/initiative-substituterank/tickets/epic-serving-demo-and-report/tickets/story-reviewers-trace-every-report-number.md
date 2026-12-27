@@ -6,7 +6,7 @@ parent: epic-serving-demo-and-report
 covers: [E07-REQ-26, E07-REQ-27, E07-REQ-28, E07-REQ-29, E07-REQ-30, E07-REQ-31, E07-REQ-32, E07-REQ-33, E07-REQ-34, E07-REQ-35, E07-REQ-36, E07-REQ-37, E07-REQ-38, E07-REQ-39, E07-REQ-40, E07-REQ-41, E07-REQ-42, E07-REQ-43, E07-REQ-44, E07-REQ-45, E07-REQ-46, E07-REQ-47, E07-REQ-48, E07-REQ-49, E07-REQ-50, E07-REQ-51, E07-REQ-52, E07-REQ-53, E07-REQ-54, E07-REQ-55, E07-REQ-56, E07-REQ-57, E07-REQ-58, E07-REQ-59]
 okrs: [OKR-8, OKR-11]
 invariants: [INV-3, INV-22, INV-24]
-context: [docs/plans/BENCHMARK_PLAN.md, docs/plans/BUILD_PLAN.md, docs/CLAIMS.md, docs/DECISIONS.md, docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md, docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md]
+context: [docs/plans/BENCHMARK_PLAN.md, docs/plans/BUILD_PLAN.md, docs/DECISIONS.md, docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md, docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md]
 after: [epic-evaluation-harness-and-baselines, epic-efficient-inference]
 refined: false
 hitl: true
@@ -17,7 +17,7 @@ risk: high
 
 ## Description
 
-The report build turns E02's one S6 test opening and final tables and E06's P-F results and Pareto plot into the technical report in `docs/reports/`, the model and data cards in `docs/cards/`, an environment snapshot in `docs/environment/`, reproducible training instructions and drafted evidence updates, and it fails on any number without raw outputs. Story 3's demo step 5 reruns one of its rows and reuses its `report-mini` fixture. The owner does part of the work: the owner reviews the report and cards, copies the drafted rows into the workspace evidence register, and alone passes the CLAIMS.md checklist that allows VERIFIED.
+The report build turns E02's one S6 test opening and final tables and E06's P-F results and Pareto plot into the technical report in `docs/reports/`, the model and data cards in `docs/cards/`, an environment snapshot in `docs/environment/`, reproducible training instructions and drafted evidence updates, and it fails on any number without raw outputs. Story 3's demo step 5 reruns one of its rows and reuses its `report-mini` fixture. The owner does part of the work: the owner reviews the report and cards, copies the drafted rows into the evidence register, and alone sets VERIFIED.
 
 ## Requirements
 
@@ -51,16 +51,16 @@ The report build turns E02's one S6 test opening and final tables and E06's P-F 
 - **E07-REQ-53 — Credential reference:** The training instructions shall name the RunPod credential only as `RUNPOD_API_KEY` in the git-ignored `.env`.
 - **E07-REQ-54 — Owner gates in instructions:** The training instructions shall mark each download, training run and pod rental as needing the owner's approval.
 - **E07-REQ-55 — Evidence rows:** WHEN a report number is measured, the report build shall draft its evidence register row with every BUILD_PLAN.md §5 field.
-- **E07-REQ-56 — Claims stay TARGET_ONLY:** IF an SR-T claim lacks its required evidence, THEN the evidence update shall keep that claim TARGET_ONLY with its `[X]` placeholders.
-- **E07-REQ-57 — Claims become MEASURED:** WHEN an SR-T number is measured, the evidence update shall set that claim to MEASURED with the number linked to its report row.
-- **E07-REQ-58 — Owner verifies claims:** IF the owner has not passed the CLAIMS.md checklist for a claim, THEN the evidence update shall not set VERIFIED.
-- **E07-REQ-59 — Technology listing:** The evidence update shall list a technology in the SubstituteRank entry only after a run record shows its use.
+- **E07-REQ-56 — Removed 2026-12-27 (out of scope).**
+- **E07-REQ-57 — Removed 2026-12-27 (out of scope).**
+- **E07-REQ-58 — Removed 2026-12-27 (out of scope).**
+- **E07-REQ-59 — Removed 2026-12-27 (out of scope).**
 
 ## Invariants & Boundaries
 
 - Binding invariants: `INV-3` (test opened once), `INV-22` (protocol-labelled numbers), `INV-24` (owner-gated actions)
 - Must not change: E02's frozen-test guard, metrics, bootstrap and final tables, or E06's P-F traces; this story reads them and never reruns the test opening.
-- Must not change: the workspace evidence register file; the build drafts rows, and the owner applies them.
+- Must not change: the evidence register file; the build drafts rows, and the owner applies them.
 
 ## Verification
 
@@ -99,10 +99,7 @@ Fixture `report-mini` under `tests/fixtures/reports/` (hand-made run folders; ev
 | E07-REQ-53 | scan `docs/**` and `experiments/**/run.json` | the instructions name `RUNPOD_API_KEY` and `.env`; no line assigns a value to `RUNPOD_API_KEY`; `.gitignore` lists `.env` | `tests/gates/test_secrets.py::test_no_runpod_key_in_docs_or_records` [`gate`] |
 | E07-REQ-54, INV-24 | the instructions' download, training and pod-rental command blocks | each such block is preceded by the line "Needs the owner's approval"; the report build itself runs with sockets blocked and launches no download, training or pod | `tests/gates/test_training_instructions.py::test_gated_steps_carry_owner_approval_note` [`gate`] |
 | E07-REQ-55 | build from `report-mini` with `evidence_label: MEASURED` on `fx-final-eval` | the drafted rows file holds one row per measured number with non-empty command, config, seed, dataset revision, split hash, hardware, raw log path and date | `tests/gates/test_evidence_rows.py::test_each_measured_number_has_a_draft_row` [`gate`] |
-| E07-REQ-56 | a fixture CLAIMS.md where SR-T2 has no evidence run | SR-T2 stays TARGET_ONLY and keeps its `[X]` placeholders | `tests/gates/test_claims_check.py::test_claims_without_evidence_stay_target_only` [`gate`] |
-| E07-REQ-57 | a fixture where SR-T5's latency and retention numbers are measured | SR-T5 is labelled MEASURED, and each number links to its report row anchor | `tests/gates/test_claims_check.py::test_measured_claim_links_report_row` [`gate`] |
-| E07-REQ-58 | fixture checklist with any box unticked for SR-T5 | the update leaves SR-T5 at MEASURED, never VERIFIED; the owner's ticked checklist is the only path to that label | `tests/gates/test_claims_check.py::test_verified_needs_owner_checklist` [`gate`]; Manual: owner ticks the checklist |
-| E07-REQ-59 | fixture entry heading listing "ONNX Runtime" with no run record using `onnxruntime` | the gate fails naming "ONNX Runtime"; every technology the real heading lists appears in some CT-11 `library_versions` | `tests/gates/test_claims_check.py::test_listed_technologies_appear_in_run_records` [`gate`] |
+| E07-REQ-56 … REQ-59 | — | removed 2026-12-27 (out of scope) | — |
 
 Verify: On the real S6 runs, build the report: it prints "Linked numbers: N of N", every test table shows the frozen config hash, the Pareto plot marks the chosen configuration, and renaming one per-query file makes the build fail naming it; the owner then reads the report and both cards and approves the drafted evidence rows.
 
@@ -113,27 +110,24 @@ Verify: On the real S6 runs, build the report: it prints "Linked numbers: N of N
 - architecture — docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md (AD-7, AD-16, AD-18, AD-22), Telemetry and provenance
 - plan — docs/plans/BENCHMARK_PLAN.md, sections 5.5, 6, 7, 9
 - plan — docs/plans/BUILD_PLAN.md, sections 3.1, 5
-- evidence — docs/CLAIMS.md
 - decisions — docs/DECISIONS.md, D-012
 
 ## Notes
 
 - Assumption: The training instructions and the drafted evidence rows live under `docs/reports/`; the owner copies approved rows into the workspace register.
 - Assumption: Card fields come only from CT-01, CT-04, CT-09, CT-11 and CT-16 plus the stated limitations; the owner may add sections on review.
-- Risk: high — the report and evidence updates feed public claims SR-T1 … SR-T6, so a wrong or untraced number damages trust. Extra check beyond the criteria: the owner recomputes one comparison's delta and paired CI from its CT-12 files with the recorded bootstrap seed and gets the reported values.
+- Risk: high — every reported claim rests on the report and evidence updates, so a wrong or untraced number damages trust. Extra check beyond the criteria: the owner recomputes one comparison's delta and paired CI from its CT-12 files with the recorded bootstrap seed and gets the reported values.
 - Decision (2026-12-22): One module, `src/substituterank/evaluation/final_report.py`, builds everything. It reuses E02's `report.py` (`run_record_path`, `check_template_fields`, `TEMPLATE_FIELDS`, `REQUIRED_METRICS`, `ReportError`) and `protocols.read_per_query`, and adds the AD-18 root-docs check (`root_docs`) to `evaluation/gates.py`. It changes no contract and no E02 or E06 module. Reason: extend, don't fork; the story only reads earlier outputs.
-- Decision (2026-12-22): A report spec (`--spec`, YAML) lists the report runs for each table (`systems` = B0–B8, `ablation`, `sensitivity`). It also names the P-F run, its `chosen` label, the budget `budget_ms` (L) and the Pareto `plot` path, plus the CT-09, CT-01, CT-04 and CT-16 manifests and optional `claims`. Reason: E02 story 4 and E06 have not fixed where the final tables, the chosen configuration and the plot live, and the spec keeps the builder free of those names. The S6 spec (`configs/report.yaml`) is written after E02 story 4 and the E06 Pareto story. Until then `tests/gates/test_report_real.py` skips.
+- Decision (2026-12-22): A report spec (`--spec`, YAML) lists the report runs for each table (`systems` = B0–B8, `ablation`, `sensitivity`). It also names the P-F run, its `chosen` label, the budget `budget_ms` (L) and the Pareto `plot` path, plus the CT-09, CT-01, CT-04 and CT-16 manifests. Reason: E02 story 4 and E06 have not fixed where the final tables, the chosen configuration and the plot live, and the spec keeps the builder free of those names. The S6 spec (`configs/report.yaml`) is written after E02 story 4 and the E06 Pareto story. Until then `tests/gates/test_report_real.py` skips.
 - Decision (2026-12-22): Openings are read from the run records' `frozen_openings`, for test splits only, since the challenge split opens once per P-D run. The frozen config hash is the one hash those opening lines record. The guard already checked it against the freeze record at opening time, so the builder takes no separate freeze-record input. Check order: repeated opening (REQ-27), then hash mismatch (REQ-28), then single source run (REQ-26).
 - Decision (2026-12-22): Every reported number is written as `[value](run.json) ([raw](file), …)`. The raw file depends on the number. P-A … P-E values link their CT-12 per-query file. P-F latency links its CT-18 trace. Recorded values without a per-query file (P-F nDCG@10 via the row's `quality_source`, retained quality, HNSW `ann_recall`) link the run's `metrics.json`. The first missing link fails the build, naming the number (`<row anchor>/<column>`) and the path. A "Runs cited" table names each cited run's protocols, split hash, command, config, seed, hardware and label (INV-22).
 - Decision (2026-12-22): HNSW recall is read from E06's existing `ann_recall` (`{k, recall, n_queries}` in the P-F row's `indexes`, from CT-10). There is no new `approx_recall_at_100` field. A P-E result is a column beside its official-test P-A row and never a row of its own; an unmatched P-E result fails the build.
 - Decision (2026-12-22): Error analysis groups official-test P-A CT-12 lines by optional line fields `category` and `source_bucket`. It shows query counts and the mean of the per-query `metrics.ndcg@10`, all recomputed from CT-12.
-- Decision (2026-12-22): The evidence update never sets VERIFIED; only the owner sets it by hand after the checklist (REQ-58, INV-24). A claim becomes `SR-Tn · MEASURED` only when every `[X]` gets a measured number linked to `technical-report.md#<row anchor>`. Otherwise it stays TARGET_ONLY with its placeholders. The draft is written to `docs/reports/claims-check.draft.md`, and the real CLAIMS.md and the workspace register are not touched.
-- Decision (2026-12-22): Outputs. `docs/reports/` gets `technical-report.md`, `training-instructions.md`, `evidence-rows.draft.json` and, with claims, `claims-check.draft.md`. `docs/cards/` gets `model-card.md` and `data-card.md`, and `docs/environment/` gets `report-environment.json`. The per-run renderings stay in `experiments/<run>/comparisons.md`, and the technical report links their runs. `--out` writes `docs/` elsewhere, used for read-only rehearsals.
+- Decision (2026-12-22): Outputs. `docs/reports/` gets `technical-report.md`, `training-instructions.md` and `evidence-rows.draft.json`. `docs/cards/` gets `model-card.md` and `data-card.md`, and `docs/environment/` gets `report-environment.json`. The per-run renderings stay in `experiments/<run>/comparisons.md`, and the technical report links their runs. `--out` writes `docs/` elsewhere, used for read-only rehearsals.
 - Decision (2026-12-22): The secrets gate flags any `RUNPOD_API_KEY` assignment with a value in `docs/**/*.md` and `experiments/**/run.json`. It allows `$RUNPOD_API_KEY` references and the fake `rp_test_` / `rp_fixture_` keys that story tickets quote.
 - Decision (2026-12-22): `report-mini` is static. A one-off scratch script wrote the files. Every number is a synthetic test input, and the paired CIs were computed with `bootstrap.paired_bootstrap` (1,000 resamples, seed 7). Story 3 can reuse the folder as it is.
-- Build status (2026-12-22): implemented, not committed (needs the owner's approval). New CI tests: `tests/gates/test_report_build.py` (23), `test_cards.py` (2), `test_docs_layout.py` (1), `test_training_instructions.py` (2), `test_secrets.py` (1), `test_evidence_rows.py` (1) and `test_claims_check.py` (4 + 1 strict xfail, see Q1). The manual `test_report_real.py` row skips. Default selection `OMP_NUM_THREADS=4 uv run pytest -q -m "not needs_data and not slow and not gpu and not bench" -p no:cacheprovider`: 680 passed, 42 deselected, 1 xfailed.
+- Build status (2026-12-22): implemented, not committed (needs the owner's approval). New CI tests: `tests/gates/test_report_build.py` (23), `test_cards.py` (2), `test_docs_layout.py` (1), `test_training_instructions.py` (2), `test_secrets.py` (1) and `test_evidence_rows.py` (1). The manual `test_report_real.py` row skips. Default selection `OMP_NUM_THREADS=4 uv run pytest -q -m "not needs_data and not slow and not gpu and not bench" -p no:cacheprovider`: 680 passed, 42 deselected, 1 xfailed.
 - Build status (2026-12-22): read-only rehearsal on the committed validation reports (S1 benchmark, B2 vs B1, exp-B vs exp-A, the B4 teacher pilot report), with output to a scratch folder only. It printed `Linked numbers: 762 of 762` across 106 comparisons, all of whose §9 fields are present. No test split was opened and no pod was launched.
-- Owner question (Q1, 2026-12-22): the real entry heading lists "Sentence Transformers", but no code imports `sentence_transformers` and no CT-11 `library_versions` shows it. A strict-xfail test (`test_real_heading_technologies_appear_in_run_records`) holds this open. Options: (a) drop it from the TARGET_ONLY heading, (b) add `sentence-transformers` to `run_record.LIBRARIES`, which would pass only because it is installed, not used, (c) keep it until it is used. Recommend (a).
 - Owner question (Q2, 2026-12-22): CLIs that record `command=[sys.executable, "-m", __name__, …]` write `python -m __main__ …` when run with `-m`. This affects b2_report, b6_report, pooled_audit, teacher_runs, training_set and others. The training instructions copy CT-11 argv exactly (REQ-52), so those commands do not run as written. Options: (a) a separate fix that records the module name (`__spec__.name`) in each CLI, (b) map `__main__` to the module in the instructions. Recommend (a), as its own story or commit.
 - Owner question (Q3, 2026-12-22): error analysis needs per-query fields that CT-12 lines do not carry today: `source_bucket` (from CT-02 `source`), `category`, and a per-query `metrics` value. ESCI has no product-category field (CT-03). Options for category: (a) E02 story 4 derives a coarse category (for example from the challenge-set categories or a title rule) and writes it to CT-12, (b) report source buckets only and record the gap as a limitation. Recommend (b) unless a category source is approved.
 - Owner question (Q4, 2026-12-22): the latency budget L in `configs/report.yaml` is TARGET_ONLY until the owner sets it (OKR-8). The fixture uses a synthetic 200 ms.

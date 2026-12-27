@@ -8,12 +8,11 @@ docs/
 ├── ARCHITECTURE.md           ← system and software architecture (target design)
 ├── RESEARCH_FOUNDATION.md    ← datasets, papers, published baselines, corrections to the brief
 ├── DECISIONS.md              ← recorded decisions D-xxx and open owner questions O-xx
-├── CLAIMS.md        ← TARGET_ONLY claims SR-T1…SR-T6 and the evidence each needs
 ├── plans/
 │   ├── IDEAL_EXPECTATIONS.md ← product, scope tiers, skills, completion tracker
 │   ├── TRAINING_PLAN.md      ← Stages 0–6 with losses and hyperparameters
 │   ├── BENCHMARK_PLAN.md     ← protocols P-A…P-F, baselines B0–B8, metrics, statistics
-│   ├── TEST_PLAN.md          ← index of all 653 planned test cases by epic, story and marker (generated from BMAD stories)
+│   ├── TEST_PLAN.md          ← index of all 649 planned test cases by epic, story and marker (generated from BMAD stories)
 │   └── BUILD_PLAN.md         ← milestones S0–S7, compute plan, timeline
 ├── diagrams/                 ← D2 sources and rendered SVGs
 ├── bmad/                     ← BMAD Method output (core.output_folder)

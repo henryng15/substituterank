@@ -188,7 +188,7 @@ Derived 2026-12-21 from the sources above. Each line is one atomic EARS clause. 
 Copied verbatim from the PRD Epic Map so this epic stands alone for refinement.
 
 - **Milestones / tier / after:** S2 (fusion acceptance in S3) · Core · after: E01, E02.
-- **Owns / moves:** CAP-3 (fine-tuned index, fusion), CAP-4 · OKR-1, OKR-2 · tracker items 3, 4 · SR-T2.
+- **Owns / moves:** CAP-3 (fine-tuned index, fusion), CAP-4 · OKR-1, OKR-2 · tracker items 3, 4.
 - **Outputs:** B2 (experiment A) and B3 (experiment C) checkpoints with run records; experiment B (BM25 negatives) as the intermediate ablation; mined-negative sets per round; catalog embeddings; FAISS exact index + manifest; RRF fusion with deterministic dedupe; A/B/C ablation table with paired CIs.
 
 Saved for this epic:

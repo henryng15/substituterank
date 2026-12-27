@@ -332,4 +332,4 @@ Memory: a GPU with **16–24 GB VRAM** is a reasonable starting point for these 
 
 ## 9. Required record for every training run
 
-Command · config file and hash · seed · data split manifest hash · base checkpoint revision · hardware (CPU/GPU, RAM, VRAM) · library versions · wall time and seconds/step · train/validation curves · selected checkpoint and the reason · validation metrics · per-query outputs · date. Negative and flat results are kept ([../EVIDENCE_LOG.md](../../../EVIDENCE_LOG.md) rules).
+Command · config file and hash · seed · data split manifest hash · base checkpoint revision · hardware (CPU/GPU, RAM, VRAM) · library versions · wall time and seconds/step · train/validation curves · selected checkpoint and the reason · validation metrics · per-query outputs · date. Negative and flat results are kept.

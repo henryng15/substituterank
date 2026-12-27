@@ -1,4 +1,4 @@
-"""E07 story 2: the technical report, cards, training instructions and drafted evidence, every number traced.
+"""E07 story 2: the technical report, cards, training instructions and drafted evidence rows, every number traced.
 
   uv run python -m substituterank.evaluation.final_report --spec configs/report.yaml [--repo .] [--out .]
 
@@ -54,9 +54,6 @@ LABEL_LIMITATIONS = [
     "unjudged is not irrelevant: ESCI judges a candidate list per query, so retrieval recall is a lower bound",
     "no price field: the product table has no price, so price constraints cannot be verified",
 ]
-TECH_LIBS = {"Python": "python", "PyTorch": "torch", "Hugging Face Transformers": "transformers",
-             "Sentence Transformers": "sentence-transformers", "FAISS": "faiss-cpu", "ONNX Runtime": "onnxruntime",
-             "FastAPI": "fastapi", "MLflow": "mlflow"}
 APPROVAL = "Needs the owner's approval"
 
 
@@ -566,32 +563,6 @@ class Build:
         return {"rows": rows}
 
 
-def update_claims(text: str, measured: dict[str, list[tuple[str, str]]]) -> str:
-    """REQ-56 … REQ-58: a claim whose every `[X]` has a measured number becomes MEASURED, each number linked to its
-    report row; any other claim stays TARGET_ONLY with its placeholders. VERIFIED is never set here:
-    only the owner sets it, by hand, after passing the CLAIMS.md checklist."""
-    out = []
-    for line in text.splitlines():
-        m = re.match(r"\| (SR-T\d+) \|", line)
-        nums = measured.get(m.group(1)) if m else None
-        if nums and line.count("[X]") == len(nums):
-            for value, link in nums:
-                line = line.replace("[X]", f"[{value}]({link})", 1)
-            line = line.replace(f"| {m.group(1)} |", f"| {m.group(1)} · MEASURED |", 1)
-        out.append(line)
-    return "\n".join(out) + "\n"
-
-
-def check_technologies(text: str, records: list[dict[str, Any]]) -> None:
-    """REQ-59: each technology in the entry heading appears in some CT-11 `library_versions`."""
-    heading = re.search(r"^\*\*SubstituteRank:.*\|\s*([^|*]+)\*\*\s*$", text, re.MULTILINE)
-    listed = [t.strip() for t in heading.group(1).split(",")] if heading else []
-    used = {lib for r in records for lib, v in (r.get("library_versions") or {}).items() if v}
-    missing = [t for t in listed if TECH_LIBS.get(t) not in used]
-    if missing:
-        raise ReportError(f"technology listed without a run record using it: {', '.join(missing)} (E07-REQ-59)")
-
-
 def build(repo: Path, spec_path: Path, *, out_root: Path | None = None) -> dict[str, Any]:
     """Validate and render everything, then write it under `<out_root>/docs/` (default: the repo)."""
     repo = Path(repo)
@@ -607,16 +578,6 @@ def build(repo: Path, spec_path: Path, *, out_root: Path | None = None) -> dict[
     if spec.get("raw_manifest") and spec.get("split_manifest"):
         docs["cards/data-card.md"] = b.data_card()
     docs["reports/evidence-rows.draft.json"] = json.dumps(b.evidence_rows(), indent=2, sort_keys=True) + "\n"
-    if spec.get("claims"):
-        by_id = {n["id"]: n for n in b.numbers}
-        missing = [i for ids in spec["claims"].values() for i in ids if i not in by_id]
-        if missing:
-            raise ReportError(f"claim number(s) not in the report: {', '.join(missing)}")
-        measured = {c: [(_fmt(by_id[i]["value"]), f"technical-report.md#{by_id[i]['anchor']}") for i in ids]
-                    for c, ids in spec["claims"].items()}
-        draft = update_claims(b.path(spec["claims_check"]).read_text(), measured)
-        check_technologies(draft, all_records(b.experiments))
-        docs["reports/claims-check.draft.md"] = draft
     env = {r: {"library_versions": b.record(r).get("library_versions"), "hardware": b.record(r).get("hardware")}
            for r in dict.fromkeys(n["run_id"] for n in b.numbers)}
     docs["environment/report-environment.json"] = json.dumps(env, indent=2, sort_keys=True) + "\n"

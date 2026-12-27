@@ -16,7 +16,6 @@ from substituterank.evaluation import final_report as fr
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MINI = REPO_ROOT / "tests" / "fixtures" / "reports" / "report-mini"
-RESUME = REPO_ROOT / "tests" / "fixtures" / "reports" / "claims_check.md"
 # One cited number: [value](run.json) ([raw](per-query file), ...)
 CITE = re.compile(r"\[(-?[\d,]+(?:\.\d+)?)\]\(([^)\s]+)\) \(((?:\[raw\]\([^)\s]+\)(?:, )?)+)\)")
 RAW = re.compile(r"\[raw\]\(([^)\s]+)\)")

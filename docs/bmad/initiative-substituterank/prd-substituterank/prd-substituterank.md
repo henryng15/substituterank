@@ -18,7 +18,6 @@ sources:
   - docs/plans/BENCHMARK_PLAN.md
   - docs/plans/BUILD_PLAN.md
   - docs/DECISIONS.md
-  - docs/CLAIMS.md
   - docs/bmad/initiative-substituterank/initiative-substituterank.md
   - docs/bmad/initiative-substituterank/spine-prd-crosswalk.md
 ---
@@ -42,7 +41,7 @@ sources:
 
 ## Problem and users
 
-**Reader and inputs.** The owner, BMAD agents (Winston for the architecture spine, Sofia for epics and stories, Amelia for builds) and coding agents read this document. It distils ten settled sources: [README](../../../../README.md), [AGENTS](../../../../AGENTS.md), [product expectations](../../../plans/IDEAL_EXPECTATIONS.md), [research foundation](../../../RESEARCH_FOUNDATION.md), [architecture](../../../ARCHITECTURE.md), [training plan](../../../plans/TRAINING_PLAN.md), [benchmark plan](../../../plans/BENCHMARK_PLAN.md), [build plan](../../../plans/BUILD_PLAN.md), [decisions](../../../DECISIONS.md) and [claims](../../../CLAIMS.md). Where this document and a source disagree, the source wins and the conflict becomes an open question. BMAD 7.2.1 runs in this repository with output under `docs/bmad/` (D-009, D-010).
+**Reader and inputs.** The owner, BMAD agents (Winston for the architecture spine, Sofia for epics and stories, Amelia for builds) and coding agents read this document. It distils nine settled sources: [README](../../../../README.md), [AGENTS](../../../../AGENTS.md), [product expectations](../../../plans/IDEAL_EXPECTATIONS.md), [research foundation](../../../RESEARCH_FOUNDATION.md), [architecture](../../../ARCHITECTURE.md), [training plan](../../../plans/TRAINING_PLAN.md), [benchmark plan](../../../plans/BENCHMARK_PLAN.md), [build plan](../../../plans/BUILD_PLAN.md) and [decisions](../../../DECISIONS.md). Where this document and a source disagree, the source wins and the conflict becomes an open question. BMAD 7.2.1 runs in this repository with output under `docs/bmad/` (D-009, D-010).
 
 **Problem.** A shopper needs a product but cannot buy it: it is out of stock, too expensive or no longer sold. Keyword and embedding search return products that *read* the same but do not *work* the same. For the query *"USB-C cable, at least 100W, 2 meters, braided"*: a 100W, 2 m braided cable from another brand is a suitable substitute; a 65W, 2 m cable reads almost the same but violates the power requirement; a 100W USB-C wall charger is a complement and cannot replace a cable. The cost of a wrong result is a product that fails the shopper's stated requirement.
 
@@ -56,16 +55,17 @@ sources:
 
 **Positioning.** Not a chatbot (ranked list with verdicts, no dialogue). Not a price-comparison site (no price feeds or merchant data). Not a RAG application (explanations are templates filled from constraint checks). No generative LLM runs online (D-005).
 
-**Who it serves.** This project has **no production users and no real users**. It is a solo personal project (P1) that replaces DevSeek (D-001). Its "users" are:
+**Who it serves.** This project has **no production users and no real users**. It is a solo personal project that replaces DevSeek (D-001). Its "users" are:
 
 | Who | Job |
 |---|---|
 | The owner, as researcher and builder | Answer the research question with reproducible, statistically sound evidence. |
 | A demo viewer (reviewer) | See a constrained query turned into ranked substitutes with constraint states, a caught violation, an Unknown and a degraded path. |
+| A report reader | Trust each reported number because it traces to raw outputs. |
 
 Non-users: real shoppers, merchants and any production traffic. The shopper in the examples is a persona for the task, not a user of this system.
 
-**Why now.** D-001 (2026-12-21) made SubstituteRank the P1 flagship. ESCI gives 2.62M human graded judgments (Apache-2.0) and public reference points that DevSeek lacked. Known weak spots are planned for: heavy compute with no GPU visible in WSL, no price or stock fields in ESCI, labels only for the 20–40 judged products per query, and a scope too large for a fixed 6–8 week window.
+**Why now.** D-001 (2026-12-21) made SubstituteRank the project. ESCI gives 2.62M human graded judgments (Apache-2.0) and public reference points that DevSeek lacked. Known weak spots are planned for: heavy compute with no GPU visible in WSL, no price or stock fields in ESCI, labels only for the 20–40 judged products per query, and a scope too large for a fixed 6–8 week window.
 
 ## OKRs
 
@@ -88,14 +88,14 @@ Non-users: real shoppers, merchants and any production traffic. The shopper in t
 |---|---|---|---|---|---|---|---|
 | **OKR-1 — Ranking quality** | nDCG@10 (and @20, MAP) with official ESCI gains | Not measured. Reference: Amazon 0.83 (P-A) | B4 beats B0 and B1 with a paired-bootstrap 95% CI of the delta excluding 0 (D-019) on validation (P-A, P-B) | Frozen final system (B8) beats B0 and B1 with a paired 95% CI of the delta excluding 0 (D-019) on the official test, opened once (P-A); P-E reported beside it | A stretch item (e.g. domain-adaptive MLM) adds a measured gain over its supervised baseline (B4 or B5) with CIs; threshold TARGET_ONLY | P-A, P-B, P-E; validation at S1–S5; test once at S6 | E01, E02, E03, E04, E08 |
 | **OKR-2 — Candidate recall** | Recall@10/50/100 and MRR, judged-recall lower bound | Not measured | S2 exit: B2/B3 beats B1 on validation Recall@100, or an error analysis explains why not | Experiment C (B3) beats experiment A (B2) with a paired 95% CI of the delta excluding 0 (D-019); Recall@100 "finds most known suitable products", exact threshold TARGET_ONLY (set after S1, OQ-2) | Pooled audit (about 50 queries) sizes the lower-bound bias; HNSW approximate-index recall reported against exact top-K | P-B, P-E; after each mining round (S2); S6 | E01, E02, E03, E08 |
-| **OKR-3 — ESCI classification** | Macro-F1, Micro-F1, per-class P/R, confusion matrix; Task 3 S-vs-not-S F1 | Not measured. Reference: 0.23/0.62 and 0.44/0.76 (P-C) | Cross-encoder ESCI head (S3) reported under P-C beside the Amazon references; chosen imbalance option beats plain cross-entropy on validation, or plain CE is kept | Multi-task B5 vs single-task heads, same candidates and seeds, with CIs (SR-T3) | Each extra head or loss keeps a measured gain in the sensitivity study (λ₁, λ₂); threshold TARGET_ONLY | P-C; S3, S4 on validation; S6 on test | E02, E04 |
+| **OKR-3 — ESCI classification** | Macro-F1, Micro-F1, per-class P/R, confusion matrix; Task 3 S-vs-not-S F1 | Not measured. Reference: 0.23/0.62 and 0.44/0.76 (P-C) | Cross-encoder ESCI head (S3) reported under P-C beside the Amazon references; chosen imbalance option beats plain cross-entropy on validation, or plain CE is kept | Multi-task B5 vs single-task heads, same candidates and seeds, with CIs | Each extra head or loss keeps a measured gain in the sensitivity study (λ₁, λ₂); threshold TARGET_ONLY | P-C; S3, S4 on validation; S6 on test | E02, E04 |
 | **OKR-4 — Evaluator validity** | Agreement of our metrics with hand calculation and with the official baseline | Not measured | Metrics match hand calculations on the 3-query fixture (perfect order, reversed, ties, empty, duplicates) | B-A0 (fine-tuned MS MARCO MiniLM-L-12, query + title) reproduced under P-A beside the official 0.83; agreement tolerance TARGET_ONLY (OQ-4) | — | Fixture test on every rebuild; B-A0 in S1 if compute allows | E02 |
 
 ### Objective 2 — Ranked results respect the shopper's stated constraints
 
 | ID | Measure | Today | Passable (Core) | Good (Full) | Excellent (Stretch) | Read how and when | Epics |
 |---|---|---|---|---|---|---|---|
-| **OKR-5 — False eligibility** | False eligibility rate (shown eligible, gold says Violated) and constraint violation rate in top K | Not measured | B6-rules lowers the violation rate vs B4 on the first ~200-item challenge slice (S3 exit) | Measured drop in violation rate and false eligibility vs B4 on the frozen 500–1,000-item set, paired CIs (S4 exit, SR-T4) | Evaluator + Head 2 beats evaluator alone on P-D (Head 2 earns its place) | P-D, per constraint type (numeric, categorical, negation, compatibility, compound, unit, missing); S3, S4, S6 | E04, E05 |
+| **OKR-5 — False eligibility** | False eligibility rate (shown eligible, gold says Violated) and constraint violation rate in top K | Not measured | B6-rules lowers the violation rate vs B4 on the first ~200-item challenge slice (S3 exit) | Measured drop in violation rate and false eligibility vs B4 on the frozen 500–1,000-item set, paired CIs (S4 exit) | Evaluator + Head 2 beats evaluator alone on P-D (Head 2 earns its place) | P-D, per constraint type (numeric, categorical, negation, compatibility, compound, unit, missing); S3, S4, S6 | E04, E05 |
 | **OKR-6 — Attribute extraction** | Span F1 per attribute, query side and product side | Not measured | Rule-based extractor (regex + unit grammar) span F1 measured on a held-out set | Neural extractor beats the rule extractor on held-out span F1, or the reason is documented (S4) | MAVE-scale training and the WDC-PAVE normalization study report measured gains | Held-out span F1; S3, S4; S7 | E05, E08 |
 | **OKR-7 — Suitable substitutes** | Suitable@10 (top 10 that is E or S with no Violated hard constraint); Substitute P@K / R@K | Not measured | Suitable@10 reported for B4 and B6-rules on validation; O-07 filter vs demote picked by Suitable@10 and false eligibility | B6 beats B4 on Suitable@10 with a paired 95% CI of the delta excluding 0 (D-019); threshold TARGET_ONLY | Substitute-weighted nDCG (e.g. gains 1.0 / 0.5 / 0.01 / 0) reported next to, never instead of, official gains | P-A, P-B, P-D; S3–S6 | E02, E04, E05 |
 
@@ -104,8 +104,8 @@ Non-users: real shoppers, merchants and any production traffic. The shopper in t
 | ID | Measure | Today | Passable (Core) | Good (Full) | Excellent (Stretch) | Read how and when | Epics |
 |---|---|---|---|---|---|---|---|
 | **OKR-8 — End-to-end latency** | p50/p95/p99 latency (ms, client-observed, warm; cold start separate), per-stage breakdown, QPS at stated concurrency, peak RSS/VRAM | Not measured. Working budget L = 200 ms p95, TARGET_ONLY (OQ-3); raised to L = 2,000 ms p95 by D-036 after the B4/B7 P-F measurement | L fixed for the documented serving hardware in S0/S1 and recorded with the hardware (working value 200 ms p95, D-019) | Chosen configuration meets p95 ≤ L on the documented hardware (the source target is "test the p95 < 200 ms target") | ONNX/INT8 or HNSW adds a point to the Pareto frontier with its quality delta | P-F, fixed query trace; L in S0/S1; traces in S5, S6 | E01, E06, E07, E08 |
-| **OKR-9 — Distillation retention** | Student nDCG@10 ÷ teacher nDCG@10; speed-up on the same hardware | Not measured | — (Full tier only) | MiniLM student keeps ≥ 95% of the teacher's nDCG@10 and is ≥ 3× faster on the same hardware (D-019; the speed-up target was lowered from 5× to 3× by D-035 after the B7 measurement; TARGET_ONLY until measured, SR-T5) | Bi-encoder MarginMSE student and FP16/INT8/reduced-dimension variants each placed on the frontier | P-A + P-F; S5, S6 | E06 |
-| **OKR-10 — Adaptive cascade** | nDCG@10 vs p95 of B8; fraction routed to teacher; mean/p95/p99; wrong-route cost; ECE before/after | Not measured | — (Full tier only) | S5 exit: at least one configuration beats teacher-only inference on the project criteria; temperature scaling lowers ECE on validation (SR-T6) | A learned router beats the threshold router. E06 builds it only if thresholds fall short of the target; otherwise E08 may try it as a stretch alternative | P-A + P-F, risk–coverage curve; S5, S6 | E06, E08 |
+| **OKR-9 — Distillation retention** | Student nDCG@10 ÷ teacher nDCG@10; speed-up on the same hardware | Not measured | — (Full tier only) | MiniLM student keeps ≥ 95% of the teacher's nDCG@10 and is ≥ 3× faster on the same hardware (D-019; the speed-up target was lowered from 5× to 3× by D-035 after the B7 measurement; TARGET_ONLY until measured) | Bi-encoder MarginMSE student and FP16/INT8/reduced-dimension variants each placed on the frontier | P-A + P-F; S5, S6 | E06 |
+| **OKR-10 — Adaptive cascade** | nDCG@10 vs p95 of B8; fraction routed to teacher; mean/p95/p99; wrong-route cost; ECE before/after | Not measured | — (Full tier only) | S5 exit: at least one configuration beats teacher-only inference on the project criteria; temperature scaling lowers ECE on validation | A learned router beats the threshold router. E06 builds it only if thresholds fall short of the target; otherwise E08 may try it as a stretch alternative | P-A + P-F, risk–coverage curve; S5, S6 | E06, E08 |
 | **OKR-11 — Completion and traceability** | 12-item completion tracker ([expectations §8](../../../plans/IDEAL_EXPECTATIONS.md#8-completion-tracker-012)); share of reported numbers linked to raw outputs | 0/12 | Core items done: 1, 2, 3, 4, plus the Core parts of 5, 7 and 10 | 12/12 done with gaps recorded (S6 exit) | Each chosen S7 item has its own question, baseline, ablation and leakage check (E08) | Tracker review after each milestone (build plan §5) | E01, E02, E07, E08 |
 
 **Counter-metrics.**
@@ -202,7 +202,7 @@ Repository rules that also hold for every epic, from [AGENTS](../../../../AGENTS
 | **Cascade** | Student reranks with an uncertainty estimate; a router sends low-confidence queries to the teacher | Confident → return; uncertain → teacher; teacher timeout → degraded | Router config + threshold chosen on validation (E06) |
 | **Manifest** | Model revision, embedding dim, normalization, distance, ID map, index type, catalog hash; split hashes; data hashes | Match / mismatch (INV-16) | `experiments/`, index folder (E01, E03) |
 | **Baseline (B-ID)** | B0 BM25 · B1 pretrained BGE-small · B2 fine-tuned bi-encoder (exp. A) · B3 + hard negatives (exp. C) · B4 + cross-encoder · B5 + multi-task · B6 + deterministic verification (B6-rules = B4 + rules) · B7 students · B8 cascade · B-A0 Amazon reproduction · B-LLM optional | Planned / run / reported | Report tables (E02) |
-| **Run record and evidence label** | Command, config + hash, seed, split hash, checkpoint revision, hardware, versions, wall time, s/step, curves, chosen checkpoint and reason, per-query outputs, date | TARGET_ONLY → IMPLEMENTED_UNVERIFIED → MEASURED → VERIFIED; DEFERRED | `experiments/`, workspace evidence register |
+| **Run record and evidence label** | Command, config + hash, seed, split hash, checkpoint revision, hardware, versions, wall time, s/step, curves, chosen checkpoint and reason, per-query outputs, date | TARGET_ONLY → IMPLEMENTED_UNVERIFIED → MEASURED → VERIFIED; DEFERRED | `experiments/`, evidence register |
 | **Degraded flag** | Response field naming a fallback | `teacher_timeout`, `no_rerank`, `lexical_only` | API response (E06, E07) |
 
 ```mermaid
@@ -222,7 +222,7 @@ stateDiagram-v2
   [*] --> TARGET_ONLY
   TARGET_ONLY --> IMPLEMENTED_UNVERIFIED: code exists
   IMPLEMENTED_UNVERIFIED --> MEASURED: real run recorded
-  MEASURED --> VERIFIED: checklist in claims passes
+  MEASURED --> VERIFIED: owner checklist passes
   TARGET_ONLY --> DEFERRED
   IMPLEMENTED_UNVERIFIED --> DEFERRED
 ```
@@ -238,7 +238,7 @@ stateDiagram-v2
 | TREC Product Search recommendation track (`trec-product-search/product-recommendation-2025`) | Reference items, graded substitute/complement qrels (S7) | TREC organizers |
 | Compute: RunPod paid GPU, the default for GPU training from S2 (D-011, D-013); local CPU for S0–S1, CPU-sized pilots, evaluation and every latency benchmark; free notebooks no longer planned | Per-run data upload, checkpoints and run records pulled back to `experiments/<run-id>/`, GPU type, hours and price; guardrails in [build plan §3.1](../../../plans/BUILD_PLAN.md#31-runpod-guardrails-d-011) | Owner / RunPod (account O-13, caps O-14) |
 | Experiment tracker: local MLflow or Weights & Biases (O-09) | Run records | Owner |
-| Workspace evidence register (`../EVIDENCE_LOG.md`) | Evidence rows | Owner (workspace) |
+| Evidence register | Evidence rows | Owner |
 | Architecture spine (`arch-spine-substituterank/`) | Technical decisions for these epics | Winston |
 | TensorServe | **Nothing** (INV-23) | — |
 
@@ -337,7 +337,7 @@ flowchart LR
 ### E01: Data foundation and splits
 
 - **Milestones / tier / after:** S0, S1 · Core · after: owner's start (no epic).
-- **Owns / moves:** CAP-1 · OKR-1, OKR-2, OKR-8 (fixes L), OKR-11 · tracker item 1 · supports SR-T1.
+- **Owns / moves:** CAP-1 · OKR-1, OKR-2, OKR-8 (fixes L), OKR-11 · tracker item 1.
 - **Delivers:** a reproducible ESCI US data pipeline and frozen splits that every other epic reads.
 - **Outputs:** S0 note; `configs/data.yaml`; processed parquet (git-ignored); query → candidate groups; split manifest with hashes (official train/test, query-grouped validation, unseen-product test); leakage tests; data contract checks; label distribution per split and version; missing-value report.
 - **Exit gate:** S0 — "A written S0 note with measured counts and hashes. Storage and time budget for embeddings (≈ catalog size × 384 × 4 bytes for FP32) and for a pilot run. Every open decision blocking S1 resolved. **Exit:** the owner approves the S1 scope." S1 (shared with E02) — "Re-running from raw files reproduces the split hashes and baseline numbers. Leakage tests pass. **Exit:** baseline results reproduce from stored data and config."
@@ -361,7 +361,7 @@ Saved for this epic:
 ### E02: Evaluation harness and baselines
 
 - **Milestones / tier / after:** S1 (harness, B0, B1, B-A0), S2–S5 (evaluates every comparison), S6 (one-time test opening, final tables) · Core → Full · after: E01.
-- **Owns / moves:** CAP-2, CAP-3 (B0/B1 build), CAP-12 (statistics) · OKR-1, OKR-2, OKR-3, OKR-4, OKR-7, OKR-11 · tracker items 2 and 10 · supports SR-T1…SR-T6 protocol labels.
+- **Owns / moves:** CAP-2, CAP-3 (B0/B1 build), CAP-12 (statistics) · OKR-1, OKR-2, OKR-3, OKR-4, OKR-7, OKR-11 · tracker items 2 and 10.
 - **Delivers:** trusted offline metrics and the baselines every model is judged against.
 - **Outputs:** `src/substituterank/evaluation/` metrics and protocols P-A…P-E; 3-query fixture tests; paired-bootstrap module; BM25 index tuned on validation (B0); pretrained BGE-small exact search (B1); B-A0 reproduction (if compute allows); first benchmark; pooled audit of about 50 queries for P-B; per-category and source-bucket error analysis; final B0–B8 tables; ablation and sensitivity tables; per-query output files.
 - **Exit gate:** S1 — "Metrics match hand calculations on a 3-query fixture (perfect order, reversed, ties, empty, duplicates). Re-running from raw files reproduces the split hashes and baseline numbers. Leakage tests pass. **Exit:** baseline results reproduce from stored data and config." S6 (shared with E07) — "Every reported number links to raw outputs."
@@ -379,7 +379,7 @@ Saved for this epic:
 ### E03: Neural retrieval with constraint-aware hard negatives
 
 - **Milestones / tier / after:** S2 (fusion acceptance in S3) · Core · after: E01, E02; experiment C also needs E05's rule extractor and evaluator (SC-10, OQ-10). The first GPU run waits for O-13 and O-14.
-- **Owns / moves:** CAP-3 (fine-tuned index, fusion), CAP-4 · OKR-1, OKR-2 · tracker items 3, 4 · SR-T2.
+- **Owns / moves:** CAP-3 (fine-tuned index, fusion), CAP-4 · OKR-1, OKR-2 · tracker items 3, 4.
 - **Delivers:** a fine-tuned BGE bi-encoder and fused candidate pool that separate "semantically similar" from "functionally suitable".
 - **Outputs:** B2 (experiment A) and B3 (experiment C) checkpoints with run records; experiment B (BM25 negatives) as the intermediate ablation; mined-negative sets per round; catalog embeddings; FAISS exact index + manifest; RRF fusion with deterministic dedupe; A/B/C ablation table with paired CIs.
 - **Exit gate:** S2 — "A unit test shows known positives are masked out of the in-batch denominator. The sampler never reads validation/test labels. Smoke → pilot → full ladder followed. Seconds/step recorded. **Exit:** a measurable improvement over B1, **or** an error analysis that explains why there is none." S3 clause — "Fusion deduplicates IDs deterministically."
@@ -400,7 +400,7 @@ Saved for this epic:
 ### E04: Multi-task neural reranking
 
 - **Milestones / tier / after:** S3 (ESCI head + ranking), S4 (+ constraint head, multi-task ablation) · Core → Full · after: E03; the S4 constraint head after E05's weak labels (hand-off contract OQ-6).
-- **Owns / moves:** CAP-5 · OKR-1, OKR-3, OKR-5, OKR-7 · tracker item 5 · SR-T3.
+- **Owns / moves:** CAP-5 · OKR-1, OKR-3, OKR-5, OKR-7 · tracker item 5.
 - **Delivers:** the DeBERTa-v3-base teacher that reorders the candidate pool and outputs ESCI probabilities, constraint state and a rank score.
 - **Outputs:** B4 checkpoint (ESCI head, then ranking objective, with the Σ wₖ pₖ baseline); imbalance experiment table; B5 checkpoint (+ constraint head); single- vs multi-task ablation table; λ₁/λ₂ sensitivity; reranker timeout fallback test; `src/models/multitask_ranker.py` with unit tests.
 - **Exit gate:** S3 clauses — "The reranker only reorders its input pool. … Reranker timeout → retrieval order + `degraded` flag (tested). **Exit:** the reranker improves top results vs retrieval-only, and B6-rules lowers the violation rate on the challenge slice. **Core tier complete.**" S4 — "**Exit:** a measured drop in violations / false eligibility vs the unconstrained system (B4)." (shared with E05).
@@ -420,7 +420,7 @@ Saved for this epic:
 ### E05: Constraint intelligence and challenge set
 
 - **Milestones / tier / after:** S3 (rule extractor, evaluator, B6-rules, ~200-item slice), S4 (neural extractor, constraint training set, frozen 500–1,000 items) · Core → Full · after: E01, E02; B6-rules needs E04's B4.
-- **Owns / moves:** CAP-6, CAP-7 · OKR-5, OKR-6, OKR-7 · tracker items 6, 7 · SR-T4.
+- **Owns / moves:** CAP-6, CAP-7 · OKR-5, OKR-6, OKR-7 · tracker items 6, 7.
 - **Delivers:** typed constraints from queries, attributes from product text, a deterministic three-state evaluator, and the human-reviewed benchmark that grades them.
 - **Outputs:** attribute schema v0 → final; unit normalization grammar; rule-based extractor (Core baseline and weak labeller); `constraints/` evaluator with unit tests; B6-rules and B6 results; filter-vs-demote result for O-07; neural BIO extractor (query + product) with span F1 per attribute; constraint training set (weak labels + counterfactuals, training portion only) handed to E04; challenge set with guidelines, hash, agreement statistic if a second annotator exists.
 - **Exit gate:** S3 clauses — "Evaluator unit tests cover every operator, unit conversion and the Unknown path. **Exit:** … B6-rules lowers the violation rate on the challenge slice." S4 — "The neural extractor beats the rule extractor on held-out span F1, or the reason is documented. Challenge set frozen with a hash and guidelines. Agreement measured if a second annotator exists. **Exit:** a measured drop in violations / false eligibility vs the unconstrained system (B4)."
@@ -443,7 +443,7 @@ Saved for this epic:
 ### E06: Efficient inference — distillation, calibration and cascade
 
 - **Milestones / tier / after:** S5 (final efficiency tables in S6) · Full · after: E04, E05; uses the latency budget L that E01 fixes in S0.
-- **Owns / moves:** CAP-8, CAP-9, CAP-10 · OKR-8, OKR-9, OKR-10 · tracker items 8, 9 · SR-T5, SR-T6.
+- **Owns / moves:** CAP-8, CAP-9, CAP-10 · OKR-8, OKR-9, OKR-10 · tracker items 8, 9.
 - **Delivers:** students and a calibrated student–teacher cascade that keep quality inside the p95 budget on the documented serving hardware.
 - **Outputs:** precomputed, hashed teacher scores; MiniLM cross-encoder student (B7); bi-encoder student via MarginMSE; precision and backend table (FP32/FP16/INT8, PyTorch/ONNX/OpenVINO where hardware allows); embedding-size table; temperature-scaled calibration with ECE before/after and reliability diagrams; threshold router (B8); risk–coverage curve; P-F latency harness and raw traces in `benchmarks/`; nDCG@10 vs p95 Pareto plot with the chosen configuration marked.
 - **Exit gate:** S5 — "Teacher scores precomputed and hashed. Calibration measured on validation only. Cascade threshold chosen on validation. **Exit:** at least one quality–latency configuration beats teacher-only inference on the project criteria ([BENCHMARK_PLAN.md](../../../plans/BENCHMARK_PLAN.md), §8)."
@@ -463,7 +463,7 @@ Saved for this epic:
 ### E07: Serving, demo and research report
 
 - **Milestones / tier / after:** S6 · Full · after: E06 (and through it E01–E05).
-- **Owns / moves:** CAP-11, CAP-12 · OKR-8, OKR-11 · tracker items 11, 12 · SR-T1 packaging.
+- **Owns / moves:** CAP-11, CAP-12 · OKR-8, OKR-11 · tracker items 11, 12.
 - **Delivers:** a local inference API and demo built from frozen artifacts, and the report a reviewer reads.
 - **Outputs:** FastAPI app (`/search` + health) using the `inference/` pipeline object; minimal frontend (O-08); response with IDs, verdicts, constraint states, confidence, `degraded` flag; demo script for the five demo-gate steps; technical research report and run reports in `docs/reports/`; model card and data card in `docs/cards/`; environment snapshots in `docs/environment/` (D-012); reproducible training instructions; README update; evidence register rows; API contract tests.
 - **Exit gate:** S6 — "From a clean environment, the README turns a query into ranked substitutes with constraint states. A failure case and a degraded path are reproducible. Tests pass. Every reported number links to raw outputs. **Exit:** the 12-item completion tracker ([IDEAL_EXPECTATIONS.md](../../../plans/IDEAL_EXPECTATIONS.md), §8) is done, with any gaps recorded. Public deployment needs separate authorization."
@@ -553,5 +553,5 @@ The owner decides every item below. The recommendation is the one recorded in th
 - **A-2 — Epic boundaries.** The split into E01…E08 follows the coordinator's suggested capabilities; the owner has not confirmed it.
 - **A-3 — B0/B1 ownership.** E02 builds the BM25 index and exact BGE search as baselines; E03 extends them into the online retrieval branch.
 - **A-4 — Final evaluation ownership.** E02 owns the one-time S6 test opening and final tables; E07 owns the report that presents them.
-- **A-5 — Stakes.** Personal project work with no real users; review weight set for internal stakes.
+- **A-5 — Stakes.** Personal project with no real users; review weight set for internal stakes.
 - **A-6 — Journey roles.** The demo viewer and the owner in UJ-1…UJ-4 are roles, not named people.

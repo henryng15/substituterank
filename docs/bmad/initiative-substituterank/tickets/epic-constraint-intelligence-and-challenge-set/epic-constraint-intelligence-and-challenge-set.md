@@ -26,7 +26,7 @@ Typed query constraints, product attributes and a deterministic Satisfied / Viol
 
 | ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **OKR-5 — False eligibility** | False eligibility rate (shown eligible, gold says Violated) and constraint violation rate in top K | Not measured | B6-rules lowers the violation rate vs B4 on the first ~200-item challenge slice (S3 exit) | Measured drop in violation rate and false eligibility vs B4 on the frozen 500–1,000-item set, paired CIs (S4 exit, SR-T4) | Evaluator + Head 2 beats evaluator alone on P-D (Head 2 earns its place) | P-D, per constraint type (numeric, categorical, negation, compatibility, compound, unit, missing); S3, S4, S6 | Passable S2; Good S5; Excellent S5 (with E04) |
+| **OKR-5 — False eligibility** | False eligibility rate (shown eligible, gold says Violated) and constraint violation rate in top K | Not measured | B6-rules lowers the violation rate vs B4 on the first ~200-item challenge slice (S3 exit) | Measured drop in violation rate and false eligibility vs B4 on the frozen 500–1,000-item set, paired CIs (S4 exit) | Evaluator + Head 2 beats evaluator alone on P-D (Head 2 earns its place) | P-D, per constraint type (numeric, categorical, negation, compatibility, compound, unit, missing); S3, S4, S6 | Passable S2; Good S5; Excellent S5 (with E04) |
 | **OKR-6 — Attribute extraction** | Span F1 per attribute, query side and product side | Not measured | Rule-based extractor (regex + unit grammar) span F1 measured on a held-out set | Neural extractor beats the rule extractor on held-out span F1, or the reason is documented (S4) | MAVE-scale training and the WDC-PAVE normalization study report measured gains | Held-out span F1; S3, S4; S7 | Passable S2; Good S4; Excellent E08 |
 | **OKR-7 — Suitable substitutes** | Suitable@10 (top 10 that is E or S with no Violated hard constraint); Substitute P@K / R@K | Not measured | Suitable@10 reported for B4 and B6-rules on validation; O-07 filter vs demote picked by Suitable@10 and false eligibility | B6 beats B4 on Suitable@10 with a paired 95% CI of the delta excluding 0 (D-019); threshold TARGET_ONLY | Substitute-weighted nDCG (e.g. gains 1.0 / 0.5 / 0.01 / 0) reported next to, never instead of, official gains | P-A, P-B, P-D; S3–S6 | Passable S2; Good S5; Excellent E02 |
 
@@ -213,7 +213,7 @@ Atomic EARS clauses. Sources per group: ARCHITECTURE.md §3, §3.1, §3.2, §6; 
 Copied verbatim from the PRD Epic Map so this epic stands alone for refinement.
 
 - **Milestones / tier / after:** S3 (rule extractor, evaluator, B6-rules, ~200-item slice), S4 (neural extractor, constraint training set, frozen 500–1,000 items) · Core → Full · after: E01, E02; B6-rules needs E04's B4.
-- **Owns / moves:** CAP-6, CAP-7 · OKR-5, OKR-6, OKR-7 · tracker items 6, 7 · SR-T4.
+- **Owns / moves:** CAP-6, CAP-7 · OKR-5, OKR-6, OKR-7 · tracker items 6, 7.
 - **Outputs:** attribute schema v0 → final; unit normalization grammar; rule-based extractor (Core baseline and weak labeller); `constraints/` evaluator with unit tests; B6-rules and B6 results; filter-vs-demote result for O-07; neural BIO extractor (query + product) with span F1 per attribute; constraint training set (weak labels + counterfactuals, training portion only) handed to E04; challenge set with guidelines, hash, agreement statistic if a second annotator exists.
 
 Saved for this epic:

@@ -27,8 +27,8 @@ Distilled students and a calibrated student–teacher cascade keep ranking quali
 | ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **OKR-8 — End-to-end latency** | p50/p95/p99 latency (ms, client-observed, warm; cold start separate), per-stage breakdown, QPS at stated concurrency, peak RSS/VRAM | Not measured. Working budget L = 200 ms p95, TARGET_ONLY (OQ-3) | L fixed for the documented serving hardware in S0/S1 and recorded with the hardware | Chosen configuration meets p95 ≤ L on the documented hardware (the source target is "test the p95 < 200 ms target") | ONNX/INT8 or HNSW adds a point to the Pareto frontier with its quality delta | P-F, fixed query trace; L in S0/S1; traces in S5, S6 | S1 (harness, K sweep, HNSW, embedding size, teacher-only point), S3 (Pareto, chosen configuration, S6 final table) |
-| **OKR-9 — Distillation retention** | Student nDCG@10 ÷ teacher nDCG@10; speed-up on the same hardware | Not measured | — (Full tier only) | MiniLM student keeps "most of the teacher's nDCG@10" and is "much faster than the teacher" on the same hardware; both thresholds TARGET_ONLY (OQ-2, SR-T5) | Bi-encoder MarginMSE student and FP16/INT8/reduced-dimension variants each placed on the frontier | P-A + P-F; S5, S6 | S2 |
-| **OKR-10 — Adaptive cascade** | nDCG@10 vs p95 of B8; fraction routed to teacher; mean/p95/p99; wrong-route cost; ECE before/after | Not measured | — (Full tier only) | S5 exit: at least one configuration beats teacher-only inference on the project criteria; temperature scaling lowers ECE on validation (SR-T6) | A learned router, built only if thresholds fall short, beats the threshold router | P-A + P-F, risk–coverage curve; S5, S6 | S3 |
+| **OKR-9 — Distillation retention** | Student nDCG@10 ÷ teacher nDCG@10; speed-up on the same hardware | Not measured | — (Full tier only) | MiniLM student keeps "most of the teacher's nDCG@10" and is "much faster than the teacher" on the same hardware; both thresholds TARGET_ONLY (OQ-2) | Bi-encoder MarginMSE student and FP16/INT8/reduced-dimension variants each placed on the frontier | P-A + P-F; S5, S6 | S2 |
+| **OKR-10 — Adaptive cascade** | nDCG@10 vs p95 of B8; fraction routed to teacher; mean/p95/p99; wrong-route cost; ECE before/after | Not measured | — (Full tier only) | S5 exit: at least one configuration beats teacher-only inference on the project criteria; temperature scaling lowers ECE on validation | A learned router, built only if thresholds fall short, beats the threshold router | P-A + P-F, risk–coverage curve; S5, S6 | S3 |
 
 Counter-metrics that bind this epic (PRD, verbatim):
 
@@ -169,7 +169,7 @@ Calibration, adaptive cascade and the Pareto frontier (CAP-9, CAP-10):
 Copied verbatim from the PRD Epic Map so this epic stands alone for refinement.
 
 - **Milestones / tier / after:** S5 (final efficiency tables in S6) · Full · after: E04, E05; uses the latency budget L that E01 fixes in S0.
-- **Owns / moves:** CAP-8, CAP-9, CAP-10 · OKR-8, OKR-9, OKR-10 · tracker items 8, 9 · SR-T5, SR-T6.
+- **Owns / moves:** CAP-8, CAP-9, CAP-10 · OKR-8, OKR-9, OKR-10 · tracker items 8, 9.
 - **Outputs:** precomputed, hashed teacher scores; MiniLM cross-encoder student (B7); bi-encoder student via MarginMSE; precision and backend table (FP32/FP16/INT8, PyTorch/ONNX/OpenVINO where hardware allows); embedding-size table; temperature-scaled calibration with ECE before/after and reliability diagrams; threshold router (B8); risk–coverage curve; P-F latency harness and raw traces in `benchmarks/`; nDCG@10 vs p95 Pareto plot with the chosen configuration marked.
 
 Saved for this epic:

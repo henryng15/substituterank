@@ -1,6 +1,6 @@
 # DevSeek · From the first baseline to a reproducible demo
 
-**NEW · P1 · D0–D5 are all planned.** When the workspace owner asks to start, read the expectations and status, agree on the next milestone’s objective and acceptance tests, then implement that milestone alone. The starting assumption is a CPU and a small dataset. Weeks 1–3+ in the roadmap are an estimate for the core product. Adjust for coursework, corpus size and actual training speed.
+**NEW · D0–D5 are all planned.** When the workspace owner asks to start, read the expectations and status, agree on the next milestone’s objective and acceptance tests, then implement that milestone alone. The starting assumption is a CPU and a small dataset. Weeks 1–3+ in the roadmap are an estimate for the core product. Adjust for coursework, corpus size and actual training speed.
 
 | Milestone and dependency | Work | Test-first acceptance criteria and exit gate |
 |---|---|---|
@@ -17,4 +17,4 @@ Start the demo from a licensed snapshot. Choose one error-code query and one par
 
 D4 passes when it delivers a working demo, an actual fine-tuning experiment, fair BM25 and pretrained comparisons, held-out evaluation with provenance, reproducible instructions and an up-to-date diagram. Fictional targets, a public service and real users are outside the D4 gate. If compute prevents training, shrink the model, corpus or pair count within the same protocol and document the limitation. Paid compute requires prior approval. Running a pretrained model by itself demonstrates inference only.
 
-A cluster, elaborate frontend, custom graph index, answer-generating chatbot and custom serving runtime remain outside the MVP. After each milestone, record artifacts, the tests actually run, results and open questions in the [component evidence record](CLAIMS.md) and [workspace evidence register](../EVIDENCE_LOG.md).
+A cluster, elaborate frontend, custom graph index, answer-generating chatbot and custom serving runtime remain outside the MVP. After each milestone, record artifacts, the tests actually run, results and open questions in the evidence record.

@@ -32,7 +32,7 @@ Suppose a developer asks “How to prevent a database race condition?” A docum
 | Exact vector search, then FAISS if warranted | Matrix multiplication is an easily checked reference on a small collection. An exact or approximate FAISS index may reduce lookup time as the corpus grows. | Expected rankings on known vectors, distance and normalization settings, overlap with exact results. |
 | Python CLI/API and a conventional runtime | Direct model calls keep the search-quality experiment simple. A small UI is optional. A switch to Go or ONNX needs a specific bottleneck. | A query demo linking to sources, stage timings and a fallback test. |
 
-## Trade-offs to explain in a review
+## Trade-offs
 
 - A model can improve paraphrase retrieval while losing rare function names. Analyze query groups and compare with **both** pretrained dense retrieval and BM25. Better candidate recall gives the reranker more relevant documents to work with. It can only promote documents that reached its input.
 - Increasing K makes the cross-encoder score more pairs. A curve of NDCG@10 against p95 latency shows which choices are worthwhile on the benchmark machine. Exact search requires more comparisons as the corpus grows. ANN trades some recall for speed and typically uses additional memory for its index.
@@ -43,15 +43,4 @@ Suppose a developer asks “How to prevent a database race condition?” A docum
 
 Rank a few documents for one query by hand. Calculate recall and reciprocal rank before using an evaluator. Compare keyword and vector results on that example, change a negative, and inspect training loss and validation metrics. Finally, trace a request, limit K and disable the reranker. Use the [benchmark plan](BENCHMARK_PLAN.md) to freeze the protocol before the final test.
 
-D4 should deliver a reproducible demo, dataset provenance and splits, at least one actual fine-tuning run, a relevance and serving-cost comparison, model and data cards, and tests. The targets of 500K+ documents, a Recall@100 increase from 74% to 91% and an NDCG@10 increase from 0.61 to 0.79 are **TARGET_ONLY**. Missing labels and a public corpus limit conclusions about real developers. The four bullets, alternatives and conditions for using them appear in the [claims record](CLAIMS.md).
-
-## Candidate claims to compare with the deliverables
-
-**CONCEPTUAL TARGET — NOT FOR SUBMISSION.** Each sentence describes an untested hypothesis.
-
-- **DS-T1 · TARGET_ONLY** — Built and deployed a neural search platform indexing **500K+ technical documents**, integrating hybrid lexical and semantic retrieval with multi-stage neural ranking.
-- **DS-T2 · TARGET_ONLY** — Fine-tuned a domain-specific bi-encoder using contrastive learning and hard-negative mining, improving **Recall@100 from 74% to 91%** over a lexical baseline.
-- **DS-T3 · TARGET_ONLY** — Developed a cross-encoder ranking pipeline, improving **NDCG@10 from 0.61 to 0.79** on held-out technical queries through supervised relevance learning.
-- **DS-T4 · TARGET_ONLY** — Built automated model evaluation and feedback pipelines, validating retrieval quality and detecting ranking regressions before model deployment.
-
-Verify deployment, supervised learning and feedback against the artifact for each claim before using the wording. [Evidence requirements](CLAIMS.md)
+D4 should deliver a reproducible demo, dataset provenance and splits, at least one actual fine-tuning run, a relevance and serving-cost comparison, model and data cards, and tests. The targets of 500K+ documents, a Recall@100 increase from 74% to 91% and an NDCG@10 increase from 0.61 to 0.79 are **TARGET_ONLY**. Missing labels and a public corpus limit conclusions about real developers.

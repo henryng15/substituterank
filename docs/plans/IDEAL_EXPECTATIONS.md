@@ -71,7 +71,7 @@ Soft preferences such as "braided preferred" adjust the score and never remove a
 
 ## 7. ML skills the project should demonstrate
 
-A skill counts as demonstrated only when the listed artifact exists ([CLAIMS.md](../CLAIMS.md)).
+A skill counts as demonstrated only when the listed artifact exists.
 
 | ML skill | Where it is exercised | Evidence artifact |
 |---|---|---|

@@ -1,10 +1,10 @@
 # SubstituteRank · Build plan (S0–S7)
 
-**NEW · P1 · Every milestone is planned; none has started.** This covers Part VII of the brief, with a feasibility milestone (S0) added in front. When the owner says to start, read the README, this plan and [DECISIONS.md](../DECISIONS.md), agree on the next milestone's objective and acceptance tests, then build **that milestone alone**. Downloads and training runs each need the owner's go-ahead.
+**NEW · Every milestone is planned; none has started.** This covers Part VII of the brief, with a feasibility milestone (S0) added in front. When the owner says to start, read the README, this plan and [DECISIONS.md](../DECISIONS.md), agree on the next milestone's objective and acceptance tests, then build **that milestone alone**. Downloads and training runs each need the owner's go-ahead.
 
 ## 1. Timeline
 
-The brief estimates **6–8 weeks** for a serious flagship build, depending on available time and GPU resources:
+The brief estimates **6–8 weeks** for a serious build, depending on available time and GPU resources:
 
 | Weeks (brief) | Work | Milestone here |
 |---|---|---|
@@ -68,8 +68,8 @@ Start the demo from the frozen artifacts:
 
 ## 5. Checklist after each milestone
 
-1. Update the README status, diagrams, limitations and [CLAIMS.md](../CLAIMS.md).
-2. Add rows to the [workspace evidence register](../../../EVIDENCE_LOG.md), recording only measurements from real runs: command, config, seed, dataset revision and split hash, hardware, raw log path, date.
+1. Update the README status, diagrams and limitations.
+2. Add evidence rows, recording only measurements from real runs: command, config, seed, dataset revision and split hash, hardware, raw log path, date.
 3. Keep negative results.
 4. Record every scope change and its reason in [DECISIONS.md](../DECISIONS.md).
 5. Commit only with the owner's approval ([AGENTS.md](../../AGENTS.md)).

@@ -40,4 +40,4 @@
 | DS-T7 | 100 concurrent clients | TARGET_ONLY, synthetic load. Record actual QPS, p95/p99, duration, errors and resource use. |
 | DS-T8 | About 500K docs → about 100 candidates → rerank 20 → return top 10 | TARGET_ONLY, example configuration. The reranker’s input pool bounds final recall. |
 
-The eventual report should include the question, dataset/model revisions, reproduction command, environment, metrics with units and sample counts, locations of raw per-query results and latency traces, correctness tests, error examples, costs and the decision to keep or drop the change. Preserve negative and inconclusive results. Evidence of adoption requires a source beyond a load test. [claims requirements](CLAIMS.md)
+The eventual report should include the question, dataset/model revisions, reproduction command, environment, metrics with units and sample counts, locations of raw per-query results and latency traces, correctness tests, error examples, costs and the decision to keep or drop the change. Preserve negative and inconclusive results. Evidence of adoption requires a source beyond a load test.

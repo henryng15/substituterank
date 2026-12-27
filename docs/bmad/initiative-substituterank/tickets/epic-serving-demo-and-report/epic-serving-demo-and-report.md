@@ -5,7 +5,7 @@ parent: initiative-substituterank
 covers: ["CAP-11", "CAP-12", "E07"]
 okrs: ["OKR-8", "OKR-11"]
 invariants: ["INV-3", "INV-12", "INV-13", "INV-14", "INV-15", "INV-16", "INV-18", "INV-19", "INV-20", "INV-21", "INV-22", "INV-23", "INV-24"]
-sources: ["docs/bmad/initiative-substituterank/initiative-substituterank.md", "docs/bmad/initiative-substituterank/prd-substituterank/prd-substituterank.md", "docs/plans/BUILD_PLAN.md", "docs/plans/BENCHMARK_PLAN.md", "docs/plans/IDEAL_EXPECTATIONS.md", "docs/ARCHITECTURE.md", "docs/CLAIMS.md", "docs/DECISIONS.md"]
+sources: ["docs/bmad/initiative-substituterank/initiative-substituterank.md", "docs/bmad/initiative-substituterank/prd-substituterank/prd-substituterank.md", "docs/plans/BUILD_PLAN.md", "docs/plans/BENCHMARK_PLAN.md", "docs/plans/IDEAL_EXPECTATIONS.md", "docs/ARCHITECTURE.md", "docs/DECISIONS.md"]
 companions: ["docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank.md", "docs/bmad/initiative-substituterank/arch-spine-substituterank/arch-spine-substituterank-contracts.md", "docs/bmad/initiative-substituterank/spine-prd-crosswalk.md"]
 after: []
 refined: true
@@ -16,7 +16,7 @@ risk: high
 
 ## Description
 
-This epic delivers a local inference API and demo built from frozen artifacts, and the report a reviewer reads. It is E07 of the [initiative](../../initiative-substituterank.md), adopted verbatim from the [PRD Epic Map](../../prd-substituterank/prd-substituterank.md); it advances in S6 (Full). Its Requirements were derived on 2026-12-21 from the PRD (E07 entry, journeys UJ-1 … UJ-4), the [architecture spine](../../arch-spine-substituterank/arch-spine-substituterank.md) and its [contracts](../../arch-spine-substituterank/arch-spine-substituterank-contracts.md) (CT-14, CT-15, FP-1 … FP-8), and the settled plans (BUILD_PLAN.md S6 and §4–§5, BENCHMARK_PLAN.md §5–§9, IDEAL_EXPECTATIONS.md §2, §5, §8, ARCHITECTURE.md §4–§6, CLAIMS.md, DECISIONS.md D-001 … D-013).
+This epic delivers a local inference API and demo built from frozen artifacts, and the report a reviewer reads. It is E07 of the [initiative](../../initiative-substituterank.md), adopted verbatim from the [PRD Epic Map](../../prd-substituterank/prd-substituterank.md); it advances in S6 (Full). Its Requirements were derived on 2026-12-21 from the PRD (E07 entry, journeys UJ-1 … UJ-4), the [architecture spine](../../arch-spine-substituterank/arch-spine-substituterank.md) and its [contracts](../../arch-spine-substituterank/arch-spine-substituterank-contracts.md) (CT-14, CT-15, FP-1 … FP-8), and the settled plans (BUILD_PLAN.md S6 and §4–§5, BENCHMARK_PLAN.md §5–§9, IDEAL_EXPECTATIONS.md §2, §5, §8, ARCHITECTURE.md §4–§6, DECISIONS.md D-001 … D-013).
 
 ## Outcome
 
@@ -116,10 +116,10 @@ Final report, cards and evidence (CT-11, CT-12, CT-13, CT-18, BENCHMARK_PLAN.md 
 - **E07-REQ-53 — Credential reference:** The training instructions shall name the RunPod credential only as `RUNPOD_API_KEY` in the git-ignored `.env`.
 - **E07-REQ-54 — Owner gates in instructions:** The training instructions shall mark each download, training run and pod rental as needing the owner's approval.
 - **E07-REQ-55 — Evidence rows:** WHEN a report number is measured, the report build shall draft its evidence register row with every BUILD_PLAN.md §5 field.
-- **E07-REQ-56 — Claims stay TARGET_ONLY:** IF an SR-T claim lacks its required evidence, THEN the evidence update shall keep that claim TARGET_ONLY with its `[X]` placeholders.
-- **E07-REQ-57 — Claims become MEASURED:** WHEN an SR-T number is measured, the evidence update shall set that claim to MEASURED with the number linked to its report row.
-- **E07-REQ-58 — Owner verifies claims:** IF the owner has not passed the CLAIMS.md checklist for a claim, THEN the evidence update shall not set VERIFIED.
-- **E07-REQ-59 — Technology listing:** The evidence update shall list a technology in the SubstituteRank entry only after a run record shows its use.
+- **E07-REQ-56 — Removed 2026-12-27 (out of scope).**
+- **E07-REQ-57 — Removed 2026-12-27 (out of scope).**
+- **E07-REQ-58 — Removed 2026-12-27 (out of scope).**
+- **E07-REQ-59 — Removed 2026-12-27 (out of scope).**
 
 Demo gate, quick-start and S6 closure (BUILD_PLAN.md §4–§5, IDEAL_EXPECTATIONS.md §8):
 
@@ -147,7 +147,7 @@ Demo gate, quick-start and S6 closure (BUILD_PLAN.md §4–§5, IDEAL_EXPECTATIO
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1** `story-viewers-search-the-local-api` | A client posts a constrained query to the local FastAPI app and gets ranked results with verdicts, constraint states, confidence, provenance and every degraded or error path, on fixture artifacts | E07-REQ-01 … E07-REQ-25 | INV-12, INV-13, INV-14, INV-15, INV-16, INV-18, INV-19, INV-20, INV-21 | OKR-8 |
-| **S2** `story-reviewers-trace-every-report-number` | The final technical report, model card, data card, environment snapshot, training instructions and evidence updates are built from the one S6 test opening, and every number links to raw outputs | E07-REQ-26 … E07-REQ-59 | INV-3, INV-22, INV-24 | OKR-8, OKR-11 |
+| **S2** `story-reviewers-trace-every-report-number` | The final technical report, model card, data card, environment snapshot, training instructions and evidence updates are built from the one S6 test opening, and every number links to raw outputs | E07-REQ-26 … E07-REQ-55 | INV-3, INV-22, INV-24 | OKR-8, OKR-11 |
 | **S3** `story-a-clean-environment-runs-the-demo-gate` | From a clean clone, the README quick-start starts the frozen system and the demo runs the five demo-gate steps; S6 closes with the 12-item tracker | E07-REQ-60 … E07-REQ-77 | INV-13, INV-18, INV-21, INV-23, INV-24 | OKR-11 |
 
 ## Done when
@@ -170,7 +170,7 @@ Demo gate, quick-start and S6 closure (BUILD_PLAN.md §4–§5, IDEAL_EXPECTATIO
 - Touch point: final B0–B8 tables, ablation and sensitivity tables, the one-time S6 test opening — owner: epic-evaluation-harness-and-baselines (PRD A-4; see Source conflict SC-E07-1).
 - Touch point: frozen chosen configuration, P-F traces (CT-18) and the Pareto plot — owner: epic-efficient-inference.
 - Touch point: `SearchPipeline` (CT-14) stages, degraded codes and explanation templates — owners: epic-evaluation-harness-and-baselines (skeleton), epic-neural-retrieval-hard-negatives (FP-5 … FP-7), epic-multi-task-neural-reranking (FP-2), epic-constraint-intelligence-and-challenge-set (FP-3, FP-4, templates), epic-efficient-inference (FP-1); this epic consumes them through the API.
-- Touch point: workspace evidence register (`../EVIDENCE_LOG.md`) — evidence rows only; owner: the owner (workspace).
+- Touch point: evidence register — evidence rows only; owner: the owner.
 
 ## References
 
@@ -184,7 +184,6 @@ Demo gate, quick-start and S6 closure (BUILD_PLAN.md §4–§5, IDEAL_EXPECTATIO
 - plan — docs/plans/BENCHMARK_PLAN.md, sections 5.5, 6, 7, 9
 - plan — docs/plans/IDEAL_EXPECTATIONS.md, sections 2, 5, 8
 - plan — docs/ARCHITECTURE.md, sections 4, 5, 6
-- evidence — docs/CLAIMS.md
 - decisions — docs/DECISIONS.md, D-005, D-009, D-011, D-012, D-013, O-08, O-12
 
 ## Notes

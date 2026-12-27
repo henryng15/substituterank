@@ -223,4 +223,4 @@ SubstituteRank/                 # currently ./devseek, rename pending (O-01)
 | Frontend | React | Minimal results page; the 10% effort share |
 | Testing | Pytest | Metrics, evaluator, split invariants, API contract |
 
-**Not needed:** Kubernetes, Kafka, microservices. AI/ML infrastructure (TensorServe) and distributed systems (EpochFlow) are separate parts of the project. SubstituteRank keeps engineering infrastructure to the minimum it needs and shares no code with TensorServe.
+**Not needed:** Kubernetes, Kafka, microservices. AI/ML infrastructure (TensorServe) and distributed systems (EpochFlow) are separate projects. SubstituteRank keeps engineering infrastructure to the minimum it needs and shares no code with TensorServe.

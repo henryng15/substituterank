@@ -18,7 +18,6 @@ sources:
   - ../../../plans/IDEAL_EXPECTATIONS.md
   - ../../../RESEARCH_FOUNDATION.md
   - ../../../DECISIONS.md
-  - ../../../CLAIMS.md
   - ../prd-substituterank/prd-substituterank.md
   - ../spine-prd-crosswalk.md
 companions:
@@ -51,7 +50,7 @@ companions:
 
 **Driving container:** [initiative-substituterank](../initiative-substituterank.md), whose Notes record Source conflicts SC-1 … SC-13. **PRD:** [prd-substituterank](../prd-substituterank/prd-substituterank.md). **Crosswalk:** [spine-prd-crosswalk.md](../spine-prd-crosswalk.md) maps each target below to its `OKR-N` (§5), each AD to the `INV-N` it enforces (§3), each FP to its invariant and epic (§4) and each contract to its producer epic (§2). Where this spine and the PRD disagreed, this version follows the PRD and DECISIONS.md. No parent `arch-enterprise` exists. The codebase is greenfield: no `src/`, `pyproject.toml` or tests exist yet.
 
-**Settled sources** (read in full): [README](../../../../README.md), [AGENTS.md](../../../../AGENTS.md), [ARCHITECTURE.md](../../../ARCHITECTURE.md) (primary), [TRAINING_PLAN.md](../../../plans/TRAINING_PLAN.md), [BENCHMARK_PLAN.md](../../../plans/BENCHMARK_PLAN.md), [BUILD_PLAN.md](../../../plans/BUILD_PLAN.md), [IDEAL_EXPECTATIONS.md](../../../plans/IDEAL_EXPECTATIONS.md), [RESEARCH_FOUNDATION.md](../../../RESEARCH_FOUNDATION.md), [DECISIONS.md](../../../DECISIONS.md), [CLAIMS.md](../../../CLAIMS.md).
+**Settled sources** (read in full): [README](../../../../README.md), [AGENTS.md](../../../../AGENTS.md), [ARCHITECTURE.md](../../../ARCHITECTURE.md) (primary), [TRAINING_PLAN.md](../../../plans/TRAINING_PLAN.md), [BENCHMARK_PLAN.md](../../../plans/BENCHMARK_PLAN.md), [BUILD_PLAN.md](../../../plans/BUILD_PLAN.md), [IDEAL_EXPECTATIONS.md](../../../plans/IDEAL_EXPECTATIONS.md), [RESEARCH_FOUNDATION.md](../../../RESEARCH_FOUNDATION.md), [DECISIONS.md](../../../DECISIONS.md).
 
 **Numeric targets the architecture must clear** (all TARGET_ONLY):
 
@@ -66,7 +65,7 @@ companions:
 
 **Binary invariants inherited from recorded decisions:** US locale only (D-004); no generative LLM online (D-005); no shared code, data, models or gates with TensorServe (D-006); deterministic hard-constraint checks, Unknown never Satisfied (D-007); Core / Full / Stretch tiers with S0 feasibility first (D-008); all documentation under `docs/`, code, config and run folders allowed at the root (D-009, clarified by D-012); BMAD output under `docs/bmad/` (D-010); GPU training on RunPod from S2, CPU for S0–S1, evaluation and latency (D-011, D-013).
 
-**Settled vocabulary used verbatim:** milestones S0–S7; baselines B0–B8 plus B-A0, B6-rules and B-LLM; protocols P-A … P-F; decisions D-001 … D-013; open questions O-01 … O-14; public claims SR-T1 … SR-T6; training stages 0–6; hard-negative experiments A / B / C; constraint states Satisfied / Violated / Unknown; ESCI labels E / S / C / I.
+**Settled vocabulary used verbatim:** milestones S0–S7; baselines B0–B8 plus B-A0, B6-rules and B-LLM; protocols P-A … P-F; decisions D-001 … D-013; open questions O-01 … O-14; training stages 0–6; hard-negative experiments A / B / C; constraint states Satisfied / Violated / Unknown; ESCI labels E / S / C / I.
 
 ## Design paradigm and boundaries
 
@@ -189,7 +188,7 @@ flowchart LR
 - **Prevents:** a neural head deciding a numeric comparison, or overwriting the evaluator's state.
 - **Rule:** `constraints/` code computes every comparison and unit conversion. Neural models extract values and score pairs. The teacher constraint head writes `neural_constraint_probs` only; it never writes `state`.
 - **Why:** exact arithmetic and traceability (D-007, TRAINING_PLAN.md §6.6).
-- **Protects:** false eligibility rate on P-D; SR-T4.
+- **Protects:** false eligibility rate on P-D.
 
 ### AD-4 — Three states; Unknown is never Satisfied [ADOPTED]
 - **Binds:** all
@@ -210,21 +209,21 @@ flowchart LR
 - **Prevents:** query-level leakage, row-level validation carving, two capabilities computing splits differently.
 - **Rule:** E01 computes splits once, groups by `query_id` and near-duplicate cluster, and writes CT-04. Every other component reads split membership from CT-04 only. Every run record cites `split_manifest_sha256`.
 - **Why:** TRAINING_PLAN.md §1.2.
-- **Protects:** validity of every validation and test number; SR-T1.
+- **Protects:** validity of every validation and test number.
 
 ### AD-7 — Frozen-test access guard
 - **Binds:** E02, E03, E04, E05, E06
 - **Prevents:** a checkpoint, threshold or K chosen on test; the challenge set leaking into training.
 - **Rule:** only `evaluation/` may load labels for `test_official`, `test_unseen_product` or the frozen challenge set. The loader requires an explicit frozen-evaluation flag and a frozen config hash, and it logs each opening to the run record. Trainers, the negative miner, the calibrator and the router call a split loader that raises on any frozen split.
 - **Why:** BUILD_PLAN.md S2 ("the sampler never reads validation/test labels") and S6 ("open the official test once").
-- **Protects:** every reported test number; SR-T2 … SR-T6.
+- **Protects:** every reported test number.
 
 ### AD-8 — Every tuned value is chosen on validation [ADOPTED]
 - **Binds:** E02, E03, E04, E05, E06
 - **Prevents:** test-tuned thresholds inflating results.
 - **Rule:** BM25 k1 and b, RRF k, rerank K, λ₁, λ₂, w_S (O-04), imbalance option, distillation α and T, calibration temperature, cascade threshold and violation policy (O-07) come from validation runs. The run record names the validation metric behind each choice.
 - **Why:** TRAINING_PLAN.md, BENCHMARK_PLAN.md §4, BUILD_PLAN.md S5.
-- **Protects:** SR-T6; P-B, P-D, P-F validity.
+- **Protects:** P-B, P-D, P-F validity.
 
 ### AD-9 — Manifest compatibility check at startup [ADOPTED]
 - **Binds:** E02, E03, E06, E07
@@ -249,7 +248,7 @@ flowchart LR
 
 ### AD-12 — No shared code or artifacts with TensorServe [ADOPTED]
 - **Binds:** all
-- **Prevents:** a dependency on another project project's code, data, models or gates.
+- **Prevents:** a dependency on another project's code, data, models or gates.
 - **Rule:** `pyproject.toml` declares no path or git dependency on TensorServe. Quantization and ONNX stay model-selection experiments inside this repo.
 - **Why:** D-006.
 - **Protects:** project independence.
@@ -280,7 +279,7 @@ flowchart LR
 - **Prevents:** numbers without a run, cross-protocol comparisons, invented results.
 - **Rule:** a report row exists only with a CT-11 run record, CT-12 per-query outputs and a CT-13 protocol label. The report builder rejects a comparison across two protocols. Comparisons use paired bootstrap CIs over queries.
 - **Why:** BENCHMARK_PLAN.md §1, §6, §9; workspace evidence rules.
-- **Protects:** SR-T1 … SR-T6 evidence; MEASURED labels.
+- **Protects:** reported evidence; MEASURED labels.
 
 ### AD-17 — Config files are the only home for tunable values
 - **Binds:** all
@@ -322,7 +321,7 @@ flowchart LR
 - **Prevents:** latency claims from unstated hardware, or numbers that mix cold and warm runs.
 - **Rule:** `SearchPipeline` times each stage with one timer utility (CT-18), present from the E02 skeleton on. P-F numbers come from the E06 `benchmarks/` harness replaying a fixed query trace on the stated serving hardware, warm and cold reported separately. No latency figure comes from a RunPod training pod.
 - **Why:** BENCHMARK_PLAN.md §5.5; the CPU-only serving story relies on students and the cascade.
-- **Protects:** p95 latency target; SR-T5, SR-T6.
+- **Protects:** p95 latency target.
 
 ## Consistency conventions
 

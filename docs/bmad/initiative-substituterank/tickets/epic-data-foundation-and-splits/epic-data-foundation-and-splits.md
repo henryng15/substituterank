@@ -179,7 +179,7 @@ Derived from the PRD Epic Map E01 detail, BUILD_PLAN.md §2 (S0, S1), TRAINING_P
 Copied verbatim from the PRD Epic Map so this epic stands alone for refinement.
 
 - **Milestones / tier / after:** S0, S1 · Core · after: owner's start (no epic).
-- **Owns / moves:** CAP-1 · OKR-1, OKR-2, OKR-8 (fixes L), OKR-11 · tracker item 1 · supports SR-T1.
+- **Owns / moves:** CAP-1 · OKR-1, OKR-2, OKR-8 (fixes L), OKR-11 · tracker item 1.
 - **Outputs:** S0 note; `configs/data.yaml`; processed parquet (git-ignored); query → candidate groups; split manifest with hashes (official train/test, query-grouped validation, unseen-product test); leakage tests; data contract checks; label distribution per split and version; missing-value report.
 
 Saved for this epic:
