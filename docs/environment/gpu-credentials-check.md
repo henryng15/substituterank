@@ -1,6 +1,6 @@
 # GPU credentials check (Kaggle, RunPod)
 
-Date: 2026-12-22. Machine: owner's WSL2 laptop. Keys come from the git-ignored `devseek/.env`
+Date: 2026-12-22. Machine: owner's WSL2 laptop. Keys come from the git-ignored `substituterank/.env`
 (`RUNPOD_API_KEY`, `KAGGLE_API_KEY`). They were loaded inside one shell command and never
 printed. Only read-only calls were made. No pod, kernel, dataset or volume was created, and no
 money was spent. Related: [gpu-options.md](gpu-options.md), D-022 (USD 10 RunPod cap) in
@@ -37,7 +37,7 @@ returned):
 ## Command shapes (keys elided)
 
 ```bash
-cd devseek
+cd substituterank
 # RunPod (read-only GraphQL)
 set -a; . ./.env; set +a; curl -sS -X POST https://api.runpod.io/graphql \
   -H "Content-Type: application/json" -H "Authorization: Bearer $RUNPOD_API_KEY" \

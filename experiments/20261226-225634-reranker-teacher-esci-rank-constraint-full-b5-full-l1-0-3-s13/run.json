@@ -3,7 +3,7 @@
   "run_id": "20261226-225634-reranker-teacher-esci-rank-constraint-full-b5-full-l1-0-3-s13",
   "capability": "reranker",
   "command": [
-    "/root/devseek/.venv/bin/python",
+    "/root/substituterank/.venv/bin/python",
     "-m",
     "substituterank.training.train_reranker",
     "--config",

@@ -166,7 +166,7 @@ Worked example: RAM 16 GB, SSD 512 GB, price $699 → RAM ≥ 16 GB **Satisfied*
 ## 7. Codebase structure (target)
 
 ```
-SubstituteRank/                 # currently ./devseek, rename pending (O-01)
+substituterank/
 ├── configs/
 │   ├── data.yaml               # paths, locale, versions, hashes
 │   ├── retrieval.yaml

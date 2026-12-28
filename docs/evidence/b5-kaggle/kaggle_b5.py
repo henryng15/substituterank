@@ -23,7 +23,7 @@ SESSION = "__SESSION__"
 L1 = "__L1__"
 PRECISION = "__PRECISION__"
 PLAN = "configs/teacher_b5_full.yaml"
-R, OUT, KIT = "/root/devseek", "/kaggle/working", "/root/kit"
+R, OUT, KIT = "/root/substituterank", "/kaggle/working", "/root/kit"
 RUN_CFG = f"/root/b5-full-l1-{L1}.yaml"       # outside the repo: the run record keeps git_dirty false
 t_start = time.time()
 

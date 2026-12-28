@@ -375,7 +375,7 @@ flowchart LR
 **Repository layout** (ARCHITECTURE.md §7; D-009 as clarified by D-012, AD-18):
 
 ```
-devseek/                      # SubstituteRank; rename pending (O-01)
+substituterank/
 ├── README.md  AGENTS.md  .gitignore  .env (git-ignored: RUNPOD_API_KEY)  pyproject.toml  uv.lock
 ├── _bmad/                    # BMAD config (D-010)
 ├── configs/                  # data, retrieval, reranker, attributes, distillation, evaluation, serving, cascade

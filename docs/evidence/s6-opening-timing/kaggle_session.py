@@ -12,7 +12,7 @@ PROTOCOLS = "__PROTOCOLS__"      # comma-separated, or "all"
 DEVICE = "__DEVICE__"            # cuda on a GPU session, cpu on a CPU session
 FREEZE = "experiments/20261225-062712-eval-final-freeze-s13/freeze.json"
 LEAKAGE = "experiments/20261225-062644-data-final-leakage-s13/metrics.json"
-R, OUT, KIT = "/root/devseek", "/kaggle/working", "/root/kit"
+R, OUT, KIT = "/root/substituterank", "/kaggle/working", "/root/kit"
 t_start = time.time()
 
 

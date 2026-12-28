@@ -7,7 +7,7 @@ outside the clone so the tree stays clean. Checkpoints go to /kaggle/working/mod
 /kaggle/working every few minutes, so a session cut by the time limit keeps what it finished."""
 import glob, os, shutil, subprocess, threading, time
 
-R, OUT, KIT = "/root/devseek", "/kaggle/working", "/root/kit"
+R, OUT, KIT = "/root/substituterank", "/kaggle/working", "/root/kit"
 APPROVAL = "owner (2026-12-26 delegation)"
 t_start = time.time()
 

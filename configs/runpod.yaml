@@ -1,7 +1,7 @@
 # RunPod pod guardrails (E03 story 3.2, BUILD_PLAN.md §3.1). The API key is NEVER stored here:
 # it comes only from the RUNPOD_API_KEY env var or the git-ignored .env (E03-REQ-31).
 runpod:
-  account_confirmed: D-022                 # O-13: owner's personal key in devseek/.env
+  account_confirmed: D-022                 # O-13: owner's personal key in substituterank/.env
   endpoint: https://api.runpod.io/graphql
   cloud_type: COMMUNITY
   image: runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04

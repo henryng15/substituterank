@@ -3,7 +3,7 @@
   "run_id": "20261225-153401-eval-final-opening-s13",
   "capability": "eval",
   "command": [
-    "/root/devseek/.venv/bin/python",
+    "/root/substituterank/.venv/bin/python",
     "-m",
     "substituterank.evaluation.final_eval",
     "open",

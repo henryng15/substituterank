@@ -239,7 +239,7 @@ Architecture anchors (spine v1.1.0 and contracts; the spine now uses the PRD's i
 - Open question: O-03 — Scope tier and calendar; blocks S1 start. Owner.
 - Open question: O-09 — Experiment tracking (local MLflow / Weights & Biases); blocks S1. Owner. The tracking adapter (E01-REQ-15, E01-REQ-16) is built backend-neutral, so story 1 does not wait on it.
 - Open question: OQ-3 — Confirm or replace the 200 ms p95 working value of L for the actual serving hardware; needed by end of S1. Owner, during story 1.
-- Open question: O-01 — Rename `devseek/` → `substituterank/`; blocks the first commit and changes every path. Owner.
+- Resolved: O-01 — The folder was renamed to `substituterank/` on 2026-12-27 (D-055).
 - Open question: Python version, 3.12 (spine lean) vs the installed 3.13.13, decided by wheel availability for PyTorch, FAISS and the RunPod CUDA image (spine Open questions). S0 check in story 1 (E01-REQ-20).
 - Open question: Which small files under `experiments/` (run.json, metrics.json, per-query JSONL) are tracked in git (spine Open questions). Owner; needed by S1.
 - Open question: E01 `arch-epic` — the spine defers column dtypes, the default conflicting-label rule, the near-duplicate method and threshold, and the catalog-hash recipe to an E01 `arch-epic` at S1 start. Sofia recommends a fresh chat with Winston (`bmad-agent-architect`, `arch-epic`) before story 2 starts; the stories' tests hold for any choice within the spine's options.

@@ -3,7 +3,7 @@
   "run_id": "20261226-192454-ba0-train-s13",
   "capability": "ba0",
   "command": [
-    "/root/devseek/.venv/bin/python",
+    "/root/substituterank/.venv/bin/python",
     "-m",
     "substituterank.evaluation.b_a0",
     "train",

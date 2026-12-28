@@ -501,7 +501,7 @@ The owner decides every item below. The recommendation is the one recorded in th
 
 **Owner questions carried from [decisions](../../../DECISIONS.md#open-owner-decisions-needed).**
 
-- Open question: **O-01 — Project name.** Rename `devseek/` → `substituterank/` now, keep the folder until code starts, or keep DevSeek as the umbrella brand. Source recommendation: keep now, rename before the first commit. Blocks: first commit. Affects: all epics' paths.
+- Resolved: **O-01 — Project name.** The folder was renamed to `substituterank/` on 2026-12-27 (D-055).
 - **O-02 — Compute: resolved 2026-12-21** by D-011 (RunPod paid GPU training authorized) and D-013 (RunPod is the default for GPU training from S2; local CPU covers S0–S1, CPU-sized pilots, evaluation and every latency benchmark; free notebooks are no longer planned).
 - Open question: **O-03 — Scope tier and calendar.** Core only / Core + Full / everything. Source recommendation: commit to Core with a date; Full is the plan; S7 optional. Blocks: S1 start. Affects: every band in the OKRs.
 - Open question: **O-04 — Retrieval positive policy.** E only / E + S equally / E + S with w_S chosen on validation. Source recommendation: E + weighted S. Blocks: S2 (E03).

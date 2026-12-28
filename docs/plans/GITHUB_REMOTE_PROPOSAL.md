@@ -4,7 +4,7 @@
 [`henryng15/substituterank`](https://github.com/henryng15/substituterank) was created, added as `origin`, and `main`
 was pushed at `4c8f5a1`. Every later push needs the owner to ask for it.
 
-The folder name stays `devseek/` until the owner decides (O-01).
+The folder was renamed from `devseek/` to `substituterank/` on 2026-12-27 (O-01, D-055).
 
 ## Checked on 2026-12-26
 

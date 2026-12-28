@@ -1,7 +1,7 @@
 # SubstituteRank Agent Guidelines
 
-This folder is still named `devseek`; the project is SubstituteRank (constraint-aware
-product substitution on Amazon ESCI) since 2026-12-21. See `docs/DECISIONS.md`.
+This folder holds SubstituteRank (constraint-aware product substitution on Amazon
+ESCI). See `docs/DECISIONS.md`.
 All documentation lives under `docs/`; BMAD planning output goes to `docs/bmad/`.
 Keep the repository root for code, config and the short README only.
 
